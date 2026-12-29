@@ -1,0 +1,17 @@
+{
+  "project": "From Discussion to Draft",
+  "case_study": "HTTP Core",
+  "repository": {"owner": "httpwg", "name": "http-core"},
+  "issues": [202, 258],
+  "pull_requests": [250, 300],
+  "document_snapshots": [
+    "draft-ietf-httpbis-semantics-05",
+    "draft-ietf-httpbis-semantics-06",
+    "draft-ietf-httpbis-semantics-07"
+  ],
+  "notes": [
+    "Candidate sources only; this is not a fully validated benchmark.",
+    "Ingestion scripts preserve source records and do not infer relationships.",
+    "The issue split, pull request links and document changes require separate annotation."
+  ]
+}

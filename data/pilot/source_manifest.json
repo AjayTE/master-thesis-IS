@@ -1,0 +1,17 @@
+{
+  "project": "From Discussion to Draft",
+  "episode_id": "HTTP-EPISODE-001",
+  "manifest_version": "0.2.0",
+  "note": "Source inventory only. These records have not yet been acquired into data/raw.",
+  "sources": [
+    {"source_id":"S1","source_type":"github_issue","title":"Issue #202: Tighten language around GET request bodies","url":"https://github.com/httpwg/http-core/issues/202","api_url":"https://api.github.com/repos/httpwg/http-core/issues/202","acquisition_status":"not_acquired"},
+    {"source_id":"S2","source_type":"working_group_minutes","title":"IETF 104 HTTP Working Group minutes","url":"https://github.com/httpwg/wg-materials/blob/gh-pages/ietf104/minutes.md","acquisition_status":"not_acquired"},
+    {"source_id":"S3","source_type":"github_pull_request","title":"PR #250: Tighten language around GET request bodies","url":"https://github.com/httpwg/http-core/pull/250","api_url":"https://api.github.com/repos/httpwg/http-core/pulls/250","acquisition_status":"not_acquired"},
+    {"source_id":"S4","source_type":"github_issue","title":"Issue #258: Tighten language around DELETE request bodies","url":"https://github.com/httpwg/http-core/issues/258","api_url":"https://api.github.com/repos/httpwg/http-core/issues/258","acquisition_status":"not_acquired"},
+    {"source_id":"S5","source_type":"github_pull_request","title":"PR #300: Clarify that request bodies on DELETE are not interoperable","url":"https://github.com/httpwg/http-core/pull/300","api_url":"https://api.github.com/repos/httpwg/http-core/pulls/300","acquisition_status":"not_acquired"},
+    {"source_id":"S6","source_type":"internet_draft","title":"HTTP Semantics draft -05","url":"https://datatracker.ietf.org/doc/draft-ietf-httpbis-semantics/05/","download_url":"https://www.ietf.org/archive/id/draft-ietf-httpbis-semantics-05.txt","acquisition_status":"not_acquired"},
+    {"source_id":"S7","source_type":"internet_draft","title":"HTTP Semantics draft -06","url":"https://datatracker.ietf.org/doc/draft-ietf-httpbis-semantics/06/","download_url":"https://www.ietf.org/archive/id/draft-ietf-httpbis-semantics-06.txt","acquisition_status":"not_acquired"},
+    {"source_id":"S8","source_type":"internet_draft","title":"HTTP Semantics draft -07","url":"https://datatracker.ietf.org/doc/draft-ietf-httpbis-semantics/07/","download_url":"https://www.ietf.org/archive/id/draft-ietf-httpbis-semantics-07.txt","acquisition_status":"not_acquired"},
+    {"source_id":"S9","source_type":"rfc","title":"RFC 9110: HTTP Semantics","url":"https://www.rfc-editor.org/rfc/rfc9110.html","acquisition_status":"not_acquired"}
+  ]
+}

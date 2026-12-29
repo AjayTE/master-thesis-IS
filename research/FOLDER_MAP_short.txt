@@ -1,0 +1,1 @@
+See PROJECT_MAP.md for the full map. The download scripts write raw data under data/raw automatically.

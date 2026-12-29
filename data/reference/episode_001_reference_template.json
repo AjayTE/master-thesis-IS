@@ -1,0 +1,24 @@
+{
+  "schema_version": "0.1.0",
+  "episode_id": "HTTP-EPISODE-001",
+  "title": "Request-body semantics for GET and DELETE",
+  "record_status": "PRELIMINARY_REFERENCE_NOT_FULLY_VERIFIED",
+  "start_date": "2019-03-19",
+  "end_date": null,
+  "issues": [
+    {"issue_id":"ISSUE-202","title":"Tighten language around GET request bodies","role":"original_issue","opened_on":"2019-03-19","initial_scope":["GET","DELETE"],"scope_history":[],"evidence_ids":[]},
+    {"issue_id":"ISSUE-258","title":"Tighten language around DELETE request bodies","role":"split_issue","opened_on":"2019-09-30","parent_issue_id":"ISSUE-202","initial_scope":["DELETE"],"scope_history":[],"evidence_ids":[]}
+  ],
+  "arguments": [],
+  "events": [],
+  "relationships": [],
+  "document_changes": [],
+  "dispositions": [],
+  "sources": [],
+  "evidence": [],
+  "uncertainties": [
+    "Complete original issue comments, PR review comments, commit patches and draft sources have not yet been acquired into the repository.",
+    "This record must not be used as gold-standard evaluation data until exact source excerpts and locators have been independently checked.",
+    "The relationship between each intermediate commit and each wording change remains to be reconstructed."
+  ]
+}

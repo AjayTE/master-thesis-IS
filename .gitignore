@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# Local secrets
+.env.*
+!.env.example
+
+# Raw and intermediate data can be large or have source-specific restrictions.
+# Keep README placeholders tracked, but do not commit downloaded data by default.
+data/raw/**
+!data/raw/**/README.md
+data/interim/**
+!data/interim/**/README.md
+
+# Generated experiment packets and model outputs
+experiments/runs/**
+!experiments/runs/**/README.md
+results/**
+!results/**/README.md
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS/editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
