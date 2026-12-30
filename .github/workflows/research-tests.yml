@@ -38,6 +38,8 @@ jobs:
             --repository httpwg/http-core \\
             --collection-id HTTP-EPISODE-001 \\
             --top-k 10 \\
+            --git-inventory-json data/processed/http_core/episode_001/git_dossier/commit_inventory.json \\
+            --git-patches-dir data/processed/http_core/episode_001/git_dossier/patches \\
             --git-revision "$GITHUB_SHA"
           python normative_change_lab/scripts/audit_corpus.py \\
             --project normative_change_lab \\
