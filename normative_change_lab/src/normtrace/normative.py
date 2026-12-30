@@ -1,0 +1,123 @@
+"""Conservative detection of BCP 14 surface forms and candidate normative sentences.
+
+This module deliberately does not equate keyword presence with a normative label.
+It returns evidence-bearing spans for human/model review.
+"""
+from __future__ import annotations
+
+import re
+from dataclasses import asdict, dataclass
+from typing import Iterable
+
+# Longest-first avoids matching MUST inside MUST NOT.
+# Multi-word expressions precede their component tokens. In particular,
+# NOT RECOMMENDED must be matched before RECOMMENDED.
+BCP14_PATTERN = re.compile(
+    r"(?<![A-Za-z])(?:NOT RECOMMENDED|MUST NOT|SHOULD NOT|RECOMMENDED|MUST|SHOULD|MAY|OPTIONAL)(?![A-Za-z])"
+)
+LOWERCASE_CANDIDATE_PATTERN = re.compile(
+    r"(?i)(?<![A-Za-z])(?:not recommended|must not|should not|must|should|may)(?![A-Za-z])"
+)
+SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
+
+
+@dataclass(frozen=True)
+class NormativeMention:
+    text: str
+    start: int
+    end: int
+    surface: str
+    normalized_force: str
+    case_status: str
+    is_bcp14_surface: bool
+
+    def to_dict(self) -> dict:
+        return asdict(self)
+
+
+def normalize_force(surface: str) -> str:
+    mapping = {
+        "MUST": "obligation",
+        "MUST NOT": "prohibition",
+        "SHOULD": "recommendation",
+        "SHOULD NOT": "recommendation_against",
+        "MAY": "permission",
+        "OPTIONAL": "permission_or_option",
+        "RECOMMENDED": "recommendation",
+        "NOT RECOMMENDED": "recommendation_against",
+    }
+    return mapping.get(surface, "unclear")
+
+
+def sentence_spans(text: str) -> list[tuple[int, int, str]]:
+    """Split text conservatively, retaining character offsets."""
+    spans: list[tuple[int, int, str]] = []
+    start = 0
+    for match in SENTENCE_SPLIT.finditer(text):
+        end = match.start()
+        chunk = text[start:end].strip()
+        if chunk:
+            left = text.find(chunk, start, end)
+            spans.append((left, left + len(chunk), chunk))
+        start = match.end()
+    tail = text[start:].strip()
+    if tail:
+        left = text.find(tail, start)
+        spans.append((left, left + len(tail), tail))
+    return spans
+
+
+def extract_mentions(text: str, include_lowercase_candidates: bool = True) -> list[NormativeMention]:
+    """Extract uppercase BCP14 surface terms and optionally lowercase candidates.
+
+    Offsets always refer to the original input. Overlapping matches are deduplicated.
+    Lowercase candidates are clearly labelled as non-BCP14 surface forms.
+    """
+    found: dict[tuple[int, int], NormativeMention] = {}
+    for match in BCP14_PATTERN.finditer(text):
+        surface = match.group(0)
+        found[(match.start(), match.end())] = NormativeMention(
+            text=text[match.start():match.end()],
+            start=match.start(),
+            end=match.end(),
+            surface=surface,
+            normalized_force=normalize_force(surface),
+            case_status="uppercase",
+            is_bcp14_surface=True,
+        )
+    if include_lowercase_candidates:
+        for match in LOWERCASE_CANDIDATE_PATTERN.finditer(text):
+            key = (match.start(), match.end())
+            if key in found:
+                continue
+            surface = match.group(0)
+            found[key] = NormativeMention(
+                text=surface,
+                start=match.start(),
+                end=match.end(),
+                surface=surface,
+                # Lowercase/mixed-case text can be ordinary prose. Preserve it
+                # as a candidate, but do not assign BCP 14 force automatically.
+                normalized_force="unclear",
+                case_status="lowercase_or_mixed",
+                is_bcp14_surface=False,
+            )
+    return [found[key] for key in sorted(found)]
+
+
+def extract_candidate_sentences(text: str) -> list[dict]:
+    """Return sentences containing uppercase BCP14 terms or lowercase candidates."""
+    results = []
+    mentions = extract_mentions(text)
+    for start, end, sentence in sentence_spans(text):
+        local = [m for m in mentions if start <= m.start and m.end <= end]
+        if not local:
+            continue
+        results.append({
+            "start": start,
+            "end": end,
+            "text": sentence,
+            "mentions": [m.to_dict() for m in local],
+            "requires_contextual_review": True,
+        })
+    return results

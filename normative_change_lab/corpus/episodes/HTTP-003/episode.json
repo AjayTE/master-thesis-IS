@@ -1,0 +1,17 @@
+{
+  "episode_id": "HTTP-003",
+  "repository": "httpwg/http-core",
+  "title": "Cache validation failures and MAY-to-prose change",
+  "topic": "cache validation",
+  "candidate_prs": [
+    468
+  ],
+  "related_issue_ids": [
+    462
+  ],
+  "candidate_stratum": "surface modal change plus option expansion",
+  "screening_status": "high_priority_candidate",
+  "evidence_coverage": "issue_and_final_rfc; exact_pr_diff_pending",
+  "provenance": "mixed_prior_session_and_public_primary_sources",
+  "version": "1.0-working"
+}

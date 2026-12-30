@@ -1,0 +1,3 @@
+[
+ {"change_id":"HTTP-005-CH01","episode_id":"HTTP-005","label":"Cache-validation update scope and Last-Modified validator strength","from_claim_id":"HTTP-005-C01","to_claim_id":"HTTP-005-C04","dimensions":["scope","validator_strength","condition","object"],"status":"candidate_lineage_pending","evidence_ids":["HTTP-005-E01","HTTP-005-E03"],"notes":"Do not treat as a confirmed direct before/after change until #832/#510/#892 and final diff are reconciled."}
+]

@@ -1,0 +1,17 @@
+{
+  "episode_id": "HTTP-002",
+  "repository": "httpwg/http-core",
+  "title": "Transfer-Encoding, HTTP/1.0 and request-smuggling ambiguity",
+  "topic": "message framing / security",
+  "candidate_prs": [
+    905
+  ],
+  "related_issue_ids": [
+    879
+  ],
+  "candidate_stratum": "security-interoperability; scope and sequence changes",
+  "screening_status": "high_priority_candidate",
+  "evidence_coverage": "issue_discussion_mailing_list_and_final_rfc; exact_pr_diff_pending",
+  "provenance": "mixed_prior_session_and_public_primary_sources",
+  "version": "1.0-working"
+}

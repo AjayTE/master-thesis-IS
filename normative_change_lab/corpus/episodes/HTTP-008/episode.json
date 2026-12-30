@@ -1,0 +1,15 @@
+{
+  "episode_id": "HTTP-008",
+  "repository": "httpwg/http-core",
+  "title": "Relocation and generalisation of the definition of a complete message",
+  "topic": "message completeness / cross-version semantics",
+  "candidate_prs": [
+    345
+  ],
+  "related_issue_ids": [],
+  "candidate_stratum": "semantic generalisation; structural relocation",
+  "screening_status": "boundary_candidate_lineage_pending",
+  "evidence_coverage": "PR title from mailing-list digest plus RFC 7230 / RFC 9110 text; exact PR diff pending",
+  "provenance": "public_primary_documentary_sources_viewed",
+  "version": "1.0-working"
+}

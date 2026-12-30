@@ -1,0 +1,17 @@
+{
+  "episode_id": "HTTP-006",
+  "repository": "httpwg/http-core",
+  "title": "If-Unmodified-Since with no known modification date",
+  "topic": "conditional requests",
+  "candidate_prs": [
+    348
+  ],
+  "related_issue_ids": [
+    326
+  ],
+  "candidate_stratum": "different proposal and final action",
+  "screening_status": "high_priority_candidate",
+  "evidence_coverage": "issue_and_final_rfc; exact_pr_diff_pending",
+  "provenance": "mixed_prior_session_and_public_primary_sources",
+  "version": "1.0-working"
+}

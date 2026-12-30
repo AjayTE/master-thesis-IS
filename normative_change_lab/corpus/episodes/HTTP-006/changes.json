@@ -1,0 +1,3 @@
+[
+ {"change_id":"HTTP-006-CH01","episode_id":"HTTP-006","label":"Handling If-Unmodified-Since without a known modification date","from_claim_id":"HTTP-006-C01","to_claim_id":"HTTP-006-C03","dimensions":["action","condition","status_code_outcome","modal_force"],"status":"candidate_lineage_pending","evidence_ids":["HTTP-006-E01","HTTP-006-E03"],"notes":"Final direction contrasts with issue author's suggested 412; establish intervening discussion before attributing the rationale."}
+]

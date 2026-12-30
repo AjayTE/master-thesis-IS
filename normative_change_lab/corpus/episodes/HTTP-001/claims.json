@@ -1,0 +1,89 @@
+[
+  {
+    "claim_id": "HTTP-001-C01",
+    "episode_id": "HTTP-001",
+    "claim_type": "problem_statement",
+    "status": "observed",
+    "text": "Issue #202 raises ambiguity about how request content on GET and DELETE should be interpreted and proposes stronger wording.",
+    "evidence_ids": [
+      "HTTP-001-E001"
+    ]
+  },
+  {
+    "claim_id": "HTTP-001-C02",
+    "episode_id": "HTTP-001",
+    "claim_type": "documented_decision",
+    "status": "observed",
+    "text": "The IETF 104 HTTP Core minutes record a decision to strengthen GET language and open a separate issue to discuss DELETE.",
+    "evidence_ids": [
+      "HTTP-001-E002"
+    ]
+  },
+  {
+    "claim_id": "HTTP-001-C03",
+    "episode_id": "HTTP-001",
+    "claim_type": "separated_discussion",
+    "status": "inherited_reconstruction",
+    "text": "Issue #258 is the separate DELETE discussion following the meeting decision.",
+    "evidence_ids": [
+      "HTTP-001-E003"
+    ]
+  },
+  {
+    "claim_id": "HTTP-001-C08",
+    "episode_id": "HTTP-001",
+    "claim_type": "initial_normative_proposal",
+    "status": "inherited_reconstruction",
+    "text": "The earlier repository reconstruction reports distinct initial GET and DELETE proposals, with different modal constructions, followed by an early revision.",
+    "evidence_ids": [
+      "HTTP-001-E005",
+      "HTTP-001-E006",
+      "HTTP-001-E007"
+    ]
+  },
+  {
+    "claim_id": "HTTP-001-C04",
+    "episode_id": "HTTP-001",
+    "claim_type": "intermediate_document_change",
+    "status": "inherited_reconstruction",
+    "text": "The earlier repository reconstruction reports that PR #250 carried GET revisions while removing the DELETE SHOULD NOT recommendation from that line of work.",
+    "evidence_ids": [
+      "HTTP-001-E004",
+      "HTTP-001-E005",
+      "HTTP-001-E008",
+      "HTTP-001-E009"
+    ]
+  },
+  {
+    "claim_id": "HTTP-001-C05",
+    "episode_id": "HTTP-001",
+    "claim_type": "intermediate_document_change",
+    "status": "inherited_reconstruction",
+    "text": "The earlier repository reconstruction reports that PR #300 reintroduced a DELETE SHOULD NOT recommendation and trimmed some explicit rationale before integration.",
+    "evidence_ids": [
+      "HTTP-001-E010",
+      "HTTP-001-E011",
+      "HTTP-001-E012"
+    ]
+  },
+  {
+    "claim_id": "HTTP-001-C06",
+    "episode_id": "HTTP-001",
+    "claim_type": "final_requirement",
+    "status": "published",
+    "text": "RFC 9110 §9.3.1 contains a conditional client SHOULD NOT recommendation concerning GET request content.",
+    "evidence_ids": [
+      "HTTP-001-E013"
+    ]
+  },
+  {
+    "claim_id": "HTTP-001-C07",
+    "episode_id": "HTTP-001",
+    "claim_type": "final_requirement",
+    "status": "published",
+    "text": "RFC 9110 §9.3.5 contains a conditional client SHOULD NOT recommendation concerning DELETE request content and additional caution about private agreements.",
+    "evidence_ids": [
+      "HTTP-001-E014"
+    ]
+  }
+]

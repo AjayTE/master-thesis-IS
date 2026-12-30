@@ -1,0 +1,16 @@
+{
+  "frame_version": "1.0",
+  "records": 48,
+  "by_record_type": {
+    "existing_dossier": 9,
+    "candidate_pr": 14,
+    "shortlist_pr_metadata_pending": 10,
+    "issue_lead": 15
+  },
+  "unique_dedupe_keys": 40,
+  "existing_dossiers": 9,
+  "candidate_pr_records": 14,
+  "metadata_pending_pr_records": 10,
+  "issue_leads": 15,
+  "interpretation": "Dedupe keys are provisional linkage groupings, not adjudicated independent episodes. The frame is a screening pool, not a validated case count."
+}

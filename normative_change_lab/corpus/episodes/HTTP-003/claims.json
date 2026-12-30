@@ -1,0 +1,6 @@
+[
+ {"claim_id":"HTTP-003-C01","episode_id":"HTTP-003","claim_type":"proposal","status":"observed","text":"Issue #462 proposes turning an uppercase MAY in cache-validation-failure text into prose and adding retrying the validation request as another option.","evidence_ids":["HTTP-003-E01"]},
+ {"claim_id":"HTTP-003-C02","episode_id":"HTTP-003","claim_type":"procedural_status","status":"observed","text":"The issue is closed and links PR #468; this identifies a resolution path but is not consensus evidence by itself.","evidence_ids":["HTTP-003-E02"]},
+ {"claim_id":"HTTP-003-C03","episode_id":"HTTP-003","claim_type":"final_requirement","status":"published","text":"RFC 9111 §4.3.3 states that a cache acting as if the server failed to respond can send a previously stored response or retry the validation request.","evidence_ids":["HTTP-003-E03"]},
+ {"claim_id":"HTTP-003-C04","episode_id":"HTTP-003","claim_type":"interpretation","status":"analyst_interpretation","text":"The outcome combines a surface-form change from BCP 14 MAY to ordinary-language can with an expansion of the stated action options; equivalence of normative force requires contextual adjudication.","evidence_ids":["HTTP-003-E01","HTTP-003-E03"]}
+]

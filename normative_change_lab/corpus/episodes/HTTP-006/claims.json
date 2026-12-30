@@ -1,0 +1,6 @@
+[
+ {"claim_id":"HTTP-006-C01","episode_id":"HTTP-006","claim_type":"proposal","status":"observed","text":"Issue #326 author suggests returning 412 when If-Unmodified-Since is supplied but the resource modification date is unknown, to protect against lost updates.","evidence_ids":["HTTP-006-E01"]},
+ {"claim_id":"HTTP-006-C02","episode_id":"HTTP-006","claim_type":"procedural_status","status":"observed","text":"Issue #326 is closed and links PR #348.","evidence_ids":["HTTP-006-E02"]},
+ {"claim_id":"HTTP-006-C03","episode_id":"HTTP-006","claim_type":"final_requirement","status":"published","text":"RFC 9110 §13.1.4 says a recipient MUST ignore If-Unmodified-Since if the resource does not have a modification date available.","evidence_ids":["HTTP-006-E03"]},
+ {"claim_id":"HTTP-006-C04","episode_id":"HTTP-006","claim_type":"interpretation","status":"analyst_interpretation","text":"The visible proposed default (412) differs from the final rule (ignore the conditional field); the causal deliberative path and rationale remain unverified.","evidence_ids":["HTTP-006-E01","HTTP-006-E03"]}
+]

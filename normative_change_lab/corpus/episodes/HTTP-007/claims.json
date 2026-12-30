@@ -1,0 +1,53 @@
+[
+  {
+    "claim_id": "HTTP-007-C01",
+    "episode_id": "HTTP-007",
+    "claim_type": "problem_statement",
+    "status": "observed",
+    "text": "Issue #120 questions the requirement that a cache understand a response status code before storing the response.",
+    "evidence_ids": [
+      "HTTP-007-E01"
+    ]
+  },
+  {
+    "claim_id": "HTTP-007-C02",
+    "episode_id": "HTTP-007",
+    "claim_type": "prior_requirement",
+    "status": "published_rfc",
+    "text": "RFC 7234 §3 stated that a cache MUST NOT store a response unless the response status code is understood by the cache.",
+    "evidence_ids": [
+      "HTTP-007-E02"
+    ]
+  },
+  {
+    "claim_id": "HTTP-007-C03",
+    "episode_id": "HTTP-007",
+    "claim_type": "final_requirement",
+    "status": "published_rfc",
+    "text": "RFC 9111 §3 requires the cache to understand the response status code only for 206 or 304 responses, or when the must-understand directive is present.",
+    "evidence_ids": [
+      "HTTP-007-E03"
+    ]
+  },
+  {
+    "claim_id": "HTTP-007-C04",
+    "episode_id": "HTTP-007",
+    "claim_type": "workflow_association",
+    "status": "observed_metadata",
+    "text": "Issue #120 is marked closed and links PR #241; this is a plausible resolution path but not proof of consensus or exact text lineage.",
+    "evidence_ids": [
+      "HTTP-007-E04"
+    ]
+  },
+  {
+    "claim_id": "HTTP-007-C05",
+    "episode_id": "HTTP-007",
+    "claim_type": "analyst_interpretation",
+    "status": "interpretation",
+    "text": "The published before/after text shows a narrowing of the scope of the status-code-understanding prerequisite.",
+    "evidence_ids": [
+      "HTTP-007-E02",
+      "HTTP-007-E03"
+    ]
+  }
+]

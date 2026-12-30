@@ -1,0 +1,2 @@
+# Core research toolkit uses the Python standard library only.
+# Optional future model integrations should be pinned in a separate requirements file.

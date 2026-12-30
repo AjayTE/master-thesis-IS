@@ -1,0 +1,19 @@
+{
+  "episode_id": "HTTP-005",
+  "repository": "httpwg/http-core",
+  "title": "Last-Modified validator strength and cache update scope",
+  "topic": "cache validation / validator semantics",
+  "candidate_prs": [
+    892
+  ],
+  "related_issue_ids": [
+    839,
+    832,
+    510
+  ],
+  "candidate_stratum": "scope and condition; related-issue dependencies",
+  "screening_status": "provisional_candidate",
+  "evidence_coverage": "issue_and_contextual_final_text; direct lineage unresolved",
+  "provenance": "mixed_prior_session_and_public_primary_sources",
+  "version": "1.0-working"
+}

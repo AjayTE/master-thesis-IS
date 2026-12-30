@@ -1,0 +1,15 @@
+episode_id,candidate_pr,title,topic,candidate_stratum,screening_status,prior_screening_note,source_verification,evidence_coverage,final_class,provenance
+CAND-001,209,HTTP list parsing,list parsing,unknown,provisional,Potential normative language change; earlier review notes suggest recipient MUST may remain; boundary candidate.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-002,219,Trailer fields,trailer fields,unknown,provisional,Prior notes say linked issue is #16 rather than #18; topic needs PR/issue verification.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-003,222,Automatic retries,retry semantics,unknown,provisional,Preliminary candidate for substantive requirement change.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-004,241,Cache storage conditions,caching,unknown,provisional,Preliminary candidate for substantive requirement change.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-005,249,TLS connection closure,TLS / connection management,unknown,provisional,Broad candidate; may require splitting into multiple normative sub-questions.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-006,343,Content-Length and message framing,message framing,unknown,provisional,Preliminary candidate for substantive requirement change.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-007,345,Complete messages,message completeness,unknown,provisional,Borderline clarification case in earlier triage.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-008,671,Date validation,date handling,unknown,provisional,Preliminary candidate for substantive requirement change.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-009,768,Chunk-size overflow,chunked transfer coding,unknown,provisional,Preliminary candidate for substantive requirement change.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-010,802,Target URI reconstruction,target URI,unknown,provisional,Preliminary candidate for substantive requirement change.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-011,813,Connection close,connection management,unknown,provisional,Borderline clarification case in earlier triage.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-012,985,Accept-Encoding,content negotiation,semantic_nonmodal,provisional,Potentially important non-keyword change: prior notes report relaxation without uppercase modal change.,not_reopened,unknown,unknown,inherited_prior_session
+CAND-013,316,Map request target to target URI/resource,target URI semantics,semantic_scope,provisional,PR title reported in May 2020 HTTP Activity Summary; source and linked discussion still need direct inspection.,not_reopened,partial_or_unknown,unknown,public_digest_or_inherited_prior_session
+CAND-014,354,Remove H1-specific connection-related requirements,connection management,semantic_scope,provisional,PR title reported in May 2020 HTTP Activity Summary; likely broad and may need decomposition.,not_reopened,partial_or_unknown,unknown,public_digest_or_inherited_prior_session

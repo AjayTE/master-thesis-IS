@@ -1,0 +1,33 @@
+{
+  "workspace": "Normative Change Lab",
+  "snapshot_date": "2026-12-30",
+  "python_minimum": "3.10",
+  "dependencies": "Python standard library only",
+  "structured_episodes": 9,
+  "prospect_memos": 7,
+  "sampling_frame_records": 48,
+  "flat_exports": [
+    "episodes.jsonl",
+    "episodes.csv",
+    "claims.jsonl",
+    "claims.csv",
+    "evidence.jsonl",
+    "evidence.csv",
+    "changes.jsonl",
+    "changes.csv"
+  ],
+  "validation": {
+    "unit_tests": "20 passed in current session",
+    "structural_audit": "9/9 episode bundles valid; 0 errors; 0 warnings",
+    "export": "9 episodes; 45 claims; 44 evidence records; 12 changes"
+  },
+  "not_yet_measured": [
+    "retrieval effectiveness",
+    "extraction performance",
+    "normative-change classification performance",
+    "evidence-link accuracy",
+    "human-human inter-annotator agreement",
+    "held-out episode generalisation"
+  ],
+  "warning": "This manifest records workspace structure and software integrity; it is not a claim that the corpus is fully source-validated."
+}

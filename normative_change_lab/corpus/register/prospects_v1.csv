@@ -1,0 +1,8 @@
+prospect_id,issue_id,title,prospect_type,priority,screening_status,source_url,linked_pr,decision
+HTTP-P010,99,Scope of Retry-After,scope_clarification_candidate,medium,candidate_pending_lineage,https://github.com/httpwg/http-core/issues/99,,retain for batch screening; not yet validated
+HTTP-P011,28,Clarifying Vary and cache-key operation,semantic_clarification_candidate,medium,candidate_pending_lineage,https://github.com/httpwg/http-core/issues/28,,retain for batch screening; not yet validated
+HTTP-P012,46,Wildcard in Accept-* fields,potential_no_change_or_scope_control,medium,candidate_pending_outcome,https://github.com/httpwg/http-core/issues/46,,retain for batch screening; not yet validated
+HTTP-P013,235,OPTIONS and empty response Content-Length requirement,erratum_boundary_control,medium,erratum_path_pending,https://github.com/httpwg/http-core/issues/235,,retain for batch screening; not yet validated
+HTTP-P014,1111,If-Match and caching intermediaries,unresolved_interpretation_control,medium,open_unresolved_at_source_check,https://github.com/httpwg/http-core/issues/1111,,retain for batch screening; not yet validated
+HTTP-P015,1113,Invalid Content-Length with valid Transfer-Encoding,post_publication_interpretation_control,medium,closed_discussion_no_pr_visible,https://github.com/httpwg/http-core/issues/1113,,retain for batch screening; not yet validated
+HTTP-P016,18,TE: trailers and recipient expectations,normative_scope_candidate,high,high_priority_lineage_pending,https://github.com/httpwg/http-core/issues/18,341,retain for batch screening; not yet validated

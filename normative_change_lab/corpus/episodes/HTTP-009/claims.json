@@ -1,0 +1,43 @@
+[
+  {
+    "claim_id": "HTTP-009-C01",
+    "episode_id": "HTTP-009",
+    "claim_type": "pr_summary",
+    "status": "observed",
+    "text": "The 3 May 2020 HTTP WG activity digest lists PR #343 as “Adjust multiple Content-Length handling”.",
+    "evidence_ids": [
+      "HTTP-009-E01"
+    ]
+  },
+  {
+    "claim_id": "HTTP-009-C02",
+    "episode_id": "HTTP-009",
+    "claim_type": "prior_requirement",
+    "status": "published_rfc",
+    "text": "RFC 7230 requires a recipient either to reject duplicated identical Content-Length values or normalise them to a single valid field before using or forwarding them.",
+    "evidence_ids": [
+      "HTTP-009-E02"
+    ]
+  },
+  {
+    "claim_id": "HTTP-009-C03",
+    "episode_id": "HTTP-009",
+    "claim_type": "later_requirement",
+    "status": "published_rfc",
+    "text": "RFC 9112 allows a recipient to process an otherwise invalid Content-Length field as a single value when a comma-separated list parses to valid identical values.",
+    "evidence_ids": [
+      "HTTP-009-E03"
+    ]
+  },
+  {
+    "claim_id": "HTTP-009-C04",
+    "episode_id": "HTTP-009",
+    "claim_type": "interpretation",
+    "status": "candidate_interpretation",
+    "text": "The later text expresses an explicit exception condition within an unrecoverable-error rule; this is a conditional parsing change rather than a simple modal substitution.",
+    "evidence_ids": [
+      "HTTP-009-E02",
+      "HTTP-009-E03"
+    ]
+  }
+]

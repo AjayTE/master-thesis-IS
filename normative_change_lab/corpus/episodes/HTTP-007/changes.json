@@ -1,0 +1,22 @@
+[
+  {
+    "change_id": "HTTP-007-CH01",
+    "episode_id": "HTTP-007",
+    "label": "Narrow the cache status-code-understanding prerequisite to specified contexts",
+    "from_claim_id": "HTTP-007-C02",
+    "to_claim_id": "HTTP-007-C03",
+    "dimensions": [
+      "scope",
+      "condition",
+      "exception_structure",
+      "action"
+    ],
+    "status": "published_text_difference_lineage_pending",
+    "evidence_ids": [
+      "HTTP-007-E02",
+      "HTTP-007-E03",
+      "HTTP-007-E04"
+    ],
+    "notes": "Before/after standards text verified; exact PR and draft lineage still pending."
+  }
+]

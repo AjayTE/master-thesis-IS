@@ -1,0 +1,17 @@
+{
+  "episode_id": "HTTP-007",
+  "repository": "httpwg/http-core",
+  "title": "Status-code understanding as a cache-storage prerequisite",
+  "topic": "HTTP caching / normative scope",
+  "candidate_prs": [
+    241
+  ],
+  "related_issue_ids": [
+    120
+  ],
+  "candidate_stratum": "scope narrowing; semantic requirement change",
+  "screening_status": "high_priority_candidate_lineage_pending",
+  "evidence_coverage": "issue body plus direct RFC 7234 / RFC 9111 before-after text; PR diff pending",
+  "provenance": "public_primary_sources_viewed",
+  "version": "1.0-working"
+}

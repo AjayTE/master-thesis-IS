@@ -1,0 +1,22 @@
+[
+  {
+    "change_id": "HTTP-009-CH01",
+    "episode_id": "HTTP-009",
+    "label": "Explicitly permit normalisation of valid identical list values in an otherwise invalid Content-Length field",
+    "from_claim_id": "HTTP-009-C02",
+    "to_claim_id": "HTTP-009-C03",
+    "dimensions": [
+      "condition",
+      "exception_structure",
+      "message_framing",
+      "security_interoperability"
+    ],
+    "status": "published_text_difference_lineage_pending",
+    "evidence_ids": [
+      "HTTP-009-E01",
+      "HTTP-009-E02",
+      "HTTP-009-E03"
+    ],
+    "notes": "Before/after RFC text inspected; causal attribution to PR #343 awaits patch and draft history."
+  }
+]

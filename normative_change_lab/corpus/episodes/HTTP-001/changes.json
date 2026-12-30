@@ -1,0 +1,63 @@
+[
+  {
+    "change_id": "HTTP-001-CH01",
+    "episode_id": "HTTP-001",
+    "label": "Split a combined GET/DELETE ambiguity into a GET-focused change and a separate DELETE discussion",
+    "from_claim_id": "HTTP-001-C01",
+    "to_claim_id": "HTTP-001-C02",
+    "dimensions": [
+      "episode_structure",
+      "scope",
+      "process_status"
+    ],
+    "status": "meeting_decision_observed",
+    "evidence_ids": [
+      "HTTP-001-E001",
+      "HTTP-001-E002"
+    ],
+    "notes": "The minutes explicitly record the split; this does not establish consensus on every final sentence."
+  },
+  {
+    "change_id": "HTTP-001-CH02",
+    "episode_id": "HTTP-001",
+    "label": "Conditional client recommendation concerning GET request content",
+    "from_claim_id": "HTTP-001-C01",
+    "to_claim_id": "HTTP-001-C06",
+    "dimensions": [
+      "actor",
+      "action",
+      "scope",
+      "condition",
+      "rationale"
+    ],
+    "status": "published_with_intermediate_lineage_inherited",
+    "evidence_ids": [
+      "HTTP-001-E001",
+      "HTTP-001-E004",
+      "HTTP-001-E013"
+    ],
+    "notes": "Intermediate PR/commit lineage must be rechecked against the original Git bundle before publication."
+  },
+  {
+    "change_id": "HTTP-001-CH03",
+    "episode_id": "HTTP-001",
+    "label": "Separate DELETE recommendation developed after the issue split",
+    "from_claim_id": "HTTP-001-C03",
+    "to_claim_id": "HTTP-001-C07",
+    "dimensions": [
+      "actor",
+      "action",
+      "scope",
+      "condition",
+      "rationale"
+    ],
+    "status": "published_with_intermediate_lineage_inherited",
+    "evidence_ids": [
+      "HTTP-001-E003",
+      "HTTP-001-E010",
+      "HTTP-001-E012",
+      "HTTP-001-E014"
+    ],
+    "notes": "Do not infer causal lineage solely from PR merge; source-level intermediate text and minutes are distinct evidence."
+  }
+]
