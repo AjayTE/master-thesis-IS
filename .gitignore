@@ -31,3 +31,11 @@ results/**
 Thumbs.db
 .vscode/
 .idea/
+
+# NormTrace generated run outputs (never commit these as reference data)
+normative_change_lab/results/runs/**
+!normative_change_lab/results/runs/**/README.md
+normative_change_lab/.pytest_cache/
+normative_change_lab/build/
+normative_change_lab/dist/
+normative_change_lab/*.egg-info/
