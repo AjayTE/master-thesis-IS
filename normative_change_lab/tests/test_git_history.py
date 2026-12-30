@@ -70,6 +70,29 @@ class TestGitHistoryIngestion(unittest.TestCase):
         self.assertTrue(any(row["commit_type"] == "upstream_sync_merge" for row in rows))
         self.assertTrue(any(row["commit_type"] == "pr_integration_merge" for row in rows))
 
+    def test_embedded_patch_inventory_needs_no_patch_directory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            patch_text = (
+                "diff --git a/spec.xml b/spec.xml\n"
+                "--- a/spec.xml\n"
+                "+++ b/spec.xml\n"
+                "@@ -1 +1 @@\n"
+                "-A client &MUST; send it.\n"
+                "+A client &SHOULD-NOT; send it.\n"
+            )
+            inventory = self.write_inventory(root, [{
+                "full_hash": "5" * 40,
+                "patch_file": "55555555.patch",
+                "patch_text": patch_text,
+                "parents": [],
+            }])
+            rows = load_git_history(inventory, episode_id="HTTP-001")
+            self.assertEqual(len(rows), 1)
+            self.assertEqual(rows[0]["patch_storage"], "embedded_in_inventory")
+            self.assertEqual(rows[0]["added_normative_mentions"][0]["surface"], "&SHOULD-NOT;")
+            self.assertEqual(rows[0]["patch_bytes_actual"], len(patch_text.encode("utf-8")))
+
     def test_duplicate_commit_sha_is_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
