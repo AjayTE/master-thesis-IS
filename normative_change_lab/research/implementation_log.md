@@ -85,3 +85,25 @@ This milestone establishes a technical provenance path, not a validated historic
 ### Research boundary
 
 The current vertical slice provides traceable access to discussion sources and selected document patches. It does not yet align versioned requirement propositions, infer semantic change, segment arguments, identify stance/attribution, establish consensus, or evaluate LLM reliability. Those remain core research tasks, not optional polish.
+
+## 2026-12-30 — second episode source collection (HTTP-002)
+
+### Acquisition
+
+Added a normalized source snapshot for HTTP-002, “Transfer-Encoding, HTTP/1.0 and request-smuggling ambiguity”, associated with http-core issue #879 and PR #905.
+
+- 92 normalized source records: 1 issue, 28 issue comments, 55 timeline events, 1 pull request, 1 PR conversation comment, 3 PR reviews and 3 PR commit records.
+- Three target-file patch records are embedded in the commit inventory: the substantive content change, the change-note update, and the PR integration merge.
+- The upstream-sync merge commit is retained in the PR commit discussion records but is excluded from the target-file patch inventory because its diff does not modify the episode target XML file.
+- The collection manifest explicitly records that this is a normalized public-source snapshot obtained through the GitHub connector, not a byte-for-byte raw API response archive.
+- Patch text is stored in the commit inventory as embedded patch text; the Git history adapter now supports both embedded and external patch storage.
+
+### Why this case matters
+
+The episode's existing working dossier describes a change that is not reducible to a simple modal-word upgrade. The final RFC includes differentiated rules about connection closure, framing faults and HTTP/1.0 scope. It is therefore a useful contrast with HTTP-001 for testing actor/action/scope/condition and sequence-sensitive change reconstruction. The current dossier also explicitly labels its intermediate PR lineage as pending verification; the new source snapshot helps address that gap but does not itself validate the dossier's semantic claims.
+
+### Verification status
+
+- A second real-corpus pipeline integration test is committed. It checks 92 source records, 8 claims, 8 evidence records, 2 change records and 3 selected target-file patch records.
+- The test also checks that embedded patches are handled without an external patch directory, that the evidence-source linker finds at least one source, and that the episode graph includes document-change commit nodes.
+- The CI workflow has not yet produced a confirmed green run. No passing test or semantic-validation claim is made here.
