@@ -1,0 +1,18 @@
+diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml
+index 7fe75f4d..7aa578a8 100644
+--- a/draft-ietf-httpbis-semantics-latest.xml
++++ b/draft-ietf-httpbis-semantics-latest.xml
+@@ -3997,11 +3997,12 @@ Content-Range: exampleunit 11.2-14.3/25
+    A client can alter the semantics of GET to be a "range request", requesting
+    transfer of only some part(s) of the selected representation, by sending a
+    <x:ref>Range</x:ref> header field in the request (<xref target="header.range"/>).
+ </t>
+ <t>
+-   A payload within a GET request message has no defined semantics;
++   Senders &SHOULD-NOT; generate a body on a GET request, because a payload
++   within a GET request message has no defined semantics, and
+    sending a payload body on a GET request might cause some existing
+    implementations to reject the request.
+ </t>
+ <t>
+    The response to a GET request is cacheable; a cache &MAY; use it to satisfy

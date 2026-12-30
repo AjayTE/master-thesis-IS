@@ -1,0 +1,394 @@
+{
+  "project": "From Discussion to Draft",
+  "episode_id": "HTTP-EPISODE-001",
+  "case_study": "HTTP Core issue #202 and split issue #258",
+  "repository_path": "C:\\Users\\ajayv\\Desktop\\promov apps\\thesis\\data\\raw\\github\\http-core\\repo",
+  "repository_head": "bde37f634681bd5462568b73aa722af9c9a3ef5e",
+  "target_file": "draft-ietf-httpbis-semantics-latest.xml",
+  "date_window": {
+    "since": "2019-09-01",
+    "before_exclusive": "2020-02-11"
+  },
+  "generated_at_utc": "2026-12-30T12:21:43Z",
+  "commit_count_touching_target_file_in_window": 250,
+  "selected_commit_count": 16,
+  "known_commit_prefixes_not_found": [],
+  "commits": [
+    {
+      "full_hash": "11a5c88a2effa67737fe766e97b5c7d3ce32ea38",
+      "short_hash": "11a5c88a",
+      "parents": [
+        "0c03cdf6a87cea25477937d440deb7a15b3d20b1"
+      ],
+      "author": "Mark Nottingham",
+      "author_email": "mnot@mnot.net",
+      "authored_at": "2019-09-03T17:50:44+10:00",
+      "committed_at": "2019-09-03T17:50:54+10:00",
+      "subject": "Senders SHOULD NOT generate a GET body",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: get body",
+      "commit_type": "content_change",
+      "patch_file": "11a5c88a2eff_Senders_SHOULD_NOT_generate_a_GET_body.patch",
+      "patch_bytes": 952
+    },
+    {
+      "full_hash": "b88a2bdd15b115c6a8501059932744daf9750c41",
+      "short_hash": "b88a2bdd",
+      "parents": [
+        "11a5c88a2effa67737fe766e97b5c7d3ce32ea38"
+      ],
+      "author": "Mark Nottingham",
+      "author_email": "mnot@mnot.net",
+      "authored_at": "2019-09-03T17:52:40+10:00",
+      "committed_at": "2019-09-03T17:52:40+10:00",
+      "subject": "Modify DELETE body language",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: delete body",
+      "commit_type": "content_change",
+      "patch_file": "b88a2bdd15b1_Modify_DELETE_body_language.patch",
+      "patch_bytes": 1270
+    },
+    {
+      "full_hash": "e5fbb43d40de0a615002172c8d712af116c4e949",
+      "short_hash": "e5fbb43d",
+      "parents": [
+        "b88a2bdd15b115c6a8501059932744daf9750c41"
+      ],
+      "author": "Mark Nottingham",
+      "author_email": "mnot@mnot.net",
+      "authored_at": "2019-09-03T17:54:34+10:00",
+      "committed_at": "2019-09-03T17:54:34+10:00",
+      "subject": "Add change notes, fixes #202",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: #202",
+      "commit_type": "documentation_change",
+      "patch_file": "e5fbb43d40de_Add_change_notes_fixes_202.patch",
+      "patch_bytes": 1317
+    },
+    {
+      "full_hash": "2ec16df930c25d1529f30f0ac855acccb87947c7",
+      "short_hash": "2ec16df9",
+      "parents": [
+        "e5fbb43d40de0a615002172c8d712af116c4e949"
+      ],
+      "author": "Mark Nottingham",
+      "author_email": "mnot@mnot.net",
+      "authored_at": "2019-09-04T14:22:28+10:00",
+      "committed_at": "2019-09-04T14:23:13+10:00",
+      "subject": "Tweak GET language; update DELETE to match it.",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "known commit: GET wording revised; DELETE wording aligned",
+      "commit_type": "content_change",
+      "patch_file": "2ec16df930c2_Tweak_GET_language_update_DELETE_to_match_it.patch",
+      "patch_bytes": 3655
+    },
+    {
+      "full_hash": "306b2965b32ab1741520b4b565843f443e3f7b13",
+      "short_hash": "306b2965",
+      "parents": [
+        "2ec16df930c25d1529f30f0ac855acccb87947c7",
+        "60102a9818ba154ae810174573249b20c84062c1"
+      ],
+      "author": "Mark Nottingham",
+      "author_email": "mnot@mnot.net",
+      "authored_at": "2019-09-04T14:24:33+10:00",
+      "committed_at": "2019-09-04T14:24:33+10:00",
+      "subject": "Merge branch 'master' of github.com:httpwg/http-core into mnot-202",
+      "changed_files": [
+        "draft-ietf-httpbis-cache-latest.html",
+        "draft-ietf-httpbis-cache-latest.xml",
+        "draft-ietf-httpbis-messaging-latest.xml",
+        "draft-ietf-httpbis-semantics-latest.html",
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: mnot-202",
+      "commit_type": "upstream_sync_merge",
+      "patch_file": "306b2965b32a_Merge_branch_master_of_github.com_httpwg_http-core_into_mnot-202.patch",
+      "patch_bytes": 9248
+    },
+    {
+      "full_hash": "e7184b0e1d84e7af61ed653236285959465fab7c",
+      "short_hash": "e7184b0e",
+      "parents": [
+        "3685a0bd5ddccd32bcca88e1ad7d8b039cd4ae5c",
+        "9a9e13115540fc6c8cf4afe12c8aad555dbd8796"
+      ],
+      "author": "Julian Reschke",
+      "author_email": "julian.reschke@gmx.de",
+      "authored_at": "2019-09-30T12:20:35+01:00",
+      "committed_at": "2019-09-30T12:20:35+01:00",
+      "subject": "Merge branch 'master' into mnot-202",
+      "changed_files": [
+        "draft-ietf-httpbis-cache-latest.html",
+        "draft-ietf-httpbis-cache-latest.xml",
+        "draft-ietf-httpbis-messaging-latest.html",
+        "draft-ietf-httpbis-messaging-latest.xml",
+        "draft-ietf-httpbis-semantics-latest.html",
+        "draft-ietf-httpbis-semantics-latest.xml",
+        "httpbis-errata-status.html",
+        "httpbis.abnf",
+        "ietf.json"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: mnot-202",
+      "commit_type": "upstream_sync_merge",
+      "patch_file": "e7184b0e1d84_Merge_branch_master_into_mnot-202.patch",
+      "patch_bytes": 44132
+    },
+    {
+      "full_hash": "b537743e01b763288176050d9f4d0fa9fa3d4828",
+      "short_hash": "b537743e",
+      "parents": [
+        "e7184b0e1d84e7af61ed653236285959465fab7c"
+      ],
+      "author": "Julian Reschke",
+      "author_email": "julian.reschke@gmx.de",
+      "authored_at": "2019-09-30T12:22:48+01:00",
+      "committed_at": "2019-09-30T12:22:48+01:00",
+      "subject": "Remove changes for DELETE (#202)",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: #202",
+      "commit_type": "content_change",
+      "patch_file": "b537743e01b7_Remove_changes_for_DELETE_202.patch",
+      "patch_bytes": 3698
+    },
+    {
+      "full_hash": "3685a0bd5ddccd32bcca88e1ad7d8b039cd4ae5c",
+      "short_hash": "3685a0bd",
+      "parents": [
+        "306b2965b32ab1741520b4b565843f443e3f7b13"
+      ],
+      "author": "Mark Nottingham",
+      "author_email": "mnot@mnot.net",
+      "authored_at": "2019-09-30T16:04:20+10:00",
+      "committed_at": "2019-09-30T16:04:20+10:00",
+      "subject": "Add change note from 7231.",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "known commit: Change note added during PR development",
+      "commit_type": "documentation_change",
+      "patch_file": "3685a0bd5ddc_Add_change_note_from_7231.patch",
+      "patch_bytes": 681
+    },
+    {
+      "full_hash": "95875488cb81d95017a50a493368766e94145a1a",
+      "short_hash": "95875488",
+      "parents": [
+        "b537743e01b763288176050d9f4d0fa9fa3d4828",
+        "421e5d5b7e3628affef01ea317cc4c112b58a67a"
+      ],
+      "author": "Roy T. Fielding",
+      "author_email": "fielding@gbiv.com",
+      "authored_at": "2019-11-02T16:12:53-07:00",
+      "committed_at": "2019-11-02T16:12:53-07:00",
+      "subject": "Merge branch 'master' into mnot-202",
+      "changed_files": [
+        "README.md",
+        "draft-ietf-httpbis-cache-latest.html",
+        "draft-ietf-httpbis-cache-latest.xml",
+        "draft-ietf-httpbis-messaging-latest.html",
+        "draft-ietf-httpbis-messaging-latest.xml",
+        "draft-ietf-httpbis-semantics-latest.html",
+        "draft-ietf-httpbis-semantics-latest.xml",
+        "httpbis-errata-status.html",
+        "httpbis.abnf",
+        "ietf.json",
+        "lib/clean-for-DTD.xslt",
+        "lib/rfc2629.xslt",
+        "outlineALL.html"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: mnot-202",
+      "commit_type": "upstream_sync_merge",
+      "patch_file": "95875488cb81_Merge_branch_master_into_mnot-202.patch",
+      "patch_bytes": 35652
+    },
+    {
+      "full_hash": "e8efc4d5cc44ddbf820afda1136d795bde58067a",
+      "short_hash": "e8efc4d5",
+      "parents": [
+        "95875488cb81d95017a50a493368766e94145a1a"
+      ],
+      "author": "Roy T. Fielding",
+      "author_email": "fielding@gbiv.com",
+      "authored_at": "2019-11-02T16:53:32-07:00",
+      "committed_at": "2019-11-02T16:53:32-07:00",
+      "subject": "mention caches and a few other things instead of adding that senders of a payload on a GET request shall be piked and roasted over a blast furnace",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.html",
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "known commit: Further GET wording refinement",
+      "commit_type": "content_change",
+      "patch_file": "e8efc4d5cc44_mention_caches_and_a_few_other_things_instead_of_adding_that_send.patch",
+      "patch_bytes": 1770
+    },
+    {
+      "full_hash": "1ebd64fee99b34ed4511f576684bbd9ef1853234",
+      "short_hash": "1ebd64fe",
+      "parents": [
+        "e8efc4d5cc44ddbf820afda1136d795bde58067a",
+        "a5539800bb5c7b0134cf62e8f35fdc966f979098"
+      ],
+      "author": "Roy T. Fielding",
+      "author_email": "fielding@gbiv.com",
+      "authored_at": "2019-11-02T18:03:22-07:00",
+      "committed_at": "2019-11-02T18:03:22-07:00",
+      "subject": "Merge branch 'master' into mnot-202",
+      "changed_files": [
+        "draft-ietf-httpbis-messaging-latest.html",
+        "draft-ietf-httpbis-messaging-latest.xml",
+        "draft-ietf-httpbis-semantics-latest.html",
+        "draft-ietf-httpbis-semantics-latest.xml",
+        "httpbis-errata-status.html",
+        "outlineALL.html"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: mnot-202",
+      "commit_type": "upstream_sync_merge",
+      "patch_file": "1ebd64fee99b_Merge_branch_master_into_mnot-202.patch",
+      "patch_bytes": 16192
+    },
+    {
+      "full_hash": "f34f6774ea79b04ece75fdaeb8f5246371ad0729",
+      "short_hash": "f34f6774",
+      "parents": [
+        "a5539800bb5c7b0134cf62e8f35fdc966f979098",
+        "1ebd64fee99b34ed4511f576684bbd9ef1853234"
+      ],
+      "author": "Roy T. Fielding",
+      "author_email": "fielding@gbiv.com",
+      "authored_at": "2019-11-02T18:08:21-07:00",
+      "committed_at": "2019-11-02T18:08:21-07:00",
+      "subject": "Merge pull request #250 from httpwg/mnot-202",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.html",
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "known commit: Merge PR #250 (GET branch)",
+      "commit_type": "pr_integration_merge",
+      "patch_file": "f34f6774ea79_Merge_pull_request_250_from_httpwg_mnot-202.patch",
+      "patch_bytes": 3996
+    },
+    {
+      "full_hash": "e44eea2d563cd4fab439cb226b13032ed1fdae7e",
+      "short_hash": "e44eea2d",
+      "parents": [
+        "69a74e42c26d078d5238d5556d7ee712622ab155"
+      ],
+      "author": "Julian Reschke",
+      "author_email": "julian.reschke@gmx.de",
+      "authored_at": "2019-11-04T13:56:41+01:00",
+      "committed_at": "2019-11-04T13:56:41+01:00",
+      "subject": "draft 06",
+      "changed_files": [
+        "draft-ietf-httpbis-cache-latest.html",
+        "draft-ietf-httpbis-cache-latest.xml",
+        "draft-ietf-httpbis-messaging-latest.html",
+        "draft-ietf-httpbis-messaging-latest.xml",
+        "draft-ietf-httpbis-semantics-latest.html",
+        "draft-ietf-httpbis-semantics-latest.xml",
+        "httpbis-errata-status.html"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: draft 06",
+      "commit_type": "draft_snapshot",
+      "patch_file": "e44eea2d563c_draft_06.patch",
+      "patch_bytes": 1040
+    },
+    {
+      "full_hash": "bfc79b8d80a641c053cfa478d7e0266c1091b4a3",
+      "short_hash": "bfc79b8d",
+      "parents": [
+        "8d0b77b6cf1e5bcbb00bddf5ee598461c1adff9d"
+      ],
+      "author": "Mark Nottingham",
+      "author_email": "mnot@mnot.net",
+      "authored_at": "2020-02-03T17:22:05+01:00",
+      "committed_at": "2020-02-03T17:22:05+01:00",
+      "subject": "Clarify that request bodies on DELETE are not interoperable",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: request bodies",
+      "commit_type": "content_change",
+      "patch_file": "bfc79b8d80a6_Clarify_that_request_bodies_on_DELETE_are_not_interoperable.patch",
+      "patch_bytes": 2963
+    },
+    {
+      "full_hash": "09a5aae2b4d4645ecafe919a0fb73e0b38873bbf",
+      "short_hash": "09a5aae2",
+      "parents": [
+        "8d0b77b6cf1e5bcbb00bddf5ee598461c1adff9d"
+      ],
+      "author": "Mark Nottingham",
+      "author_email": "mnot@mnot.net",
+      "authored_at": "2020-02-03T17:25:56+01:00",
+      "committed_at": "2020-02-03T17:25:56+01:00",
+      "subject": "Separate \"sameness\" text from requirement for GET body",
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: get body",
+      "commit_type": "content_change",
+      "patch_file": "09a5aae2b4d4_Separate_sameness_text_from_requirement_for_GET_body.patch",
+      "patch_bytes": 1979
+    },
+    {
+      "full_hash": "45a9f59a83c85490e913e07793524c1cd7f9c266",
+      "short_hash": "45a9f59a",
+      "parents": [
+        "4347aff0764578b80ed10a95ae77bed56714c49e",
+        "4972b14de42f75867e38d23b84303c0e04dc46cd"
+      ],
+      "author": "Mark Nottingham",
+      "author_email": "mnot@mnot.net",
+      "authored_at": "2020-02-04T11:14:38+01:00",
+      "committed_at": "2020-02-04T11:14:38+01:00",
+      "subject": "Merge pull request #300 from httpwg/mnot-258",
+      "changed_files": [
+        "draft-ietf-httpbis-cache-latest.html",
+        "draft-ietf-httpbis-cache-latest.xml",
+        "draft-ietf-httpbis-messaging-latest.html",
+        "draft-ietf-httpbis-semantics-latest.html",
+        "draft-ietf-httpbis-semantics-latest.xml",
+        "httpbis-errata-status.html",
+        "outlineALL.html"
+      ],
+      "target_file_changed": true,
+      "relevance_reason": "subject match: #300, mnot-258",
+      "commit_type": "pr_integration_merge",
+      "patch_file": "45a9f59a83c8_Merge_pull_request_300_from_httpwg_mnot-258.patch",
+      "patch_bytes": 3036
+    }
+  ],
+  "notes": [
+    "This dossier is derived from the local Git clone; it does not call GitHub APIs.",
+    "Author dates and committer dates are retained separately.",
+    "Merge commits are compared against their first parent when a target-file patch is generated.",
+    "A commit or textual diff is not, by itself, proof of issue resolution or consensus.",
+    "The repository history does not contain GitHub issue comments or PR review comments; acquire those separately if needed."
+  ]
+}

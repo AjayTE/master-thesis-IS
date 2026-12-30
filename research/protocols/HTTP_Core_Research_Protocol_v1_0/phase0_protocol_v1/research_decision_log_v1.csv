@@ -1,0 +1,9 @@
+decision_id,date,topic,decision,status,rationale,evidence_or_source,owner,protocol_version
+D-001,,primary research domain,Use IETF HTTP Core repository as the primary corpus,proposed,Provides versioned specification XML plus public issue and pull-request discussions,https://httpwg.org/http-core/,project team,1.0
+D-002,,pilot separation,Use HTTP-EPISODE-001 as development and pilot data only; exclude it from held-out episode tests,proposed,The episode has already informed annotation and pipeline design,Project records,1.0
+D-003,,candidate episode count,Target approximately 8-12 eligible episodes subject to corpus census,proposed,Planning target only; do not force sample size if evidence availability is insufficient,Protocol section 3.3,project team,1.0
+D-004,,negative controls,Include at least two editorial-only/no-normative-effect examples where available,proposed,Tests false positives in normative-change classification,Protocol section 3.4,project team,1.0
+D-005,,independent annotation,Select approximately 20-24 fresh records from the 38 not previously discussed for blind double annotation,proposed,Provides preliminary human-human agreement evidence without reusing AI-assisted calibration labels,Protocol section 6.2,project team,1.0
+D-006,,annotation status,Preserve collaborative AI-assisted pilot annotations separately from independent human annotations,proposed,Prevents misrepresenting the provenance of reference labels,Protocol section 6.1,project team,1.0
+D-007,,evaluation split,Split by episode rather than by comment,proposed,Prevents leakage between development and held-out test records,Protocol section 8.2,project team,1.0
+D-008,,external corpus,Defer a second standards corpus until HTTP Core pipeline and evaluation are validated,proposed,Controls scope and preserves a feasible primary study,Protocol section 3.2,project team,1.0

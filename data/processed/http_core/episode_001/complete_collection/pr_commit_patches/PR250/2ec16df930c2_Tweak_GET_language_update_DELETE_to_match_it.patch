@@ -1,0 +1,57 @@
+diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml
+index b65e5fb5..bc847479 100644
+--- a/draft-ietf-httpbis-semantics-latest.xml
++++ b/draft-ietf-httpbis-semantics-latest.xml
+@@ -3997,14 +3997,14 @@ Content-Range: exampleunit 11.2-14.3/25
+    A client can alter the semantics of GET to be a "range request", requesting
+    transfer of only some part(s) of the selected representation, by sending a
+    <x:ref>Range</x:ref> header field in the request (<xref target="header.range"/>).
+ </t>
+ <t>
+-   Senders &SHOULD-NOT; generate a body on a GET request, because a payload
+-   within a GET request message has no defined semantics, and
+-   sending a payload body on a GET request might cause some existing
+-   implementations to reject the request.
++   A payload within a GET request message has no defined semantics. A client
++   &SHOULD-NOT; generate a body in a GET request. Sending a payload body on a
++   GET request might cause some existing implementations to reject the
++   request.
+ </t>
+ <t>
+    The response to a GET request is cacheable; a cache &MAY; use it to satisfy
+    subsequent GET and HEAD requests unless otherwise indicated by the
+    Cache-Control header field (<xref target="header.cache-control"/>).
+@@ -4282,15 +4282,14 @@ Content-Range: exampleunit 11.2-14.3/25
+    enacted and no further information is to be supplied, or</li>
+   <li>a <x:ref>200 (OK)</x:ref> status code if the action has been enacted and
+    the response message includes a representation describing the status.</li>
+ </ul>
+ <t>
+-   A client that generates an DELETE request containing a payload body &MUST;
+-   send a valid <x:ref>Content-Type</x:ref> header field describing the
+-   representation media type. Note that this specification does not define
+-   any use for such a payload, and some implementations might reject such a
+-   request.
++   A payload within a DELETE request message has no defined semantics. A
++   client &SHOULD-NOT; generate a body in a DELETE request. Sending a payload
++   body on a DELETE request might cause some existing implementations to reject
++   the request.
+ </t>
+ <t>
+    Responses to the DELETE method are not cacheable. If a successful DELETE
+    request passes through a cache that has one or more stored responses for
+    the effective request URI, those stored responses will be invalidated (see
+@@ -11617,12 +11616,11 @@ Content-Encoding: gzip
+ <section title="Since draft-ietf-httpbis-semantics-05" anchor="changes.since.05">
+ <ul x:when-empty="None yet.">
+   <li>In <xref target="cacheable.methods"/>, remove concept of "cacheable methods" in favor of prose (<eref target="https://github.com/httpwg/http-core/issues/54"/>)</li>
+   <li>In <xref target="status.403"/>, replace "authorize" with "fulfill" (<eref target="https://github.com/httpwg/http-core/issues/218"/>)</li>
+   <li>In <xref target="OPTIONS"/>, removed a misleading statement about Content-Length (<eref target="https://github.com/httpwg/http-core/issues/235"/>, <eref target="https://www.rfc-editor.org/errata/eid5806"/>)</li>
+-  <li>In <xref target="GET"/>, caution against a request body more strongly (<eref target="https://github.com/httpwg/http-core/issues/202"/>)</li>
+-  <li>In <xref taget="DELETE"/>, refine language to be more like OPTIONS bodies (<eref target="https://github.com/httpwg/http-core/issues/202"/>)</li>
++  <li>In <xref target="GET"/> and <xref taget="DELETE"/>, caution against a request body more strongly (<eref target="https://github.com/httpwg/http-core/issues/202"/>)</li>
+ </ul>
+ </section>
+ </section>
+ 
+ <section title="Acknowledgments" anchor="acks" numbered="false">

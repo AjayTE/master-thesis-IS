@@ -1,0 +1,49 @@
+diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml
+index c1186918..152607c5 100644
+--- a/draft-ietf-httpbis-semantics-latest.xml
++++ b/draft-ietf-httpbis-semantics-latest.xml
+@@ -4683,13 +4683,14 @@ Content-Range: exampleunit 11.2-14.3/25
+    enacted and no further information is to be supplied, or</li>
+   <li>a <x:ref>200 (OK)</x:ref> status code if the action has been enacted and
+    the response message includes a representation describing the status.</li>
+ </ul>
+ <t>
+-   A payload within a DELETE request message has no defined semantics;
+-   sending a payload body on a DELETE request might cause some existing
+-   implementations to reject the request.
++   A client &SHOULD-NOT; generate a body in a DELETE request. A payload
++   received in a DELETE request has no defined semantics, cannot alter the
++   meaning or target of the request, and might lead some implementations to
++   reject the request.
+ </t>
+ <t>
+    Responses to the DELETE method are not cacheable. If a successful DELETE
+    request passes through a cache that has one or more stored responses for
+    the effective request URI, those stored responses will be invalidated (see
+@@ -11855,12 +11856,12 @@ Content-Encoding: gzip
+   Restrictions on client retries have been loosened, to reflect implementation
+   behavior.
+   (<xref target="idempotent.methods"/>)
+ </t>
+ <t>
+-  Clarified that request bodies on GET are not interoperable.
+-  (<xref target="GET"/>)
++  Clarified that request bodies on GET and DELETE are not interoperable.
++  (<xref target="GET"/>, <xref target="DELETE"/>)
+ </t>
+ <t>
+   Removed a superfluous requirement about setting <x:ref>Content-Length</x:ref>
+   from the description of the OPTIONS method.
+   (<xref target="OPTIONS"/>)
+@@ -12039,10 +12040,11 @@ Content-Encoding: gzip
+   <li>In <xref target="header.fields"/>, introduce field terminology and distinguish between field line values and field values; use terminology consistently throughout (<eref target="https://github.com/httpwg/http-core/issues/111"/>)</li>
+   <li>Moved #rule definition into <xref target="field.values"/> and whitespace into <xref target="notation"/> (<eref target="https://github.com/httpwg/http-core/issues/162"/>)</li>
+   <li>In <xref target="header.etag"/>, note that Etag can be used in trailers (<eref target="https://github.com/httpwg/http-core/issues/262"/>)</li>
+   <li>In <xref target="header.field.registration"/>, consider reserved fields as well (<eref target="https://github.com/httpwg/http-core/issues/273"/>)</li>
+   <li>In <xref target="http.userinfo"/>, be more correct about what was deprecated by RFC 3986 (<eref target="https://github.com/httpwg/http-core/issues/278"/>, <eref target="https://www.rfc-editor.org/errata/eid5964"/>)</li>
++  <li>In <xref target="DELETE"/>, caution against a request body more strongly (<eref target="https://github.com/httpwg/http-core/issues/258"/>)</li>
+ </ul>
+ </section>
+ </section>
+ 
+ <section title="Acknowledgments" anchor="acks" numbered="false">
