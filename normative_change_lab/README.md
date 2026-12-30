@@ -34,9 +34,19 @@ python normative_change_lab/scripts/run_episode_pipeline.py \
   --top-k 10
 ```
 
-The runner writes normalized source records, evidence-to-source locator links, normative-language candidate sentences, BM25 results for historical claims, a graph, structural validation, a run summary and a hashed manifest.
+The runner writes normalized GitHub source records, selected Git commit/patch records, evidence-to-source locator links, BCP 14 and RFCXML normative-language candidates, BM25 results for historical claims, a graph with commit-parent/source links, structural validation, a run summary and a hashed manifest.
 
 A run manifest records input and output hashes and the code revision. The run is deterministic with respect to the same inputs, configuration and revision; its creation timestamp is expected to differ. Generated run outputs are not human reference annotations.
+
+## Profile the existing corpus
+
+From the repository root:
+
+```bash
+python normative_change_lab/scripts/profile_corpus_readiness.py --project normative_change_lab
+```
+
+This produces a per-episode inventory of claim/evidence/change counts, provenance statuses and recorded verification flags. It is not a semantic-quality score.
 
 ## Test
 
