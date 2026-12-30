@@ -46,3 +46,42 @@ The 14 current curated evidence items produce 9 unique GitHub source-locator mat
 ### Research boundary
 
 This milestone establishes a technical provenance path, not a validated historical reconstruction system. It does not establish semantic entailment, annotation reliability, consensus detection, normative-change accuracy, or generalisation beyond HTTP-001.
+
+## 2026-12-30 — discussion + document-history baseline and corpus readiness profile
+
+**Scope:** extend the HTTP-001 baseline from discussion-source ingestion to selected versioned specification patches, and make the nine-episode corpus's verification state inspectable in one report.
+
+### Implemented
+
+- Added an RFCXML-aware BCP 14 detector for all eleven normative keyword entities (for example, &SHOULD-NOT;, &MUST;, and &NOT-RECOMMENDED;). XML entities are matched as complete terms before plain-text matching so a negative multi-word entity is not misread as its positive component.
+- Added unit tests for the full RFCXML entity inventory and for the &SHOULD-NOT; non-degradation case.
+- Added a Git history adapter that reads the selected commit inventory, loads the corresponding exact patch files, validates commit SHAs and patch paths, checks declared patch byte counts, hashes patch bytes, records parent SHAs, and extracts added/deleted lines with BCP 14/RFCXML candidate spans.
+- Kept Git commit classes (content change, documentation change, upstream sync merge, PR integration merge and draft snapshot) as historical roles. They are explicitly not normative-change labels.
+- Integrated document-history records into the deterministic HTTP-001 pipeline. The provenance graph now includes commit nodes, selected parent-child edges and links between matching commit-patch and GitHub PR-commit source records.
+- Added git_document_changes.jsonl to run outputs. The run manifest hashes the commit inventory and each patch file as individual inputs.
+- Extended the CLI and CI workflow to include the 16 selected HTTP-001 commit patches.
+- Added an episode-level corpus-readiness profiler and report renderer. It inventories claim/evidence/change counts, provenance statuses, missing reference links, inherited records, and explicit lineage/boundary flags without turning them into a single quality score.
+- Added integration tests for the 16-patch HTTP-001 history and a nine-episode readiness profile.
+- Added non-overwrite protection for run directories: existing run artefacts are never silently replaced.
+- Updated the architecture, project map and README to describe the actual unified package and the new data flow.
+
+### Direct source-inventory checks
+
+- The git_dossier/commit_inventory.json contains 16 selected commits and points to 16 patch files.
+- All 16 files were present and their byte sizes matched the corresponding inventory values in the source snapshot.
+- A direct scan of the selected patches found 28 added and 12 removed RFCXML normative-entity occurrences. These are raw patch-level lexical counts, include merge/synchronization patches, and are **not** counts of semantically validated requirement changes.
+- The nine-episode structured corpus contains 9 episode bundles, 45 claims, 44 evidence records and 12 change records.
+- Provenance status inventory: 28 primary_source_viewed, 5 final_standard_viewed, 1 participant_report_primary_source_viewed, and 10 inherited_prior_session evidence records.
+- The current bundles contain no claims without evidence IDs, no evidence records without claim links, and no structural referential-integrity errors in the existing corpus audit. This does not establish semantic entailment or historical completeness.
+- The 44-record independent annotation batch remains separate from the 12-record calibration set.
+
+### Verification status
+
+- GitHub Actions now includes the full test suite, the discussion+patch-history HTTP-001 baseline, the structural corpus audit, and the nine-episode readiness report.
+- Several earlier workflow runs were cancelled by the branch concurrency rule as subsequent commits superseded them. The latest run has not yet been confirmed green; no passing test claim is made here.
+- The repository connector does not execute the Python package directly. The integration checks above describe committed tests and source-inventory inspections, not an independently observed local pytest run.
+- No LLM inference, model comparison, held-out evaluation or empirical model score has been run.
+
+### Research boundary
+
+The current vertical slice provides traceable access to discussion sources and selected document patches. It does not yet align versioned requirement propositions, infer semantic change, segment arguments, identify stance/attribution, establish consensus, or evaluate LLM reliability. Those remain core research tasks, not optional polish.
