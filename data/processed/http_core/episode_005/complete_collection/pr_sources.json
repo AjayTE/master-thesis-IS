@@ -1,0 +1,538 @@
+{
+  "manifest": {
+    "episode_id": "HTTP-005",
+    "repository": "httpwg/http-core",
+    "pull_requests": [
+      892
+    ],
+    "acquired_at_utc": "2026-12-30T19:00:18.848Z",
+    "acquisition_channel": "GitHub connector read tools",
+    "discussion_record_count": 7,
+    "record_type_counts": {
+      "pr_commit": 2,
+      "pull_request": 1,
+      "pr_review": 3,
+      "pr_review_comment": 1
+    },
+    "notes": [
+      "PR-side source snapshot; issue-side records are stored in issue_sources.json.",
+      "Pull-request conversation, review records, inline comments, and commit references are kept separate.",
+      "Aggregate PR diff does not substitute for per-commit target-file patches."
+    ]
+  },
+  "records": [
+    {
+      "record_type": "pr_commit",
+      "source": "pull_request:892",
+      "record_id": "3e41573e0913658cef7bd050ed261aa1689a2694",
+      "created_at": "2021-07-06T06:35:14Z",
+      "updated_at": "2021-07-06T06:35:14Z",
+      "author": "mnot",
+      "body": null,
+      "title": "Clarify that only selectable responses are updated\n\nFixes #839.",
+      "state": null,
+      "event": null,
+      "commit_id": "3e41573e0913658cef7bd050ed261aa1689a2694",
+      "html_url": "https://github.com/httpwg/http-core/commit/3e41573e0913658cef7bd050ed261aa1689a2694",
+      "raw_event": {
+        "sha": "3e41573e0913658cef7bd050ed261aa1689a2694",
+        "html_url": "https://github.com/httpwg/http-core/commit/3e41573e0913658cef7bd050ed261aa1689a2694",
+        "author_login": "mnot",
+        "committer_login": "mnot",
+        "authored_at": "2021-07-06T06:35:14Z",
+        "committed_at": "2021-07-06T06:35:14Z",
+        "subject": "Clarify that only selectable responses are updated\n\nFixes #839.",
+        "parents": [
+          "0ba926d293f4c669a8570b1a74f1727302edc466"
+        ]
+      }
+    },
+    {
+      "record_type": "pull_request",
+      "source": "pull_request:892",
+      "created_at": "2021-07-06T06:35:37Z",
+      "updated_at": "2021-07-09T20:46:36Z",
+      "merged_at": "2021-07-09T20:46:35Z",
+      "author": "mnot",
+      "body": "Fixes #839.",
+      "title": "Clarify that only selectable responses are updated",
+      "state": "closed",
+      "event": null,
+      "commit_id": "37f2389ade26daf5e41398831ae706b22304e29d",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/892",
+        "number": 892,
+        "state": "closed",
+        "merged": true,
+        "mergeable": false,
+        "draft": false,
+        "body": "Fixes #839.",
+        "title": "Clarify that only selectable responses are updated",
+        "base": "master",
+        "base_sha": "0ba926d293f4c669a8570b1a74f1727302edc466",
+        "head": "mnot-839",
+        "head_sha": "8001189bd1a36a91e34751f4b48ea2eb745de2a9",
+        "head_repo_id": 20780941,
+        "head_repo_full_name": "httpwg/http-core",
+        "merge_commit_sha": "37f2389ade26daf5e41398831ae706b22304e29d",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "requested_reviewers": null,
+        "requested_team_reviewers": null,
+        "diff": "@@ -1075,36 +1075,39 @@\n \n <section title=\"Freshening Stored Responses upon Validation\" anchor=\"freshening.responses\">\n <t>\n-   When a cache receives a <x:ref>304 (Not Modified)</x:ref> response and\n-   already has one or more stored <x:ref>200 (OK)</x:ref> responses for the\n-   applicable request URI, the cache needs to identify which (if any) are to\n-   be updated by the new information provided, and then do so.\n+   When a cache receives a <x:ref>304 (Not Modified)</x:ref> response, it needs\n+   to identify stored responses that are suitable for updating with the new information\n+   provided, and then do so.\n </t>\n-<iref item=\"strong validator\" />\n <t>\n-   The stored response(s) to update are identified by using the first match\n-   (if any) of:\n+   The initial set of stored responses to update are those that could have been selected for\n+   that request &mdash; i.e., those that meet the requirements in <xref\n+   target=\"constructing.responses.from.caches\"/>, except the last requirement\n+   to be fresh, able to be served stale or just validated.\n+</t>\n+<t>\n+   Then, that initial set of stored response(s) is further filtered by the first match of:\n </t>\n <ul>\n    <li>\n      If the new response contains one or more <x:dfn>strong validators</x:dfn> (see\n      <xref target=\"weak.and.strong.validators\"/>), then each of those strong validators\n-     identify the selected representation for update. All the stored\n-     responses with one of those same strong validators are identified for update. If\n-     none of the stored responses contain at least one of the same strong validators, then the\n+     identify a selected representation for update. All the stored\n+     responses in the initial set with one of those same strong validators are identified for update. If\n+     none of the initial set contain at least one of the same strong validators, then the\n      cache &MUST-NOT; use the new response to update any stored responses.\n    </li>\n    <li>\n      If the new response contains no strong validators but does contain\n      one or more <x:dfn>weak validators</x:dfn>, and those\n-     validators correspond to one of the cache's stored responses, then the most\n+     validators correspond to one of the initial set's stored responses, then the most\n      recent of those matching stored responses is identified for update.\n    </li>\n    <li>\n      If the new response does not include any form of validator (such as\n      where a client generates an <x:ref>If-Modified-Since</x:ref> request from\n      a source other than the <x:ref>Last-Modified</x:ref> response header\n-     field), and there is only one stored response, and that stored response\n+     field), and there is only one stored response in the initial set, and that stored response\n      also lacks a validator, then that stored response is identified for update.\n    </li>\n </ul>\n@@ -2552,6 +2555,7 @@ Expires: Thu, 01 Dec 1994 16:00:00 GMT\n <section title=\"Since draft-ietf-httpbis-cache-16\" anchor=\"changes.since.16\">\n <ul x:when-empty=\"None yet.\">\n   <li>Addressed Genart last call review comments (<eref target=\"https://github.com/httpwg/http-core/issues/847\"/>)</li>\n+  <li>In <xref target=\"freshening.responses\"/>, clarify that only selectable responses are updated (<eref target=\"https://github.com/httpwg/http-core/issues/839\"/>)</li>\n </ul>\n </section>\n </section>",
+        "comments": [
+          {
+            "url": "https://github.com/httpwg/http-core/pull/892#discussion_r664412139",
+            "body": "```suggestion\r\n   that request &mdash; i.e., those that meet the requirements in <xref\r\n```",
+            "user": {
+              "login": "reschke",
+              "name": "reschke",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+              "id": 332994
+            },
+            "id": 664412139,
+            "pull_request_review_id": 699762759,
+            "in_reply_to_id": null,
+            "created_at": "2021-07-06T09:55:34Z",
+            "updated_at": "2021-07-06T09:55:34Z",
+            "review": null,
+            "side": "RIGHT",
+            "line": null,
+            "start_line": null,
+            "path": "draft-ietf-httpbis-cache-latest.xml",
+            "body_html": "  <div class=\"my-2 border rounded-2 js-suggested-changes-blob diff-view js-check-hidden-unicode\" id=\"\">\n    <div class=\"f6 p-2 lh-condensed border-bottom d-flex\">\n      <div class=\"flex-auto flex-items-center color-fg-muted\">\n        Suggested change\n      </div>\n    </div>\n    <div itemprop=\"text\" class=\"blob-wrapper data file rounded-0\" style=\"margin: 0; border: none; overflow-y: visible; overflow-x: auto;\">\n      <table class=\"d-table tab-size mb-0 width-full\" data-paste-markdown-skip=\"\">\n          <tbody><tr class=\"border-0\">\n            <td class=\"blob-num blob-num-deletion text-right border-0 px-2 py-1 lh-default blob-num-hidden\" data-line-number=\"·\"></td>\n            <td class=\"border-0 px-2 py-1 blob-code-inner blob-code-deletion js-blob-code-deletion blob-code-marker-deletion\">   that request <span class=\"x x-first x-last\">--</span> i.e., those that meet the requirements in &lt;<span class=\"pl-ent\">xref</span></td>\n          </tr>\n          <tr class=\"border-0\">\n            <td class=\"blob-num blob-num-addition text-right border-0 px-2 py-1 lh-default blob-num-hidden\" data-line-number=\"·\"></td>\n            <td class=\"border-0 px-2 py-1 blob-code-inner blob-code-addition js-blob-code-addition blob-code-marker-addition\">   that request <span class=\"pl-c1 x x-first x-last\">&amp;mdash;</span> i.e., those that meet the requirements in &lt;<span class=\"pl-ent\">xref</span></td>\n          </tr>\n      </tbody></table>\n    </div>\n    <div class=\"js-apply-changes\"></div>\n  </div>\n"
+          },
+          {
+            "url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-699762759",
+            "body": "",
+            "user": {
+              "login": "reschke",
+              "name": "reschke",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+              "id": 332994
+            },
+            "id": 699762759,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2021-07-06T09:55:34Z",
+            "updated_at": null,
+            "review": "COMMENTED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          },
+          {
+            "url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-699764493",
+            "body": "",
+            "user": {
+              "login": "reschke",
+              "name": "reschke",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+              "id": 332994
+            },
+            "id": 699764493,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2021-07-06T09:57:27Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          },
+          {
+            "url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-703382116",
+            "body": "",
+            "user": {
+              "login": "royfielding",
+              "name": "royfielding",
+              "email": null,
+              "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+              "id": 1724757
+            },
+            "id": 703382116,
+            "pull_request_review_id": null,
+            "in_reply_to_id": null,
+            "created_at": "2021-07-09T20:46:27Z",
+            "updated_at": null,
+            "review": "APPROVED",
+            "side": null,
+            "line": null,
+            "start_line": null,
+            "path": null,
+            "body_html": ""
+          }
+        ],
+        "created_at": "2021-07-06T06:35:37Z",
+        "updated_at": "2021-07-09T20:46:36Z",
+        "closed_at": "2021-07-09T20:46:35Z",
+        "merged_at": "2021-07-09T20:46:35Z",
+        "commits": 2,
+        "changed_files": 1,
+        "additions": 16,
+        "deletions": 12,
+        "display_url": "https://github.com/httpwg/http-core/pull/892",
+        "display_title": "Clarify that only selectable responses are updated"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull_request:892",
+      "record_id": 699762759,
+      "created_at": "2021-07-06T09:55:34Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "",
+      "title": null,
+      "state": null,
+      "event": "COMMENTED",
+      "commit_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-699762759",
+      "path": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-699762759",
+        "body": "",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 699762759,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-07-06T09:55:34Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull_request:892",
+      "record_id": 664412139,
+      "created_at": "2021-07-06T09:55:34Z",
+      "updated_at": "2021-07-06T09:55:34Z",
+      "author": "reschke",
+      "body": "```suggestion\r\n   that request &mdash; i.e., those that meet the requirements in <xref\r\n```",
+      "title": null,
+      "state": null,
+      "event": null,
+      "commit_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/892#discussion_r664412139",
+      "path": "draft-ietf-httpbis-cache-latest.xml",
+      "in_reply_to_id": null,
+      "pull_request_review_id": 699762759,
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/892#discussion_r664412139",
+        "body": "```suggestion\r\n   that request &mdash; i.e., those that meet the requirements in <xref\r\n```",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 664412139,
+        "pull_request_review_id": 699762759,
+        "in_reply_to_id": null,
+        "created_at": "2021-07-06T09:55:34Z",
+        "updated_at": "2021-07-06T09:55:34Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-cache-latest.xml",
+        "body_html": "  <div class=\"my-2 border rounded-2 js-suggested-changes-blob diff-view js-check-hidden-unicode\" id=\"\">\n    <div class=\"f6 p-2 lh-condensed border-bottom d-flex\">\n      <div class=\"flex-auto flex-items-center color-fg-muted\">\n        Suggested change\n      </div>\n    </div>\n    <div itemprop=\"text\" class=\"blob-wrapper data file rounded-0\" style=\"margin: 0; border: none; overflow-y: visible; overflow-x: auto;\">\n      <table class=\"d-table tab-size mb-0 width-full\" data-paste-markdown-skip=\"\">\n          <tbody><tr class=\"border-0\">\n            <td class=\"blob-num blob-num-deletion text-right border-0 px-2 py-1 lh-default blob-num-hidden\" data-line-number=\"·\"></td>\n            <td class=\"border-0 px-2 py-1 blob-code-inner blob-code-deletion js-blob-code-deletion blob-code-marker-deletion\">   that request <span class=\"x x-first x-last\">--</span> i.e., those that meet the requirements in &lt;<span class=\"pl-ent\">xref</span></td>\n          </tr>\n          <tr class=\"border-0\">\n            <td class=\"blob-num blob-num-addition text-right border-0 px-2 py-1 lh-default blob-num-hidden\" data-line-number=\"·\"></td>\n            <td class=\"border-0 px-2 py-1 blob-code-inner blob-code-addition js-blob-code-addition blob-code-marker-addition\">   that request <span class=\"pl-c1 x x-first x-last\">&amp;mdash;</span> i.e., those that meet the requirements in &lt;<span class=\"pl-ent\">xref</span></td>\n          </tr>\n      </tbody></table>\n    </div>\n    <div class=\"js-apply-changes\"></div>\n  </div>\n"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull_request:892",
+      "record_id": 699764493,
+      "created_at": "2021-07-06T09:57:27Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "",
+      "title": null,
+      "state": null,
+      "event": "APPROVED",
+      "commit_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-699764493",
+      "path": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-699764493",
+        "body": "",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 699764493,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-07-06T09:57:27Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull_request:892",
+      "record_id": "8001189bd1a36a91e34751f4b48ea2eb745de2a9",
+      "created_at": "2021-07-07T02:31:57Z",
+      "updated_at": "2021-07-07T02:31:57Z",
+      "author": "mnot",
+      "body": null,
+      "title": "Update draft-ietf-httpbis-cache-latest.xml\n\nCo-authored-by: Julian Reschke <julian.reschke@gmx.de>",
+      "state": null,
+      "event": null,
+      "commit_id": "8001189bd1a36a91e34751f4b48ea2eb745de2a9",
+      "html_url": "https://github.com/httpwg/http-core/commit/8001189bd1a36a91e34751f4b48ea2eb745de2a9",
+      "raw_event": {
+        "sha": "8001189bd1a36a91e34751f4b48ea2eb745de2a9",
+        "html_url": "https://github.com/httpwg/http-core/commit/8001189bd1a36a91e34751f4b48ea2eb745de2a9",
+        "author_login": "mnot",
+        "committer_login": "web-flow",
+        "authored_at": "2021-07-07T02:31:57Z",
+        "committed_at": "2021-07-07T02:31:57Z",
+        "subject": "Update draft-ietf-httpbis-cache-latest.xml\n\nCo-authored-by: Julian Reschke <julian.reschke@gmx.de>",
+        "parents": [
+          "3e41573e0913658cef7bd050ed261aa1689a2694"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull_request:892",
+      "record_id": 703382116,
+      "created_at": "2021-07-09T20:46:27Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "title": null,
+      "state": null,
+      "event": "APPROVED",
+      "commit_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-703382116",
+      "path": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-703382116",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 703382116,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-07-09T20:46:27Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    }
+  ],
+  "pull_request_dossier": {
+    "pull_request": {
+      "url": "https://github.com/httpwg/http-core/pull/892",
+      "number": 892,
+      "state": "closed",
+      "merged": true,
+      "mergeable": false,
+      "draft": false,
+      "body": "Fixes #839.",
+      "title": "Clarify that only selectable responses are updated",
+      "base": "master",
+      "base_sha": "0ba926d293f4c669a8570b1a74f1727302edc466",
+      "head": "mnot-839",
+      "head_sha": "8001189bd1a36a91e34751f4b48ea2eb745de2a9",
+      "head_repo_id": 20780941,
+      "head_repo_full_name": "httpwg/http-core",
+      "merge_commit_sha": "37f2389ade26daf5e41398831ae706b22304e29d",
+      "user": {
+        "login": "mnot",
+        "name": "mnot",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+        "id": 74384
+      },
+      "requested_reviewers": null,
+      "requested_team_reviewers": null,
+      "diff": "@@ -1075,36 +1075,39 @@\n \n <section title=\"Freshening Stored Responses upon Validation\" anchor=\"freshening.responses\">\n <t>\n-   When a cache receives a <x:ref>304 (Not Modified)</x:ref> response and\n-   already has one or more stored <x:ref>200 (OK)</x:ref> responses for the\n-   applicable request URI, the cache needs to identify which (if any) are to\n-   be updated by the new information provided, and then do so.\n+   When a cache receives a <x:ref>304 (Not Modified)</x:ref> response, it needs\n+   to identify stored responses that are suitable for updating with the new information\n+   provided, and then do so.\n </t>\n-<iref item=\"strong validator\" />\n <t>\n-   The stored response(s) to update are identified by using the first match\n-   (if any) of:\n+   The initial set of stored responses to update are those that could have been selected for\n+   that request &mdash; i.e., those that meet the requirements in <xref\n+   target=\"constructing.responses.from.caches\"/>, except the last requirement\n+   to be fresh, able to be served stale or just validated.\n+</t>\n+<t>\n+   Then, that initial set of stored response(s) is further filtered by the first match of:\n </t>\n <ul>\n    <li>\n      If the new response contains one or more <x:dfn>strong validators</x:dfn> (see\n      <xref target=\"weak.and.strong.validators\"/>), then each of those strong validators\n-     identify the selected representation for update. All the stored\n-     responses with one of those same strong validators are identified for update. If\n-     none of the stored responses contain at least one of the same strong validators, then the\n+     identify a selected representation for update. All the stored\n+     responses in the initial set with one of those same strong validators are identified for update. If\n+     none of the initial set contain at least one of the same strong validators, then the\n      cache &MUST-NOT; use the new response to update any stored responses.\n    </li>\n    <li>\n      If the new response contains no strong validators but does contain\n      one or more <x:dfn>weak validators</x:dfn>, and those\n-     validators correspond to one of the cache's stored responses, then the most\n+     validators correspond to one of the initial set's stored responses, then the most\n      recent of those matching stored responses is identified for update.\n    </li>\n    <li>\n      If the new response does not include any form of validator (such as\n      where a client generates an <x:ref>If-Modified-Since</x:ref> request from\n      a source other than the <x:ref>Last-Modified</x:ref> response header\n-     field), and there is only one stored response, and that stored response\n+     field), and there is only one stored response in the initial set, and that stored response\n      also lacks a validator, then that stored response is identified for update.\n    </li>\n </ul>\n@@ -2552,6 +2555,7 @@ Expires: Thu, 01 Dec 1994 16:00:00 GMT\n <section title=\"Since draft-ietf-httpbis-cache-16\" anchor=\"changes.since.16\">\n <ul x:when-empty=\"None yet.\">\n   <li>Addressed Genart last call review comments (<eref target=\"https://github.com/httpwg/http-core/issues/847\"/>)</li>\n+  <li>In <xref target=\"freshening.responses\"/>, clarify that only selectable responses are updated (<eref target=\"https://github.com/httpwg/http-core/issues/839\"/>)</li>\n </ul>\n </section>\n </section>",
+      "comments": [
+        {
+          "url": "https://github.com/httpwg/http-core/pull/892#discussion_r664412139",
+          "body": "```suggestion\r\n   that request &mdash; i.e., those that meet the requirements in <xref\r\n```",
+          "user": {
+            "login": "reschke",
+            "name": "reschke",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+            "id": 332994
+          },
+          "id": 664412139,
+          "pull_request_review_id": 699762759,
+          "in_reply_to_id": null,
+          "created_at": "2021-07-06T09:55:34Z",
+          "updated_at": "2021-07-06T09:55:34Z",
+          "review": null,
+          "side": "RIGHT",
+          "line": null,
+          "start_line": null,
+          "path": "draft-ietf-httpbis-cache-latest.xml",
+          "body_html": "  <div class=\"my-2 border rounded-2 js-suggested-changes-blob diff-view js-check-hidden-unicode\" id=\"\">\n    <div class=\"f6 p-2 lh-condensed border-bottom d-flex\">\n      <div class=\"flex-auto flex-items-center color-fg-muted\">\n        Suggested change\n      </div>\n    </div>\n    <div itemprop=\"text\" class=\"blob-wrapper data file rounded-0\" style=\"margin: 0; border: none; overflow-y: visible; overflow-x: auto;\">\n      <table class=\"d-table tab-size mb-0 width-full\" data-paste-markdown-skip=\"\">\n          <tbody><tr class=\"border-0\">\n            <td class=\"blob-num blob-num-deletion text-right border-0 px-2 py-1 lh-default blob-num-hidden\" data-line-number=\"·\"></td>\n            <td class=\"border-0 px-2 py-1 blob-code-inner blob-code-deletion js-blob-code-deletion blob-code-marker-deletion\">   that request <span class=\"x x-first x-last\">--</span> i.e., those that meet the requirements in &lt;<span class=\"pl-ent\">xref</span></td>\n          </tr>\n          <tr class=\"border-0\">\n            <td class=\"blob-num blob-num-addition text-right border-0 px-2 py-1 lh-default blob-num-hidden\" data-line-number=\"·\"></td>\n            <td class=\"border-0 px-2 py-1 blob-code-inner blob-code-addition js-blob-code-addition blob-code-marker-addition\">   that request <span class=\"pl-c1 x x-first x-last\">&amp;mdash;</span> i.e., those that meet the requirements in &lt;<span class=\"pl-ent\">xref</span></td>\n          </tr>\n      </tbody></table>\n    </div>\n    <div class=\"js-apply-changes\"></div>\n  </div>\n"
+        },
+        {
+          "url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-699762759",
+          "body": "",
+          "user": {
+            "login": "reschke",
+            "name": "reschke",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+            "id": 332994
+          },
+          "id": 699762759,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2021-07-06T09:55:34Z",
+          "updated_at": null,
+          "review": "COMMENTED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-699764493",
+          "body": "",
+          "user": {
+            "login": "reschke",
+            "name": "reschke",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+            "id": 332994
+          },
+          "id": 699764493,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2021-07-06T09:57:27Z",
+          "updated_at": null,
+          "review": "APPROVED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        },
+        {
+          "url": "https://github.com/httpwg/http-core/pull/892#pullrequestreview-703382116",
+          "body": "",
+          "user": {
+            "login": "royfielding",
+            "name": "royfielding",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+            "id": 1724757
+          },
+          "id": 703382116,
+          "pull_request_review_id": null,
+          "in_reply_to_id": null,
+          "created_at": "2021-07-09T20:46:27Z",
+          "updated_at": null,
+          "review": "APPROVED",
+          "side": null,
+          "line": null,
+          "start_line": null,
+          "path": null,
+          "body_html": ""
+        }
+      ],
+      "created_at": "2021-07-06T06:35:37Z",
+      "updated_at": "2021-07-09T20:46:36Z",
+      "closed_at": "2021-07-09T20:46:35Z",
+      "merged_at": "2021-07-09T20:46:35Z",
+      "commits": 2,
+      "changed_files": 1,
+      "additions": 16,
+      "deletions": 12,
+      "display_url": "https://github.com/httpwg/http-core/pull/892",
+      "display_title": "Clarify that only selectable responses are updated"
+    },
+    "changed_files": [
+      "draft-ietf-httpbis-cache-latest.xml"
+    ],
+    "commits": [
+      {
+        "sha": "3e41573e0913658cef7bd050ed261aa1689a2694",
+        "html_url": "https://github.com/httpwg/http-core/commit/3e41573e0913658cef7bd050ed261aa1689a2694",
+        "author_login": "mnot",
+        "committer_login": "mnot",
+        "authored_at": "2021-07-06T06:35:14Z",
+        "committed_at": "2021-07-06T06:35:14Z",
+        "subject": "Clarify that only selectable responses are updated\n\nFixes #839.",
+        "parents": [
+          "0ba926d293f4c669a8570b1a74f1727302edc466"
+        ]
+      },
+      {
+        "sha": "8001189bd1a36a91e34751f4b48ea2eb745de2a9",
+        "html_url": "https://github.com/httpwg/http-core/commit/8001189bd1a36a91e34751f4b48ea2eb745de2a9",
+        "author_login": "mnot",
+        "committer_login": "web-flow",
+        "authored_at": "2021-07-07T02:31:57Z",
+        "committed_at": "2021-07-07T02:31:57Z",
+        "subject": "Update draft-ietf-httpbis-cache-latest.xml\n\nCo-authored-by: Julian Reschke <julian.reschke@gmx.de>",
+        "parents": [
+          "3e41573e0913658cef7bd050ed261aa1689a2694"
+        ]
+      }
+    ],
+    "aggregate_file_patches": [
+      {
+        "filename": "draft-ietf-httpbis-cache-latest.xml",
+        "patch": "@@ -1075,36 +1075,39 @@\n \n <section title=\"Freshening Stored Responses upon Validation\" anchor=\"freshening.responses\">\n <t>\n-   When a cache receives a <x:ref>304 (Not Modified)</x:ref> response and\n-   already has one or more stored <x:ref>200 (OK)</x:ref> responses for the\n-   applicable request URI, the cache needs to identify which (if any) are to\n-   be updated by the new information provided, and then do so.\n+   When a cache receives a <x:ref>304 (Not Modified)</x:ref> response, it needs\n+   to identify stored responses that are suitable for updating with the new information\n+   provided, and then do so.\n </t>\n-<iref item=\"strong validator\" />\n <t>\n-   The stored response(s) to update are identified by using the first match\n-   (if any) of:\n+   The initial set of stored responses to update are those that could have been selected for\n+   that request &mdash; i.e., those that meet the requirements in <xref\n+   target=\"constructing.responses.from.caches\"/>, except the last requirement\n+   to be fresh, able to be served stale or just validated.\n+</t>\n+<t>\n+   Then, that initial set of stored response(s) is further filtered by the first match of:\n </t>\n <ul>\n    <li>\n      If the new response contains one or more <x:dfn>strong validators</x:dfn> (see\n      <xref target=\"weak.and.strong.validators\"/>), then each of those strong validators\n-     identify the selected representation for update. All the stored\n-     responses with one of those same strong validators are identified for update. If\n-     none of the stored responses contain at least one of the same strong validators, then the\n+     identify a selected representation for update. All the stored\n+     responses in the initial set with one of those same strong validators are identified for update. If\n+     none of the initial set contain at least one of the same strong validators, then the\n      cache &MUST-NOT; use the new response to update any stored responses.\n    </li>\n    <li>\n      If the new response contains no strong validators but does contain\n      one or more <x:dfn>weak validators</x:dfn>, and those\n-     validators correspond to one of the cache's stored responses, then the most\n+     validators correspond to one of the initial set's stored responses, then the most\n      recent of those matching stored responses is identified for update.\n    </li>\n    <li>\n      If the new response does not include any form of validator (such as\n      where a client generates an <x:ref>If-Modified-Since</x:ref> request from\n      a source other than the <x:ref>Last-Modified</x:ref> response header\n-     field), and there is only one stored response, and that stored response\n+     field), and there is only one stored response in the initial set, and that stored response\n      also lacks a validator, then that stored response is identified for update.\n    </li>\n </ul>\n@@ -2552,6 +2555,7 @@ Expires: Thu, 01 Dec 1994 16:00:00 GMT\n <section title=\"Since draft-ietf-httpbis-cache-16\" anchor=\"changes.since.16\">\n <ul x:when-empty=\"None yet.\">\n   <li>Addressed Genart last call review comments (<eref target=\"https://github.com/httpwg/http-core/issues/847\"/>)</li>\n+  <li>In <xref target=\"freshening.responses\"/>, clarify that only selectable responses are updated (<eref target=\"https://github.com/httpwg/http-core/issues/839\"/>)</li>\n </ul>\n </section>\n </section>"
+      }
+    ],
+    "scope_note": "Aggregate PR patch view only; per-commit target-file patches are not yet represented."
+  }
+}
