@@ -31,28 +31,55 @@ jobs:
         run: |
           workdir="${RUNNER_TEMP}/normtrace-http001"
           mkdir -p "$workdir"
-          python normative_change_lab/scripts/run_episode_pipeline.py \\
-            --episode-dir normative_change_lab/corpus/episodes/HTTP-001 \\
-            --source-jsonl data/processed/http_core/episode_001/complete_collection/discussion_records.jsonl \\
-            --output-dir "$workdir" \\
-            --repository httpwg/http-core \\
-            --collection-id HTTP-EPISODE-001 \\
-            --top-k 10 \\
-            --git-inventory-json data/processed/http_core/episode_001/git_dossier/commit_inventory.json \\
-            --git-patches-dir data/processed/http_core/episode_001/git_dossier/patches \\
+          python normative_change_lab/scripts/run_episode_pipeline.py \
+            --episode-dir normative_change_lab/corpus/episodes/HTTP-001 \
+            --source-jsonl data/processed/http_core/episode_001/complete_collection/discussion_records.jsonl \
+            --output-dir "$workdir" \
+            --repository httpwg/http-core \
+            --collection-id HTTP-EPISODE-001 \
+            --top-k 10 \
+            --git-inventory-json data/processed/http_core/episode_001/git_dossier/commit_inventory.json \
+            --git-patches-dir data/processed/http_core/episode_001/git_dossier/patches \
             --git-revision "$GITHUB_SHA"
-          python normative_change_lab/scripts/audit_corpus.py \\
-            --project normative_change_lab \\
+          python normative_change_lab/scripts/audit_corpus.py \
+            --project normative_change_lab \
             --output "$workdir/corpus_audit.json"
-          python normative_change_lab/scripts/profile_corpus_readiness.py \\
-            --project normative_change_lab \\
-            --output-json "$workdir/corpus_readiness.json" \\
+          python normative_change_lab/scripts/profile_corpus_readiness.py \
+            --project normative_change_lab \
+            --output-json "$workdir/corpus_readiness.json" \
             --output-md "$workdir/corpus_readiness.md"
-      - name: Upload HTTP-001 pipeline smoke artefacts
+      - name: Materialize HTTP-003 through HTTP-009 source snapshots and run baselines
+        run: |
+          workdir="${RUNNER_TEMP}/normtrace-http001"
+          for num in 003 004 005 006 007 008 009; do
+            episode="HTTP-${num}"
+            source_dir="data/processed/http_core/episode_${num}/complete_collection"
+            episode_work="$workdir/expanded/$episode"
+            mkdir -p "$episode_work"
+            if [[ "$num" == "005" ]]; then
+              python normative_change_lab/scripts/materialize_source_snapshots.py \
+                --snapshot "$source_dir/issue_sources.json" \
+                --snapshot "$source_dir/pr_sources.json" \
+                --output-dir "$episode_work/collection"
+            else
+              python normative_change_lab/scripts/materialize_source_snapshots.py \
+                --snapshot "$source_dir/source_snapshot.json" \
+                --output-dir "$episode_work/collection"
+            fi
+            python normative_change_lab/scripts/run_episode_pipeline.py \
+              --episode-dir "normative_change_lab/corpus/episodes/$episode" \
+              --source-jsonl "$episode_work/collection/discussion_records.jsonl" \
+              --output-dir "$episode_work/pipeline" \
+              --repository httpwg/http-core \
+              --collection-id "HTTP-EPISODE-${num}" \
+              --top-k 10 \
+              --git-revision "$GITHUB_SHA"
+          done
+      - name: Upload multi-episode pipeline smoke artefacts
         if: success()
         uses: actions/upload-artifact@v4
         with:
-          name: http001-pipeline-smoke
+          name: normtrace-multi-episode-smoke
           path: ${{ runner.temp }}/normtrace-http001/
           if-no-files-found: error
           retention-days: 30
