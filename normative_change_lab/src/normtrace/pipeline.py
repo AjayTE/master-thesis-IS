@@ -190,6 +190,28 @@ def run_baseline_pipeline(
     evidence = read_jsonl(required["evidence"])
     changes = json.loads(required["changes"])
     raw_records = read_jsonl(source_path)
+    collection_manifest_path = source_path.parent / "collection_manifest.json"
+    collection_metadata = None
+    if collection_manifest_path.is_file():
+        collection_metadata = json.loads(collection_manifest_path.read_text(encoding="utf-8"))
+        declared_count = collection_metadata.get("discussion_record_count")
+        if declared_count is not None and declared_count != len(raw_records):
+            raise ValueError(
+                f"Collection manifest declares {declared_count} discussion records; "
+                f"the JSONL contains {len(raw_records)}."
+            )
+        declared_repository = collection_metadata.get("repository")
+        if declared_repository and declared_repository != repository:
+            raise ValueError(
+                f"Collection manifest repository {declared_repository!r} "
+                f"does not match requested repository {repository!r}."
+            )
+        declared_collection_id = collection_metadata.get("collection_id")
+        if collection_id and declared_collection_id and declared_collection_id != collection_id:
+            raise ValueError(
+                f"Collection manifest ID {declared_collection_id!r} "
+                f"does not match requested ID {collection_id!r}."
+            )
     episode_id = str(episode["episode_id"])
 
     source_records = normalize_github_records(
@@ -242,12 +264,11 @@ def run_baseline_pipeline(
     }
     _write_json(output_root / "run_summary.json", summary)
 
-    input_paths = {name: str(path) for name, path in required.items()}
-    input_paths["source_collection"] = str(source_path)
-    input_hashes = {
-        name: _sha256_file(path)
-        for name, path in {**required, "source_collection": source_path}.items()
-    }
+    input_files = {**required, "source_collection": source_path}
+    if collection_manifest_path.is_file():
+        input_files["source_collection_manifest"] = collection_manifest_path
+    input_paths = {name: str(path) for name, path in input_files.items()}
+    input_hashes = {name: _sha256_file(path) for name, path in input_files.items()}
     output_hashes = {
         filename: _sha256_file(output_root / filename)
         for filename in (
@@ -268,9 +289,10 @@ def run_baseline_pipeline(
         "normative_candidate_extractor": "bcp14_surface_and_case_variant_v1",
         "llm_inference": False,
     }
+    resolved_git_revision = git_revision or os.environ.get("GITHUB_SHA")
     run_identity = json.dumps(
         {"episode_id": episode_id, "inputs": input_hashes, "config": config,
-         "pipeline_version": PIPELINE_VERSION, "git_revision": git_revision},
+         "pipeline_version": PIPELINE_VERSION, "git_revision": resolved_git_revision},
         sort_keys=True,
         separators=(",", ":"),
     )
@@ -281,7 +303,8 @@ def run_baseline_pipeline(
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "episode_id": episode_id,
         "repository": repository,
-        "git_revision": git_revision or os.environ.get("GITHUB_SHA"),
+        "source_collection_metadata": collection_metadata,
+        "git_revision": resolved_git_revision,
         "python_version": platform.python_version(),
         "configuration": config,
         "inputs": [
