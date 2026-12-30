@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "normtrace-rule-based-combined-pilot-v1",
+  "execution_mode": "offline_python_source_logic_replay",
+  "execution_note": "The committed cue and sentence-boundary logic was independently replayed against the exact repository JSONL content. The repository CLI and pytest suite were not invoked. Re-run the committed CLI to confirm byte-identical output.",
+  "pipeline_version": "0.1.0",
+  "reference_run_id": "c709410991df081d003b",
+  "configuration": {
+    "include_lowercase_candidates": true,
+    "include_prose_can": true,
+    "candidate_unit": "sentence",
+    "rule_baseline_version": "0.1.0"
+  },
+  "input_record_count": 17,
+  "input_record_counts_by_group": {
+    "versioned_seed_development": 7,
+    "independently_sampled_control": 10
+  },
+  "candidate_proposition_count": 12,
+  "candidate_input_count": 8,
+  "input_sha256": "544ed8c3f2bd9b0f717071f874fa820ad99bf9e88a33b817a3bf4fe15a7ac9b0",
+  "propositions_sha256": "3b8737c518b44bf748c2f365b1f4294bb97a2687f541c76c152a5b68fe1b1d3c",
+  "task_results_sha256": "7ef956e7384b502c8af974f94434254aa3969741cb732afe911c68b14bd1dbec",
+  "task_status_counts": {
+    "candidates_found": 8,
+    "no_candidates": 9
+  },
+  "cue_surface_counts": {
+    "&MAY;": 2,
+    "can": 7,
+    "&RECOMMENDED;": 3
+  },
+  "explicit_bcp14_ablation_candidate_count": 5,
+  "explicit_bcp14_ablation_input_count": 5,
+  "gold_labels_available": false,
+  "performance_metrics_computed": false
+}

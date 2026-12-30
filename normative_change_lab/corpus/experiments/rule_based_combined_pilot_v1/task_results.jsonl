@@ -1,0 +1,17 @@
+{"candidate_count":2,"candidate_proposition_ids":["HTTP-003-PROP-bd1690bff992f60bbe52","HTTP-003-PROP-cdaf916acfce90f3c983"],"input_id":"HTTP-003-INPUT-001","status":"candidates_found"}
+{"candidate_count":2,"candidate_proposition_ids":["HTTP-003-PROP-cbb71349c45931ecde08","HTTP-003-PROP-75a3f8a53c316f906b72"],"input_id":"HTTP-003-INPUT-002","status":"candidates_found"}
+{"candidate_count":2,"candidate_proposition_ids":["HTTP-003-PROP-e78a08f4f7bfd8d22e34","HTTP-003-PROP-6fb06b639532ef431122"],"input_id":"HTTP-003-INPUT-003","status":"candidates_found"}
+{"candidate_count":2,"candidate_proposition_ids":["HTTP-003-PROP-986170e83c8016e4bee5","HTTP-003-PROP-61595f08cba240a5824e"],"input_id":"HTTP-003-INPUT-004","status":"candidates_found"}
+{"candidate_count":1,"candidate_proposition_ids":["HTTP-004-PROP-74e856402b7bf633b209"],"input_id":"HTTP-004-INPUT-001","status":"candidates_found"}
+{"candidate_count":1,"candidate_proposition_ids":["HTTP-004-PROP-4c732bb4df37f8b62028"],"input_id":"HTTP-004-INPUT-002","status":"candidates_found"}
+{"candidate_count":1,"candidate_proposition_ids":["HTTP-004-PROP-7bf5b1617ba0f44666c0"],"input_id":"HTTP-004-INPUT-003","status":"candidates_found"}
+{"candidate_count":0,"candidate_proposition_ids":[],"input_id":"HTTP-003-PASSAGE-001","status":"no_candidates"}
+{"candidate_count":0,"candidate_proposition_ids":[],"input_id":"HTTP-003-PASSAGE-002","status":"no_candidates"}
+{"candidate_count":0,"candidate_proposition_ids":[],"input_id":"HTTP-003-PASSAGE-003","status":"no_candidates"}
+{"candidate_count":0,"candidate_proposition_ids":[],"input_id":"HTTP-003-PASSAGE-004","status":"no_candidates"}
+{"candidate_count":0,"candidate_proposition_ids":[],"input_id":"HTTP-003-PASSAGE-005","status":"no_candidates"}
+{"candidate_count":0,"candidate_proposition_ids":[],"input_id":"HTTP-004-PASSAGE-001","status":"no_candidates"}
+{"candidate_count":0,"candidate_proposition_ids":[],"input_id":"HTTP-004-PASSAGE-002","status":"no_candidates"}
+{"candidate_count":1,"candidate_proposition_ids":["HTTP-004-PROP-6973de2b78d555cb24bc"],"input_id":"HTTP-004-PASSAGE-003","status":"candidates_found"}
+{"candidate_count":0,"candidate_proposition_ids":[],"input_id":"HTTP-004-PASSAGE-004","status":"no_candidates"}
+{"candidate_count":0,"candidate_proposition_ids":[],"input_id":"HTTP-004-PASSAGE-005","status":"no_candidates"}

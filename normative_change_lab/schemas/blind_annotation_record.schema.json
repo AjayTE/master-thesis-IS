@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormTrace blind normative proposition annotation record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "annotation_id",
+    "presentation_order",
+    "passage_text",
+    "annotator_id",
+    "contains_normative_proposition",
+    "propositions",
+    "confidence",
+    "uncertainty_reason",
+    "notes"
+  ],
+  "properties": {
+    "annotation_id": {
+      "type": "string",
+      "pattern": "^NTA-[0-9A-F]{10}$"
+    },
+    "presentation_order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "passage_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "annotator_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "contains_normative_proposition": {
+      "enum": [
+        "yes",
+        "no",
+        "uncertain",
+        null
+      ]
+    },
+    "propositions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "start",
+          "end",
+          "surface_text",
+          "force",
+          "actor",
+          "action",
+          "object",
+          "scope",
+          "condition",
+          "polarity",
+          "exception"
+        ],
+        "properties": {
+          "start": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "end": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "surface_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "force": {
+            "enum": [
+              "obligation",
+              "prohibition",
+              "recommendation",
+              "recommendation_against",
+              "permission",
+              "permission_or_option",
+              "unclear"
+            ]
+          },
+          "actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "object": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "condition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "polarity": {
+            "enum": [
+              "positive",
+              "negative",
+              "mixed",
+              "unclear"
+            ]
+          },
+          "exception": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low",
+        null
+      ]
+    },
+    "uncertainty_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

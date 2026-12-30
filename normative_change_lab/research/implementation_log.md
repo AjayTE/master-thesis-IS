@@ -220,3 +220,13 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Added the RFCXML paragraph parser, exact passage filters, SHA-256 rank function, source-hash validation, dataset builder/checker, manifest and unit tests for provenance, filtering, lexical strata, deterministic ranking and extractor compatibility.
 - The ten selected source fragments and their individual SHA-256 digests were checked against the fetched source documents. Source-document SHA-256 digests and per-document candidate-pool counts were recorded.
 - Python tests and the rebuild CLI have not been executed in this session. GitHub Actions was not triggered because the repository's Actions queue remains unreliable. No passing-test or model-performance claim is made.
+
+
+## Milestone 1B — combined rule-baseline replay and blind annotation package
+
+- Merged the seven versioned development inputs with the ten independent control passages into a single 17-row extraction dataset. Revalidated each exact source-text SHA-256 and source metadata.
+- Replayed the committed rule cue and sentence-boundary logic against the combined input. The output contains 12 candidate sentences across eight inputs: seven plain-text `can` candidates, two `&MAY;` entities and three `&RECOMMENDED;` entities. Nine inputs yield no candidate. The explicit-BCP-14-only ablation retains five candidates across five inputs.
+- Added proposition/task-result fixtures and an execution replay manifest. The replay used an isolated Python analysis script matching the committed source logic; the repository CLI and pytest suite were not invoked. A regression test now specifies the expected output for the next true package run.
+- Added an error-analysis report distinguishing lexical triggers and likely misses from gold labels. Diagnostic examples include the definitional Max-Forwards use of `can`, the unrecognised “not prohibited” construction, and the imperative “Please update” instruction. These are review hypotheses for annotators, not adjudicated labels.
+- Added two independently shuffled, opaque-ID annotation batches, a JSON Schema and an annotation protocol. The researcher key retains source identifiers, version links and sampling strata; the initial annotator files omit them.
+- No model inference, provider API call, paid service, or GitHub Actions run was used. No precision/recall/F1 or generalisation result is claimed.
