@@ -9,9 +9,11 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import time
 import urllib.error
 import urllib.request
+from urllib.parse import urlsplit
 from dataclasses import dataclass
 from datetime import datetime, timezone
 from pathlib import Path
@@ -104,10 +106,27 @@ class OpenAICompatibleProvider:
     def complete(
         self, messages: Sequence[Mapping[str, str]], config: OpenAICompatibleConfig,
     ) -> dict[str, Any]:
-        if not config.base_url.startswith(("https://", "http://")):
-            raise ValueError("base_url must be an HTTP(S) URL.")
-        if not config.api_key.strip() or not config.model.strip():
-            raise ValueError("API key and model must be non-empty.")
+        parsed_url = urlsplit(config.base_url)
+        if (
+            parsed_url.scheme not in {"https", "http"}
+            or not parsed_url.netloc
+            or parsed_url.username
+            or parsed_url.password
+            or parsed_url.query
+            or parsed_url.fragment
+        ):
+            raise ValueError(
+                "base_url must be an HTTP(S) URL without embedded credentials, query, or fragment."
+            )
+        if (
+            not config.api_key.strip()
+            or not config.model.strip()
+            or config.timeout_seconds <= 0
+            or config.max_retries < 0
+            or config.max_tokens < 1
+            or not 0 <= config.temperature <= 2
+        ):
+            raise ValueError("Invalid API key, model, timeout, retry, token, or temperature configuration.")
 
         payload: dict[str, Any] = {
             "model": config.model,
@@ -270,6 +289,25 @@ def _candidate_to_proposition(
             "Candidate surface_text is not an exact source_text substring at the supplied offsets."
         )
 
+    modal_surface = candidate["modal_surface"]
+    modal_encoding = candidate["modal_encoding"]
+    if modal_surface is not None:
+        if not isinstance(modal_surface, str) or not modal_surface.strip():
+            raise ValueError("modal_surface must be a non-empty string or null.")
+        if modal_surface not in exact_span:
+            raise ValueError("modal_surface is not present in the exact quoted source span.")
+    if modal_encoding == "rfcxml_entity":
+        if (
+            not isinstance(modal_surface, str)
+            or re.fullmatch(r"&[A-Z][A-Z0-9-]*;", modal_surface) is None
+        ):
+            raise ValueError("rfcxml_entity requires an exact RFCXML entity modal_surface.")
+    elif modal_encoding == "plain_text":
+        if not isinstance(modal_surface, str) or modal_surface.startswith("&"):
+            raise ValueError("plain_text encoding requires an exact non-entity modal_surface.")
+    elif modal_encoding in {"implicit", "none"} and modal_surface is not None:
+        raise ValueError("implicit/none modal encoding requires modal_surface to be null.")
+
     locator = f"{source['document_locator']}[char={start}:{end}]"
     proposition = {
         "schema_version": "1.0.0",
@@ -352,6 +390,7 @@ def run_proposition_extraction(
 
     task_results: list[dict[str, Any]] = []
     propositions: list[dict[str, Any]] = []
+    seen_proposition_ids: set[str] = set()
     for row in inputs:
         task_id = row["input_id"]
         raw_name = hashlib.sha256(task_id.encode("utf-8")).hexdigest()[:24] + ".json"
@@ -373,6 +412,7 @@ def run_proposition_extraction(
             "rejected_count": 0,
             "candidate_errors": [],
             "request_id": None,
+            "provider_response_received": False,
             "attempt_count": 0,
             "usage": None,
             "raw_response_path": str(Path("raw_responses") / raw_name),
@@ -380,6 +420,7 @@ def run_proposition_extraction(
         }
         try:
             completion = provider.complete(messages, config)
+            result["provider_response_received"] = True
             _write_json(raw_path, {
                 "task_id": task_id,
                 "model": config.model,
@@ -422,6 +463,9 @@ def run_proposition_extraction(
                     if not isinstance(candidate, dict) or set(candidate) != set(REQUIRED_CANDIDATE_FIELDS):
                         raise ValueError("Candidate must contain exactly the required extraction fields.")
                     proposition = _candidate_to_proposition(candidate, row)
+                    if proposition["proposition_id"] in seen_proposition_ids:
+                        raise ValueError("Duplicate proposition candidate within this run.")
+                    seen_proposition_ids.add(proposition["proposition_id"])
                     propositions.append(proposition)
                     result["accepted_count"] += 1
                 except (TypeError, ValueError) as exc:
@@ -477,7 +521,10 @@ def run_proposition_extraction(
             name: _sha256_text((root / name).read_text(encoding="utf-8"))
             for name in ("task_results.jsonl", "propositions.jsonl")
         },
-        "model_inference_performed": True,
+        "provider_responses_received": sum(
+            bool(row["provider_response_received"]) for row in task_results
+        ),
+        "model_inference_attempted": True,
         "interpretation_note": (
             "Raw model responses are preserved. Accepted propositions have exact "
             "quotation offsets verified against source_text, but their normative "

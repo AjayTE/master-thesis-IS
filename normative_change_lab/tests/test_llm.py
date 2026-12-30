@@ -124,6 +124,26 @@ class TestLLMPropositionExtraction(unittest.TestCase):
                 result["candidate_errors"][0]["error"],
             )
 
+    def test_modal_surface_must_be_present_in_verified_quote(self):
+        row, candidate = source_record()
+        candidate["modal_surface"] = "&MUST;"
+        provider = FakeProvider(json.dumps({"propositions": [candidate]}))
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = run_proposition_extraction(
+                [row],
+                prompt_text="{{DOCUMENT_METADATA_JSON}} {{SOURCE_TEXT}}",
+                output_dir=Path(tmp) / "run",
+                provider=provider,
+                config=self.config(),
+                system_prompt="Extract JSON.",
+            )
+            self.assertEqual(manifest["accepted_proposition_count"], 0)
+            self.assertEqual(manifest["rejected_candidate_count"], 1)
+            result = json.loads(
+                (Path(tmp) / "run" / "task_results.jsonl").read_text(encoding="utf-8")
+            )
+            self.assertIn("modal_surface is not present", result["candidate_errors"][0]["error"])
+
     def test_parse_failure_is_recorded_not_silently_discarded(self):
         row, _ = source_record()
         provider = FakeProvider("not-json")
