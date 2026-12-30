@@ -189,7 +189,6 @@ def run_rule_based_extraction(
     )
     by_input = {row["input_id"]: [] for row in inputs}
     for proposition in propositions:
-        input_id = proposition["document_locator"].split("[char=", 1)[0]
         # Map by source lineage rather than attempting to parse the locator.
         matching = [
             source for source in inputs

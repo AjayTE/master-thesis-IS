@@ -188,3 +188,10 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Source records, inventory relationships, source-text hashes and the generated JSONL/manifest structure were checked through the repository data.
 - Regression tests were added for deterministic fixture regeneration, label omission, parent-side lineage, exact offsets, candidate force handling, output schema and non-overwrite behaviour.
 - Python tests and the rule runner were not executed in this session. No LLM inference or paid API usage occurred. No empirical extraction score is claimed.
+
+
+### Post-commit integration inspection
+
+- Inspected the committed JSONL renderer and corrected an over-escaped line separator so regenerated fixture rows use real newline delimiters.
+- Added explicit assertions that the rendered JSONL ends with one line separator per row and remains byte-identical to the committed fixture.
+- Rechecked the source fixture with an independent offset-preserving JavaScript mirror of the rule-cue/sentence-boundary logic: 7 inputs yield 11 candidate sentences (6 `can`, 2 `&MAY;`, 3 `&RECOMMENDED;`). This is a source-level prediction only; the Python runner and tests have not been executed.

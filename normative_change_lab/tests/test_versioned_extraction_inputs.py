@@ -45,6 +45,8 @@ class TestVersionedExtractionInputFixture(unittest.TestCase):
             / "versioned_extraction_inputs_v1_manifest.json"
         )
         self.assertEqual(input_path.read_text(encoding="utf-8"), render_jsonl(rows))
+        self.assertTrue(render_jsonl(rows).endswith("\n"))
+        self.assertEqual(render_jsonl(rows).count("\n"), len(rows))
         expected_manifest = build_dataset_manifest(
             rows,
             lineage,
