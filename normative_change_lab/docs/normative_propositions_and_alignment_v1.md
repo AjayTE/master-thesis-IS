@@ -34,9 +34,9 @@ Run:
 
 \`\`\`bash
 python normative_change_lab/scripts/align_propositions.py \
-  --propositions path/to/normative_propositions.jsonl \\
-  --output path/to/alignment_candidates.jsonl \\
-  --min-similarity 0.25 \\
+  --propositions path/to/normative_propositions.jsonl \
+  --output path/to/alignment_candidates.jsonl \
+  --min-similarity 0.25 \
   --top-k-per-before 5
 \`\`\`
 

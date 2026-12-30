@@ -57,8 +57,12 @@ def propose_adjacent_alignments(
     document, and only across adjacent supplied version_order values. It does
     not assign a semantic-change label or direction.
     """
-    if not 0 <= min_sequence_similarity <= 1:
-        raise ValueError("min_sequence_similarity must be in [0, 1].")
+    if (
+        isinstance(min_sequence_similarity, bool)
+        or not isinstance(min_sequence_similarity, (int, float))
+        or not 0 <= min_sequence_similarity <= 1
+    ):
+        raise ValueError("min_sequence_similarity must be a number in [0, 1].")
     if isinstance(top_k_per_before, bool) or not isinstance(top_k_per_before, int) or top_k_per_before < 1:
         raise ValueError("top_k_per_before must be an integer >= 1.")
 

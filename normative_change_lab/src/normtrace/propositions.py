@@ -92,6 +92,10 @@ _OPTIONAL_TEXT_FIELDS = (
     *DIMENSION_FIELDS,
 )
 _OPTIONAL_METADATA_FIELDS = ("version_date", "notes")
+_ALLOWED_FIELDS = set(REQUIRED_FIELDS) | {
+    "commit_sha",
+    *_OPTIONAL_METADATA_FIELDS,
+}
 
 
 def _nonempty(value: Any) -> bool:
@@ -106,6 +110,9 @@ def validate_proposition_record(record: Mapping[str, Any]) -> None:
     missing = [field for field in REQUIRED_FIELDS if field not in record]
     if missing:
         raise ValueError(f"Missing required proposition fields: {', '.join(missing)}")
+    unexpected = sorted(set(record) - _ALLOWED_FIELDS)
+    if unexpected:
+        raise ValueError(f"Unexpected proposition fields: {', '.join(unexpected)}")
 
     for field in ("proposition_id", "episode_id", "document_id", "version_id",
                   "document_locator", "surface_text", "extraction_method"):
