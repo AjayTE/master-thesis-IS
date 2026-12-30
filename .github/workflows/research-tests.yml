@@ -76,6 +76,16 @@ jobs:
                 --top-k 10 \
                 --git-inventory-json data/processed/http_core/episode_003/git_dossier/commit_inventory.json \
                 --git-revision "$GITHUB_SHA"
+            elif [[ "$num" == "004" ]]; then
+              python normative_change_lab/scripts/run_episode_pipeline.py \
+                --episode-dir "normative_change_lab/corpus/episodes/$episode" \
+                --source-jsonl "$episode_work/collection/discussion_records.jsonl" \
+                --output-dir "$episode_work/pipeline" \
+                --repository httpwg/http-core \
+                --collection-id "HTTP-EPISODE-${num}" \
+                --top-k 10 \
+                --git-inventory-json data/processed/http_core/episode_004/git_dossier/selected_commit_inventory.json \
+                --git-revision "$GITHUB_SHA"
             else
               python normative_change_lab/scripts/run_episode_pipeline.py \
                 --episode-dir "normative_change_lab/corpus/episodes/$episode" \
