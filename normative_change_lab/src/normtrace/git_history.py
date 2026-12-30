@@ -11,6 +11,7 @@ import hashlib
 import json
 import re
 from collections import Counter
+from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -146,7 +147,6 @@ def load_git_history(
             "short_sha": commit.get("short_hash") or sha[:8],
             "parent_shas": parents,
             "author": commit.get("author"),
-            "author_email": commit.get("author_email"),
             "authored_at": commit.get("authored_at"),
             "committed_at": commit.get("committed_at"),
             "subject": commit.get("subject"),
@@ -154,7 +154,7 @@ def load_git_history(
             "changed_files_inventory": commit.get("changed_files") or [],
             "target_file": inventory.get("target_file"),
             "patch_file": patch_name,
-            "patch_path": str(patch_path),
+            "patch_path": patch_name,
             "patch_sha256": _sha256(patch_bytes),
             "patch_bytes_actual": len(patch_bytes),
             "patch_bytes_declared": declared_bytes,
@@ -162,7 +162,17 @@ def load_git_history(
             **parsed,
         })
 
-    return sorted(rows, key=lambda row: (str(row.get("authored_at") or ""), row["commit_sha"]))
+    def chronological_key(row: Mapping[str, Any]):
+        value = row.get("authored_at")
+        try:
+            parsed = datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+            if parsed.tzinfo is None:
+                parsed = parsed.replace(tzinfo=timezone.utc)
+            return (parsed.astimezone(timezone.utc), row["commit_sha"])
+        except (TypeError, ValueError):
+            return (datetime.min.replace(tzinfo=timezone.utc), row["commit_sha"])
+
+    return sorted(rows, key=chronological_key)
 
 
 def summarise_git_history(rows: Sequence[Mapping[str, Any]]) -> dict[str, Any]:
