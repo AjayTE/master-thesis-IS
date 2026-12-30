@@ -21,6 +21,8 @@ def main() -> int:
     parser.add_argument("--repository", default="httpwg/http-core")
     parser.add_argument("--collection-id", default=None)
     parser.add_argument("--top-k", type=int, default=10)
+    parser.add_argument("--git-inventory-json", default=None, help="Optional selected Git commit inventory JSON")
+    parser.add_argument("--git-patches-dir", default=None, help="Optional directory containing the inventory patch files")
     parser.add_argument("--git-revision", default=None)
     args = parser.parse_args()
 
@@ -31,6 +33,8 @@ def main() -> int:
         repository=args.repository,
         collection_id=args.collection_id,
         top_k=args.top_k,
+        git_inventory_json=args.git_inventory_json,
+        git_patches_dir=args.git_patches_dir,
         git_revision=args.git_revision,
     )
     print(json.dumps({
@@ -38,6 +42,7 @@ def main() -> int:
         "episode_id": manifest["episode_id"],
         "summary": manifest["summary"],
         "manifest_path": str(Path(args.output_dir) / "run_manifest.json"),
+        "git_history": manifest["summary"]["git_history"],
     }, indent=2, ensure_ascii=False))
     return 0
 
