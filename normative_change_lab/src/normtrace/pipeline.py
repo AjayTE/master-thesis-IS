@@ -205,8 +205,8 @@ def run_baseline_pipeline(
     """Run the deterministic episode baseline and write immutable run outputs."""
     if top_k < 1:
         raise ValueError("top_k must be >= 1")
-    if (git_inventory_json is None) != (git_patches_dir is None):
-        raise ValueError("git_inventory_json and git_patches_dir must be supplied together.")
+    if git_patches_dir is not None and git_inventory_json is None:
+        raise ValueError("git_inventory_json is required when git_patches_dir is supplied.")
 
     episode_root = Path(episode_dir)
     source_path = Path(source_jsonl)
@@ -261,7 +261,7 @@ def run_baseline_pipeline(
     git_history_records: list[dict[str, Any]] = []
     git_history_inventory_path = Path(git_inventory_json) if git_inventory_json is not None else None
     git_history_patch_dir = Path(git_patches_dir) if git_patches_dir is not None else None
-    if git_history_inventory_path is not None and git_history_patch_dir is not None:
+    if git_history_inventory_path is not None:
         git_history_records = load_git_history(
             git_history_inventory_path,
             git_history_patch_dir,
@@ -324,10 +324,13 @@ def run_baseline_pipeline(
     _write_json(output_root / "run_summary.json", summary)
 
     input_files = {**required, "source_collection": source_path}
-    if git_history_inventory_path is not None and git_history_patch_dir is not None:
+    if git_history_inventory_path is not None:
         input_files["git_history_inventory"] = git_history_inventory_path
-        for commit in git_history_records:
-            input_files[f"git_patch_{commit['commit_sha']}"] = git_history_patch_dir / str(commit["patch_file"])
+        if git_history_patch_dir is not None:
+            for commit in git_history_records:
+                patch_input = git_history_patch_dir / str(commit["patch_file"])
+                if patch_input.is_file():
+                    input_files[f"git_patch_{commit['commit_sha']}"] = patch_input
     if collection_manifest_path.is_file():
         input_files["source_collection_manifest"] = collection_manifest_path
     input_paths = {name: str(path) for name, path in input_files.items()}
