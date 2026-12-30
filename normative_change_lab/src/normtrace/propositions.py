@@ -91,6 +91,7 @@ _OPTIONAL_TEXT_FIELDS = (
     "modal_surface",
     *DIMENSION_FIELDS,
 )
+_OPTIONAL_METADATA_FIELDS = ("version_date", "notes")
 
 
 def _nonempty(value: Any) -> bool:
@@ -126,20 +127,24 @@ def validate_proposition_record(record: Mapping[str, Any]) -> None:
         if value is not None and not isinstance(value, str):
             raise ValueError(f"{field} must be a string or null.")
 
-    if record["modal_encoding"] not in MODAL_ENCODINGS:
-        raise ValueError(f"Invalid modal_encoding: {record['modal_encoding']!r}")
-    if record["force"] not in FORCE_CLASSES:
-        raise ValueError(f"Invalid force class: {record['force']!r}")
-    if record["polarity"] not in POLARITIES:
-        raise ValueError(f"Invalid polarity: {record['polarity']!r}")
-    if record["annotation_status"] not in ANNOTATION_STATUSES:
-        raise ValueError(
-            f"Invalid annotation_status: {record['annotation_status']!r}"
-        )
-    if record["extraction_method"] not in EXTRACTION_METHODS:
-        raise ValueError(
-            f"Invalid extraction_method: {record['extraction_method']!r}"
-        )
+    for field in _OPTIONAL_METADATA_FIELDS:
+        if field in record and record[field] is not None and not isinstance(record[field], str):
+            raise ValueError(f"{field} must be a string or null.")
+    if "commit_sha" in record and record["commit_sha"] is not None:
+        if not isinstance(record["commit_sha"], str) or not re.fullmatch(r"[0-9a-f]{40}", record["commit_sha"]):
+            raise ValueError("commit_sha must be a full lowercase Git SHA or null.")
+
+    categorical_fields = {
+        "modal_encoding": MODAL_ENCODINGS,
+        "force": FORCE_CLASSES,
+        "polarity": POLARITIES,
+        "annotation_status": ANNOTATION_STATUSES,
+        "extraction_method": EXTRACTION_METHODS,
+    }
+    for field, allowed in categorical_fields.items():
+        value = record[field]
+        if not isinstance(value, str) or value not in allowed:
+            raise ValueError(f"Invalid {field}: {value!r}")
 
     for field in ("evidence_ids", "source_record_ids"):
         values = record[field]

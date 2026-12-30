@@ -59,8 +59,8 @@ def propose_adjacent_alignments(
     """
     if not 0 <= min_sequence_similarity <= 1:
         raise ValueError("min_sequence_similarity must be in [0, 1].")
-    if isinstance(top_k_per_before, bool) or top_k_per_before < 1:
-        raise ValueError("top_k_per_before must be >= 1.")
+    if isinstance(top_k_per_before, bool) or not isinstance(top_k_per_before, int) or top_k_per_before < 1:
+        raise ValueError("top_k_per_before must be an integer >= 1.")
 
     validate_proposition_records(propositions)
 

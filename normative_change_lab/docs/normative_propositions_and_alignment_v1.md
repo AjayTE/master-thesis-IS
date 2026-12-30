@@ -33,7 +33,7 @@ The schema validates record shape, identifiers, enums, list uniqueness, confiden
 Run:
 
 \`\`\`bash
-python normative_change_lab/scripts/align_propositions.py \\
+python normative_change_lab/scripts/align_propositions.py \
   --propositions path/to/normative_propositions.jsonl \\
   --output path/to/alignment_candidates.jsonl \\
   --min-similarity 0.25 \\
