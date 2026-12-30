@@ -29,7 +29,8 @@ class TestBaselinePipeline(unittest.TestCase):
             second = run_baseline_pipeline(
                 episode_dir=episode_dir, source_jsonl=source_jsonl,
                 output_dir=root / "run-b", collection_id="HTTP-EPISODE-001",
-                top_k=3, git_revision="test-revision",
+                top_k=3, git_inventory_json=git_inventory, git_patches_dir=git_patches,
+                git_revision="test-revision",
             )
             summary = first["summary"]
             self.assertEqual(summary["source_record_count"], 127)
@@ -39,6 +40,7 @@ class TestBaselinePipeline(unittest.TestCase):
             self.assertEqual(summary["git_document_change_count"], 16)
             self.assertEqual(summary["git_history"]["commit_count"], 16)
             self.assertEqual(summary["git_history"]["patch_count"], 16)
+            self.assertEqual(summary["git_history"]["patch_size_mismatch_count"], 0)
             self.assertGreater(summary["git_history"]["added_normative_mention_count"], 0)
             self.assertGreater(summary["git_history"]["removed_normative_mention_count"], 0)
             self.assertEqual(summary["evidence_source_linkage"]["matched_count"], 9)
