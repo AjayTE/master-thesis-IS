@@ -1,10 +1,8 @@
 # NormTrace pipeline architecture — version 1
 
-**Status:** target architecture; implementation is partial. The HTTP-001 and HTTP-002 deterministic baselines now join discussion records, curated evidence, and selected Git patch history. A versioned proposition record contract and conservative adjacent-version lexical aligner have been added. CI execution remains pending.
+**Status:** target architecture; implementation is partial. Deterministic source-normalization and BM25 baselines now cover the nine episode bundles; source snapshots have been added for HTTP-003–009; HTTP-001 and HTTP-002 include selected Git patch history, and HTTP-003 now has an embedded per-commit target-file patch inventory. The versioned normative-proposition contract and conservative adjacent-version lexical aligner are implemented. The expanded CI workflow is queued/pending; no green CI result is claimed.
 
-**Status:** target architecture; implementation is partial. The HTTP-001 deterministic baseline now joins discussion records, curated evidence, and selected Git patch history; RFCXML BCP 14 entities are recognized. CI execution is pending.  
 **Purpose:** connect source collection, human reference data, computational tasks and evaluation without collapsing their distinct epistemic status.
-
 ## 1. Design principle
 
 The unit of analysis is a **standards-development episode**: a bounded sequence of discussion and document events concerning a technical requirement or interpretation. The system reconstructs what changed, when, who argued what, what the documentary record establishes, and how confident the reconstruction should be.
