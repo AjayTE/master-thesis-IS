@@ -7,16 +7,28 @@ from __future__ import annotations
 
 import re
 from dataclasses import asdict, dataclass
-from typing import Iterable
 
-# Longest-first avoids matching MUST inside MUST NOT.
-# Multi-word expressions precede their component tokens. In particular,
-# NOT RECOMMENDED must be matched before RECOMMENDED.
+# Longest-first prevents matching component words inside multi-word terms.
+# The list covers the BCP 14 key words defined by RFC 2119/RFC 8174.
+_BCP14_TERMS = (
+    "NOT RECOMMENDED",
+    "MUST NOT",
+    "SHOULD NOT",
+    "SHALL NOT",
+    "RECOMMENDED",
+    "REQUIRED",
+    "MUST",
+    "SHOULD",
+    "SHALL",
+    "MAY",
+    "OPTIONAL",
+)
+_BCP14_ALTERNATION = "|".join(re.escape(term) for term in _BCP14_TERMS)
 BCP14_PATTERN = re.compile(
-    r"(?<![A-Za-z])(?:NOT RECOMMENDED|MUST NOT|SHOULD NOT|RECOMMENDED|MUST|SHOULD|MAY|OPTIONAL)(?![A-Za-z])"
+    rf"(?<![A-Za-z])(?:{_BCP14_ALTERNATION})(?![A-Za-z])"
 )
 LOWERCASE_CANDIDATE_PATTERN = re.compile(
-    r"(?i)(?<![A-Za-z])(?:not recommended|must not|should not|must|should|may)(?![A-Za-z])"
+    rf"(?i)(?<![A-Za-z])(?:{_BCP14_ALTERNATION})(?![A-Za-z])"
 )
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9\"'])")
 
@@ -36,15 +48,19 @@ class NormativeMention:
 
 
 def normalize_force(surface: str) -> str:
+    """Map a BCP 14 surface form to a coarse force class."""
     mapping = {
         "MUST": "obligation",
+        "REQUIRED": "obligation",
+        "SHALL": "obligation",
         "MUST NOT": "prohibition",
+        "SHALL NOT": "prohibition",
         "SHOULD": "recommendation",
+        "RECOMMENDED": "recommendation",
         "SHOULD NOT": "recommendation_against",
+        "NOT RECOMMENDED": "recommendation_against",
         "MAY": "permission",
         "OPTIONAL": "permission_or_option",
-        "RECOMMENDED": "recommendation",
-        "NOT RECOMMENDED": "recommendation_against",
     }
     return mapping.get(surface, "unclear")
 
@@ -68,10 +84,12 @@ def sentence_spans(text: str) -> list[tuple[int, int, str]]:
 
 
 def extract_mentions(text: str, include_lowercase_candidates: bool = True) -> list[NormativeMention]:
-    """Extract uppercase BCP14 surface terms and optionally lowercase candidates.
+    """Extract uppercase BCP 14 surface terms and optionally case variants.
 
     Offsets always refer to the original input. Overlapping matches are deduplicated.
-    Lowercase candidates are clearly labelled as non-BCP14 surface forms.
+    Uppercase matches are identified as BCP 14 surfaces. Lowercase/mixed-case
+    matches are candidates only: their appearance in prose does not establish
+    normative force.
     """
     found: dict[tuple[int, int], NormativeMention] = {}
     for match in BCP14_PATTERN.finditer(text):
@@ -106,7 +124,7 @@ def extract_mentions(text: str, include_lowercase_candidates: bool = True) -> li
 
 
 def extract_candidate_sentences(text: str) -> list[dict]:
-    """Return sentences containing uppercase BCP14 terms or lowercase candidates."""
+    """Return sentences containing uppercase BCP 14 terms or case variants."""
     results = []
     mentions = extract_mentions(text)
     for start, end, sentence in sentence_spans(text):
