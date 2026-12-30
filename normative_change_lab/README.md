@@ -8,7 +8,7 @@ How reliably can an evidence-grounded computational framework reconstruct the ev
 
 The research programme combines evidence retrieval and provenance; discourse segmentation, proposition extraction, actor/stance and argument attribution; normative requirement decomposition; temporal proposition alignment and change reconstruction; evidence-grounded synthesis and traceability graphs; model comparisons, error analysis, ablations and episode-held-out evaluation.
 
-The current implementation is a deterministic baseline and an expanding research framework. It is **not yet** a completed LLM system or a validated benchmark.
+The current implementation is a deterministic baseline and an expanding research framework, tested in the repository against two distinct episode source collections (subject to CI verification). It is **not yet** a completed LLM system or a validated benchmark.
 
 ## Package installation
 
@@ -70,7 +70,7 @@ python -m pytest -q
 - 12 candidate change records.
 - HTTP-001 separately has 127 GitHub source records, 14 episode evidence items and a 44-record fresh independent annotation packet.
 
-These are working corpus counts, not semantic validation or benchmark performance.
+These are working corpus counts, not semantic validation or benchmark performance. Separate source-history snapshots now exist for HTTP-001 (127 discussion records and 16 selected history patches) and HTTP-002 (92 discussion records and 3 target-file patches).
 
 ## Integrity rules
 
