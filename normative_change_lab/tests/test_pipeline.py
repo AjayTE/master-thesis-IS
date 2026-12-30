@@ -16,12 +16,15 @@ class TestBaselinePipeline(unittest.TestCase):
             repo_root / "data" / "processed" / "http_core" / "episode_001"
             / "complete_collection" / "discussion_records.jsonl"
         )
+        git_inventory = repo_root / "data" / "processed" / "http_core" / "episode_001" / "git_dossier" / "commit_inventory.json"
+        git_patches = repo_root / "data" / "processed" / "http_core" / "episode_001" / "git_dossier" / "patches"
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
             first = run_baseline_pipeline(
                 episode_dir=episode_dir, source_jsonl=source_jsonl,
                 output_dir=root / "run-a", collection_id="HTTP-EPISODE-001",
-                top_k=3, git_revision="test-revision",
+                top_k=3, git_inventory_json=git_inventory, git_patches_dir=git_patches,
+                git_revision="test-revision",
             )
             second = run_baseline_pipeline(
                 episode_dir=episode_dir, source_jsonl=source_jsonl,
@@ -33,6 +36,11 @@ class TestBaselinePipeline(unittest.TestCase):
             self.assertEqual(summary["curated_evidence_count"], 14)
             self.assertEqual(summary["claim_count"], 8)
             self.assertEqual(summary["change_count"], 3)
+            self.assertEqual(summary["git_document_change_count"], 16)
+            self.assertEqual(summary["git_history"]["commit_count"], 16)
+            self.assertEqual(summary["git_history"]["patch_count"], 16)
+            self.assertGreater(summary["git_history"]["added_normative_mention_count"], 0)
+            self.assertGreater(summary["git_history"]["removed_normative_mention_count"], 0)
             self.assertEqual(summary["evidence_source_linkage"]["matched_count"], 9)
             self.assertEqual(summary["evidence_source_linkage"]["unmatched_count"], 5)
             self.assertGreater(summary["normative_candidate_sentence_count"], 0)
@@ -44,7 +52,7 @@ class TestBaselinePipeline(unittest.TestCase):
             for filename in (
                 "source_records.jsonl", "evidence_source_links.jsonl",
                 "normative_candidates.jsonl", "retrieval_results.jsonl",
-                "evidence_graph.json", "structural_validation.json", "run_summary.json",
+                "git_document_changes.jsonl", "evidence_graph.json", "structural_validation.json", "run_summary.json",
             ):
                 hashes_a = {item["name"]: item["sha256"] for item in first["outputs"]}
                 hashes_b = {item["name"]: item["sha256"] for item in second["outputs"]}
@@ -55,6 +63,9 @@ class TestBaselinePipeline(unittest.TestCase):
             source_nodes = [node for node in graph["nodes"] if node["type"] == "source_record"]
             self.assertEqual(len(source_nodes), 127)
             self.assertEqual(len(graph["unresolved_evidence_ids"]), 5)
+            history_nodes = [node for node in graph["nodes"] if node["type"] == "document_change_commit"]
+            self.assertEqual(len(history_nodes), 16)
+            self.assertGreater(sum(1 for edge in graph["edges"] if edge["type"] == "git_parent_of"), 0)
 
     def test_existing_run_directory_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
