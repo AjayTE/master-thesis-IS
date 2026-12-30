@@ -32,7 +32,7 @@
       "valid": true,
       "counts": {
         "claims": 4,
-        "evidence": 3,
+        "evidence": 6,
         "changes": 1
       },
       "by_code": {},
@@ -43,7 +43,7 @@
       "valid": true,
       "counts": {
         "claims": 4,
-        "evidence": 3,
+        "evidence": 5,
         "changes": 1
       },
       "by_code": {},
@@ -106,5 +106,6 @@
       "episode_id": "HTTP-009"
     }
   ],
-  "scope_note": "Referential-integrity audit only; source adequacy and semantic entailment require human review."
+  "scope_note": "Referential-integrity audit only; source adequacy and semantic entailment require human review.",
+  "refresh_note": "Evidence counts reflect five new episode-level commit-patch evidence records (HTTP-003-E04–E06 and HTTP-004-E04–E05). The corpus audit was not re-executed in this session; zero-error status is retained from the previous audit and must be reconfirmed by the next full audit run."
 }

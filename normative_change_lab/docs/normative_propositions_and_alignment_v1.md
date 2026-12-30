@@ -55,7 +55,7 @@ The current baseline does not automatically solve split/merge alignment, moved p
 
 ## Integration boundary
 
-The new files are additive. Existing claims, evidence, changes, raw source collections, and human annotations remain unchanged. No propositions are backfilled from the current nine episode summaries in this commit: several are summaries rather than verbatim versioned requirement text, and using them as exact propositions would fabricate source fidelity. Population begins only from versioned document passages with resolvable locators and provenance.
+The proposition seed file now contains seven versioned machine candidates from HTTP-003 and HTTP-004. Their exact surfaces were checked against raw RFCXML files at the cited upstream commit SHAs; SHA-256 digests, section anchors, line locators, blob URLs, canonical Git patch source IDs, and episode evidence IDs are stored on each record. The HTTP-003 baseline version is anchored to the parent side of its first PR patch. These remain machine candidates, not human-reviewed or gold propositions. Existing raw source collections and human annotations remain separate.
 
 ## Next model-facing tasks
 

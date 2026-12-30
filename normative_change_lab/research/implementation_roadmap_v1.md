@@ -20,14 +20,14 @@ The following are real repository assets, not claims that the final research is 
 |---|---|---|
 | HTTP Core history census | Earlier scan reports 5,227 XML commits, 433 PR integration candidates and 433 PRs with net spec XML changes | Counts are inherited and must be reproduced from manifests/raw history before publication |
 | Candidate review frame | 48 candidate/issue records in the current screening frame; 40 provisional linkage groups reported | Neither 48 nor 40 is a validated count of independent episodes |
-| Structured corpus | 9 episode bundles; 45 claims; 44 evidence records; 12 proposed changes | Structural validity is not semantic validation |
+| Structured corpus | 9 episode bundles; 45 claims; 49 evidence records; 12 proposed changes | Structural validity is not semantic validation |
 | Additional prospects | 7 separate prospect memos (HTTP-P010–P016) | Not yet complete dossiers |
 | HTTP-001 raw discussion collection | 127 GitHub records across 8 record types; 9 target-file PR commit rows; patch files for PR #250/#300 | Source collection is not human-validated; commit lineage in parts of the structured dossier remains inherited |
 | Existing methods | BM25, keyword extraction, structural evidence graph, basic metrics and CLI scripts | Baselines only; no model-effectiveness result exists |
 | Annotation work | Codebook and templates, collaborative pilot and separate second-annotator work documented | Current pilot does not establish clean two-human inter-annotator reliability |
 | Research design | Research protocol, experiment plan, literature map, quality gates and claim ledger | Must be reconciled and versioned as the experiment design is refined |
 
-Current Phase 2 dossier report gives 28 primary-source-viewed records, 5 final-standard records, 1 participant-reported account and 10 inherited records. The 10 inherited items require renewed source verification before being used as final evidence.
+The current readiness profile contains 33 primary-source-viewed records (including five newly added HTTP-003/004 commit-patch records), 5 final-standard records, 1 participant-reported account and 10 inherited records. The inherited 10 still require renewed verification. The 10 inherited items require renewed source verification before being used as final evidence.
 
 ## 3. Workstreams
 

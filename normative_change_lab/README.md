@@ -66,11 +66,11 @@ python -m pytest -q
 
 - 9 structured HTTP Core episode bundles.
 - 45 historical/interpretive claims.
-- 44 curated evidence records.
+- 49 curated evidence records.
 - 12 candidate change records.
 - HTTP-001 separately has 127 GitHub source records, 14 episode evidence items and a 44-record fresh independent annotation packet.
 
-These are working corpus counts, not semantic validation or benchmark performance. Separate source-history snapshots now exist for HTTP-001 (127 discussion records and 16 selected history patches) and HTTP-002 (92 discussion records and 3 target-file patches).
+These are working corpus counts, not semantic validation or benchmark performance. The proposition seed file contains seven exact-span candidates with source-commit and evidence links; none is human-adjudicated. Separate source-history snapshots now exist for HTTP-001 (127 discussion records and 16 selected history patches) and HTTP-002 (92 discussion records and 3 target-file patches).
 
 ## Integrity rules
 

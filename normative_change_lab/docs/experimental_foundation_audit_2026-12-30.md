@@ -38,3 +38,16 @@ They may support schema/pipeline development, but they must not be described as 
 ## Verification status
 
 The changes and tests are committed for later verification. No test result is claimed: local execution is unavailable in the current environment and the Actions queue has not recovered. The commit message uses GitHub's skip-CI marker to avoid adding a new run to the stuck queue. Run the full suite when CI is available, then address any failures before using the LLM runner for empirical experiments.
+
+
+## Follow-up — proposition seed provenance repair (30 December 2026)
+
+The seven HTTP-003/004 proposition seeds have since been repaired against their exact upstream RFCXML versions.
+
+- All seven source strings now match the corresponding versioned XML. The four HTTP-003 spans were corrected because the previous stored excerpts had lost source line wrapping; the three HTTP-004 spans were confirmed exact.
+- All seven now carry complete GitHub blob URLs, section anchors, one-based inclusive line ranges, recomputed SHA-256 surface hashes, canonical Git patch source-record IDs and episode evidence IDs.
+- Five commit-patch evidence records were added to the episode bundles and linked through claim and change records.
+- The HTTP-003 baseline source is the parent side of its first PR commit patch; the record and provenance note make that relationship explicit.
+- All seven remain machine candidates. This is provenance verification, not human annotation or semantic adjudication.
+
+See `docs/proposition_seed_provenance_v1.md` for the proposition-by-proposition mapping. The corpus now contains 49 curated evidence records. The count snapshot has been updated, but the complete referential-integrity audit still needs to be rerun.
