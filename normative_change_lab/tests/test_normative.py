@@ -56,6 +56,29 @@ class TestNormative(unittest.TestCase):
         self.assertEqual([m.normalized_force for m in mentions], expected_forces)
         self.assertTrue(all(m.is_bcp14_surface for m in mentions))
 
+    def test_extracts_all_bcp14_rfcxml_entities_as_complete_terms(self):
+        entities = [
+            "&MUST;", "&MUST-NOT;", "&REQUIRED;", "&SHALL;", "&SHALL-NOT;",
+            "&SHOULD;", "&SHOULD-NOT;", "&RECOMMENDED;", "&NOT-RECOMMENDED;",
+            "&MAY;", "&OPTIONAL;",
+        ]
+        expected_forces = [
+            "obligation", "prohibition", "obligation", "obligation", "prohibition",
+            "recommendation", "recommendation_against", "recommendation",
+            "recommendation_against", "permission", "permission_or_option",
+        ]
+        mentions = extract_mentions(" ".join(entities), include_lowercase_candidates=True)
+        self.assertEqual([m.surface for m in mentions], entities)
+        self.assertEqual([m.normalized_force for m in mentions], expected_forces)
+        self.assertTrue(all(m.case_status == "xml_entity" for m in mentions))
+        self.assertTrue(all(m.is_bcp14_surface for m in mentions))
+
+    def test_rfcxml_multiword_entity_does_not_degrade_to_single_word(self):
+        mentions = extract_mentions("A client &SHOULD-NOT; generate a body.")
+        self.assertEqual(len(mentions), 1)
+        self.assertEqual(mentions[0].surface, "&SHOULD-NOT;")
+        self.assertEqual(mentions[0].normalized_force, "recommendation_against")
+
     def test_lowercase_shall_and_required_are_candidates_not_bcp14_surfaces(self):
         mentions = extract_mentions("The client shall not send it; the field is required.")
         self.assertEqual([m.surface for m in mentions], ["shall not", "required"])
