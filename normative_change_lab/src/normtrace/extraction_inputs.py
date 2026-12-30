@@ -16,7 +16,7 @@ def canonical_json(value: Any) -> str:
 
 
 def render_jsonl(rows: Sequence[Mapping[str, Any]]) -> str:
-    return "".join(canonical_json(dict(row)) + "\\n" for row in rows)
+    return "".join(canonical_json(dict(row)) + "\n" for row in rows)
 
 
 def sha256_text(value: str) -> str:
