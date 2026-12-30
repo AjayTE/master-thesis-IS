@@ -55,6 +55,18 @@ class TestGitHubIngest(unittest.TestCase):
         self.assertEqual(a["source_record_id"], b["source_record_id"])
         self.assertEqual(a["source_record_sha256"], b["source_record_sha256"])
 
+    def test_commit_subject_is_preserved_and_included_in_text(self):
+        raw = {
+            "record_type": "pr_commit",
+            "record_id": "abc123",
+            "source": "pr:250",
+            "subject": "Clarify request content semantics",
+            "author": "editor",
+        }
+        result = normalize_github_record(raw, episode_id="HTTP-001")
+        self.assertEqual(result["subject"], "Clarify request content semantics")
+        self.assertEqual(result["text"], "Clarify request content semantics")
+
     def test_unknown_record_type_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "Unsupported GitHub record_type"):
             normalize_github_record({"record_type": "unknown"}, episode_id="HTTP-001")
