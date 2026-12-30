@@ -1,0 +1,195 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
+
+from normtrace.llm import (
+    OpenAICompatibleConfig,
+    OpenAICompatibleProvider,
+    run_proposition_extraction,
+)
+
+
+class FakeProvider:
+    def __init__(self, content):
+        self.content = content
+        self.calls = 0
+
+    def complete(self, messages, config):
+        self.calls += 1
+        return {
+            "content": self.content,
+            "raw_response": {"id": "fake-response", "choices": []},
+            "request_id": "fake-response",
+            "usage": {"prompt_tokens": 10, "completion_tokens": 5},
+            "attempt_count": 1,
+        }
+
+
+def source_record():
+    text = "A client &SHOULD; send a request body only under this condition."
+    candidate = {
+        "start": 0,
+        "end": len(text),
+        "surface_text": text,
+        "modal_surface": "&SHOULD;",
+        "modal_encoding": "rfcxml_entity",
+        "force": "recommendation",
+        "actor": "a client",
+        "action": "send",
+        "object": "a request body",
+        "scope": None,
+        "condition": "under this condition",
+        "polarity": "positive",
+        "exception": None,
+    }
+    row = {
+        "input_id": "HTTP-TEST-INPUT-01",
+        "episode_id": "HTTP-TEST",
+        "document_id": "draft-test.xml",
+        "version_id": "v1",
+        "version_order": 1,
+        "document_uri": "https://example.test/draft-test.xml",
+        "document_locator": "section.test#L1-L4",
+        "source_text": text,
+        "source_record_ids": ["HTTP-TEST-SOURCE-01"],
+        "evidence_ids": [],
+    }
+    return row, candidate
+
+
+class TestLLMPropositionExtraction(unittest.TestCase):
+    def config(self):
+        return OpenAICompatibleConfig(
+            base_url="https://example.test/v1",
+            api_key="do-not-persist-this",
+            model="fake-model",
+            max_retries=0,
+        )
+
+    def test_exact_span_gate_and_raw_output_are_preserved(self):
+        row, candidate = source_record()
+        provider = FakeProvider(json.dumps({"propositions": [candidate]}))
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "run"
+            manifest = run_proposition_extraction(
+                [row],
+                prompt_text="metadata={{DOCUMENT_METADATA_JSON}} text={{SOURCE_TEXT}}",
+                output_dir=output,
+                provider=provider,
+                config=self.config(),
+                system_prompt="Extract JSON.",
+            )
+            propositions = [
+                json.loads(line) for line in
+                (output / "propositions.jsonl").read_text(encoding="utf-8").splitlines()
+            ]
+            self.assertEqual(len(propositions), 1)
+            self.assertEqual(propositions[0]["extraction_method"], "llm")
+            self.assertEqual(propositions[0]["annotation_status"], "machine_candidate")
+            self.assertEqual(propositions[0]["surface_text"], candidate["surface_text"])
+            self.assertEqual(manifest["accepted_proposition_count"], 1)
+            public_config = json.dumps(manifest["provider_configuration"])
+            self.assertNotIn("do-not-persist-this", public_config)
+            raw_files = list((output / "raw_responses").glob("*.json"))
+            self.assertEqual(len(raw_files), 1)
+            raw = raw_files[0].read_text(encoding="utf-8")
+            self.assertNotIn("do-not-persist-this", raw)
+
+    def test_hallucinated_or_wrong_offsets_are_rejected(self):
+        row, candidate = source_record()
+        candidate["surface_text"] = "A fabricated requirement."
+        provider = FakeProvider(json.dumps({"propositions": [candidate]}))
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = run_proposition_extraction(
+                [row],
+                prompt_text="{{DOCUMENT_METADATA_JSON}}\n{{SOURCE_TEXT}}",
+                output_dir=Path(tmp) / "run",
+                provider=provider,
+                config=self.config(),
+                system_prompt="Extract JSON.",
+            )
+            self.assertEqual(manifest["accepted_proposition_count"], 0)
+            self.assertEqual(manifest["rejected_candidate_count"], 1)
+            result = json.loads(
+                (Path(tmp) / "run" / "task_results.jsonl").read_text(encoding="utf-8")
+            )
+            self.assertEqual(result["status"], "validation_error")
+            self.assertIn(
+                "exact source_text substring",
+                result["candidate_errors"][0]["error"],
+            )
+
+    def test_parse_failure_is_recorded_not_silently_discarded(self):
+        row, _ = source_record()
+        provider = FakeProvider("not-json")
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = run_proposition_extraction(
+                [row],
+                prompt_text="{{DOCUMENT_METADATA_JSON}} {{SOURCE_TEXT}}",
+                output_dir=Path(tmp) / "run",
+                provider=provider,
+                config=self.config(),
+                system_prompt="Extract JSON.",
+            )
+            results = (Path(tmp) / "run" / "task_results.jsonl").read_text(encoding="utf-8")
+            self.assertIn('"status":"parse_error"', results)
+            self.assertEqual(manifest["accepted_proposition_count"], 0)
+
+    def test_existing_run_directory_is_not_overwritten(self):
+        row, candidate = source_record()
+        provider = FakeProvider(json.dumps({"propositions": [candidate]}))
+        with tempfile.TemporaryDirectory() as tmp:
+            output = Path(tmp) / "run"
+            output.mkdir()
+            sentinel = output / "keep.txt"
+            sentinel.write_text("original", encoding="utf-8")
+            with self.assertRaisesRegex(FileExistsError, "Refusing to overwrite"):
+                run_proposition_extraction(
+                    [row],
+                    prompt_text="{{DOCUMENT_METADATA_JSON}} {{SOURCE_TEXT}}",
+                    output_dir=output,
+                    provider=provider,
+                    config=self.config(),
+                    system_prompt="Extract JSON.",
+                )
+            self.assertEqual(sentinel.read_text(encoding="utf-8"), "original")
+
+    def test_openai_compatible_adapter_parses_and_sends_json_mode(self):
+        payload = {
+            "id": "response-123",
+            "choices": [{"message": {"content": "{\"propositions\": []}"}}],
+            "usage": {"total_tokens": 7},
+        }
+
+        class Response:
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return False
+
+            def read(self):
+                return json.dumps(payload).encode("utf-8")
+
+        config = self.config()
+        with patch("normtrace.llm.urllib.request.urlopen", return_value=Response()) as urlopen:
+            result = OpenAICompatibleProvider().complete(
+                [{"role": "user", "content": "extract"}], config
+            )
+        self.assertEqual(result["content"], "{\"propositions\": []}")
+        self.assertEqual(result["request_id"], "response-123")
+        request = urlopen.call_args.args[0]
+        self.assertEqual(request.full_url, "https://example.test/v1/chat/completions")
+        self.assertEqual(request.get_header("Authorization"), "Bearer do-not-persist-this")
+        body = json.loads(request.data)
+        self.assertEqual(body["response_format"], {"type": "json_object"})
+        self.assertEqual(body["model"], "fake-model")
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -83,3 +83,7 @@ These are working corpus counts, not semantic validation or benchmark performanc
 - Split evaluation by episode and account for related/sibling episodes.
 
 See `docs/pipeline_architecture_v1.md`, `docs/schema_crosswalk_v1.md`, `research/implementation_roadmap_v1.md` and `research/implementation_log.md`.
+
+## LLM extraction runner
+
+The provider-neutral LLM runner and exact-span safeguards are documented in docs/llm_extraction_pipeline_v1.md. It uses environment-based credentials and has offline fake-provider tests; CI never calls an external model.
