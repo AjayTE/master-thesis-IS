@@ -1,73 +1,75 @@
-# Normative Change Lab
+# NormTrace — canonical computational research package
 
-**Working title:** Evidence-grounded reconstruction of normative change in technical standards development
-
-This is a clean, independent research workspace. It is intentionally separate from the user's local project directory. It can later be copied or merged into that repository.
+This directory is the single canonical computational research package for the project. Reusable NLP/LLM code belongs in `src/normtrace/`; command-line interfaces belong in `scripts/`; tests belong in `tests/`.
 
 ## Research question
 
 How reliably can an evidence-grounded computational framework reconstruct the evolution of normative requirements from distributed technical standards-development discussions and document histories?
 
-## Current research status (2026-12-30)
+The research programme combines evidence retrieval and provenance; discourse segmentation, proposition extraction, actor/stance and argument attribution; normative requirement decomposition; temporal proposition alignment and change reconstruction; evidence-grounded synthesis and traceability graphs; model comparisons, error analysis, ablations and episode-held-out evaluation.
 
-- The first empirical episode (HTTP request content on GET and DELETE) has a substantial prior-session reconstruction and a source-verified public documentary anchor in the IETF 104 HTTP Core minutes.
-- A prior repository census reported 433 pull-request integration candidates, 165 with a net uppercase BCP 14 signal, 60 ancestry-only signals, and 208 candidates surfaced by scope/semantic retrieval. Those are inherited project results, not recomputed in this workspace; see `docs/inherited_results_and_provenance.md`.
-- Phase 2 Batch 1 now contains nine structured dossiers, seven additional prospect memos, and a 48-record screening frame (40 provisional linkage groups; not yet 40 validated independent cases). Candidate and evidence statuses are documented in `results/phase2_batch1_report.md`.
-- The structured dossiers contain 45 claims, 44 evidence records and 12 proposed change records. Nine bundles pass the referential-integrity audit.
-- No model performance scores or human agreement scores are reported yet. The code in `src/normtrace` is an initial tested baseline toolkit, not a validated end-to-end research system.
+The current implementation is a deterministic baseline and an expanding research framework. It is **not yet** a completed LLM system or a validated benchmark.
 
-## Workspace map
+## Package installation
 
-```text
-research/       protocol, construct definitions, sampling and evaluation design
-corpus/         episode register, evidence records, data dictionary
-annotation/    codebook, templates and adjudication workflow
-src/normtrace/ tested baseline functions for normative mention extraction, retrieval and evaluation
-scripts/        command-line runners, corpus audit and export
-experiments/    preregistered experiment plan and run log
-results/        reserved for actual machine-generated results
-paper/          paper architecture and claim ledger
- docs/          provenance, source catalogue and limitations
-```
-
-## Reproducibility
-
-Python 3.10+; core modules use only the standard library. Run:
+From this directory:
 
 ```bash
-python -m unittest discover -s tests -v
+python -m pip install -e ".[dev]"
 ```
 
-Run the small BM25 retrieval baseline on a CSV containing `id,text`:
+The repository-root `requirements.txt` remains in place for the first-generation source collection tools and repository-wide tests.
+
+## Run the HTTP-001 baseline
+
+From the repository root:
 
 ```bash
-python scripts/run_retrieval.py --input path/to/documents.csv --query "request body DELETE" --top-k 10
+python normative_change_lab/scripts/run_episode_pipeline.py \
+  --episode-dir normative_change_lab/corpus/episodes/HTTP-001 \
+  --source-jsonl data/processed/http_core/episode_001/complete_collection/discussion_records.jsonl \
+  --output-dir normative_change_lab/results/runs/HTTP-001-baseline \
+  --repository httpwg/http-core \
+  --collection-id HTTP-EPISODE-001 \
+  --top-k 10
 ```
 
-Run classification/evidence-link metrics with JSON input (see `docs/data_dictionary.md`):
+The runner writes normalized source records, evidence-to-source locator links, normative-language candidate sentences, BM25 results for historical claims, a graph, structural validation, a run summary and a hashed manifest.
+
+A run manifest records input and output hashes and the code revision. The run is deterministic with respect to the same inputs, configuration and revision; its creation timestamp is expected to differ. Generated run outputs are not human reference annotations.
+
+## Test
+
+From the repository root:
 
 ```bash
-python scripts/evaluate_predictions.py --input path/to/predictions.json
+python -m pytest -q tests normative_change_lab/tests
 ```
 
-## Evidence policy
+From this directory after editable installation:
 
-Every substantive case claim must be connected to an identifiable primary source (issue, pull request, review, commit, versioned specification, meeting record or RFC). Distinguish:
+```bash
+python -m pytest -q
+```
 
-1. **Observed source fact** — directly visible in a primary record.
-2. **Prior-session reconstruction** — described in the earlier research workflow, but raw source file is not presently mounted in this workspace.
-3. **Analyst interpretation** — an explicitly reasoned interpretation of source material.
-4. **Unverified candidate hypothesis** — a topic awaiting source-level screening.
+## Current corpus
 
-A pull-request merge, issue closure, or report of room sentiment is not by itself proof of formal consensus. Do not treat normative keyword changes as a complete proxy for normative change; do not treat absence of an uppercase modal as evidence of no change.
+- 9 structured HTTP Core episode bundles.
+- 45 historical/interpretive claims.
+- 44 curated evidence records.
+- 12 candidate change records.
+- HTTP-001 separately has 127 GitHub source records, 14 episode evidence items and a 44-record fresh independent annotation packet.
 
-## Research ambition
+These are working corpus counts, not semantic validation or benchmark performance.
 
-The working target remains a corpus of approximately 30–50 well-evidenced episodes if the candidate census and source histories support that size. The number is a target, not a quota that overrides quality. The intended contribution includes a reusable corpus, annotation benchmark, computational pipeline, controlled evaluation, robustness analysis and a substantial paper.
+## Integrity rules
 
-## Current batch outputs
+- Preserve raw records and human annotation submissions.
+- Distinguish source records from curated evidence and evidence-to-claim judgements.
+- A locator match does not establish semantic support.
+- BCP 14 surface terms generate candidates; contextual interpretation is required.
+- Do not infer consensus from issue closure, PR merge or a single participant report.
+- Keep model predictions and run outputs separate from human reference data.
+- Split evaluation by episode and account for related/sibling episodes.
 
-- `results/phase2_batch1_report.md` — current corpus and evidence status.
-- `corpus/register/sampling_frame_v1.csv` — 48-record candidate screening frame.
-- `data_export/` — flat JSONL/CSV snapshot generated by `python scripts/export_corpus.py`.
-- `docs/phase2_operating_protocol.md` — batch-level reconstruction workflow.
+See `docs/pipeline_architecture_v1.md`, `docs/schema_crosswalk_v1.md`, `research/implementation_roadmap_v1.md` and `research/implementation_log.md`.
