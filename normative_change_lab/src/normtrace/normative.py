@@ -24,6 +24,24 @@ _BCP14_TERMS = (
     "OPTIONAL",
 )
 _BCP14_ALTERNATION = "|".join(re.escape(term) for term in _BCP14_TERMS)
+# RFCXML encodes multi-word BCP 14 terms as hyphenated entities.
+# Match entities before plain text so &SHOULD-NOT; cannot degrade to SHOULD.
+XML_ENTITY_TO_TERM = {
+    "&NOT-RECOMMENDED;": "NOT RECOMMENDED",
+    "&MUST-NOT;": "MUST NOT",
+    "&SHOULD-NOT;": "SHOULD NOT",
+    "&SHALL-NOT;": "SHALL NOT",
+    "&RECOMMENDED;": "RECOMMENDED",
+    "&REQUIRED;": "REQUIRED",
+    "&MUST;": "MUST",
+    "&SHOULD;": "SHOULD",
+    "&SHALL;": "SHALL",
+    "&MAY;": "MAY",
+    "&OPTIONAL;": "OPTIONAL",
+}
+_XML_ENTITY_PATTERN = re.compile(
+    "|".join(re.escape(term) for term in sorted(XML_ENTITY_TO_TERM, key=len, reverse=True))
+)
 BCP14_PATTERN = re.compile(
     rf"(?<![A-Za-z])(?:{_BCP14_ALTERNATION})(?![A-Za-z])"
 )
@@ -48,7 +66,8 @@ class NormativeMention:
 
 
 def normalize_force(surface: str) -> str:
-    """Map a BCP 14 surface form to a coarse force class."""
+    """Map a textual or RFCXML BCP 14 surface form to a coarse force class."""
+    surface = XML_ENTITY_TO_TERM.get(surface, surface)
     mapping = {
         "MUST": "obligation",
         "REQUIRED": "obligation",
@@ -92,7 +111,22 @@ def extract_mentions(text: str, include_lowercase_candidates: bool = True) -> li
     normative force.
     """
     found: dict[tuple[int, int], NormativeMention] = {}
+    entity_spans: list[tuple[int, int]] = []
+    for match in _XML_ENTITY_PATTERN.finditer(text):
+        surface = match.group(0)
+        entity_spans.append((match.start(), match.end()))
+        found[(match.start(), match.end())] = NormativeMention(
+            text=surface,
+            start=match.start(),
+            end=match.end(),
+            surface=surface,
+            normalized_force=normalize_force(surface),
+            case_status="xml_entity",
+            is_bcp14_surface=True,
+        )
     for match in BCP14_PATTERN.finditer(text):
+        if any(start < match.end() and match.start() < end for start, end in entity_spans):
+            continue
         surface = match.group(0)
         found[(match.start(), match.end())] = NormativeMention(
             text=text[match.start():match.end()],
@@ -105,6 +139,8 @@ def extract_mentions(text: str, include_lowercase_candidates: bool = True) -> li
         )
     if include_lowercase_candidates:
         for match in LOWERCASE_CANDIDATE_PATTERN.finditer(text):
+            if any(start < match.end() and match.start() < end for start, end in entity_spans):
+                continue
             key = (match.start(), match.end())
             if key in found:
                 continue
