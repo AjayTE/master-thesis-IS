@@ -1,6 +1,6 @@
 # NormTrace pipeline architecture — version 1
 
-**Status:** target architecture; implementation is partial.  
+**Status:** target architecture; implementation is partial. The first HTTP-001 vertical slice now includes source normalization and conservative evidence-locator linkage; CI execution is pending.  
 **Purpose:** connect source collection, human reference data, computational tasks and evaluation without collapsing their distinct epistemic status.
 
 ## 1. Design principle
@@ -22,8 +22,8 @@ A source record is not automatically evidence for a claim. A link between eviden
 | Layer | Canonical object | Input | Output | Status |
 |---|---|---|---|---|
 | L0 — raw acquisition | Immutable collection | GitHub API, Git history, IETF minutes, mailing lists, draft/RFC versions | Original API payloads, patch files, source manifests | Partly implemented |
-| L1 — source normalization | Source record | L0 collection | Stable IDs, source type, thread key, author/event actor, timestamps, text fields, URL, content hash, raw payload | Initial GitHub adapter implemented |
-| L2 — evidence curation | Evidence item | Source records and primary documents | Exact excerpt/locator, source verification, provenance, relevance decision | Existing hand-curated bundles; not yet bridged automatically |
+| L1 — source normalization | Source record | L0 collection | Stable IDs, source type, thread key, author/event actor, timestamps, text fields, URL, content hash, raw payload | GitHub JSONL adapter and CLI implemented; snapshot integration test added |
+| L2 — evidence curation | Evidence item | Source records and primary documents | Exact excerpt/locator, source verification, provenance, relevance decision | Conservative locator linker maps exact URLs/unique commit prefixes; semantic review remains manual |
 | L3 — discourse annotation | Annotation unit | Evidence passages | Span, discourse function, stance/target, actor/role, argument relation, confidence | Codebook/templates exist; benchmark not frozen |
 | L4 — requirement representation | Normative proposition | Versioned specification text and discussion | Actor, force, action, object, scope, condition, polarity, exception, temporal validity | Target model; current keyword baseline only |
 | L5 — historical alignment | Change event | Proposition versions and documentary timeline | Before/after alignment, change dimensions, status, supporting/counter evidence | Partly represented by current change records; alignment not implemented |
@@ -45,7 +45,7 @@ The existing episode bundle remains the first-level research unit:
 - `claims.json`: atomic historical or interpretive claims, each with a status and evidence IDs.
 - `changes.json`: proposed requirement/document changes, each with before/after state and supporting evidence where available.
 
-The new GitHub adapter writes an intermediate **source-record layer**. It does not silently append all collected records to `evidence.jsonl`: curation and claim relevance must remain explicit.
+The new GitHub adapter writes an intermediate **source-record layer**. The provenance linker produces a separate evidence-to-source link table using exact canonical URLs or unique abbreviated commit-SHA prefixes. It does not silently append all collected records to `evidence.jsonl`: curation, semantic support, and claim relevance remain explicit. Ambiguous and unmatched locators remain unresolved.
 
 ### Normative proposition fields
 
@@ -119,9 +119,9 @@ Human evaluation: support/entailment, source validity, attribution, temporal ord
 
 ## 6. Existing implementation and known gaps
 
-**Implemented in the repository:** structured episode bundle loader/exporter; structural evidence graph; basic BM25; basic classification/span/evidence-link metrics; conservative BCP 14 candidate extraction; corpus audit; nine working episode bundles; source collection and PR patch material for HTTP-001; first source-record adapter and CLI.
+**Implemented in the repository:** structured episode bundle loader/exporter; structural evidence graph; basic BM25; basic classification/span/evidence-link metrics; conservative BCP 14 candidate extraction; corpus audit; nine working episode bundles; source collection and PR patch material for HTTP-001; provenance-preserving GitHub source-record adapter/CLI; exact-URL and unique-commit-prefix evidence locator linker/CLI; 44-record independent annotation packet built from the frozen v2.2 template.
 
-**Not implemented or not yet demonstrated:** automatic ingestion from raw collector to the lab; full source/version history ingestion across episodes; stable cross-version proposition IDs; discourse segmentation and stance/argument extraction; dense/hybrid retrieval; LLM provider adapters and structured generation; semantic entailment evaluation; independent multi-annotator benchmark; model comparisons; held-out results; robustness/generalization.
+**Not implemented or not yet demonstrated:** full source/version history ingestion across all episodes; stable cross-version proposition IDs; discourse segmentation and stance/argument extraction; dense/hybrid retrieval; LLM provider adapters and structured generation; semantic entailment evaluation; completed independent multi-annotator benchmark; model comparisons; held-out results; robustness/generalization. The HTTP-001 raw-to-source-to-locator path has an automated snapshot integration test, but its CI run has not yet been confirmed green.
 
 The structural audit currently checks identifier integrity and referential consistency only. It does not validate claim entailment, source completeness or historical causality.
 
