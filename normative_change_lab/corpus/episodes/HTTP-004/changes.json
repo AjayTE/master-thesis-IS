@@ -1,3 +1,22 @@
 [
- {"change_id":"HTTP-004-CH01","episode_id":"HTTP-004","label":"8,000-octet recommendation generalised from request-line length to URI lengths in protocol elements","from_claim_id":"HTTP-004-C01","to_claim_id":"HTTP-004-C03","dimensions":["object","scope","document_placement"],"status":"published_with_lineage_pending","evidence_ids":["HTTP-004-E01","HTTP-004-E03"],"notes":"Modal surface form appears retained; semantic target/scope changed."}
+  {
+    "change_id": "HTTP-004-CH01",
+    "episode_id": "HTTP-004",
+    "label": "8,000-octet recommendation generalised from request-line length to URI lengths in protocol elements",
+    "from_claim_id": "HTTP-004-C01",
+    "to_claim_id": "HTTP-004-C03",
+    "dimensions": [
+      "object",
+      "scope",
+      "document_placement"
+    ],
+    "status": "published_with_lineage_pending",
+    "evidence_ids": [
+      "HTTP-004-E01",
+      "HTTP-004-E03",
+      "HTTP-004-E04",
+      "HTTP-004-E05"
+    ],
+    "notes": "Modal surface form appears retained; semantic target/scope changed."
+  }
 ]

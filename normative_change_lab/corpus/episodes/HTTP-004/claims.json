@@ -1,6 +1,46 @@
 [
- {"claim_id":"HTTP-004-C01","episode_id":"HTTP-004","claim_type":"proposal","status":"observed","text":"Issue #169 argues that the 8,000-octet recommendation should concern URIs rather than only request-line length and proposes moving it to Semantics.","evidence_ids":["HTTP-004-E01"]},
- {"claim_id":"HTTP-004-C02","episode_id":"HTTP-004","claim_type":"procedural_status","status":"observed","text":"The issue is closed and links PR #243; this does not alone establish consensus or exact text provenance.","evidence_ids":["HTTP-004-E02"]},
- {"claim_id":"HTTP-004-C03","episode_id":"HTTP-004","claim_type":"final_requirement","status":"published","text":"RFC 9110 §2.3 recommends support for URI lengths of at least 8,000 octets in protocol elements, rather than only request-line lengths.","evidence_ids":["HTTP-004-E03"]},
- {"claim_id":"HTTP-004-C04","episode_id":"HTTP-004","claim_type":"interpretation","status":"analyst_interpretation","text":"The final text preserves the recommendation modal but generalises its object and scope; the request-line length can consequently be larger than the URI itself.","evidence_ids":["HTTP-004-E01","HTTP-004-E03"]}
+  {
+    "claim_id": "HTTP-004-C01",
+    "episode_id": "HTTP-004",
+    "claim_type": "proposal",
+    "status": "observed",
+    "text": "Issue #169 argues that the 8,000-octet recommendation should concern URIs rather than only request-line length and proposes moving it to Semantics.",
+    "evidence_ids": [
+      "HTTP-004-E01",
+      "HTTP-004-E04"
+    ]
+  },
+  {
+    "claim_id": "HTTP-004-C02",
+    "episode_id": "HTTP-004",
+    "claim_type": "procedural_status",
+    "status": "observed",
+    "text": "The issue is closed and links PR #243; this does not alone establish consensus or exact text provenance.",
+    "evidence_ids": [
+      "HTTP-004-E02"
+    ]
+  },
+  {
+    "claim_id": "HTTP-004-C03",
+    "episode_id": "HTTP-004",
+    "claim_type": "final_requirement",
+    "status": "published",
+    "text": "RFC 9110 §2.3 recommends support for URI lengths of at least 8,000 octets in protocol elements, rather than only request-line lengths.",
+    "evidence_ids": [
+      "HTTP-004-E03"
+    ]
+  },
+  {
+    "claim_id": "HTTP-004-C04",
+    "episode_id": "HTTP-004",
+    "claim_type": "interpretation",
+    "status": "analyst_interpretation",
+    "text": "The final text preserves the recommendation modal but generalises its object and scope; the request-line length can consequently be larger than the URI itself.",
+    "evidence_ids": [
+      "HTTP-004-E01",
+      "HTTP-004-E03",
+      "HTTP-004-E04",
+      "HTTP-004-E05"
+    ]
+  }
 ]

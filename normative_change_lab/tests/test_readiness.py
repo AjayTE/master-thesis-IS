@@ -13,7 +13,7 @@ class TestCorpusReadiness(unittest.TestCase):
         summary = report["summary"]
         self.assertEqual(summary["episode_count"], 9)
         self.assertEqual(summary["claim_count"], 45)
-        self.assertEqual(summary["evidence_count"], 44)
+        self.assertEqual(summary["evidence_count"], 49)
         self.assertEqual(summary["change_count"], 12)
         self.assertEqual(summary["inherited_evidence_count"], 10)
         self.assertEqual(summary["claims_without_evidence_count"], 0)
@@ -26,7 +26,7 @@ class TestCorpusReadiness(unittest.TestCase):
                 "final_standard_viewed": 5,
                 "inherited_prior_session": 10,
                 "participant_report_primary_source_viewed": 1,
-                "primary_source_viewed": 28,
+                "primary_source_viewed": 33,
             },
         )
         self.assertEqual(len(report["episodes"]), 9)

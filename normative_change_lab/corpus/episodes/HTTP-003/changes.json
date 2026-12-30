@@ -1,3 +1,23 @@
 [
- {"change_id":"HTTP-003-CH01","episode_id":"HTTP-003","label":"Cache validation failure options: MAY-to-prose and retry option added","from_claim_id":"HTTP-003-C01","to_claim_id":"HTTP-003-C03","dimensions":["modal_surface_form","action_space","condition"],"status":"published_with_lineage_pending","evidence_ids":["HTTP-003-E01","HTTP-003-E03"],"notes":"Do not equate ordinary-language 'can' with BCP 14 MAY without contextual semantic analysis."}
+  {
+    "change_id": "HTTP-003-CH01",
+    "episode_id": "HTTP-003",
+    "label": "Cache validation failure options: MAY-to-prose and retry option added",
+    "from_claim_id": "HTTP-003-C01",
+    "to_claim_id": "HTTP-003-C03",
+    "dimensions": [
+      "modal_surface_form",
+      "action_space",
+      "condition"
+    ],
+    "status": "published_with_lineage_pending",
+    "evidence_ids": [
+      "HTTP-003-E01",
+      "HTTP-003-E03",
+      "HTTP-003-E04",
+      "HTTP-003-E05",
+      "HTTP-003-E06"
+    ],
+    "notes": "Do not equate ordinary-language 'can' with BCP 14 MAY without contextual semantic analysis."
+  }
 ]
