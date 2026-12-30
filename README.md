@@ -33,7 +33,7 @@ The current structured HTTP Core corpus contains **9 working episode bundles, 45
 
 The first detailed episode, **HTTP-001 — GET and DELETE request content**, has:
 - a GitHub discussion collection of 127 records across 8 record types;
-- 9 PR target-file commit inventory rows and associated patch material;
+- 16 selected document-history commits with exact XML patch files, plus PR target-file commit inventory;
 - 8 working claims, 14 curated evidence items and 3 change records;
 - a separate 44-record independent annotation batch, excluding the 12-record calibration sample.
 
@@ -55,9 +55,9 @@ python normative_change_lab/scripts/run_episode_pipeline.py \
   --top-k 10
 ```
 
-This baseline performs source normalization, evidence-locator linkage, conservative BCP 14 candidate extraction, BM25 retrieval against the existing claims, structural validation, graph construction and hashed run-manifest creation. It does **not** perform LLM inference or judge semantic entailment.
+This baseline performs discussion-source normalization, exact/unique evidence-locator linkage, RFCXML-aware BCP 14 candidate extraction over discussion records and Git patches, BM25 retrieval against existing claims, structural validation, Git-parent/source linkage in the graph and hashed run-manifest creation. It does **not** perform LLM inference or judge semantic entailment.
 
-Generated run artefacts should remain separate from the human reference corpus. The repository's CI workflow also exercises this pipeline against HTTP-001.
+Generated run artefacts should remain separate from the human reference corpus. To profile all nine structured episodes and their recorded provenance/readiness flags, run `python normative_change_lab/scripts/profile_corpus_readiness.py --project normative_change_lab`. The repository's CI workflow exercises the baseline and corpus profiler.
 
 ## Research and data integrity rules
 
