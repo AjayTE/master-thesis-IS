@@ -97,6 +97,12 @@ jobs:
                 --git-revision "$GITHUB_SHA"
             fi
           done
+      - name: Generate proposition alignment candidates from source-verified seed set
+        run: |
+          python normative_change_lab/scripts/align_propositions.py \
+            --propositions normative_change_lab/corpus/propositions/normative_propositions.jsonl \
+            --output "${RUNNER_TEMP}/normtrace-http001/proposition_alignment_candidates.jsonl" \
+            --min-similarity 0.15
       - name: Upload multi-episode pipeline smoke artefacts
         if: success()
         uses: actions/upload-artifact@v4
