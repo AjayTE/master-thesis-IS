@@ -78,7 +78,7 @@ def normalize_github_record(
     raw_event = record.get("raw_event")
     if not isinstance(raw_event, dict):
         raw_event = {}
-    actor = raw_event.get("actor")
+    actor = raw_event.get("actor") or raw_event.get("user")
     if not isinstance(actor, dict):
         actor = {}
 
@@ -93,7 +93,7 @@ def normalize_github_record(
         "record_type": record_type,
         "record_id": str(record_id) if record_id is not None else None,
         "thread_key": record.get("source"),
-        "canonical_url": record.get("html_url"),
+        "canonical_url": record.get("html_url") or raw_event.get("html_url"),
         "created_at": record.get("created_at"),
         "updated_at": record.get("updated_at"),
         "merged_at": record.get("merged_at"),
