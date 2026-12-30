@@ -173,6 +173,12 @@ def run_baseline_pipeline(
     episode_root = Path(episode_dir)
     source_path = Path(source_jsonl)
     output_root = Path(output_dir)
+    if output_root.exists() and any(output_root.iterdir()):
+        raise FileExistsError(
+            f"Output directory is not empty: {output_root}. "
+            "Choose a new run directory; existing run artefacts are never overwritten."
+        )
+    output_root.mkdir(parents=True, exist_ok=True)
     required = {
         "episode": episode_root / "episode.json",
         "claims": episode_root / "claims.json",
