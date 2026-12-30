@@ -69,6 +69,42 @@ class TestBaselinePipeline(unittest.TestCase):
             self.assertEqual(len(history_nodes), 16)
             self.assertGreater(sum(1 for edge in graph["edges"] if edge["type"] == "git_parent_of"), 0)
 
+    def test_http002_second_episode_runs_with_embedded_git_patches(self):
+        repo_root = Path(__file__).resolve().parents[2]
+        episode_dir = repo_root / "normative_change_lab" / "corpus" / "episodes" / "HTTP-002"
+        source_jsonl = (
+            repo_root / "data" / "processed" / "http_core" / "episode_002"
+            / "complete_collection" / "discussion_records.jsonl"
+        )
+        inventory = (
+            repo_root / "data" / "processed" / "http_core" / "episode_002"
+            / "git_dossier" / "commit_inventory.json"
+        )
+        with tempfile.TemporaryDirectory() as tmp:
+            manifest = run_baseline_pipeline(
+                episode_dir=episode_dir,
+                source_jsonl=source_jsonl,
+                output_dir=Path(tmp) / "http002",
+                collection_id="HTTP-EPISODE-002",
+                git_inventory_json=inventory,
+                top_k=5,
+                git_revision="test-revision",
+            )
+            summary = manifest["summary"]
+            self.assertEqual(summary["source_record_count"], 92)
+            self.assertEqual(summary["curated_evidence_count"], 8)
+            self.assertEqual(summary["claim_count"], 8)
+            self.assertEqual(summary["change_count"], 2)
+            self.assertEqual(summary["git_document_change_count"], 3)
+            self.assertEqual(summary["git_history"]["patch_count"], 3)
+            self.assertEqual(summary["git_history"]["patch_size_mismatch_count"], 0)
+            self.assertGreater(summary["evidence_source_linkage"]["matched_count"], 0)
+            self.assertTrue(summary["structural_validation"]["valid"])
+            self.assertTrue(manifest["configuration"]["git_history_ingested"])
+            graph_path = Path(tmp) / "http002" / "evidence_graph.json"
+            graph = json.loads(graph_path.read_text(encoding="utf-8"))
+            self.assertEqual(sum(node["type"] == "document_change_commit" for node in graph["nodes"]), 3)
+
     def test_existing_run_directory_is_never_overwritten(self):
         with tempfile.TemporaryDirectory() as tmp:
             output = Path(tmp) / "existing-run"
