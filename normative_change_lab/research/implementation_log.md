@@ -195,3 +195,28 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Inspected the committed JSONL renderer and corrected an over-escaped line separator so regenerated fixture rows use real newline delimiters.
 - Added explicit assertions that the rendered JSONL ends with one line separator per row and remains byte-identical to the committed fixture.
 - Rechecked the source fixture with an independent offset-preserving JavaScript mirror of the rule-cue/sentence-boundary logic: 7 inputs yield 11 candidate sentences (6 `can`, 2 `&MAY;`, 3 `&RECOMMENDED;`). This is a source-level prediction only; the Python runner and tests have not been executed.
+
+
+## 2026-12-30 — independent passage-level extraction control pilot
+
+### Sampling design and source verification
+
+- Added a separate passage-selection process that starts from pinned RFCXML source documents rather than the seven already known proposition candidates.
+- Pinned HTTP-003 HTTP Caching at commit 5c377a6f720fef7e485ae59282399e0770d119ea and HTTP-004 HTTP Semantics at commit efb66fc82a3fc8402eed7521d6cf0b198d989448. Recorded complete-source SHA-256 digests and version dates.
+- Candidate units are complete anchored RFCXML t paragraphs, 15–50 words, sentence-shaped, and free of BCP 14 XML entities. Known positive-seed sections and the introductory BCP 14-definition section are excluded.
+- Implemented deterministic SHA-256 ranking within three lexical strata and selected five passages per source document: two descriptive, two ambiguous-modal and one implicit-boundary passage.
+- The resulting ten inputs contain four descriptive, four ambiguous-modal and two implicit-boundary sampling cases. Candidate pools after filtering: HTTP-003 39/30/3 and HTTP-004 157/105/9 in those respective strata.
+- The model-facing JSONL omits sampling stratum, rank and any positive/negative label. The separate manifest contains the sampling trace, source hashes and line locators.
+
+### Provenance and interpretation
+
+- Every input retains the exact RFCXML paragraph fragment, including inline tags and whitespace, a SHA-256 digest, source commit, version date, canonical blob URI, section anchor and source line range.
+- Discussion-evidence and patch-record IDs are empty because these are standalone document passages, not linked discussion events. Document-level provenance is explicit and checked against the pinned full-file digest by the builder.
+- The three strata are lexical sampling aids only. Boundary and ambiguous-modal passages may contain real normative statements. This pilot has zero human gold labels, zero gold-labelled negatives and zero gold-labelled positives; it is not a benchmark and supports no precision/recall/F1 claim.
+- Added a dedicated schema that permits empty discussion-evidence arrays while keeping the inputs compatible with the shared extraction runner contract.
+
+### Reproducibility and verification boundary
+
+- Added the RFCXML paragraph parser, exact passage filters, SHA-256 rank function, source-hash validation, dataset builder/checker, manifest and unit tests for provenance, filtering, lexical strata, deterministic ranking and extractor compatibility.
+- The ten selected source fragments and their individual SHA-256 digests were checked against the fetched source documents. Source-document SHA-256 digests and per-document candidate-pool counts were recorded.
+- Python tests and the rebuild CLI have not been executed in this session. GitHub Actions was not triggered because the repository's Actions queue remains unreliable. No passing-test or model-performance claim is made.
