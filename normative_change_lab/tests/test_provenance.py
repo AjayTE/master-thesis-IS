@@ -24,6 +24,7 @@ class TestProvenanceLinkage(unittest.TestCase):
             "record_type": record_type,
             "record_id": record_id,
             "review_status": "collected_unreviewed",
+            "repository": "httpwg/http-core",
         }
 
     def test_exact_url_links_only_to_unique_source(self):
@@ -59,6 +60,19 @@ class TestProvenanceLinkage(unittest.TestCase):
         self.assertIsNone(links[0]["source_record_id"])
         self.assertEqual(links[0]["candidate_count"], 2)
 
+    def test_commit_sha_is_not_matched_across_repositories(self):
+        links = link_evidence_to_sources(
+            [self.evidence("https://github.com/httpwg/http-core/commit/11a5c88a")],
+            [{
+                "source_record_id": "SRC_OTHER_REPO",
+                "canonical_url": "https://github.com/other/spec/commit/11a5c88a2effa67737fe766e97b5c7d3ce32ea38",
+                "record_type": "pr_commit",
+                "record_id": "11a5c88a2effa67737fe766e97b5c7d3ce32ea38",
+                "repository": "other/spec",
+            }],
+        )
+        self.assertEqual(links[0]["match_status"], "unmatched")
+
     def test_unmatched_external_source_stays_unmatched(self):
         links = link_evidence_to_sources(
             [self.evidence("https://www.rfc-editor.org/rfc/rfc9110.html")],
@@ -73,6 +87,7 @@ class TestProvenanceLinkage(unittest.TestCase):
         links = link_evidence_to_sources([evidence], [self.source("SRC1", url)])
         self.assertEqual(links[0]["evidence_status"], "inherited_prior_session")
         self.assertEqual(links[0]["linked_claim_ids"], ["C1"])
+        self.assertEqual(links[0]["claim_relations"], [{"claim_id": "C1", "relation": "supports"}])
         self.assertIn("does not validate", links[0]["interpretation_note"])
 
     def test_http001_snapshot_provenance_integration(self):
