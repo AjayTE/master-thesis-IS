@@ -107,3 +107,28 @@ The episode's existing working dossier describes a change that is not reducible 
 - A second real-corpus pipeline integration test is committed. It checks 92 source records, 8 claims, 8 evidence records, 2 change records and 3 selected target-file patch records.
 - The test also checks that embedded patches are handled without an external patch directory, that the evidence-source linker finds at least one source, and that the episode graph includes document-change commit nodes.
 - The CI workflow has not yet produced a confirmed green run. No passing test or semantic-validation claim is made here.
+
+## 2026-12-30 — experimental foundation audit and LLM runner hardening
+
+### Repository state inspected
+
+- Development branch: `research/end-to-end-pipeline`.
+- Starting branch head: `5bed3dca8e32078acff52175a770a7a09d08b863`.
+- The LLM extraction adapter is implemented, but no real provider inference or empirical model evaluation has been run.
+- Existing LLM tests use an offline fake provider. The current Actions queue is not a reliable test runner, so this change is recorded for later CI verification; no passing-test claim is made.
+
+### Findings and changes
+
+- Replaced raw source insertion inside a `<source_text>` delimiter with a single JSON-serialized input object. Prompt instructions define offsets against the decoded source string and explicitly treat source values as untrusted data.
+- Added configuration-time endpoint validation before run metadata is constructed. URL query strings, fragments and embedded credentials are rejected; non-local endpoints must use HTTPS, with loopback HTTP retained for local development.
+- Suppressed provider HTTP response bodies and transport-error details in exception messages.
+- Added recursive configured-key redaction for persisted raw response artefacts, request messages and execution errors.
+- Added offline regression tests for prompt-boundary handling, endpoint validation, suppressed provider errors and persisted-artifact redaction.
+
+### Separate provenance findings
+
+The seven current HTTP-003/004 proposition seeds are machine candidates, not gold labels. Their source traceability still needs repair: evidence ID lists are empty, source-record references include empty or synthetic identifiers, and the stored document URIs contain an `undefined` suffix. These are carried forward as a separate provenance-repair task; no seed is promoted to an adjudicated proposition by this audit.
+
+### Verification boundary
+
+The modified source and tests have been inspected and regression cases added. Tests have **not** been executed in this session because the repository cannot currently be cloned into the execution environment and the Actions queue is stuck. The commit is intentionally marked to skip CI so it does not add another run to the existing queue. A full test run remains an explicit outstanding verification task.

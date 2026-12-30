@@ -7,7 +7,9 @@ to run artefacts. Tests inject a fake provider and make no network calls.
 from __future__ import annotations
 
 import hashlib
+import ipaddress
 import json
+import math
 import os
 import re
 import time
@@ -48,6 +50,75 @@ class OpenAICompatibleConfig:
     max_tokens: int = 2500
     json_mode: bool = True
 
+    def __post_init__(self) -> None:
+        """Validate endpoint and credentials before they enter run metadata."""
+        if not isinstance(self.base_url, str) or not self.base_url:
+            raise ValueError("base_url must be a non-empty HTTP(S) URL.")
+        if self.base_url != self.base_url.strip():
+            raise ValueError("base_url must not contain surrounding whitespace.")
+        parsed = urlsplit(self.base_url)
+        try:
+            _ = parsed.port
+        except ValueError as exc:
+            raise ValueError("base_url contains an invalid port.") from exc
+        host = parsed.hostname
+        if (
+            parsed.scheme not in {"https", "http"}
+            or not parsed.netloc
+            or not host
+            or parsed.username
+            or parsed.password
+            or parsed.query
+            or parsed.fragment
+        ):
+            raise ValueError(
+                "base_url must be an HTTP(S) URL without embedded credentials, query, or fragment."
+            )
+        is_loopback = host.casefold() == "localhost"
+        try:
+            is_loopback = is_loopback or ipaddress.ip_address(host).is_loopback
+        except ValueError:
+            pass
+        if parsed.scheme == "http" and not is_loopback:
+            raise ValueError("Non-local provider endpoints must use HTTPS.")
+        object.__setattr__(self, "base_url", self.base_url.rstrip("/"))
+
+        if (
+            not isinstance(self.api_key, str)
+            or not self.api_key.strip()
+            or "\\r" in self.api_key
+            or "\\n" in self.api_key
+        ):
+            raise ValueError("api_key must be a non-empty single-line string.")
+        if not isinstance(self.model, str) or not self.model.strip():
+            raise ValueError("model must be a non-empty string.")
+        if (
+            isinstance(self.timeout_seconds, bool)
+            or not isinstance(self.timeout_seconds, (int, float))
+            or not math.isfinite(float(self.timeout_seconds))
+            or self.timeout_seconds <= 0
+        ):
+            raise ValueError("timeout_seconds must be a finite positive number.")
+        if (
+            isinstance(self.max_retries, bool)
+            or not isinstance(self.max_retries, int)
+            or self.max_retries < 0
+        ):
+            raise ValueError("max_retries must be a non-negative integer.")
+        if (
+            isinstance(self.max_tokens, bool)
+            or not isinstance(self.max_tokens, int)
+            or self.max_tokens < 1
+        ):
+            raise ValueError("max_tokens must be a positive integer.")
+        if (
+            isinstance(self.temperature, bool)
+            or not isinstance(self.temperature, (int, float))
+            or not math.isfinite(float(self.temperature))
+            or not 0 <= self.temperature <= 2
+        ):
+            raise ValueError("temperature must be a finite number in [0, 2].")
+
     @classmethod
     def from_environment(
         cls, *, base_url: str | None = None, model: str | None = None,
@@ -60,10 +131,6 @@ class OpenAICompatibleConfig:
             raise ValueError("Set NORMTRACE_LLM_API_KEY in the process environment.")
         if not resolved_model:
             raise ValueError("Set NORMTRACE_LLM_MODEL or pass --model.")
-        if timeout_seconds <= 0 or max_retries < 0 or max_tokens < 1:
-            raise ValueError("Timeout must be positive; retries non-negative; max_tokens positive.")
-        if not 0 <= temperature <= 2:
-            raise ValueError("temperature must be in [0, 2].")
         return cls(
             base_url=(base_url or os.environ.get(
                 "NORMTRACE_LLM_BASE_URL", "https://api.openai.com/v1"
@@ -90,7 +157,6 @@ class OpenAICompatibleConfig:
             "credential_source": "NORMTRACE_LLM_API_KEY environment variable",
         }
 
-
 class StructuredChatProvider(Protocol):
     def complete(
         self, messages: Sequence[Mapping[str, str]], config: OpenAICompatibleConfig,
@@ -106,27 +172,7 @@ class OpenAICompatibleProvider:
     def complete(
         self, messages: Sequence[Mapping[str, str]], config: OpenAICompatibleConfig,
     ) -> dict[str, Any]:
-        parsed_url = urlsplit(config.base_url)
-        if (
-            parsed_url.scheme not in {"https", "http"}
-            or not parsed_url.netloc
-            or parsed_url.username
-            or parsed_url.password
-            or parsed_url.query
-            or parsed_url.fragment
-        ):
-            raise ValueError(
-                "base_url must be an HTTP(S) URL without embedded credentials, query, or fragment."
-            )
-        if (
-            not config.api_key.strip()
-            or not config.model.strip()
-            or config.timeout_seconds <= 0
-            or config.max_retries < 0
-            or config.max_tokens < 1
-            or not 0 <= config.temperature <= 2
-        ):
-            raise ValueError("Invalid API key, model, timeout, retry, token, or temperature configuration.")
+        config.__post_init__()
 
         payload: dict[str, Any] = {
             "model": config.model,
@@ -179,8 +225,10 @@ class OpenAICompatibleProvider:
                     "attempt_count": attempt + 1,
                 }
             except urllib.error.HTTPError as exc:
-                body = exc.read(1000).decode("utf-8", errors="replace")
-                last_error = LLMProviderError(f"Provider HTTP {exc.code}: {body[:500]}")
+                exc.close()
+                last_error = LLMProviderError(
+                    f"Provider returned HTTP status {exc.code}; response body suppressed."
+                )
                 if exc.code not in self.RETRYABLE_STATUS or attempt >= config.max_retries:
                     raise last_error from exc
                 retry_after = exc.headers.get("Retry-After")
@@ -190,7 +238,7 @@ class OpenAICompatibleProvider:
                     delay = 2 ** attempt
             except (urllib.error.URLError, TimeoutError, OSError) as exc:
                 last_error = LLMProviderError(
-                    f"Provider transport error: {type(exc).__name__}: {exc}"
+                    f"Provider transport error: {type(exc).__name__}; details suppressed."
                 )
                 if attempt >= config.max_retries:
                     raise last_error from exc
@@ -206,6 +254,24 @@ def _canonical_json(value: Any) -> str:
 
 def _sha256_text(value: str) -> str:
     return hashlib.sha256(value.encode("utf-8")).hexdigest()
+
+
+def _redact_secret(value: Any, secret: str) -> Any:
+    """Recursively redact the configured API key from persisted artefacts."""
+    if not secret:
+        return value
+    if isinstance(value, str):
+        return value.replace(secret, "[REDACTED]")
+    if isinstance(value, list):
+        return [_redact_secret(item, secret) for item in value]
+    if isinstance(value, tuple):
+        return tuple(_redact_secret(item, secret) for item in value)
+    if isinstance(value, dict):
+        return {
+            key: _redact_secret(item, secret)
+            for key, item in value.items()
+        }
+    return value
 
 
 def _write_json(path: Path, value: Any) -> None:
@@ -250,23 +316,21 @@ def validate_extraction_input(record: Mapping[str, Any]) -> None:
 
 
 def _render_user_prompt(template: str, record: Mapping[str, Any]) -> str:
-    markers = ("{{DOCUMENT_METADATA_JSON}}", "{{SOURCE_TEXT}}")
-    if any(marker not in template for marker in markers):
-        raise ValueError("Prompt template must contain both required placeholder markers.")
+    marker = "{{SOURCE_PAYLOAD_JSON}}"
+    if template.count(marker) != 1:
+        raise ValueError("Prompt template must contain exactly one {{SOURCE_PAYLOAD_JSON}} marker.")
     metadata = {
         key: record.get(key) for key in (
             "input_id", "episode_id", "document_id", "version_id", "version_order",
             "document_uri", "document_locator", "commit_sha", "version_date", "section",
         )
     }
-    return (
-        template
-        .replace("{{DOCUMENT_METADATA_JSON}}", json.dumps(
-            metadata, ensure_ascii=False, indent=2, sort_keys=True
-        ))
-        .replace("{{SOURCE_TEXT}}", str(record["source_text"]))
-    )
-
+    payload = {
+        "document_metadata": metadata,
+        "source_text": record["source_text"],
+    }
+    serialized = json.dumps(payload, ensure_ascii=False, indent=2, sort_keys=True)
+    return template.replace(marker, serialized)
 
 def _candidate_to_proposition(
     candidate: Mapping[str, Any], source: Mapping[str, Any],
@@ -424,9 +488,9 @@ def run_proposition_extraction(
             _write_json(raw_path, {
                 "task_id": task_id,
                 "model": config.model,
-                "request_messages": messages,
-                "raw_response": completion.get("raw_response"),
-                "content": completion.get("content"),
+                "request_messages": _redact_secret(messages, config.api_key),
+                "raw_response": _redact_secret(completion.get("raw_response"), config.api_key),
+                "content": _redact_secret(completion.get("content"), config.api_key),
             })
             result["request_id"] = completion.get("request_id")
             result["attempt_count"] = completion.get("attempt_count", 1)
@@ -483,11 +547,13 @@ def run_proposition_extraction(
                 result["status"] = "ok"
         except Exception as exc:
             result["status"] = "provider_or_execution_error"
-            result["error"] = f"{type(exc).__name__}: {str(exc)[:1000]}"
+            result["error"] = _redact_secret(
+                f"{type(exc).__name__}: {str(exc)[:1000]}", config.api_key
+            )
             _write_json(raw_path, {
                 "task_id": task_id,
                 "model": config.model,
-                "request_messages": messages,
+                "request_messages": _redact_secret(messages, config.api_key),
                 "error": result["error"],
             })
             result["raw_response_sha256"] = _sha256_text(
