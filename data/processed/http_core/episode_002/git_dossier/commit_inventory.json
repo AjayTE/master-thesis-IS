@@ -1,0 +1,67 @@
+{
+  "project": "HTTP Core",
+  "episode_id": "HTTP-002",
+  "repository": "httpwg/http-core",
+  "target_file": "draft-ietf-httpbis-messaging-latest.xml",
+  "case_study": "Transfer-Encoding, HTTP/1.0 and request-smuggling ambiguity",
+  "generated_at_utc": "2026-12-30T18:42:10.292Z",
+  "collection_id": "HTTP-EPISODE-002",
+  "selected_commit_count": 3,
+  "commits": [
+    {
+      "full_hash": "e77d794a4b2c43a36dae9abc651bbdc13597282a",
+      "short_hash": "e77d794a",
+      "author": "Roy T. Fielding",
+      "authored_at": "2021-07-21T23:35:36Z",
+      "committed_at": "2021-07-21T23:35:36Z",
+      "subject": "require recipients to avoid smuggling/splitting attacks when processing an ambiguous message framing",
+      "commit_type": "content_change",
+      "parents": [
+        "d3f53833480b62cee296506447e491575e8e28fc"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-messaging-latest.xml"
+      ],
+      "patch_file": "e77d794a.patch",
+      "patch_bytes": 3086,
+      "patch_text": "@@ -1049,19 +1049,50 @@ Transfer-Encoding: gzip, chunked\n    <x:ref>2xx (Successful)</x:ref> response to a CONNECT request (<xref target=\"CONNECT\"/>).\n </t>\n <t>\n-   Transfer-Encoding was added in HTTP/1.1.  It is generally assumed that\n+   A server that receives a request message with a transfer coding it does\n+   not understand &SHOULD; respond with <x:ref>501 (Not Implemented)</x:ref>.\n+</t>\n+<t>\n+   Transfer-Encoding was added in HTTP/1.1. It is generally assumed that\n    implementations advertising only HTTP/1.0 support will not understand\n-   how to process transfer-encoded content.\n+   how to process transfer-encoded content, and that an HTTP/1.0 message\n+   received with a Transfer-Encoding is likely to have been forwarded\n+   without proper handling of the chunked encoding in transit.\n+</t>\n+<t>\n    A client &MUST-NOT; send a request containing Transfer-Encoding unless it\n-   knows the server will handle HTTP/1.1 requests (or later minor revisions); such knowledge\n-   might be in the form of specific user configuration or by remembering the\n-   version of a prior received response.\n+   knows the server will handle HTTP/1.1 requests (or later minor revisions);\n+   such knowledge might be in the form of specific user configuration or by\n+   remembering the version of a prior received response.\n    A server &MUST-NOT; send a response containing Transfer-Encoding unless\n    the corresponding request indicates HTTP/1.1 (or later minor revisions).\n </t>\n <t>\n-   A server that receives a request message with a transfer coding it does\n-   not understand &SHOULD; respond with <x:ref>501 (Not Implemented)</x:ref>.\n+   Early implementations of Transfer-Encoding would occasionally send both\n+   a chunked encoding for message framing and an estimated Content-Length\n+   header field for use by progress bars. This is why Transfer-Encoding is\n+   defined as overriding Content-Length, as opposed to them being mutually\n+   incompatible. Unfortunately, forwarding such a message can lead to\n+   vulnerabilities regarding\n+   request smuggling (<xref target=\"request.smuggling\"/>) or\n+   response splitting (<xref target=\"response.splitting\"/>) attacks\n+   if any downstream recipient fails to parse the message according to this\n+   specification, particularly when a downstream recipient only implements\n+   HTTP/1.0.\n+</t>\n+<t>\n+   A server &MAY; reject a request that contains both Content-Length and\n+   Transfer-Encoding or process such a request in accordance with the\n+   Transfer-Encoding alone. Regardless, the server &MUST; close the connection\n+   after responding to such a request to avoid the potential attacks.\n+</t>\n+<t>\n+   A server or client that receives an HTTP/1.0 message containing a\n+   Transfer-Encoding header field &MUST; treat the message as if the framing\n+   is faulty, even if a Content-Length is present, and close the connection\n+   after processing the message. The message sender might have retained a\n+   portion of the message, in buffer, that could be misinterpreted by further\n+   use of the connection.\n </t>\n </section>\n "
+    },
+    {
+      "full_hash": "acf84d842d2454f008864446d52868aef7835141",
+      "short_hash": "acf84d84",
+      "author": "Julian Reschke",
+      "authored_at": "2021-07-22T12:05:15Z",
+      "committed_at": "2021-07-22T12:05:15Z",
+      "subject": "add change note for #879",
+      "commit_type": "documentation_change",
+      "parents": [
+        "e77d794a4b2c43a36dae9abc651bbdc13597282a"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-messaging-latest.xml"
+      ],
+      "patch_file": "acf84d84.patch",
+      "patch_bytes": 429,
+      "patch_text": "@@ -3198,7 +3198,8 @@ Connection: close\n </section>\n \n <section title=\"Since draft-ietf-httpbis-messaging-16\" anchor=\"changes.since.16\">\n-<ul x:when-empty=\"None yet.\">\n+<ul>\n+   <li>In <xref target=\"field.transfer-encoding\"/>, require recipients to avoid smuggling/splitting attacks when processing an ambiguous message framing (<eref target=\"https://github.com/httpwg/http-core/issues/879\"/>)</li>\n </ul>\n </section>\n </section>"
+    },
+    {
+      "full_hash": "b2bcac9bbea44f590393715530a804e1aa3c73a0",
+      "short_hash": "b2bcac9b",
+      "author": "royfielding",
+      "authored_at": "2021-07-22T15:52:25Z",
+      "committed_at": "2021-07-22T15:52:25Z",
+      "subject": "Merge pull request #905 from httpwg/fielding-i879",
+      "commit_type": "pr_integration_merge",
+      "parents": [
+        null,
+        null
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-messaging-latest.xml"
+      ],
+      "patch_file": "b2bcac9b.patch",
+      "patch_bytes": 3516,
+      "patch_text": "@@ -1049,19 +1049,50 @@ Transfer-Encoding: gzip, chunked\n    <x:ref>2xx (Successful)</x:ref> response to a CONNECT request (<xref target=\"CONNECT\"/>).\n </t>\n <t>\n-   Transfer-Encoding was added in HTTP/1.1.  It is generally assumed that\n+   A server that receives a request message with a transfer coding it does\n+   not understand &SHOULD; respond with <x:ref>501 (Not Implemented)</x:ref>.\n+</t>\n+<t>\n+   Transfer-Encoding was added in HTTP/1.1. It is generally assumed that\n    implementations advertising only HTTP/1.0 support will not understand\n-   how to process transfer-encoded content.\n+   how to process transfer-encoded content, and that an HTTP/1.0 message\n+   received with a Transfer-Encoding is likely to have been forwarded\n+   without proper handling of the chunked encoding in transit.\n+</t>\n+<t>\n    A client &MUST-NOT; send a request containing Transfer-Encoding unless it\n-   knows the server will handle HTTP/1.1 requests (or later minor revisions); such knowledge\n-   might be in the form of specific user configuration or by remembering the\n-   version of a prior received response.\n+   knows the server will handle HTTP/1.1 requests (or later minor revisions);\n+   such knowledge might be in the form of specific user configuration or by\n+   remembering the version of a prior received response.\n    A server &MUST-NOT; send a response containing Transfer-Encoding unless\n    the corresponding request indicates HTTP/1.1 (or later minor revisions).\n </t>\n <t>\n-   A server that receives a request message with a transfer coding it does\n-   not understand &SHOULD; respond with <x:ref>501 (Not Implemented)</x:ref>.\n+   Early implementations of Transfer-Encoding would occasionally send both\n+   a chunked encoding for message framing and an estimated Content-Length\n+   header field for use by progress bars. This is why Transfer-Encoding is\n+   defined as overriding Content-Length, as opposed to them being mutually\n+   incompatible. Unfortunately, forwarding such a message can lead to\n+   vulnerabilities regarding\n+   request smuggling (<xref target=\"request.smuggling\"/>) or\n+   response splitting (<xref target=\"response.splitting\"/>) attacks\n+   if any downstream recipient fails to parse the message according to this\n+   specification, particularly when a downstream recipient only implements\n+   HTTP/1.0.\n+</t>\n+<t>\n+   A server &MAY; reject a request that contains both Content-Length and\n+   Transfer-Encoding or process such a request in accordance with the\n+   Transfer-Encoding alone. Regardless, the server &MUST; close the connection\n+   after responding to such a request to avoid the potential attacks.\n+</t>\n+<t>\n+   A server or client that receives an HTTP/1.0 message containing a\n+   Transfer-Encoding header field &MUST; treat the message as if the framing\n+   is faulty, even if a Content-Length is present, and close the connection\n+   after processing the message. The message sender might have retained a\n+   portion of the message, in buffer, that could be misinterpreted by further\n+   use of the connection.\n </t>\n </section>\n \n@@ -3167,7 +3198,8 @@ Connection: close\n </section>\n \n <section title=\"Since draft-ietf-httpbis-messaging-16\" anchor=\"changes.since.16\">\n-<ul x:when-empty=\"None yet.\">\n+<ul>\n+   <li>In <xref target=\"field.transfer-encoding\"/>, require recipients to avoid smuggling/splitting attacks when processing an ambiguous message framing (<eref target=\"https://github.com/httpwg/http-core/issues/879\"/>)</li>\n </ul>\n </section>\n </section>"
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "pr_number": 905,
+    "merge_sha": "b2bcac9bbea44f590393715530a804e1aa3c73a0",
+    "first_parent_sha": "d3f53833480b62cee296506447e491575e8e28fc",
+    "second_parent_sha": null,
+    "commit_sha": "e77d794a4b2c43a36dae9abc651bbdc13597282a",
+    "authored_at": "2021-07-21T23:35:36Z",
+    "author": "Roy T. Fielding",
+    "subject": "require recipients to avoid smuggling/splitting attacks when processing an ambiguous message framing",
+    "target_file": "draft-ietf-httpbis-messaging-latest.xml",
+    "patch_file": "e77d794a.patch",
+    "patch_bytes": 3086,
+    "discovery_method": "GitHub PR commit list and target-file commit diff"
+  },
+  {
+    "pr_number": 905,
+    "merge_sha": "b2bcac9bbea44f590393715530a804e1aa3c73a0",
+    "first_parent_sha": "e77d794a4b2c43a36dae9abc651bbdc13597282a",
+    "second_parent_sha": null,
+    "commit_sha": "acf84d842d2454f008864446d52868aef7835141",
+    "authored_at": "2021-07-22T12:05:15Z",
+    "author": "Julian Reschke",
+    "subject": "add change note for #879",
+    "target_file": "draft-ietf-httpbis-messaging-latest.xml",
+    "patch_file": "acf84d84.patch",
+    "patch_bytes": 429,
+    "discovery_method": "GitHub PR commit list and target-file commit diff"
+  },
+  {
+    "pr_number": 905,
+    "merge_sha": "b2bcac9bbea44f590393715530a804e1aa3c73a0",
+    "first_parent_sha": null,
+    "second_parent_sha": null,
+    "commit_sha": "b2bcac9bbea44f590393715530a804e1aa3c73a0",
+    "authored_at": "2021-07-22T15:52:25Z",
+    "author": "royfielding",
+    "subject": "Merge pull request #905 from httpwg/fielding-i879",
+    "target_file": "draft-ietf-httpbis-messaging-latest.xml",
+    "patch_file": "b2bcac9b.patch",
+    "patch_bytes": 3516,
+    "discovery_method": "GitHub PR commit list and target-file commit diff"
+  }
+]
