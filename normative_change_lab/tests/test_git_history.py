@@ -53,7 +53,7 @@ class TestGitHistoryIngestion(unittest.TestCase):
             self.assertEqual(row["added_normative_mentions"][0]["normalized_force"], "recommendation_against")
             self.assertEqual(row["removed_normative_mentions"][0]["surface"], "&MUST;")
             self.assertTrue(row["patch_size_matches_inventory"])
-            self.assertEqual(row["patch_sha256"], row["patch_sha256"])
+            self.assertEqual(len(row["patch_sha256"]), 64)
 
     def test_real_http001_history_loads_all_selected_patches(self):
         repo_root = Path(__file__).resolve().parents[2]
