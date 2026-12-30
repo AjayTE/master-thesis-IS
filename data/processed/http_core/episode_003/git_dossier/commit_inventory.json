@@ -4,7 +4,7 @@
   "repository": "httpwg/http-core",
   "target_file": "draft-ietf-httpbis-cache-latest.xml",
   "pull_request": 468,
-  "source": "GitHub commit API; patches are retained only for the exact target XML file",
+  "source": "PR commit list metadata joined to exact per-commit target-file patch payloads",
   "commit_count_from_pr": 6,
   "selected_target_file_commit_count": 6,
   "commits": [
@@ -12,13 +12,15 @@
       "full_hash": "8bc0ea53faf2cafc076315bd56541781743781e2",
       "short_hash": "8bc0ea53",
       "author": "mnot",
-      "authored_at": null,
-      "committed_at": null,
-      "subject": null,
+      "authored_at": "2020-10-09T03:22:01Z",
+      "committed_at": "2020-10-09T03:22:01Z",
+      "subject": "Reduce MAY to prose and call out retry.\n\nFixes #462.",
       "commit_type": "content_change",
       "patch_file": "8bc0ea53.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-cache-latest.xml b/draft-ietf-httpbis-cache-latest.xml\n--- a/draft-ietf-httpbis-cache-latest.xml\n+++ b/draft-ietf-httpbis-cache-latest.xml\n@@ -1032,9 +1032,9 @@\n      However, if a cache receives a <x:ref>5xx (Server Error)</x:ref>\n      response while attempting to validate a response, it can either\n      forward this response to the requesting client, or act as if the\n-     server failed to respond. In the latter case, the cache &MAY; send a\n+     server failed to respond. In the latter case, the cache can send a\n      previously stored response (see <xref\n-     target=\"serving.stale.responses\" />).\n+     target=\"serving.stale.responses\" />) or retry the validation request.\n    </li>\n </ul>\n </section>\n",
-      "parents": [],
+      "parents": [
+        "1e1fd0f74bc56ff1d688ea3e1d5b72a4e70bf596"
+      ],
       "changed_files": [
         "draft-ietf-httpbis-cache-latest.xml"
       ]
@@ -27,13 +29,15 @@
       "full_hash": "2320687ddbb049b91802128905d83d7000201102",
       "short_hash": "2320687d",
       "author": "mnot",
-      "authored_at": null,
-      "committed_at": null,
-      "subject": null,
+      "authored_at": "2020-10-09T03:22:49Z",
+      "committed_at": "2020-10-09T03:22:49Z",
+      "subject": "change note",
       "commit_type": "content_change",
       "patch_file": "2320687d.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-cache-latest.xml b/draft-ietf-httpbis-cache-latest.xml\n--- a/draft-ietf-httpbis-cache-latest.xml\n+++ b/draft-ietf-httpbis-cache-latest.xml\n@@ -2488,6 +2488,7 @@\n \n <section title=\"Since draft-ietf-httpbis-cache-12\" anchor=\"changes.since.12\">\n <ul x:when-empty=\"None yet.\">\n+   <li>In <xref target=\"validation.response\"/>, mention retry of failed validation requests (<eref target=\"https://github.com/httpwg/http-core/issues/462\"/>)</li>\n </ul>\n </section>\n </section>\n",
-      "parents": [],
+      "parents": [
+        "8bc0ea53faf2cafc076315bd56541781743781e2"
+      ],
       "changed_files": [
         "draft-ietf-httpbis-cache-latest.xml"
       ]
@@ -42,13 +46,16 @@
       "full_hash": "d4ed2b602c5983d68a29b585cfa7f13fa5a24aaf",
       "short_hash": "d4ed2b60",
       "author": "mnot",
-      "authored_at": null,
-      "committed_at": null,
-      "subject": null,
-      "commit_type": "content_change",
+      "authored_at": "2020-10-23T01:37:48Z",
+      "committed_at": "2020-10-23T01:37:48Z",
+      "subject": "Merge branch 'master' into mnot-462",
+      "commit_type": "merge",
       "patch_file": "d4ed2b60.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-cache-latest.xml b/draft-ietf-httpbis-cache-latest.xml\n--- a/draft-ietf-httpbis-cache-latest.xml\n+++ b/draft-ietf-httpbis-cache-latest.xml\n@@ -393,7 +393,7 @@\n \n <section title=\"Storing Header and Trailer Fields\" anchor=\"storing.fields\">\n <t>\n-   Caches &MUST; include all received header fields &mdash; including\n+   Caches &MUST; include all received response header fields &mdash; including\n    unrecognised ones &mdash; when storing a response; this assures that new HTTP\n    header fields can be successfully deployed. However, the following exceptions\n    are made:\n@@ -1132,15 +1132,6 @@\n    Because unsafe request methods (<xref target=\"safe.methods\"/>) such as PUT, POST or DELETE\n    have the potential for changing state on the origin server, intervening\n    caches are required to invalidate stored responses to keep their contents up to date.\n-   <x:dfn>Invalidate</x:dfn> means that the cache will either remove all\n-   stored responses whose target URI matches the given URI, or will mark them\n-   as \"invalid\" and in need of a mandatory validation before they can be sent\n-   in response to a subsequent request.\n-</t>\n-<t>\n-   Note that this does not guarantee that all appropriate responses are\n-   invalidated globally; a state-changing request would only invalidate\n-   responses in the caches it travels through.\n </t>\n <t>\n    A cache &MUST; invalidate the target URI\n@@ -1161,9 +1152,20 @@\n    to a request with a method whose safety is unknown.\n </t>\n <t>\n-   Here, a \"non-error response\" is one with a <x:ref>2xx (Successful)</x:ref>\n+   <x:dfn>Invalidate</x:dfn> means that the cache will either remove all\n+   stored responses whose target URI matches the given URI, or will mark them\n+   as \"invalid\" and in need of a mandatory validation before they can be sent\n+   in response to a subsequent request.\n+</t>\n+<t>\n+   A \"non-error response\" is one with a <x:ref>2xx (Successful)</x:ref>\n    or <x:ref>3xx (Redirection)</x:ref> status code.\n </t>\n+<t>\n+   Note that this does not guarantee that all appropriate responses are\n+   invalidated globally; a state-changing request would only invalidate\n+   responses in the caches it travels through.\n+</t>\n </section>\n </section>\n \n@@ -2056,7 +2058,7 @@\n    Please update the \"Hypertext Transfer Protocol (HTTP) Field\n    Name Registry\" at <eref\n    target=\"https://www.iana.org/assignments/http-fields\"/> with the\n-   field names listed in the two tables of <xref\n+   field names listed in the table in <xref\n    target=\"header.field.definitions\"/>.\n </t>\n </section>\n@@ -2489,6 +2491,7 @@\n <section title=\"Since draft-ietf-httpbis-cache-12\" anchor=\"changes.since.12\">\n <ul x:when-empty=\"None yet.\">\n    <li>In <xref target=\"validation.response\"/>, mention retry of failed validation requests (<eref target=\"https://github.com/httpwg/http-core/issues/462\"/>)</li>\n+   <li>In <xref target=\"storing.fields\"/>, make it clear that only response headers need be stored (<eref target=\"https://github.com/httpwg/http-core/issues/457\"/>)</li>\n </ul>\n </section>\n </section>\n",
-      "parents": [],
+      "parents": [
+        "2320687ddbb049b91802128905d83d7000201102",
+        "d290db83e41691fbf22b493519a852258e3e6b74"
+      ],
       "changed_files": [
         "PITCHME.md",
         "_config.yml",
@@ -63,13 +70,16 @@
       "full_hash": "49dedf263fbee6bf54301e4b4c9cd741fae5cdee",
       "short_hash": "49dedf26",
       "author": "reschke",
-      "authored_at": null,
-      "committed_at": null,
-      "subject": null,
-      "commit_type": "content_change",
+      "authored_at": "2020-10-27T11:30:04Z",
+      "committed_at": "2020-10-27T11:30:04Z",
+      "subject": "Merge branch 'master' into mnot-462",
+      "commit_type": "merge",
       "patch_file": "49dedf26.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-cache-latest.xml b/draft-ietf-httpbis-cache-latest.xml\n--- a/draft-ietf-httpbis-cache-latest.xml\n+++ b/draft-ietf-httpbis-cache-latest.xml\n@@ -681,7 +681,7 @@\n </t>\n <ul>\n    <li>Although all date formats are specified to be case-sensitive, \n-      a cache recipient &SHOULD; match day, week, and time-zone names\n+      a cache recipient &SHOULD; match the field value\n       case-insensitively.</li>\n    <li>If a cache recipient's internal implementation of time has less\n       resolution than the value of an HTTP-date, the recipient &MUST;\n@@ -690,7 +690,7 @@\n    <li>A cache recipient &MUST-NOT; allow local time zones to influence the\n       calculation or comparison of an age or expiration time.</li>\n    <li>A cache recipient &SHOULD; consider a date with a zone abbreviation\n-      other than GMT or UTC to be invalid for calculating expiration.</li>\n+      other than \"GMT\" to be invalid for calculating expiration.</li>\n </ul>\n <t>\n    Note that freshness applies only to cache operation; it cannot be used to\n@@ -1184,6 +1184,7 @@\n          <th>Field Name</th>\n          <th>Status</th>\n          <th>Ref.</th>\n+         <th>Comments</th>\n       </tr>\n    </thead>\n    <tbody>\n@@ -1193,34 +1194,39 @@\n          <td>\n             <xref target=\"field.age\" format=\"counter\"/>\n          </td>\n+         <td/>\n       </tr>\n       <tr>\n          <td>Cache-Control</td>\n          <td>standard</td>\n          <td>\n             <xref target=\"field.cache-control\" format=\"counter\"/>\n          </td>\n+         <td/>\n       </tr>\n       <tr>\n          <td>Expires</td>\n          <td>standard</td>\n          <td>\n             <xref target=\"field.expires\" format=\"counter\"/>\n          </td>\n+         <td/>\n       </tr>\n       <tr>\n          <td>Pragma</td>\n          <td>standard</td>\n          <td>\n             <xref target=\"field.pragma\" format=\"counter\"/>\n          </td>\n+         <td/>\n       </tr>\n       <tr>\n          <td>Warning</td>\n          <td>obsoleted</td>\n          <td>\n             <xref target=\"field.warning\" format=\"counter\"/>\n          </td>\n+         <td/>\n       </tr>\n    </tbody>\n </table>\n@@ -2490,8 +2496,10 @@\n \n <section title=\"Since draft-ietf-httpbis-cache-12\" anchor=\"changes.since.12\">\n <ul x:when-empty=\"None yet.\">\n-   <li>In <xref target=\"validation.response\"/>, mention retry of failed validation requests (<eref target=\"https://github.com/httpwg/http-core/issues/462\"/>)</li>\n-   <li>In <xref target=\"storing.fields\"/>, make it clear that only response headers need be stored (<eref target=\"https://github.com/httpwg/http-core/issues/457\"/>)</li>\n+  <li>In <xref target=\"storing.fields\"/>, make it clear that only response headers need be stored (<eref target=\"https://github.com/httpwg/http-core/issues/457\"/>)</li>\n+  <li>In <xref target=\"validation.response\"/>, mention retry of failed validation requests (<eref target=\"https://github.com/httpwg/http-core/issues/462\"/>)</li>\n+  <li>In <xref target=\"expiration.model\"/>, remove spurious \"UTC\" (<eref target=\"https://github.com/httpwg/http-core/issues/472\"/>)</li>\n+  <li>In <xref target=\"expiration.model\"/>, correct the date-related rule names to consider case-insensitive (<eref target=\"https://github.com/httpwg/http-core/issues/473\"/>)</li>\n </ul>\n </section>\n </section>\n",
-      "parents": [],
+      "parents": [
+        "d4ed2b602c5983d68a29b585cfa7f13fa5a24aaf",
+        "5ee2082eec68f73ac5ca5f862dd85958c734c8b2"
+      ],
       "changed_files": [
         "draft-ietf-httpbis-cache-latest.html",
         "draft-ietf-httpbis-cache-latest.xml",
@@ -86,13 +96,16 @@
       "full_hash": "c3fbc4e25bd8d6e144aeeeb0b4bab714eb6b80b4",
       "short_hash": "c3fbc4e2",
       "author": "mnot",
-      "authored_at": null,
-      "committed_at": null,
-      "subject": null,
-      "commit_type": "content_change",
+      "authored_at": "2020-10-29T07:43:01Z",
+      "committed_at": "2020-10-29T07:43:01Z",
+      "subject": "Merge branch 'master' into mnot-462",
+      "commit_type": "merge",
       "patch_file": "c3fbc4e2.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-cache-latest.xml b/draft-ietf-httpbis-cache-latest.xml\n--- a/draft-ietf-httpbis-cache-latest.xml\n+++ b/draft-ietf-httpbis-cache-latest.xml\n@@ -723,9 +723,12 @@\n </t>\n <t>\n    When there is more than one value present for a given directive (e.g., two\n-   <x:ref>Expires</x:ref> header fields, multiple Cache-Control: max-age\n-   directives), the directive's value is considered invalid. Caches are\n-   encouraged to consider responses that have invalid freshness information to\n+   <x:ref>Expires</x:ref> header field lines or multiple Cache-Control: max-age\n+   directives), either the first occurrence should be used, or the response should\n+   be considered stale. If directives conflict (e.g.,\n+   both max-age and no-cache are present), the most restrictive directive should\n+   be honored. Caches are encouraged to consider responses that have\n+   invalid freshness information (e.g., a max-age directive with non-integer content) to\n    be stale.\n </t>\n </section>\n@@ -866,7 +869,7 @@\n </t>\n <t>\n    A cache &MUST-NOT; generate a stale response if it is prohibited by an\n-   explicit in-protocol directive (e.g., by a \"no-store\" or \"no-cache\" cache\n+   explicit in-protocol directive (e.g., by a \"no-cache\" cache\n    directive, a \"must-revalidate\" cache-response-directive, or an applicable\n    \"s-maxage\" or \"proxy-revalidate\" cache-response-directive; see <xref\n    target=\"cache-response-directive\"/>).\n@@ -1026,15 +1029,16 @@\n      A full response (i.e., one with a payload body) indicates that none\n      of the stored responses nominated in the conditional request is\n      suitable. Instead, the cache &MUST; use the full response to\n-     satisfy the request and &MAY; replace the stored response(s).\n+     satisfy the request. The cache &MAY; store such a full response,\n+     subject to its constraints (see <xref target=\"response.cacheability\"/>).\n    </li>\n    <li>\n      However, if a cache receives a <x:ref>5xx (Server Error)</x:ref>\n      response while attempting to validate a response, it can either\n      forward this response to the requesting client, or act as if the\n-     server failed to respond. In the latter case, the cache can send a\n-     previously stored response (see <xref\n-     target=\"serving.stale.responses\" />) or retry the validation request.\n+     server failed to respond. In the latter case, the cache &MAY; send a\n+     previously stored response, subject to its constraints on doing so (see <xref\n+     target=\"serving.stale.responses\" />), or retry the validation request.\n    </li>\n </ul>\n </section>\n@@ -1061,16 +1065,16 @@\n      cache &MUST-NOT; use the new response to update any stored responses.\n    </li>\n    <li>\n-     If the new response contains a weak validator and that validator\n-     corresponds to one of the cache's stored responses, then the most\n+     If the new response contains a <x:dfn>weak validator</x:dfn> and that\n+     validator corresponds to one of the cache's stored responses, then the most\n      recent of those matching stored responses is identified for update.\n    </li>\n    <li>\n      If the new response does not include any form of validator (such as \n-     where a client generates an If-Modified-Since request from a\n-     source other than the Last-Modified response header field), and there is\n-     only one stored response, and that stored response also lacks a\n-     validator, then that stored response is identified for update.\n+     where a client generates an <x:ref>If-Modified-Since</x:ref> request from\n+     a source other than the <x:ref>Last-Modified</x:ref> response header\n+     field), and there is only one stored response, and that stored response\n+     also lacks a validator, then that stored response is identified for update.\n    </li>\n </ul>\n <t>\n@@ -1249,9 +1253,17 @@\n </sourcecode>\n <t>\n    The Age field value is a non-negative integer, representing time in seconds\n-   (see <xref target=\"delta-seconds\"/>). A cache &SHOULD; consider a response\n-   to be stale if an Age field is present and its value is invalid (i.e.,\n-   contains a list or something other than a non-negative integer).\n+   (see <xref target=\"delta-seconds\"/>).\n+</t>\n+<t>\n+   Although it is defined as a singleton header field, a cache encountering a\n+   message with multiple Age field lines &SHOULD; use the\n+   first field line, discarding subsequent ones.\n+</t>\n+<t>\n+   If the field value (after discarding additional lines, as per above) is invalid\n+   (e.g., it contains a list or something other than a non-negative integer),\n+   a cache &SHOULD; consider the response to be stale.\n </t>\n <t>\n    The presence of an Age header field implies that the response was not\n@@ -2347,6 +2359,10 @@\n    Handling invalid and multiple Age header field values has been clarified.\n    (<xref target=\"field.age\"/>)\n </t>\n+<t>\n+   Handling of duplicate and conflicting cache directives has been clarified.\n+   (<xref target=\"calculating.freshness.lifetime\"/>)\n+</t>\n <t>\n    Some cache directives defined by this specification now have stronger\n    prohibitions against generating the quoted form of their values, since\n@@ -2496,8 +2512,12 @@\n \n <section title=\"Since draft-ietf-httpbis-cache-12\" anchor=\"changes.since.12\">\n <ul x:when-empty=\"None yet.\">\n+  <li>In <xref target=\"serving.stale.responses\"/>, remove 'no-store', as it won't be in cache in the first place (<eref target=\"https://github.com/httpwg/http-core/issues/447\"/>)</li>\n   <li>In <xref target=\"storing.fields\"/>, make it clear that only response headers need be stored (<eref target=\"https://github.com/httpwg/http-core/issues/457\"/>)</li>\n   <li>In <xref target=\"validation.response\"/>, mention retry of failed validation requests (<eref target=\"https://github.com/httpwg/http-core/issues/462\"/>)</li>\n+  <li>In <xref target=\"calculating.freshness.lifetime\"/> clarify how to handle invalid and conflicting directives (<eref target=\"https://github.com/httpwg/http-core/issues/460\"/>)</li>\n+  <li>In <xref target=\"validation.response\"/>, clarify requirement on storing a full response to a conditional request (<eref target=\"https://github.com/httpwg/http-core/issues/463\"/>)</li>\n+  <li>In <xref target=\"field.age\"/>, clarify error handling (<eref target=\"https://github.com/httpwg/http-core/issues/471\"/>)</li>\n   <li>In <xref target=\"expiration.model\"/>, remove spurious \"UTC\" (<eref target=\"https://github.com/httpwg/http-core/issues/472\"/>)</li>\n   <li>In <xref target=\"expiration.model\"/>, correct the date-related rule names to consider case-insensitive (<eref target=\"https://github.com/httpwg/http-core/issues/473\"/>)</li>\n </ul>\n",
-      "parents": [],
+      "parents": [
+        "49dedf263fbee6bf54301e4b4c9cd741fae5cdee",
+        "91d81ffb1550801b1a35784a43efd1a9aaa3ebe7"
+      ],
       "changed_files": [
         "draft-ietf-httpbis-cache-latest.html",
         "draft-ietf-httpbis-cache-latest.xml",
@@ -106,17 +119,19 @@
       "full_hash": "5c377a6f720fef7e485ae59282399e0770d119ea",
       "short_hash": "5c377a6f",
       "author": "mnot",
-      "authored_at": null,
-      "committed_at": null,
-      "subject": null,
+      "authored_at": "2020-11-12T05:36:14Z",
+      "committed_at": "2020-11-12T05:36:14Z",
+      "subject": "Apply suggestions from code review\n\nCo-authored-by: Julian Reschke <julian.reschke@gmx.de>",
       "commit_type": "content_change",
       "patch_file": "5c377a6f.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-cache-latest.xml b/draft-ietf-httpbis-cache-latest.xml\n--- a/draft-ietf-httpbis-cache-latest.xml\n+++ b/draft-ietf-httpbis-cache-latest.xml\n@@ -1036,7 +1036,7 @@\n      However, if a cache receives a <x:ref>5xx (Server Error)</x:ref>\n      response while attempting to validate a response, it can either\n      forward this response to the requesting client, or act as if the\n-     server failed to respond. In the latter case, the cache &MAY; send a\n+     server failed to respond. In the latter case, the cache can send a\n      previously stored response, subject to its constraints on doing so (see <xref\n      target=\"serving.stale.responses\" />), or retry the validation request.\n    </li>\n",
-      "parents": [],
+      "parents": [
+        "c3fbc4e25bd8d6e144aeeeb0b4bab714eb6b80b4"
+      ],
       "changed_files": [
         "draft-ietf-httpbis-cache-latest.xml"
       ]
     }
   ],
-  "selection_note": "Includes only PR branch commits for which GitHub returned a patch for the named target file. Commit role labels describe patch location, not normative meaning. No inference is made from absent patches."
+  "selection_note": "Only PR branch commits with an available patch for the exact target XML file are retained. The complete PR commit lineage metadata is preserved. Patch role is not a normative-change judgement."
 }
