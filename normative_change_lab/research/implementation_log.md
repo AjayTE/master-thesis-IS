@@ -162,3 +162,29 @@ Added five commit-patch evidence records (HTTP-003-E04–E06 and HTTP-004-E04–
 ### Verification boundary
 
 The regression test suite has been extended to check the source-ID-to-inventory relationship, parent-side handling, evidence-ID resolution and exact blob URL construction. The source checks were done against upstream raw files through the repository connector. Python tests were not executed in this session, and no CI run was triggered because the Actions queue remains unavailable. No passing-test claim is made.
+
+## 2026-12-30 — common versioned extraction inputs and deterministic rule baseline
+
+### Common input dataset
+
+- Added `corpus/propositions/versioned_extraction_inputs_v1.jsonl` with seven exact source passages: four HTTP-003 version checkpoints and three HTTP-004 passages.
+- Added a schema and deterministic builder/checker. It resolves every source-record ID against the episode's selected commit inventory, verifies the version lies on the commit tree or a direct parent, checks the exact source-text digest, and emits a separate lineage map in the manifest.
+- The model-facing input rows omit seed proposition IDs and seed semantic labels. Source IDs/evidence IDs remain attached for audit; the existing LLM prompt serializer sends only its whitelisted document metadata and `source_text`.
+- Explicitly records six commit-tree inputs and one parent-side-of-patch input. The latter is the pre-change HTTP-003 baseline from the deleted hunk of the first PR patch.
+
+### Matched deterministic baseline
+
+- Added a rule-based extractor that consumes the same JSONL input rows as the existing LLM runner and writes proposition records with the same schema.
+- The baseline uses the existing RFCXML/BCP 14 detector plus a separate auxiliary-`can` cue. It preserves lowercase/prose `can` as `force=unclear`, rather than treating it as BCP 14 MAY or a confirmed permission.
+- It returns sentence-level exact spans, records the cue offsets, leaves actor/action/object/scope/condition/polarity/exception unfilled, and marks outputs as `machine_candidate` / `heuristic`.
+- Added an uppercase-BCP14-only switch as a simple ablation and a run manifest with input/output hashes. The output proposition schema is directly comparable to the LLM runner's output schema.
+
+### Research boundary
+
+The fixture is derived from the previous machine-candidate seed set and is intentionally positive-enriched. It has seven inputs, two episodes, six distinct document versions, and zero negative-control passages. It is not a representative sample, not human gold data, and not suitable for reporting precision/recall or generalisation. The shared input layer and rule implementation are preparation for later independent sampling, annotation, and controlled comparison.
+
+### Verification status
+
+- Source records, inventory relationships, source-text hashes and the generated JSONL/manifest structure were checked through the repository data.
+- Regression tests were added for deterministic fixture regeneration, label omission, parent-side lineage, exact offsets, candidate force handling, output schema and non-overwrite behaviour.
+- Python tests and the rule runner were not executed in this session. No LLM inference or paid API usage occurred. No empirical extraction score is claimed.

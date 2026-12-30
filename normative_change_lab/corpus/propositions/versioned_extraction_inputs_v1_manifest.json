@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "normtrace-versioned-extraction-pilot-v1",
+  "dataset_status": "development_fixture_not_benchmark",
+  "input_record_count": 7,
+  "episode_counts": {
+    "HTTP-003": 4,
+    "HTTP-004": 3
+  },
+  "distinct_document_version_count": 6,
+  "source_version_relation_counts": {
+    "commit_tree": 6,
+    "parent_side_of_patch": 1
+  },
+  "negative_control_count": 0,
+  "human_reference_labels_in_input_rows": false,
+  "source_proposition_records": {
+    "path": "normative_change_lab/corpus/propositions/normative_propositions.jsonl",
+    "sha256": "709e042a4f4b6cb965d4fc43769505ba722f13047354e044d4466978a100688b"
+  },
+  "source_inventory_records": {
+    "data/processed/http_core/episode_003/git_dossier/commit_inventory.json": "0019e3482edce25de9b089e35101974da7296037555cc8e20f055d6e95f0fb92",
+    "data/processed/http_core/episode_004/git_dossier/selected_commit_inventory.json": "6361b064a7a7865ae44578f9553f928abdd9f5764b0f83c36024474103659881"
+  },
+  "input_jsonl_sha256": "e9b28861ac77a1f900adf18f622bd859a934cb2fef0dc37956cdc2d1baf6730d",
+  "input_rows": [
+    {
+      "input_id": "HTTP-003-INPUT-001",
+      "source_proposition_id": "HTTP-003-PROP-001",
+      "version_id": "1e1fd0f74bc56ff1d688ea3e1d5b72a4e70bf596",
+      "source_record_id": "HTTP-003-GIT-8bc0ea53faf2",
+      "source_version_relation": "parent_side_of_patch",
+      "source_patch_commit_sha": "8bc0ea53faf2cafc076315bd56541781743781e2",
+      "source_text_sha256": "8a6fb0dd2e9879014771bd93b84ecddbd8cefaf5b53d16e07e439ab1323cea5c"
+    },
+    {
+      "input_id": "HTTP-003-INPUT-002",
+      "source_proposition_id": "HTTP-003-PROP-002",
+      "version_id": "8bc0ea53faf2cafc076315bd56541781743781e2",
+      "source_record_id": "HTTP-003-GIT-8bc0ea53faf2",
+      "source_version_relation": "commit_tree",
+      "source_patch_commit_sha": "8bc0ea53faf2cafc076315bd56541781743781e2",
+      "source_text_sha256": "e0ef4d5958a8b9a5ad2942f9dc50ddbc031293ad0c8afc8368dbc33eb9dc512c"
+    },
+    {
+      "input_id": "HTTP-003-INPUT-003",
+      "source_proposition_id": "HTTP-003-PROP-003",
+      "version_id": "c3fbc4e25bd8d6e144aeeeb0b4bab714eb6b80b4",
+      "source_record_id": "HTTP-003-GIT-c3fbc4e25bd8",
+      "source_version_relation": "commit_tree",
+      "source_patch_commit_sha": "c3fbc4e25bd8d6e144aeeeb0b4bab714eb6b80b4",
+      "source_text_sha256": "0ae8861c3eaede5a3ccb03b5e46635c12deeaa493479b4c772ef79da04cacba5"
+    },
+    {
+      "input_id": "HTTP-003-INPUT-004",
+      "source_proposition_id": "HTTP-003-PROP-004",
+      "version_id": "5c377a6f720fef7e485ae59282399e0770d119ea",
+      "source_record_id": "HTTP-003-GIT-5c377a6f720f",
+      "source_version_relation": "commit_tree",
+      "source_patch_commit_sha": "5c377a6f720fef7e485ae59282399e0770d119ea",
+      "source_text_sha256": "38fb36a3d764c05171f8ef9e9112dac35f1f18c593202b7ce67b64fe2f28643a"
+    },
+    {
+      "input_id": "HTTP-004-INPUT-001",
+      "source_proposition_id": "HTTP-004-PROP-001",
+      "version_id": "b194a8d1040ff69a2287edbb5882f5fe50975afe",
+      "source_record_id": "HTTP-004-GIT-b194a8d1040f",
+      "source_version_relation": "commit_tree",
+      "source_patch_commit_sha": "b194a8d1040ff69a2287edbb5882f5fe50975afe",
+      "source_text_sha256": "d07304edf1ffc733160ef64096452cb590dc687dfab4d3f9dbb78293afff2a14"
+    },
+    {
+      "input_id": "HTTP-004-INPUT-002",
+      "source_proposition_id": "HTTP-004-PROP-002",
+      "version_id": "b194a8d1040ff69a2287edbb5882f5fe50975afe",
+      "source_record_id": "HTTP-004-GIT-b194a8d1040f",
+      "source_version_relation": "commit_tree",
+      "source_patch_commit_sha": "b194a8d1040ff69a2287edbb5882f5fe50975afe",
+      "source_text_sha256": "fe3e26d9e7ccfcae7b90d48730cb21e2d7acbe992829803a3b295264e8f73131"
+    },
+    {
+      "input_id": "HTTP-004-INPUT-003",
+      "source_proposition_id": "HTTP-004-PROP-003",
+      "version_id": "efb66fc82a3fc8402eed7521d6cf0b198d989448",
+      "source_record_id": "HTTP-004-GIT-efb66fc82a3f",
+      "source_version_relation": "commit_tree",
+      "source_patch_commit_sha": "efb66fc82a3fc8402eed7521d6cf0b198d989448",
+      "source_text_sha256": "def50f003f89331446a0892404bbe2f5cc742f601887b3daba18afb91334e675"
+    }
+  ],
+  "interpretation_note": "All seven inputs are sourced from a prior machine-candidate seed set. They are intentionally positive-enriched development fixtures, not a representative sample, not negative controls, and not human gold labels. Model and rule-based systems receive the same source_text and core document metadata; source IDs and evidence IDs are retained for audit."
+}
