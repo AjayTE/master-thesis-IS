@@ -4,7 +4,7 @@
   "repository": "httpwg/http-core",
   "target_file": "draft-ietf-httpbis-semantics-latest.xml",
   "pull_request": 243,
-  "source": "Selected PR branch commit records fetched from GitHub commit API",
+  "source": "Selected PR commit list metadata joined to exact per-commit target-file patches",
   "commit_count_from_pr": 10,
   "selected_target_file_commit_count": 4,
   "selected_commit_shas": [
@@ -24,7 +24,9 @@
       "commit_type": "content_change",
       "patch_file": "b194a8d1.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -781,6 +781,12 @@ Content-Type: text/plain\n    an error; it is likely being used to obscure the authority for the sake of\n    phishing attacks.\n </t>\n+<t>\n+   It is &RECOMMENDED; that all senders and recipients support, at a\n+   minimum, http URIs with lengths of 8000 octets. Note that this implies\n+   some structures and on-wire representations (for example, the request line\n+   in HTTP/1.1) will necessarily be larger in some cases.\n+</t>\n </section>\n \n <section title=\"https URI Scheme\" anchor=\"https.uri\">\n@@ -821,6 +827,12 @@ Content-Type: text/plain\n    The process for authoritative access to an \"https\" identified\n    resource is defined in <xref target=\"RFC2818\"/>.\n </t>\n+<t>\n+   It is &RECOMMENDED; that all senders and recipients support, at a\n+   minimum, https URIs with lengths of 8000 octets. Note that this implies\n+   some structures and on-wire representations (for example, the request line\n+   in HTTP/1.1) will necessarily be larger in some cases.\n+</t>\n </section>\n \n <section title=\"Fragment Identifiers on http(s) URI References\" anchor=\"uri.fragment.identifiers\">\n@@ -11616,6 +11628,7 @@ Content-Encoding: gzip\n   <li>In <xref target=\"cacheable.methods\"/>, remove concept of \"cacheable methods\" in favor of prose (<eref target=\"https://github.com/httpwg/http-core/issues/54\"/>)</li>\n   <li>In <xref target=\"status.403\"/>, replace \"authorize\" with \"fulfill\" (<eref target=\"https://github.com/httpwg/http-core/issues/218\"/>)</li>\n   <li>In <xref target=\"OPTIONS\"/>, removed a misleading statement about Content-Length (<eref target=\"https://github.com/httpwg/http-core/issues/235\"/>, <eref target=\"https://www.rfc-editor.org/errata/eid5806\"/>)</li>\n+  <li>In <xref target=\"resources\"/>, recommend minimum URI size support for implementations (<eref target=\"https://github.com/httpwg/http-core/issues/169\"/>)</li>\n </ul>\n </section>\n </section>\n",
-      "parents": [],
+      "parents": [
+        "0c03cdf6a87cea25477937d440deb7a15b3d20b1"
+      ],
       "changed_files": [
         "draft-ietf-httpbis-semantics-latest.xml"
       ]
@@ -39,7 +41,9 @@
       "commit_type": "content_change",
       "patch_file": "efb66fc8.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -651,6 +651,12 @@ Content-Type: text/plain\n    relative to the effective request URI\n    (<xref target=\"effective.request.uri\"/>).\n </t>\n+<t>\n+   It is &RECOMMENDED; that all senders and recipients support, at a minimum,\n+   URIs with lengths of 8000 octets in protocol elements. Note that this\n+   implies some structures and on-wire representations (for example, the\n+   request line in HTTP/1.1) will necessarily be larger in some cases.\n+</t>\n </section>\n \n <section title=\"Resources\" anchor=\"resources\">\n@@ -781,12 +787,6 @@ Content-Type: text/plain\n    an error; it is likely being used to obscure the authority for the sake of\n    phishing attacks.\n </t>\n-<t>\n-   It is &RECOMMENDED; that all senders and recipients support, at a\n-   minimum, http URIs with lengths of 8000 octets. Note that this implies\n-   some structures and on-wire representations (for example, the request line\n-   in HTTP/1.1) will necessarily be larger in some cases.\n-</t>\n </section>\n \n <section title=\"https URI Scheme\" anchor=\"https.uri\">\n@@ -827,12 +827,6 @@ Content-Type: text/plain\n    The process for authoritative access to an \"https\" identified\n    resource is defined in <xref target=\"RFC2818\"/>.\n </t>\n-<t>\n-   It is &RECOMMENDED; that all senders and recipients support, at a\n-   minimum, https URIs with lengths of 8000 octets. Note that this implies\n-   some structures and on-wire representations (for example, the request line\n-   in HTTP/1.1) will necessarily be larger in some cases.\n-</t>\n </section>\n \n <section title=\"Fragment Identifiers on http(s) URI References\" anchor=\"uri.fragment.identifiers\">\n",
-      "parents": [],
+      "parents": [
+        "b194a8d1040ff69a2287edbb5882f5fe50975afe"
+      ],
       "changed_files": [
         "draft-ietf-httpbis-semantics-latest.xml"
       ]
@@ -54,7 +58,9 @@
       "commit_type": "content_change",
       "patch_file": "3307b221.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -11530,6 +11530,10 @@ Content-Encoding: gzip\n   from the description of the OPTIONS method.\n   (<xref target=\"OPTIONS\"/>)\n </t>\n+<t>\n+  Minimum URI lengths to be supported by implementations are now recommended.\n+  (<xref target=\"resources\"/>)\n+</t>\n </section>\n \n <section title=\"Changes from RFC 7232\" anchor=\"changes.from.rfc.7232\">\n",
-      "parents": [],
+      "parents": [
+        "078c3fff7cab28e7d3fc34bd06f7dbd3eec4a311"
+      ],
       "changed_files": [
         "draft-ietf-httpbis-semantics-latest.xml"
       ]
@@ -69,11 +75,13 @@
       "commit_type": "content_change",
       "patch_file": "9451ae09.patch",
       "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -11895,7 +11895,7 @@ Content-Encoding: gzip\n    <xref target=\"RFC1945\" format=\"none\">RFC 1945</xref>,\n    <xref target=\"RFC2068\" format=\"none\">RFC 2068</xref>,\n    <xref target=\"RFC2145\" format=\"none\">RFC 2145</xref>, and\n-   <xref target=\"RFC2616\" format=\"none\">RFC 2616</xref>, including\n+   <xref target=\"RFC2616\" format=\"none\">RFC 2616</xref>, including \n    substantial contributions made by the previous authors, editors, and\n    Working Group Chairs: Tim Berners-Lee, Ari Luotonen, Roy T. Fielding,\n    Henrik Frystyk Nielsen, Jim Gettys, Jeffrey C. Mogul, Larry Masinter,\n",
-      "parents": [],
+      "parents": [
+        "d02a049675672304d7343281ddd785b1beb5e2c9"
+      ],
       "changed_files": [
         "draft-ietf-httpbis-semantics-latest.xml"
       ]
     }
   ],
-  "selection_note": "This is a selected, non-exhaustive commit-level patch set focused on substantive or potentially relevant commits. Merge/synchronization and metadata-only commits are not exhaustively represented. Authorship/timestamps come from the connector's commit summary; parent lineage is not populated in this selected dossier. Do not treat this as the complete PR history."
+  "selection_note": "Selected non-exhaustive patch set focused on substantive or potentially relevant commits. Merge/synchronization and metadata-only commits are not exhaustively represented. This inventory is not the complete PR history; selected commit ancestry metadata is retained where available."
 }
