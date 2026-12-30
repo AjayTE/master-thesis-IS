@@ -47,6 +47,21 @@ class TestGitHubIngest(unittest.TestCase):
         self.assertEqual(result["event_actor"], "event_actor")
         self.assertEqual(result["text"], "labeled")
 
+    def test_timeline_event_falls_back_to_nested_url_and_actor(self):
+        raw = {
+            "record_type": "issue_timeline_event",
+            "source": "issue:202",
+            "record_id": 456,
+            "event": "commented",
+            "raw_event": {
+                "html_url": "https://github.com/httpwg/http-core/issues/202#issuecomment-456",
+                "actor": {"login": "timeline_actor"},
+            },
+        }
+        result = normalize_github_record(raw, episode_id="HTTP-001")
+        self.assertEqual(result["canonical_url"], raw["raw_event"]["html_url"])
+        self.assertEqual(result["event_actor"], "timeline_actor")
+
     def test_stable_id_does_not_depend_on_mapping_key_order(self):
         first = {"record_type": "issue_comment", "record_id": 99, "source": "issue:1", "body": "x"}
         second = {"body": "x", "source": "issue:1", "record_id": 99, "record_type": "issue_comment"}
