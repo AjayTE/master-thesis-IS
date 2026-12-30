@@ -22,3 +22,22 @@ jobs:
           python -m pip install -r requirements.txt
       - name: Run root and Normative Change Lab tests
         run: python -m pytest -q tests normative_change_lab/tests
+      - name: Exercise HTTP-001 ingestion and provenance linkage
+        run: |
+          workdir="${RUNNER_TEMP}/normtrace-http001"
+          mkdir -p "$workdir"
+          python normative_change_lab/scripts/ingest_github_records.py \
+            --input data/processed/http_core/episode_001/complete_collection/discussion_records.jsonl \
+            --output "$workdir/source_records.jsonl" \
+            --episode-id HTTP-001 \
+            --repository httpwg/http-core \
+            --collection-id HTTP-EPISODE-001 \
+            --manifest "$workdir/ingest_manifest.json"
+          python normative_change_lab/scripts/link_evidence_sources.py \
+            --evidence normative_change_lab/corpus/episodes/HTTP-001/evidence.jsonl \
+            --source-records "$workdir/source_records.jsonl" \
+            --output "$workdir/evidence_source_links.jsonl" \
+            --report "$workdir/provenance_report.json"
+          python normative_change_lab/scripts/audit_corpus.py \
+            --project normative_change_lab \
+            --output "$workdir/corpus_audit.json"
