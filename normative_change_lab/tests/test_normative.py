@@ -1,8 +1,10 @@
 import sys
 import unittest
 from pathlib import Path
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 from normtrace.normative import extract_mentions, extract_candidate_sentences
+
 
 class TestNormative(unittest.TestCase):
     def test_extracts_uppercase_and_lowercase_separately(self):
@@ -38,4 +40,28 @@ class TestNormative(unittest.TestCase):
         self.assertFalse(mentions[0].is_bcp14_surface)
         self.assertEqual(mentions[0].normalized_force, "unclear")
 
-if __name__ == "__main__": unittest.main()
+    def test_extracts_all_bcp14_terms_and_maps_their_force(self):
+        terms = [
+            "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT",
+            "SHOULD", "SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED",
+            "MAY", "OPTIONAL",
+        ]
+        expected_forces = [
+            "obligation", "prohibition", "obligation", "obligation", "prohibition",
+            "recommendation", "recommendation_against", "recommendation",
+            "recommendation_against", "permission", "permission_or_option",
+        ]
+        mentions = extract_mentions(" | ".join(terms), include_lowercase_candidates=False)
+        self.assertEqual([m.surface for m in mentions], terms)
+        self.assertEqual([m.normalized_force for m in mentions], expected_forces)
+        self.assertTrue(all(m.is_bcp14_surface for m in mentions))
+
+    def test_lowercase_shall_and_required_are_candidates_not_bcp14_surfaces(self):
+        mentions = extract_mentions("The client shall not send it; the field is required.")
+        self.assertEqual([m.surface for m in mentions], ["shall not", "required"])
+        self.assertTrue(all(not m.is_bcp14_surface for m in mentions))
+        self.assertTrue(all(m.normalized_force == "unclear" for m in mentions))
+
+
+if __name__ == "__main__":
+    unittest.main()
