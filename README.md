@@ -39,6 +39,8 @@ The first detailed episode, **HTTP-001 — GET and DELETE request content**, has
 
 Provenance is mixed: some intermediate Git-history records in HTTP-001 are inherited reconstructions awaiting fresh source verification. Exact locator matching does not establish semantic support or consensus. See the [implementation log](normative_change_lab/research/implementation_log.md).
 
+The second detailed episode, **HTTP-002 — Transfer-Encoding and HTTP/1.0**, now also has a 92-record discussion/timeline/PR snapshot and three target-file commit patches. Its source inventory distinguishes an upstream-sync commit that did not touch the episode target XML from the three selected content/documentation/integration patches.
+
 The wider research ambition remains approximately **30–50 well-evidenced episodes**, conditional on source coverage and the screening quality gate. This is a target, not a quota; weak or incomplete episodes should be excluded and documented.
 
 ## Run the deterministic HTTP-001 baseline
