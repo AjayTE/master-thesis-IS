@@ -10,7 +10,7 @@ import re
 from collections import Counter
 from typing import Any, Iterable, Mapping, Sequence
 
-_COMMIT_URL = re.compile(r"github\.com/[^/]+/[^/]+/commit/([0-9a-f]{7,40})(?:[/?#]|$)", re.I)
+_COMMIT_URL = re.compile(r"github\.com/([^/]+)/([^/]+)/commit/([0-9a-f]{7,40})(?:[/?#]|$)", re.I)
 
 
 def _urls(record: Mapping[str, Any]) -> set[str]:
@@ -58,10 +58,11 @@ def link_evidence_to_sources(
         if not candidates and isinstance(url, str):
             match = _COMMIT_URL.search(url)
             if match:
-                prefix = match.group(1).lower()
+                owner, repository, prefix = match.group(1).lower(), match.group(2).lower(), match.group(3).lower()
                 candidates = [
                     source for source in commits
                     if str(source.get("record_id") or "").lower().startswith(prefix)
+                    and str(source.get("repository") or f"{owner}/{repository}").lower() == f"{owner}/{repository}"
                 ]
                 method = "unique_commit_sha_prefix"
 
@@ -92,6 +93,10 @@ def link_evidence_to_sources(
             "evidence_id": evidence_id,
             "evidence_url": url,
             "evidence_status": evidence.get("evidence_status"),
+            "claim_relations": ([{"claim_id": claim_id, "relation": "supports"}
+                for claim_id in evidence.get("supports_claim_ids", [])]
+                + [{"claim_id": claim_id, "relation": "contradicts"}
+                for claim_id in evidence.get("contradicts_claim_ids", [])]),
             "linked_claim_ids": list(evidence.get("supports_claim_ids", []))
                 + list(evidence.get("contradicts_claim_ids", [])),
             "match_status": status,
