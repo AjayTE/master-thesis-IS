@@ -1,110 +1,78 @@
-# From Discussion to Draft
+# NormTrace — evidence-grounded reconstruction of normative change
 
-**Working title:** *Reconstructing Technical Issue Evolution in Internet Standards Development: An Evidence-Grounded LLM Framework*
+**Research programme:** *How reliably can an evidence-grounded computational framework reconstruct the evolution of normative requirements from distributed technical standards-development discussions and document histories?*
 
-This repository contains the research documentation, data-acquisition code, schemas, prompts, experiment scaffolding and thesis workspace for the project.
+This repository is the empirical, computational and research workspace for the NormTrace project. The goal is a reproducible NLP/LLM research framework, a provenance-rich annotated dataset and benchmark, and a substantial comparative evaluation. It is not simply a system for summarising GitHub issues.
 
 ## Start here
 
-1. Read [`PROJECT_MAP.md`](PROJECT_MAP.md) to understand where everything belongs.
-2. Read [`research/research_specification_v0.2.md`](research/research_specification_v0.2.md) for the current research design.
-3. Read [`research/phase1_summary.md`](research/phase1_summary.md) for the literature-review synthesis.
-4. Read [`research/phase2_dataset_inventory.md`](research/phase2_dataset_inventory.md) for the candidate data sources.
-5. Follow [`research/phase2_next_steps.md`](research/phase2_next_steps.md) before running downloads.
+1. **[Normative Change Lab](normative_change_lab/README.md)** — canonical computational research package, setup and executable baseline.
+2. **[Pipeline architecture](normative_change_lab/docs/pipeline_architecture_v1.md)** — layered research architecture and implementation status.
+3. **[Implementation roadmap](normative_change_lab/research/implementation_roadmap_v1.md)** — workstreams, empirical quality gates and target scope.
+4. **[Schema crosswalk](normative_change_lab/docs/schema_crosswalk_v1.md)** — canonical data model decision and migration safeguards.
+5. **[Research protocol](research/protocols/HTTP_Core_Research_Protocol_v1_0/phase0_protocol_v1/research_protocol_v1.0.md)** — research questions, sampling and evaluation protocol.
+6. **[Implementation log](normative_change_lab/research/implementation_log.md)** — committed engineering milestones and verification state.
 
-## Current status
+## Repository structure
 
-- Phase 0: preliminary research specification drafted (v0.2).
-- Phase 1: initial literature review and research-gap assessment completed provisionally.
-- Phase 2: source inventory and preliminary HTTP Core issue episode reconstructed from previously inspected public records.
-- Raw source acquisition: **not yet completed**. The `data/raw/` folders contain only README placeholders.
-- LLM inference: **not yet run**. Prompts and packet-building scaffolding are present, but no model outputs or benchmark scores are included.
+| Location | Role |
+|---|---|
+| `normative_change_lab/` | **Canonical computational research package:** NormTrace code, episode bundles, annotations, experiments, results, documentation and tests. |
+| `data/processed/http_core/` | Versioned HTTP Core discovery outputs, source collections, Git patches and review material. Treat original collection snapshots as immutable inputs. |
+| `research/` | Earlier research specification, literature work, protocol, decision log and thesis planning. Retained as research history and linked to the canonical lab. |
+| `src/`, `scripts/`, root `tests/` | First-generation HTTP Core ingestion, corpus discovery, reconstruction and validation utilities. Retained because they created or support existing research assets; they are not a second canonical NLP framework. |
+| `configs/`, `prompts/` | Research configurations and versioned prompt material. |
+| `thesis/` | Writing workspace. Full paper drafting follows corpus validation and experiments. |
+| `http-core.bundle` | Tracked Git history archive; preserve as source material. |
 
-Do not treat the preliminary manual reconstruction as a gold-standard benchmark. It must be checked against complete raw source records and precise evidence excerpts before evaluation.
+See [PROJECT_MAP.md](PROJECT_MAP.md) for a more detailed map.
 
-## Environment setup
+## Current empirical assets
 
-Python 3.10 or later is recommended.
+The current structured HTTP Core corpus contains **9 working episode bundles, 45 historical/interpretive claims, 44 curated evidence records and 12 proposed change records**. These are working research data, not a fully validated benchmark.
 
-### Windows PowerShell
+The first detailed episode, **HTTP-001 — GET and DELETE request content**, has:
+- a GitHub discussion collection of 127 records across 8 record types;
+- 9 PR target-file commit inventory rows and associated patch material;
+- 8 working claims, 14 curated evidence items and 3 change records;
+- a separate 44-record independent annotation batch, excluding the 12-record calibration sample.
 
-```powershell
-py -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pytest -q
-```
+Provenance is mixed: some intermediate Git-history records in HTTP-001 are inherited reconstructions awaiting fresh source verification. Exact locator matching does not establish semantic support or consensus. See the [implementation log](normative_change_lab/research/implementation_log.md).
 
-### Windows Command Prompt
+The wider research ambition remains approximately **30–50 well-evidenced episodes**, conditional on source coverage and the screening quality gate. This is a target, not a quota; weak or incomplete episodes should be excluded and documented.
 
-```cmd
-py -m venv .venv
-.venv\Scripts\activate.bat
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pytest -q
-```
+## Run the deterministic HTTP-001 baseline
 
-### macOS / Linux
+From the repository root, after installing the dependencies described in [Normative Change Lab](normative_change_lab/README.md):
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements.txt
-python -m pytest -q
+python normative_change_lab/scripts/run_episode_pipeline.py \
+  --episode-dir normative_change_lab/corpus/episodes/HTTP-001 \
+  --source-jsonl data/processed/http_core/episode_001/complete_collection/discussion_records.jsonl \
+  --output-dir normative_change_lab/results/runs/HTTP-001-baseline \
+  --repository httpwg/http-core \
+  --collection-id HTTP-EPISODE-001 \
+  --top-k 10
 ```
 
-## Data acquisition
+This baseline performs source normalization, evidence-locator linkage, conservative BCP 14 candidate extraction, BM25 retrieval against the existing claims, structural validation, graph construction and hashed run-manifest creation. It does **not** perform LLM inference or judge semantic entailment.
 
-From the repository root:
+Generated run artefacts should remain separate from the human reference corpus. The repository's CI workflow also exercises this pipeline against HTTP-001.
 
-```bash
-python -m src.ingestion.github_http_core
-python -m src.ingestion.ietf_documents
-python -m src.ingestion.hash_manifest data/raw
-```
+## Research and data integrity rules
 
-The GitHub downloader supports an optional `GITHUB_TOKEN` environment variable. A token increases the API rate limit. Never put a token in source code or commit it to Git.
+- Preserve original source collections, Git patches, source bundles and human submissions.
+- Keep source records, curated evidence, annotations, historical claims, normative propositions, changes and model predictions as distinct objects.
+- Never upgrade inherited or unreviewed evidence merely because a URL matches a collected source.
+- Never equate PR merge, issue closure or an individual participant's report with Working Group consensus.
+- Never equate a BCP 14 keyword change with semantic normative change; keyword extraction is a candidate-generation baseline.
+- Keep author of a GitHub record, attributed speaker, normative actor and specification author distinct.
+- Split evaluation by episode and group sibling/near-duplicate episodes to prevent leakage.
+- Record code revision, model/version, prompt/configuration, inputs, outputs, hashes and failed runs.
+- Never place access tokens, API keys or personal credentials in the repository.
 
-Windows PowerShell example:
+## Verification status
 
-```powershell
-$env:GITHUB_TOKEN = "YOUR_TOKEN"
-python -m src.ingestion.github_http_core
-```
+GitHub Actions is configured to run the root and lab tests plus the HTTP-001 baseline smoke test. A committed workflow or test is not evidence that it passed: consult the [Actions runs](https://github.com/AjayTE/master-thesis-IS/actions) and the implementation log for the latest verified status.
 
-The GitHub downloader has bounded retries for HTTP 429 and rate-limit 403 responses. If GitHub asks the client to wait longer than the configured maximum, it stops with a clear message rather than retrying aggressively. You can rerun after the indicated wait; already downloaded files are not guaranteed to be skipped, so inspect the output directory before repeating a full collection.
-
-## Validation and experimental packets
-
-Validate an episode JSON file:
-
-```bash
-python scripts/validate_output.py data/reference/episode_001_reference_template.json
-```
-
-The reference template is deliberately incomplete and may not validate until source and evidence records have been populated.
-
-Build the two experiment packets only after the source packet contains the acquired original text and is marked `content_acquired` or `content_verified`:
-
-```bash
-python -m src.experiments.build_packets data/pilot/acquired_source_packet.json --out data/processed/experiment_packets
-```
-
-The packet builder refuses summary-only inputs. Review the masked packet manually before model inference because automatic masking can accidentally remove relevant context or miss unusual references.
-
-## Research principles
-
-- Keep raw source files unchanged.
-- Separate source records, processed data, human annotations, model inputs and model outputs.
-- Preserve source URLs, identifiers, timestamps and checksums.
-- Never use researcher-written summaries as verbatim source evidence.
-- Do not equate issue closure or PR merge with consensus or causation.
-- Record model/provider/version, prompt version, input hash, output hash and run configuration.
-- Treat a single issue episode as a pipeline demonstration, not a statistically meaningful evaluation.
-
-## Licence and source terms
-
-This research code is provided for personal research use unless a licence is added by the project owner. Third-party source data remains subject to its own terms, licences and attribution requirements. Public availability does not automatically grant unrestricted reuse of every record or attachment.
+No empirical LLM model scores or held-out evaluation results are claimed yet.
