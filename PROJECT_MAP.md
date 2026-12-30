@@ -22,7 +22,7 @@ Do not start a parallel implementation under root `src/retrieval`, `src/traceabi
 | `normative_change_lab/results/` | Corpus audits and derived outputs; per-run products go under `runs/` | Generated; never overwrite source/reference |
 | `normative_change_lab/docs/` | Architecture, schema decisions, data contracts and methods documentation | Versioned design record |
 | `normative_change_lab/research/` | Implementation roadmap, implementation log and project research notes | Active research record |
-| `data/processed/http_core/` | Frozen discovery inventories, raw/normalized source collection exports, review packets and Git patches | Preserve as source snapshots |
+| `data/processed/http_core/` | Frozen discovery inventories, normalized discussion collections, review packets and Git patches; complete discussion+patch snapshots now exist for HTTP-001 and HTTP-002 | Preserve as source snapshots |
 | `research/` | Foundational literature, research specification, Phase 1/2 records and protocol history | Preserve; cross-link to lab |
 | `configs/` | Corpus and run configurations | Shared configuration |
 | `prompts/` | Versioned prompts, before model execution | Active prompt library |
