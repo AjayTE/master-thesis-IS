@@ -1,0 +1,142 @@
+# NormTrace pipeline architecture — version 1
+
+**Status:** target architecture; implementation is partial.  
+**Purpose:** connect source collection, human reference data, computational tasks and evaluation without collapsing their distinct epistemic status.
+
+## 1. Design principle
+
+The unit of analysis is a **standards-development episode**: a bounded sequence of discussion and document events concerning a technical requirement or interpretation. The system reconstructs what changed, when, who argued what, what the documentary record establishes, and how confident the reconstruction should be.
+
+The pipeline must keep five objects distinct:
+
+1. **Source record:** an item returned by a source system (issue, comment, review, commit, meeting minute, mailing-list post, draft or RFC).
+2. **Evidence item:** a researcher-selected passage or locator from a source record, with verification status and notes.
+3. **Reference claim / annotation:** a human-reviewed interpretation of one or more evidence items.
+4. **Normative proposition and change event:** structured representations of requirement meaning at a particular document version and the transition between versions.
+5. **Model prediction:** an output generated under a recorded model/prompt/configuration condition.
+
+A source record is not automatically evidence for a claim. A link between evidence and a claim is not proof of entailment. A GitHub merge or issue closure is a process event, not an automatic consensus label. A BCP 14 keyword is a retrieval signal, not a complete definition of normativity.
+
+## 2. Layered architecture
+
+| Layer | Canonical object | Input | Output | Status |
+|---|---|---|---|---|
+| L0 — raw acquisition | Immutable collection | GitHub API, Git history, IETF minutes, mailing lists, draft/RFC versions | Original API payloads, patch files, source manifests | Partly implemented |
+| L1 — source normalization | Source record | L0 collection | Stable IDs, source type, thread key, author/event actor, timestamps, text fields, URL, content hash, raw payload | Initial GitHub adapter implemented |
+| L2 — evidence curation | Evidence item | Source records and primary documents | Exact excerpt/locator, source verification, provenance, relevance decision | Existing hand-curated bundles; not yet bridged automatically |
+| L3 — discourse annotation | Annotation unit | Evidence passages | Span, discourse function, stance/target, actor/role, argument relation, confidence | Codebook/templates exist; benchmark not frozen |
+| L4 — requirement representation | Normative proposition | Versioned specification text and discussion | Actor, force, action, object, scope, condition, polarity, exception, temporal validity | Target model; current keyword baseline only |
+| L5 — historical alignment | Change event | Proposition versions and documentary timeline | Before/after alignment, change dimensions, status, supporting/counter evidence | Partly represented by current change records; alignment not implemented |
+| L6 — computational tasks | Prediction records | Frozen source/evidence packets and task configuration | Retrieval, extraction, classification and reconstruction predictions | Not yet implemented end-to-end |
+| L7 — evaluation and release | Evaluation run | Frozen references and predictions | Metrics, error analysis, model/run manifest, benchmark release | Basic metric functions exist; no model scores yet |
+
+### Data flow
+
+`raw source collection → normalized source records → curated evidence → human reference annotations → task packets → model predictions → evaluation`
+
+Each arrow is a versioned transformation with an input hash, output hash and code revision. The pipeline must permit re-running a transformation without modifying the source collection or human reference labels.
+
+## 3. Canonical episode representation
+
+The existing episode bundle remains the first-level research unit:
+
+- `episode.json`: identity, scope, dates, candidate links, sampling stratum, screening decision, provenance summary and status.
+- `evidence.jsonl`: evidence records with stable IDs, source identifiers, URLs, dates, author/attributed actor where known, evidence status, excerpt/paraphrase, and explicit claim links.
+- `claims.json`: atomic historical or interpretive claims, each with a status and evidence IDs.
+- `changes.json`: proposed requirement/document changes, each with before/after state and supporting evidence where available.
+
+The new GitHub adapter writes an intermediate **source-record layer**. It does not silently append all collected records to `evidence.jsonl`: curation and claim relevance must remain explicit.
+
+### Normative proposition fields
+
+The target proposition representation separates:
+
+- **actor:** who is obligated, permitted, or advised;
+- **force:** obligation, prohibition, recommendation, recommendation against, permission, or other explicitly defined category;
+- **action:** the governed action or behaviour;
+- **object:** the entity the action applies to;
+- **scope:** applicability boundary;
+- **condition:** triggering or qualifying condition;
+- **polarity:** positive/negative construction;
+- **exception:** explicit exception or carve-out;
+- **temporal validity:** draft/version in which the proposition applies;
+- **surface form:** exact text and modal expression;
+- **attribution:** source author versus person whose position is represented;
+- **discourse status:** proposal, support, objection, counterargument, clarification, decision, or report of a decision.
+
+Do not reduce these dimensions to one modal label. A change to actor, scope, condition or exception may materially change a requirement even when its modal keyword stays constant.
+
+### Change-event fields
+
+Each candidate change should record:
+
+- stable `change_id`, episode and requirement IDs;
+- before/after proposition IDs and exact document-version locators;
+- dimensions changed (actor, force, action, object, scope, condition, polarity, exception, or no semantic change);
+- direction where interpretable (strengthening, weakening, broadening, narrowing, relocation, clarification, reversal, or unresolved);
+- documentary event and timestamps;
+- evidence IDs, counter-evidence IDs and rationale;
+- inclusion/status label and confidence.
+
+The change label is an analytical judgement, not a direct output of a text diff.
+
+## 4. Computational tasks and baselines
+
+### Task A — evidence retrieval
+Given a reconstruction question or a target requirement, rank source records likely to support or challenge a specific historical claim.
+
+Baselines: keyword/lexicon search and the existing BM25 implementation.  
+Candidate extensions: metadata-aware BM25, dense retrieval and hybrid fusion.  
+Metrics: Recall@k, Precision@k, MRR, MAP and nDCG on human-labelled relevance judgments. Relevance means evidential usefulness for the question, not merely topical similarity.
+
+### Task B — discourse and proposition extraction
+Identify atomic units and classify discourse function, stance target, stance, actor and relevant argument relation. Separately extract candidate normative propositions and their dimensions.
+
+Baselines: deterministic rules and BCP 14 surface detection.  
+Model conditions: structured LLM extraction and a hybrid rule-plus-LLM condition.  
+Metrics: span exact/overlap precision, recall and F1; per-field macro-F1; actor/stance attribution accuracy; attribute completeness. Report results per label, not only one aggregate score.
+
+### Task C — temporal requirement alignment
+Align requirement propositions across draft versions and identify meaningful changes. Compare a lexical diff, modal-keyword diff and proposition-level alignment. Include negative controls where wording moves or changes editorially without changing normative meaning.
+
+Metrics: change detection P/R/F1, dimension accuracy, direction accuracy, before/after alignment accuracy and false-positive rate on controls.
+
+### Task D — evidence-grounded reconstruction
+Given a fixed, recorded evidence packet, generate atomic historical claims with explicit source-record/evidence IDs, dates, attribution and uncertainty. Require counter-evidence and unresolved alternatives to be reported.
+
+Human evaluation: support/entailment, source validity, attribution, temporal order, coverage, treatment of counter-evidence and calibrated uncertainty. A plausible statement without valid evidence is unsupported.
+
+## 5. Experimental controls and leakage prevention
+
+- Split by episode, never by individual comments from the same episode.
+- Group sibling episodes that share a parent issue, identical requirement text, PR lineage or near-duplicate evidence; record these groups in a frozen split manifest.
+- Do not provide future document versions to a model reconstructing an earlier state.
+- Keep human reference annotations separate from model outputs and adjudication.
+- For retrieval, record the candidate pool and relevance labels. For generation, freeze the exact evidence packet supplied to each model.
+- Record model provider, exact model/version, prompt version/hash, input hash, output hash, decoding parameters, date, code commit, token use/cost where available, and any retries.
+- Include positive cases, semantic/non-keyword cases, editorial/no-change controls, unresolved cases and difficult multi-actor cases.
+- Report per-episode outcomes, per-class results, uncertainty intervals where justified, and an error taxonomy. Do not treat all comments or all episodes as statistically independent.
+
+## 6. Existing implementation and known gaps
+
+**Implemented in the repository:** structured episode bundle loader/exporter; structural evidence graph; basic BM25; basic classification/span/evidence-link metrics; conservative BCP 14 candidate extraction; corpus audit; nine working episode bundles; source collection and PR patch material for HTTP-001; first source-record adapter and CLI.
+
+**Not implemented or not yet demonstrated:** automatic ingestion from raw collector to the lab; full source/version history ingestion across episodes; stable cross-version proposition IDs; discourse segmentation and stance/argument extraction; dense/hybrid retrieval; LLM provider adapters and structured generation; semantic entailment evaluation; independent multi-annotator benchmark; model comparisons; held-out results; robustness/generalization.
+
+The structural audit currently checks identifier integrity and referential consistency only. It does not validate claim entailment, source completeness or historical causality.
+
+## 7. Schema governance
+
+The repository currently has two representations: the episode bundle format in `normative_change_lab` and a richer Pydantic traceability schema in root `src/schemas/traceability.py`. Do not add a third competing episode schema. The next schema milestone is a field-by-field crosswalk and migration decision:
+
+1. identify concepts in either representation that are not captured by the other;
+2. preserve stable IDs and existing labels;
+3. document every mapping and any lossy conversion;
+4. add round-trip/validation tests before moving records;
+5. select one canonical episode contract and retain adapters for legacy formats.
+
+No source data or human reference label should be overwritten during migration.
+
+## 8. Ethical and data stewardship constraints
+
+The research corpus consists primarily of public standards-development records, but public availability does not remove privacy and attribution responsibilities. Preserve provenance for audit, avoid collecting unnecessary profile metadata, do not include email addresses or unrelated profile details in model prompts or public benchmark exports, and document redistribution/licensing constraints. Attribute a position to a person only when the source makes that attribution clear. Participant-reported implementation experience must not be presented as population-level evidence.
