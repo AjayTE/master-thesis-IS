@@ -16,6 +16,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from .github_ingest import normalize_github_records
+from .git_history import load_git_history, summarise_git_history
 from .io import read_jsonl
 from .normative import extract_candidate_sentences
 from .provenance import link_evidence_to_sources, summarise_source_links
@@ -114,6 +115,7 @@ def _build_provenance_graph(
     changes: Sequence[Mapping[str, Any]],
     source_records: Sequence[Mapping[str, Any]],
     source_links: Sequence[Mapping[str, Any]],
+    git_history_records: Sequence[Mapping[str, Any]] = (),
 ) -> dict[str, Any]:
     graph = build_evidence_graph(episode, claims, evidence, changes)
     nodes = graph["nodes"]
@@ -129,6 +131,38 @@ def _build_provenance_graph(
             "canonical_url": source.get("canonical_url"),
         })
         edges.append({"source": episode["episode_id"], "target": source_id, "type": "contains"})
+    commit_nodes: dict[str, str] = {}
+    for commit in git_history_records:
+        commit_sha = str(commit["commit_sha"])
+        commit_id = str(commit["source_record_id"])
+        commit_nodes[commit_sha] = commit_id
+        nodes.append({
+            "id": commit_id,
+            "type": "document_change_commit",
+            "label": commit.get("subject") or commit.get("short_sha") or commit_sha[:8],
+            "commit_sha": commit_sha,
+            "commit_type": commit.get("commit_type"),
+            "authored_at": commit.get("authored_at"),
+            "has_normative_surface_delta": commit.get("has_normative_surface_delta"),
+        })
+        edges.append({"source": episode["episode_id"], "target": commit_id, "type": "contains"})
+        matched_source = next((
+            source for source in source_records
+            if source.get("record_type") == "pr_commit"
+            and str(source.get("record_id") or "").lower() == commit_sha.lower()
+        ), None)
+        if matched_source:
+            edges.append({
+                "source": commit_id,
+                "target": matched_source["source_record_id"],
+                "type": "same_commit_as_source_record",
+            })
+    for commit in git_history_records:
+        child_id = str(commit["source_record_id"])
+        for parent_sha in commit.get("parent_shas", []):
+            parent_id = commit_nodes.get(str(parent_sha).lower())
+            if parent_id:
+                edges.append({"source": parent_id, "target": child_id, "type": "git_parent_of"})
     unresolved: list[str] = []
     for link in source_links:
         evidence_id = str(link["evidence_id"])
@@ -164,11 +198,15 @@ def run_baseline_pipeline(
     repository: str = "httpwg/http-core",
     collection_id: str | None = None,
     top_k: int = 10,
+    git_inventory_json: str | Path | None = None,
+    git_patches_dir: str | Path | None = None,
     git_revision: str | None = None,
 ) -> dict[str, Any]:
     """Run the deterministic episode baseline and write immutable run outputs."""
     if top_k < 1:
         raise ValueError("top_k must be >= 1")
+    if (git_inventory_json is None) != (git_patches_dir is None):
+        raise ValueError("git_inventory_json and git_patches_dir must be supplied together.")
 
     episode_root = Path(episode_dir)
     source_path = Path(source_jsonl)
@@ -220,6 +258,18 @@ def run_baseline_pipeline(
             )
     episode_id = str(episode["episode_id"])
 
+    git_history_records: list[dict[str, Any]] = []
+    git_history_inventory_path = Path(git_inventory_json) if git_inventory_json is not None else None
+    git_history_patch_dir = Path(git_patches_dir) if git_patches_dir is not None else None
+    if git_history_inventory_path is not None and git_history_patch_dir is not None:
+        git_history_records = load_git_history(
+            git_history_inventory_path,
+            git_history_patch_dir,
+            episode_id=episode_id,
+            repository=repository,
+        )
+    git_history_summary = summarise_git_history(git_history_records)
+
     source_records = normalize_github_records(
         raw_records,
         episode_id=episode_id,
@@ -230,7 +280,7 @@ def run_baseline_pipeline(
     normative_candidates = _source_record_candidate_rows(source_records)
     retrieval_results = _retrieval_rows(claims, source_records, top_k=top_k)
     graph = _build_provenance_graph(
-        episode, claims, evidence, changes, source_records, source_links
+        episode, claims, evidence, changes, source_records, source_links, git_history_records
     )
     validation = summarise_validation(
         validate_episode_bundle(episode, claims, evidence, changes)
@@ -242,6 +292,7 @@ def run_baseline_pipeline(
         "evidence_source_links.jsonl": source_links,
         "normative_candidates.jsonl": normative_candidates,
         "retrieval_results.jsonl": retrieval_results,
+        "git_document_changes.jsonl": git_history_records,
     }
     for filename, rows in outputs.items():
         _write_jsonl(output_root / filename, rows)
@@ -255,6 +306,8 @@ def run_baseline_pipeline(
         "curated_evidence_count": len(evidence),
         "claim_count": len(claims),
         "change_count": len(changes),
+        "git_document_change_count": len(git_history_records),
+        "git_history": git_history_summary,
         "normative_candidate_sentence_count": len(normative_candidates),
         "retrieval_query_count": len(retrieval_results),
         "retrieval_hit_count": sum(len(row["hits"]) for row in retrieval_results),
@@ -271,6 +324,10 @@ def run_baseline_pipeline(
     _write_json(output_root / "run_summary.json", summary)
 
     input_files = {**required, "source_collection": source_path}
+    if git_history_inventory_path is not None and git_history_patch_dir is not None:
+        input_files["git_history_inventory"] = git_history_inventory_path
+        for commit in git_history_records:
+            input_files[f"git_patch_{commit['commit_sha']}"] = git_history_patch_dir / str(commit["patch_file"])
     if collection_manifest_path.is_file():
         input_files["source_collection_manifest"] = collection_manifest_path
     input_paths = {name: str(path) for name, path in input_files.items()}
@@ -282,6 +339,7 @@ def run_baseline_pipeline(
             "evidence_source_links.jsonl",
             "normative_candidates.jsonl",
             "retrieval_results.jsonl",
+            "git_document_changes.jsonl",
             "evidence_graph.json",
             "structural_validation.json",
             "run_summary.json",
@@ -293,6 +351,7 @@ def run_baseline_pipeline(
         "top_k": top_k,
         "retriever": "bm25",
         "normative_candidate_extractor": "bcp14_surface_and_case_variant_v1",
+        "git_history_ingested": bool(git_history_records),
         "llm_inference": False,
     }
     resolved_git_revision = git_revision or os.environ.get("GITHUB_SHA")
@@ -324,8 +383,9 @@ def run_baseline_pipeline(
         "summary": summary,
         "research_scope_note": (
             "Deterministic baseline only: source normalization, locator linkage, lexical "
-            "normative candidate extraction, BM25 retrieval, structural validation and graph "
-            "construction. No LLM inference or semantic entailment judgement is performed."
+            "normative candidate extraction, BM25 retrieval, structural validation, graph "
+            "construction and optional selected Git patch-history extraction. No LLM inference "
+            "or semantic entailment judgement is performed."
         ),
     }
     _write_json(output_root / "run_manifest.json", run_manifest)
