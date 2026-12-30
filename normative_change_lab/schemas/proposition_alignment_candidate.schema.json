@@ -1,0 +1,138 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormTrace proposition alignment candidate v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "alignment_id",
+    "episode_id",
+    "document_id",
+    "before_version_id",
+    "after_version_id",
+    "before_version_order",
+    "after_version_order",
+    "before_proposition_id",
+    "after_proposition_id",
+    "sequence_similarity",
+    "token_jaccard",
+    "same_section",
+    "requirement_family_id_match",
+    "dimension_comparison",
+    "alignment_status",
+    "semantic_change_status",
+    "direction",
+    "method",
+    "interpretation_note",
+    "candidate_count_for_before",
+    "candidate_count_for_after"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "alignment_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "before_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "after_version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "before_version_order": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "after_version_order": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "before_proposition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "after_proposition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "sequence_similarity": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "token_jaccard": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+    },
+    "same_section": {
+      "type": "boolean"
+    },
+    "requirement_family_id_match": {
+      "type": "boolean"
+    },
+    "dimension_comparison": {
+      "type": "object",
+      "required": [
+        "changed_dimensions",
+        "unchanged_dimensions",
+        "unassessed_dimensions"
+      ],
+      "properties": {
+        "changed_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unchanged_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "unassessed_dimensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "alignment_status": {
+      "const": "machine_suggested"
+    },
+    "semantic_change_status": {
+      "const": "unadjudicated"
+    },
+    "direction": {
+      "const": "unresolved"
+    },
+    "method": {
+      "type": "string"
+    },
+    "interpretation_note": {
+      "type": "string"
+    },
+    "candidate_count_for_before": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "candidate_count_for_after": {
+      "type": "integer",
+      "minimum": 1
+    }
+  }
+}

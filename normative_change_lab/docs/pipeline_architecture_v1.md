@@ -1,5 +1,7 @@
 # NormTrace pipeline architecture — version 1
 
+**Status:** target architecture; implementation is partial. The HTTP-001 and HTTP-002 deterministic baselines now join discussion records, curated evidence, and selected Git patch history. A versioned proposition record contract and conservative adjacent-version lexical aligner have been added. CI execution remains pending.
+
 **Status:** target architecture; implementation is partial. The HTTP-001 deterministic baseline now joins discussion records, curated evidence, and selected Git patch history; RFCXML BCP 14 entities are recognized. CI execution is pending.  
 **Purpose:** connect source collection, human reference data, computational tasks and evaluation without collapsing their distinct epistemic status.
 
