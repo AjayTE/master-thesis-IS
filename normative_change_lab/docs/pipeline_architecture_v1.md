@@ -127,13 +127,16 @@ The structural audit currently checks identifier integrity and referential consi
 
 ## 7. Schema governance
 
-The repository currently has two representations: the episode bundle format in `normative_change_lab` and a richer Pydantic traceability schema in root `src/schemas/traceability.py`. Do not add a third competing episode schema. The next schema milestone is a field-by-field crosswalk and migration decision:
+The canonical persistence contract is the existing versioned episode-bundle layout in `normative_change_lab`. The Pydantic model in root `src/schemas/traceability.py` is retained as a richer legacy/prototype representation and will be connected through a loss-aware adapter; it is not the active lab storage contract. The field-by-field decision is recorded in `docs/schema_crosswalk_v1.md`.
 
-1. identify concepts in either representation that are not captured by the other;
-2. preserve stable IDs and existing labels;
-3. document every mapping and any lossy conversion;
-4. add round-trip/validation tests before moving records;
-5. select one canonical episode contract and retain adapters for legacy formats.
+Do not add a third competing episode schema. The canonical bundle will be extended additively with separate source-record, annotation, normative-proposition, relationship, prediction and run collections. Do not overload historical claims or evidence records to represent discourse units or requirement propositions.
+
+Before bulk migration:
+1. preserve stable IDs and existing labels;
+2. document every mapping and any lossy conversion;
+3. add round-trip and referential-integrity tests;
+4. leave uncertain or unmapped fields explicit;
+5. preserve raw sources and original human labels as immutable inputs.
 
 No source data or human reference label should be overwritten during migration.
 
