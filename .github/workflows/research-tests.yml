@@ -41,3 +41,11 @@ jobs:
           python normative_change_lab/scripts/audit_corpus.py \
             --project normative_change_lab \
             --output "$workdir/corpus_audit.json"
+      - name: Upload HTTP-001 pipeline smoke artefacts
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: http001-pipeline-smoke
+          path: ${{ runner.temp }}/normtrace-http001/
+          if-no-files-found: error
+          retention-days: 30
