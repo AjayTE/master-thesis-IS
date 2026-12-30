@@ -46,7 +46,8 @@ def _text_for_record(record: dict[str, Any]) -> str:
     title = record.get("title")
     body = record.get("body")
     event = record.get("event")
-    for value in (title, body, event):
+    subject = record.get("subject")
+    for value in (title, subject, body, event):
         if isinstance(value, str) and value.strip():
             parts.append(value.strip())
     return "\n\n".join(parts)
@@ -99,6 +100,7 @@ def normalize_github_record(
         "record_author": record.get("author"),
         "event_actor": actor.get("login"),
         "title": record.get("title"),
+        "subject": record.get("subject"),
         "body": record.get("body"),
         "text": _text_for_record(record),
         "state": record.get("state"),
