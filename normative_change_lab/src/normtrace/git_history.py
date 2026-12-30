@@ -94,14 +94,14 @@ def _parse_patch(patch_text: str) -> dict[str, Any]:
 
 def load_git_history(
     inventory_path: str | Path,
-    patch_dir: str | Path,
+    patch_dir: str | Path | None = None,
     *,
     episode_id: str,
     repository: str = "httpwg/http-core",
 ) -> list[dict[str, Any]]:
     """Load selected commit metadata and its exact patch files as source records."""
     inventory_file = Path(inventory_path)
-    patch_root = Path(patch_dir)
+    patch_root = Path(patch_dir) if patch_dir is not None else None
     inventory = json.loads(inventory_file.read_text(encoding="utf-8"))
     commits = inventory.get("commits") if isinstance(inventory, Mapping) else None
     if not isinstance(commits, list):
@@ -119,15 +119,26 @@ def load_git_history(
             raise ValueError(f"Duplicate full commit SHA in inventory: {sha}")
         seen.add(sha)
 
-        patch_name = _patch_name(commit.get("patch_file"))
-        patch_path = patch_root / patch_name
-        if not patch_path.is_file():
-            raise FileNotFoundError(f"Patch file for commit {sha} is missing: {patch_path}")
-        patch_bytes = patch_path.read_bytes()
-        try:
-            patch_text = patch_bytes.decode("utf-8")
-        except UnicodeDecodeError as exc:
-            raise ValueError(f"Patch file is not valid UTF-8: {patch_path}") from exc
+        patch_name = _patch_name(commit.get("patch_file") or f"{sha[:8]}.patch")
+        embedded_patch = commit.get("patch_text")
+        if isinstance(embedded_patch, str):
+            patch_text = embedded_patch
+            patch_bytes = patch_text.encode("utf-8")
+            patch_storage = "embedded_in_inventory"
+        elif patch_root is not None:
+            patch_path = patch_root / patch_name
+            if not patch_path.is_file():
+                raise FileNotFoundError(f"Patch file for commit {sha} is missing: {patch_path}")
+            patch_bytes = patch_path.read_bytes()
+            try:
+                patch_text = patch_bytes.decode("utf-8")
+            except UnicodeDecodeError as exc:
+                raise ValueError(f"Patch file is not valid UTF-8: {patch_path}") from exc
+            patch_storage = "external_patch_file"
+        else:
+            raise ValueError(
+                f"Commit {sha} has no embedded patch_text and no patch directory was supplied."
+            )
 
         parsed = _parse_patch(patch_text)
         declared_bytes = commit.get("patch_bytes")
@@ -155,6 +166,7 @@ def load_git_history(
             "target_file": inventory.get("target_file"),
             "patch_file": patch_name,
             "patch_path": patch_name,
+            "patch_storage": patch_storage,
             "patch_sha256": _sha256(patch_bytes),
             "patch_bytes_actual": len(patch_bytes),
             "patch_bytes_declared": declared_bytes,
