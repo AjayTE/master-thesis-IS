@@ -28,11 +28,11 @@ SOURCES = {
         "exclude": ("uri", "http.uri", "https.uri", "intro.requirements"),
     },
 }
-TOKEN = re.compile(r"<!--[\\s\\S]*?-->|<\\?[\\s\\S]*?\\?>|</?section\\b[^>]*>|</?t\\b[^>]*>", re.I)
-ATTR = re.compile(r"""([A-Za-z_:][\\w:.-]*)\\s*=\\s*(?:"([^"]*)"|'([^']*)')""")
+TOKEN = re.compile(r"<!--[\s\S]*?-->|<\?[\s\S]*?\?>|</?section\b[^>]*>|</?t\b[^>]*>", re.I)
+ATTR = re.compile(r"""([A-Za-z_:][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')""")
 BCP14 = re.compile(r"&(?:MUST|MUST-NOT|MAY|SHOULD|SHOULD-NOT|RECOMMENDED|NOT-RECOMMENDED|OPTIONAL|REQUIRED|SHALL|SHALL-NOT);")
-MODAL = re.compile(r"\\b(?:can|could|may|might|should|must|need to|needs to|ought to|able to)\\b")
-BOUNDARY = re.compile(r"\\b(?:required|requirement|necessary|prohibited|permitted|at least|only if|only when|not permitted|expected to)\\b", re.I)
+MODAL = re.compile(r"\b(?:can|could|may|might|should|must|need to|needs to|ought to|able to)\b")
+BOUNDARY = re.compile(r"\b(?:required|requirement|necessary|prohibited|permitted|at least|only if|only when|not permitted|expected to)\b", re.I)
 START = re.compile(r"""^[A-Z0-9“"’'(]""")
 END = re.compile(r"""[.!?]["'’”)]?$""")
 
@@ -46,7 +46,7 @@ def canonical_json(value: Any) -> str:
 
 
 def render_jsonl(rows: Sequence[Mapping[str, Any]]) -> str:
-    return "".join(canonical_json(row) + "\\n" for row in rows)
+    return "".join(canonical_json(row) + "\n" for row in rows)
 
 
 def _doctype_end(text: str) -> int:
@@ -76,14 +76,14 @@ def _attrs(tag: str) -> dict[str, str]:
 
 
 def _plain(fragment: str) -> str:
-    text = re.sub(r"<!--[\\s\\S]*?-->", " ", fragment)
+    text = re.sub(r"<!--[\s\S]*?-->", " ", fragment)
     text = re.sub(r"<[^>]+>", " ", text)
     for old, new in (("&amp;", "&"), ("&lt;", "<"), ("&gt;", ">"),
                      ("&quot;", '"'), ("&apos;", "'")):
         text = text.replace(old, new)
-    text = re.sub(r"&([A-Z][A-Z-]*);", r" \\1 ", text)
+    text = re.sub(r"&([A-Z][A-Z-]*);", r" \1 ", text)
     text = re.sub(r"&#(?:x[0-9A-Fa-f]+|[0-9]+);", " ", text)
-    return re.sub(r"\\s+", " ", text).strip()
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def parse_rfcxml_paragraphs(xml: str) -> list[dict[str, Any]]:
@@ -99,19 +99,19 @@ def parse_rfcxml_paragraphs(xml: str) -> list[dict[str, Any]]:
         tag = m.group()
         if tag.startswith("<!--") or tag.startswith("<?"):
             continue
-        if re.match(r"<section\\b", tag, re.I):
+        if re.match(r"<section\b", tag, re.I):
             a = _attrs(tag)
             stack.append({"anchor": a.get("anchor", ""), "title": a.get("title", "")})
-        elif re.fullmatch(r"</section\\s*>", tag, re.I):
+        elif re.fullmatch(r"</section\s*>", tag, re.I):
             if not stack:
                 raise ValueError("Unbalanced section close tag.")
             stack.pop()
-        elif re.match(r"<t\\b", tag, re.I):
+        elif re.match(r"<t\b", tag, re.I):
             if opened is not None:
                 raise ValueError("Nested RFCXML t elements are unsupported.")
             section = next((s for s in reversed(stack) if s["anchor"]), {"anchor": "", "title": ""})
             opened = {"start": m.end(), "section": dict(section)}
-        elif re.fullmatch(r"</t\\s*>", tag, re.I):
+        elif re.fullmatch(r"</t\s*>", tag, re.I):
             if opened is None:
                 raise ValueError("Closing t tag without opening t tag.")
             raw = source[opened["start"]:m.start()]
@@ -119,8 +119,8 @@ def parse_rfcxml_paragraphs(xml: str) -> list[dict[str, Any]]:
             trail = len(raw) - len(raw.rstrip())
             absolute_start = offset + opened["start"] + lead
             absolute_end = offset + m.start() - trail
-            line_start = xml.count("\\n", 0, absolute_start) + 1
-            line_end = xml.count("\\n", 0, max(absolute_start, absolute_end - 1)) + 1
+            line_start = xml.count("\n", 0, absolute_start) + 1
+            line_end = xml.count("\n", 0, max(absolute_start, absolute_end - 1)) + 1
             output.append({
                 "source_text": raw,
                 "section_anchor": opened["section"]["anchor"],
@@ -165,7 +165,7 @@ def is_eligible_passage(
 
 
 def _rank(episode: str, commit: str, section: str, line: int) -> str:
-    return sha256_text(f"{SAMPLING_SEED}\\0{episode}\\0{commit}\\0{section}\\0{line}")
+    return sha256_text(f"{SAMPLING_SEED}\0{episode}\0{commit}\0{section}\0{line}")
 
 
 def select_ranked_passages(

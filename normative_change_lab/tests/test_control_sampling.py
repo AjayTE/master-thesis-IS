@@ -32,8 +32,8 @@ class TestControlSampling(unittest.TestCase):
         self.assertEqual(rows[0]["line_start"], 8)
         self.assertEqual(rows[0]["line_end"], 9)
         self.assertEqual(rows[0]["source_text"],
-                         "\\n   A complete technical sentence explains the request representation\\n"
-                         "   and its associated metadata fields.\\n")
+                         "\n   A complete technical sentence explains the request representation\n"
+                         "   and its associated metadata fields.\n")
 
     def test_nested_unanchored_section_uses_nearest_anchored_parent(self):
         xml = """<!DOCTYPE rfc [<!ENTITY MAY "MAY">]>
@@ -55,7 +55,7 @@ class TestControlSampling(unittest.TestCase):
 
     def test_passage_filters_reject_exclusions_and_fragments(self):
         unit = {"section_anchor": "safe", "source_text":
-                "\\n   The field contains a complete description of its value and format.\\n"}
+                "\n   The field contains a complete description of its value and format.\n"}
         self.assertTrue(is_eligible_passage(unit))
         self.assertFalse(is_eligible_passage(unit, excluded_sections=["safe"]))
         self.assertFalse(is_eligible_passage({"section_anchor":"safe",
@@ -65,8 +65,8 @@ class TestControlSampling(unittest.TestCase):
         self.assertFalse(is_eligible_passage({"section_anchor":"safe","source_text":"A short sentence."}))
 
     def test_sha_rank_is_deterministic(self):
-        material = f"{SAMPLING_SEED}\\0HTTP-003\\0" \
-                   "5c377a6f720fef7e485ae59282399e0770d119ea\\0field.age\\0" + "1246"
+        material = f"{SAMPLING_SEED}\0HTTP-003\0" \
+                   "5c377a6f720fef7e485ae59282399e0770d119ea\0field.age\0" + "1246"
         self.assertEqual(_rank("HTTP-003", "5c377a6f720fef7e485ae59282399e0770d119ea",
                                "field.age", 1246),
                          hashlib.sha256(material.encode()).hexdigest())
@@ -74,14 +74,14 @@ class TestControlSampling(unittest.TestCase):
     def test_sampling_and_runner_input_contract(self):
         units = [
             {"section_anchor":"d", "line_start":i, "line_end":i,
-             "source_text":f"\\n   The field number {i} contains descriptive technical information.\\n"}
+             "source_text":f"\n   The field number {i} contains descriptive technical information.\n"}
             for i in range(1,8)
         ]
         units += [
             {"section_anchor":"m", "line_start":20, "line_end":20,
-             "source_text":"\\n   A client can forward the response under those circumstances.\\n"},
+             "source_text":"\n   A client can forward the response under those circumstances.\n"},
             {"section_anchor":"b", "line_start":21, "line_end":21,
-             "source_text":"\\n   The procedure is not permitted in this operating context.\\n"},
+             "source_text":"\n   The procedure is not permitted in this operating context.\n"},
         ]
         quotas = {"descriptive_control":2, "ambiguous_modal":1, "implicit_normative_boundary":1}
         first, counts = select_ranked_passages(
