@@ -40,7 +40,7 @@ Each episode directory uses the existing additive bundle contract:
 - `evidence.jsonl`: researcher-curated source excerpts/locators and verification status.
 - `changes.json`: historical/documentary or candidate requirement transitions.
 
-New collections such as `source_records.jsonl`, `annotations.jsonl`, `normative_propositions.jsonl`, `relationships.jsonl` and `predictions/` are separate, versioned objects. Do not overload existing claims or evidence to represent them. See `normative_change_lab/docs/schema_crosswalk_v1.md`.
+New collections such as `source_records.jsonl`, `git_document_changes.jsonl` (run-level patch records), `annotations.jsonl`, `normative_propositions.jsonl`, `relationships.jsonl` and `predictions/` are separate, versioned objects. Do not overload existing claims or evidence to represent them. See `normative_change_lab/docs/schema_crosswalk_v1.md`.
 
 ## Data lifecycle
 
@@ -55,7 +55,7 @@ independent human annotations / adjudicated references
         ↓
 normative propositions + temporal change alignment
         ↓
-reproducible baseline and LLM/hybrid predictions
+reproducible discussion+document-history baseline and LLM/hybrid predictions
         ↓
 episode-held-out evaluation, ablations and robustness analysis
 ```
