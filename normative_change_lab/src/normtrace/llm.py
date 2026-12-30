@@ -86,8 +86,8 @@ class OpenAICompatibleConfig:
         if (
             not isinstance(self.api_key, str)
             or not self.api_key.strip()
-            or "\\r" in self.api_key
-            or "\\n" in self.api_key
+            or "\r" in self.api_key
+            or "\n" in self.api_key
         ):
             raise ValueError("api_key must be a non-empty single-line string.")
         if not isinstance(self.model, str) or not self.model.strip():
