@@ -1,0 +1,22 @@
+{
+  "batch_id": "HTTP-010-discourse-v1",
+  "annotation_units": 37,
+  "annotator_A_coding_rows": 37,
+  "annotator_B_coding_rows": 37,
+  "matching_annotation_ids": true,
+  "first_pass_agreement_computed_before_adjudication": true,
+  "researcher_adjudication_rows": 37,
+  "unique_adjudicated_ids": 37,
+  "all_actions": "accept_candidate",
+  "rows_with_rationale": 37,
+  "final_export_rows": 37,
+  "final_schema_enum_validation": "passed",
+  "adjudication_method": "Researcher-led, AI-assisted adjudication. The researcher reviewed and explicitly accepted each proposed decision in conversation; not an independent third-annotator pass.",
+  "limitations": [
+    "Purposive negative control from a single IETF HTTP Core repository; not a representative sample.",
+    "First-pass agreement is descriptive for 37 discussion contributions.",
+    "Narrative A/B rationale and annotator_notes prose supplied in chat are not included in the label-only quantitative coding exports.",
+    "relation_to_change contained schema-invalid value 'clarifies' in 13 first-pass cells across nine contribution IDs; raw values are retained in the label archive and valid-pair subset is separately reported.",
+    "The case is a negative control for normative-rule change, not a case with no documentary change."
+  ]
+}
