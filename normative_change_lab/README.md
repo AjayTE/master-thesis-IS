@@ -62,15 +62,30 @@ From this directory after editable installation:
 python -m pytest -q
 ```
 
-## Current corpus
+## Current multi-case research portfolio
 
-- 9 structured HTTP Core episode bundles.
-- 45 historical/interpretive claims.
-- 49 curated evidence records.
-- 12 candidate change records.
-- HTTP-001 separately has 127 GitHub source records, 14 episode evidence items and a 44-record fresh independent annotation packet.
+The original screening corpus contained nine working HTTP Core case candidates. The current contrastive deep-dive portfolio adds HTTP-010 as an informative-only negative control and now has five analysed episodes:
 
-These are working corpus counts, not semantic validation or benchmark performance. The proposition seed file contains seven exact-span candidates with source-commit and evidence links; none is human-adjudicated. Separate source-history snapshots now exist for HTTP-001 (127 discussion records and 16 selected history patches) and HTTP-002 (92 discussion records and 3 target-file patches).
+| Episode | Role | Discussion units | Version contexts | Annotation status |
+|---|---|---:|---:|---|
+| HTTP-007 | Positive scope-narrowing anchor | 41 | 3 | Dual annotated; researcher-led, AI-assisted adjudication complete |
+| HTTP-006 | Conditional applicability / no modification date | 16 | 11 | A/B first-pass packets prepared |
+| HTTP-004 | URI recommendation scope generalisation; modal retained | 20 | 8 | A/B first-pass packets prepared |
+| HTTP-010 | Informative-only negative control | 37 | 3 | A/B first-pass packets prepared |
+| HTTP-003 | Sparse-discourse non-monotonic version-history stress case | 4 | 9 | Version history analysed; not used for discourse-reliability estimates |
+
+The four discourse-rich cases comprise **114 text-bearing contributions**. Of these, **41** have completed dual annotation and researcher-led, AI-assisted adjudication (HTTP-007); **73** are awaiting independent first-pass A/B labels (HTTP-006, HTTP-004 and HTTP-010). HTTP-003 contributes four text-bearing records but is intentionally excluded from discourse-reliability comparisons because the captured discussion is too sparse.
+
+Across the five cases, **34 exact version-context snapshots** have been assembled with immutable commit-pinned source excerpts and locators. The machine-readable selection matrix is [case_selection_matrix_v1.json](corpus/case_selection_matrix_v1.json), and the cross-case sampling and evaluation rationale is in [multi_case_evaluation_design_v1.md](docs/multi_case_evaluation_design_v1.md).
+
+This is a purposive contrastive sample from one IETF working group, not a random sample of all standards activity. It supports exploratory within-repository evaluation, not cross-standards-body generalisation. The original nine-episode discovery corpus and its aggregate readiness/profile counts remain documented separately; consult the corpus profiler rather than treating historical aggregate counts as current benchmark size.
+
+Detailed case analyses:
+- [HTTP-007 — status-code understanding scope narrowing](corpus/episodes/HTTP-007/analysis/case_study_analysis_v1.md)
+- [HTTP-006 — If-Unmodified-Since applicability](corpus/episodes/HTTP-006/analysis/case_study_analysis_v1.md)
+- [HTTP-004 — URI-length recommendation scope generalisation](corpus/episodes/HTTP-004/analysis/case_study_analysis_v1.md)
+- [HTTP-010 — informative-only negative control](corpus/episodes/HTTP-010/analysis/case_study_analysis_v1.md)
+- [HTTP-003 — non-monotonic commit lineage](corpus/episodes/HTTP-003/analysis/case_study_analysis_v1.md)
 
 ## Integrity rules
 
