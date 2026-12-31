@@ -42,7 +42,7 @@
       "pull_request": 1
     }
   },
-  "annotation_status": "prepared_for_first_pass_annotation",
+  "annotation_status": "dual_annotated_researcher_led_ai_assisted_adjudication_complete_37_units",
   "annotation_batch": "normative_change_lab/corpus/episodes/HTTP-010/annotation_batches/HTTP-010-discourse-v1/",
   "version_context_path": "normative_change_lab/corpus/episodes/HTTP-010/versioned_requirement_contexts_v1_1.jsonl",
   "analysis_status": "source_verified_negative_normative_control",
@@ -50,7 +50,7 @@
     "status": "completed_source_verified_negative_control",
     "analysis_id": "HTTP-010-INFORMATIVE-ONLY-NEGATIVE-CONTROL-V1",
     "annotation_batch": "HTTP-010-discourse-v1",
-    "annotation_status": "prepared_37_units_first_pass_pending",
+    "annotation_status": "completed_37_units_first_pass_and_researcher_led_ai_assisted_adjudication",
     "artifact_paths": [
       "normative_change_lab/corpus/episodes/HTTP-010/analysis/case_study_analysis_v1.md",
       "normative_change_lab/corpus/episodes/HTTP-010/analysis/lineage_reconstruction_v1.json",
@@ -61,8 +61,56 @@
   },
   "normative_change_status": "no_direct_normative_requirement_delta_in_focal_WWW-Authenticate_rule; informative_interoperability_warning_added",
   "remaining_limitations": [
-    "First-pass annotation of 37 units is pending.",
-    "One case in one repository; no external standards-body replication.",
-    "Informative interoperability note can have practical significance without modifying the normative grammar or BCP14 obligations."
-  ]
+    "One purposively selected case in one repository; no external standards-body replication.",
+    "Informative interoperability note can have practical significance without modifying the normative grammar or BCP 14 obligations.",
+    "Thirteen first-pass relation_to_change cells used clarifies, which is not an allowed v1 enum; raw labels are preserved and schema-valid pair agreement is reported separately.",
+    "First-pass quantitative exports preserve labels, target spans, confidence, and source text/context, but not the full narrative rationale and annotator_notes prose supplied with submissions in chat."
+  ],
+  "adjudication_method": "Researcher-led, AI-assisted adjudication. The researcher explicitly approved each proposed decision in conversation; not a third independent annotator pass.",
+  "first_pass_agreement": {
+    "n": 37,
+    "metrics": {
+      "primary_move": {
+        "raw_agreement": 0.8378378378378378,
+        "cohen_kappa": 0.8107416879795396
+      },
+      "secondary_move": {
+        "raw_agreement": 0.5945945945945946,
+        "cohen_kappa": 0.3516355140186917
+      },
+      "normative_stance": {
+        "raw_agreement": 0.8378378378378378,
+        "cohen_kappa": 0.78019801980198
+      },
+      "relation_to_change": {
+        "raw_agreement": 0.6486486486486487,
+        "cohen_kappa": 0.5842696629213483
+      },
+      "decision_signal": {
+        "raw_agreement": 0.918918918918919,
+        "cohen_kappa": 0.7869481765834934
+      },
+      "reply_relation": {
+        "raw_agreement": 0.6486486486486487,
+        "cohen_kappa": 0.33379501385041566
+      },
+      "confidence": {
+        "raw_agreement": 0.9459459459459459,
+        "weighted_kappa": 0,
+        "kappa_type": "linear_weighted"
+      }
+    },
+    "exact_all_seven": {
+      "agreement": 9,
+      "total": 37
+    },
+    "target_span_agreement": {
+      "both_blank": 28,
+      "both_filled": 6,
+      "both_filled_exact": 3,
+      "both_filled_different": 3,
+      "annotator_A_only": 3,
+      "annotator_B_only": 0
+    }
+  }
 }
