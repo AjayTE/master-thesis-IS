@@ -1,0 +1,326 @@
+"annotation_id","observed_at","speaker_code","thread_context","utterance_text","primary_move","secondary_move","normative_stance","relation_to_change","decision_signal","reply_relation","target_normative_span","confidence"
+"DM-001","2018-11-11T02:14:43Z","P02","","[Messaging section 3](https://httpwg.org/http-core/draft-ietf-httpbis-messaging-latest.html#request.target) says:
+
+> Various ad hoc limitations on request-line length are found in practice. It is recommended that all HTTP senders and recipients support, at a minimum, request-line lengths of 8000 octets.
+
+The primary intent of that text (added in 7230) AIUI was to encourage implementations to support longer URIs. As such, I was looking for it in semantics, not messaging.
+
+I think the best thing would be to add text somewhere in [the semantics section about URIs](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#uri) saying that implementations should support HTTP(S) URIs of at least 8000 characters.","problem_statement","proposal","supports","introduces","defer_or_open","no_clear_relation","implementations should support HTTP(S) URIs of at least 8000 characters.","high"
+"DM-002","2018-11-12T08:37:48Z","P01","[P02; 2018-11-11T02:14:43Z]
+[Messaging section 3](https://httpwg.org/http-core/draft-ietf-httpbis-messaging-latest.html#request.target) says:
+
+> Various ad hoc limitations on request-line length are found in practice. It is recommended that all HTTP senders and recipients support, at a minimum, request-line lengths of 8000 octets.
+
+The primary intent of that text (added in 7230) AIUI was to encourage implementations to support longer URIs. As such, I was looking for it in semantics, not messaging.
+
+I think the best thing would be to add text somewhere in [the semantics section about URIs](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#uri) saying that implementations should support HTTP(S) URIs of at least 8000 characters.","URI references, then, no?","question","","qualifies_or_modifies","clarifies","no_signal","responds_to","","high"
+"DM-003","2019-01-08T00:16:25Z","P02","[P02; 2018-11-11T02:14:43Z]
+[Messaging section 3](https://httpwg.org/http-core/draft-ietf-httpbis-messaging-latest.html#request.target) says:
+
+> Various ad hoc limitations on request-line length are found in practice. It is recommended that all HTTP senders and recipients support, at a minimum, request-line lengths of 8000 octets.
+
+The primary intent of that text (added in 7230) AIUI was to encourage implementations to support longer URIs. As such, I was looking for it in semantics, not messaging.
+
+I think the best thing would be to add text somewhere in [the semantics section about URIs](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#uri) saying that implementations should support HTTP(S) URIs of at least 8000 characters.
+
+---
+
+[P01; 2018-11-12T08:37:48Z]
+URI references, then, no?","Proposal:
+
+Add to semantics 2.5.1 http URI Scheme and 2.5.2 https URI Scheme:
+
+> It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with  lengths of 8000 octets.","proposal","","supports","revises_wording","no_signal","responds_to","It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with  lengths of 8000 octets.","high"
+"DM-004","2019-02-25T17:02:51Z","P03","[P02; 2018-11-11T02:14:43Z]
+[Messaging section 3](https://httpwg.org/http-core/draft-ietf-httpbis-messaging-latest.html#request.target) says:
+
+> Various ad hoc limitations on request-line length are found in practice. It is recommended that all HTTP senders and recipients support, at a minimum, request-line lengths of 8000 octets.
+
+The primary intent of that text (added in 7230) AIUI was to encourage implementations to support longer URIs. As such, I was looking for it in semantics, not messaging.
+
+I think the best thing would be to add text somewhere in [the semantics section about URIs](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#uri) saying that implementations should support HTTP(S) URIs of at least 8000 characters.
+
+---
+
+[P01; 2018-11-12T08:37:48Z]
+URI references, then, no?
+
+---
+
+[P02; 2019-01-08T00:16:25Z]
+Proposal:
+
+Add to semantics 2.5.1 http URI Scheme and 2.5.2 https URI Scheme:
+
+> It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with  lengths of 8000 octets.","""recommended"" or ""RECOMMENDED""?","question","editorial_suggestion","neutral_or_descriptive","revises_wording","no_signal","responds_to","","high"
+"DM-005","2019-02-25T23:11:52Z","P02","[P01; 2018-11-12T08:37:48Z]
+URI references, then, no?
+
+---
+
+[P02; 2019-01-08T00:16:25Z]
+Proposal:
+
+Add to semantics 2.5.1 http URI Scheme and 2.5.2 https URI Scheme:
+
+> It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with  lengths of 8000 octets.
+
+---
+
+[P03; 2019-02-25T17:02:51Z]
+""recommended"" or ""RECOMMENDED""?","I think the latter, but that would not be merely an editorial change (although we already have a very similar requirement).","clarification","","supports","explains","no_signal","clarifies","","high"
+"DM-006","2019-02-26T12:49:00Z","P01","[P02; 2019-01-08T00:16:25Z]
+Proposal:
+
+Add to semantics 2.5.1 http URI Scheme and 2.5.2 https URI Scheme:
+
+> It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with  lengths of 8000 octets.
+
+---
+
+[P03; 2019-02-25T17:02:51Z]
+""recommended"" or ""RECOMMENDED""?
+
+---
+
+[P02; 2019-02-25T23:11:52Z]
+I think the latter, but that would not be merely an editorial change (although we already have a very similar requirement).","Note that the combination of a long host name and the current `request-line` lower limit can result in a URI that's longer still. So software with long `request-target`s prolly needs to ensure it takes long host names into account, if it wants to fall within the overall lower limits.","rationale","","supports","explains","no_signal","supports","","high"
+"DM-007","2019-02-27T01:56:02Z","P04","[P03; 2019-02-25T17:02:51Z]
+""recommended"" or ""RECOMMENDED""?
+
+---
+
+[P02; 2019-02-25T23:11:52Z]
+I think the latter, but that would not be merely an editorial change (although we already have a very similar requirement).
+
+---
+
+[P01; 2019-02-26T12:49:00Z]
+Note that the combination of a long host name and the current `request-line` lower limit can result in a URI that's longer still. So software with long `request-target`s prolly needs to ensure it takes long host names into account, if it wants to fall within the overall lower limits.","The current text in Messaging is correct (and already uses RECOMMENDED). My guess is that the copy-n-paste above is losing the fancy-pants styling on the all-caps. No need to change that.
+
+Making an additional recommendation about supporting minimum URI lengths cuts across too many issues for my comfort. That would be making a requirement on the Web itself, which we have been pretty good about leaving to others. What we do have in Semantics is [Section 3.3](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#parsing-elements):
+
+ `At a minimum, a recipient MUST be able to parse and process protocol element lengths that are at least as long as the values that it generates for those same protocol elements in other messages. For example, an origin server that publishes very long URI references to its own resources needs to be able to parse and process those same references when received as a request target.`
+
+which I still think is better than a specific number.","objection","rationale","opposes","contests","reject","contests","At a minimum, a recipient MUST be able to parse and process protocol element lengths that are at least as long as the values that it generates for those same protocol elements in other messages.","high"
+"DM-008","2019-02-27T04:02:38Z","P05","[P02; 2019-02-25T23:11:52Z]
+I think the latter, but that would not be merely an editorial change (although we already have a very similar requirement).
+
+---
+
+[P01; 2019-02-26T12:49:00Z]
+Note that the combination of a long host name and the current `request-line` lower limit can result in a URI that's longer still. So software with long `request-target`s prolly needs to ensure it takes long host names into account, if it wants to fall within the overall lower limits.
+
+---
+
+[P04; 2019-02-27T01:56:02Z]
+The current text in Messaging is correct (and already uses RECOMMENDED). My guess is that the copy-n-paste above is losing the fancy-pants styling on the all-caps. No need to change that.
+
+Making an additional recommendation about supporting minimum URI lengths cuts across too many issues for my comfort. That would be making a requirement on the Web itself, which we have been pretty good about leaving to others. What we do have in Semantics is [Section 3.3](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#parsing-elements):
+
+ `At a minimum, a recipient MUST be able to parse and process protocol element lengths that are at least as long as the values that it generates for those same protocol elements in other messages. For example, an origin server that publishes very long URI references to its own resources needs to be able to parse and process those same references when received as a request target.`
+
+which I still think is better than a specific number.","I like this approach. However I also know how one feels when looking for suggested limits when implementing a standard and have also heard many complaints about the lack of recommended values. Maybe we'd need to have an appendix section enumerating some limits commonly encountered on existing implementations (possibly without naming them?). In this case we could suggest in such a section that for web usage, in 2019, most agents support at least 8k URIs, 100 header fields etc...","objection","proposal","qualifies_or_modifies","revises_wording","no_signal","responds_to","","high"
+"DM-009","2019-02-27T04:06:32Z","P02","[P01; 2019-02-26T12:49:00Z]
+Note that the combination of a long host name and the current `request-line` lower limit can result in a URI that's longer still. So software with long `request-target`s prolly needs to ensure it takes long host names into account, if it wants to fall within the overall lower limits.
+
+---
+
+[P04; 2019-02-27T01:56:02Z]
+The current text in Messaging is correct (and already uses RECOMMENDED). My guess is that the copy-n-paste above is losing the fancy-pants styling on the all-caps. No need to change that.
+
+Making an additional recommendation about supporting minimum URI lengths cuts across too many issues for my comfort. That would be making a requirement on the Web itself, which we have been pretty good about leaving to others. What we do have in Semantics is [Section 3.3](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#parsing-elements):
+
+ `At a minimum, a recipient MUST be able to parse and process protocol element lengths that are at least as long as the values that it generates for those same protocol elements in other messages. For example, an origin server that publishes very long URI references to its own resources needs to be able to parse and process those same references when received as a request target.`
+
+which I still think is better than a specific number.
+
+---
+
+[P05; 2019-02-27T04:02:38Z]
+I like this approach. However I also know how one feels when looking for suggested limits when implementing a standard and have also heard many complaints about the lack of recommended values. Maybe we'd need to have an appendix section enumerating some limits commonly encountered on existing implementations (possibly without naming them?). In this case we could suggest in such a section that for web usage, in 2019, most agents support at least 8k URIs, 100 header fields etc...","The thing that's bugging me is that we're limiting a serialisation of the value in HTTP/1.1, but not the abstract value itself. That seems awkward, especially if there are version transitions for a single request chain.","rationale","objection","supports","explains","no_signal","contests","","high"
+"DM-010","2019-02-27T04:18:53Z","P05","[P04; 2019-02-27T01:56:02Z]
+The current text in Messaging is correct (and already uses RECOMMENDED). My guess is that the copy-n-paste above is losing the fancy-pants styling on the all-caps. No need to change that.
+
+Making an additional recommendation about supporting minimum URI lengths cuts across too many issues for my comfort. That would be making a requirement on the Web itself, which we have been pretty good about leaving to others. What we do have in Semantics is [Section 3.3](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#parsing-elements):
+
+ `At a minimum, a recipient MUST be able to parse and process protocol element lengths that are at least as long as the values that it generates for those same protocol elements in other messages. For example, an origin server that publishes very long URI references to its own resources needs to be able to parse and process those same references when received as a request target.`
+
+which I still think is better than a specific number.
+
+---
+
+[P05; 2019-02-27T04:02:38Z]
+I like this approach. However I also know how one feels when looking for suggested limits when implementing a standard and have also heard many complaints about the lack of recommended values. Maybe we'd need to have an appendix section enumerating some limits commonly encountered on existing implementations (possibly without naming them?). In this case we could suggest in such a section that for web usage, in 2019, most agents support at least 8k URIs, 100 header fields etc...
+
+---
+
+[P02; 2019-02-27T04:06:32Z]
+The thing that's bugging me is that we're limiting a serialisation of the value in HTTP/1.1, but not the abstract value itself. That seems awkward, especially if there are version transitions for a single request chain.","But it's not really the serialization that we're limiting, it's the size of the char[] that defines its representation somewhere in the code. From this point the implementer has to adapt the serialization code to match this internal limit.
+
+That's why I think that suggested limits outside of transport considerations is interesting. It means ""the whole chain is able to pass this element, you should take care of being able to pass it as well"". For example if a URI requires 8000 bytes, I know I need a larger buffer to receive a request (at least method, space, uri, space, version, 2xCRLF). I also know that my HPACK decompressor needs to be able to store 8000 bytes in the :path pseudo-header, which implies it needs to be able to store decompressed header values at least this large. It even has implications on the encoding I use for my header table implementation. All of this is independent on serialization but has to do with protocol elements, and is difficult to decide on in a consistent way along the whole chain.","rationale","","supports","explains","no_signal","supports","","high"
+"DM-011","2019-02-27T04:21:26Z","P02","[P05; 2019-02-27T04:02:38Z]
+I like this approach. However I also know how one feels when looking for suggested limits when implementing a standard and have also heard many complaints about the lack of recommended values. Maybe we'd need to have an appendix section enumerating some limits commonly encountered on existing implementations (possibly without naming them?). In this case we could suggest in such a section that for web usage, in 2019, most agents support at least 8k URIs, 100 header fields etc...
+
+---
+
+[P02; 2019-02-27T04:06:32Z]
+The thing that's bugging me is that we're limiting a serialisation of the value in HTTP/1.1, but not the abstract value itself. That seems awkward, especially if there are version transitions for a single request chain.
+
+---
+
+[P05; 2019-02-27T04:18:53Z]
+But it's not really the serialization that we're limiting, it's the size of the char[] that defines its representation somewhere in the code. From this point the implementer has to adapt the serialization code to match this internal limit.
+
+That's why I think that suggested limits outside of transport considerations is interesting. It means ""the whole chain is able to pass this element, you should take care of being able to pass it as well"". For example if a URI requires 8000 bytes, I know I need a larger buffer to receive a request (at least method, space, uri, space, version, 2xCRLF). I also know that my HPACK decompressor needs to be able to store 8000 bytes in the :path pseudo-header, which implies it needs to be able to store decompressed header values at least this large. It even has implications on the encoding I use for my header table implementation. All of this is independent on serialization but has to do with protocol elements, and is difficult to decide on in a consistent way along the whole chain.","Right, that's what I want.","acceptance","","supports","supports","no_signal","supports","","high"
+"DM-012","2019-07-05T07:49:49Z","P02","[P02; 2019-02-27T04:06:32Z]
+The thing that's bugging me is that we're limiting a serialisation of the value in HTTP/1.1, but not the abstract value itself. That seems awkward, especially if there are version transitions for a single request chain.
+
+---
+
+[P05; 2019-02-27T04:18:53Z]
+But it's not really the serialization that we're limiting, it's the size of the char[] that defines its representation somewhere in the code. From this point the implementer has to adapt the serialization code to match this internal limit.
+
+That's why I think that suggested limits outside of transport considerations is interesting. It means ""the whole chain is able to pass this element, you should take care of being able to pass it as well"". For example if a URI requires 8000 bytes, I know I need a larger buffer to receive a request (at least method, space, uri, space, version, 2xCRLF). I also know that my HPACK decompressor needs to be able to store 8000 bytes in the :path pseudo-header, which implies it needs to be able to store decompressed header values at least this large. It even has implications on the encoding I use for my header table implementation. All of this is independent on serialization but has to do with protocol elements, and is difficult to decide on in a consistent way along the whole chain.
+
+---
+
+[P02; 2019-02-27T04:21:26Z]
+Right, that's what I want.","Modified proposal:
+
+Add to semantics 2.5.1 http URI Scheme and 2.5.2 https URI Scheme:
+
+> It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with lengths of 8000 octets. Note that this implies some structures and on-wire representations (for example, the request line in HTTP/1.1) will necessarily be larger in some cases.","proposal","","qualifies_or_modifies","revises_wording","no_signal","responds_to","It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with lengths of 8000 octets.","high"
+"DM-013","2019-07-25T21:08:24Z","P02","[P05; 2019-02-27T04:18:53Z]
+But it's not really the serialization that we're limiting, it's the size of the char[] that defines its representation somewhere in the code. From this point the implementer has to adapt the serialization code to match this internal limit.
+
+That's why I think that suggested limits outside of transport considerations is interesting. It means ""the whole chain is able to pass this element, you should take care of being able to pass it as well"". For example if a URI requires 8000 bytes, I know I need a larger buffer to receive a request (at least method, space, uri, space, version, 2xCRLF). I also know that my HPACK decompressor needs to be able to store 8000 bytes in the :path pseudo-header, which implies it needs to be able to store decompressed header values at least this large. It even has implications on the encoding I use for my header table implementation. All of this is independent on serialization but has to do with protocol elements, and is difficult to decide on in a consistent way along the whole chain.
+
+---
+
+[P02; 2019-02-27T04:21:26Z]
+Right, that's what I want.
+
+---
+
+[P02; 2019-07-05T07:49:49Z]
+Modified proposal:
+
+Add to semantics 2.5.1 http URI Scheme and 2.5.2 https URI Scheme:
+
+> It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with lengths of 8000 octets. Note that this implies some structures and on-wire representations (for example, the request line in HTTP/1.1) will necessarily be larger in some cases.","Discussed in Montreal; proposal above, but all uri schemes","procedural_update","proposal","supports","broadens","no_signal","no_clear_relation","","high"
+"DM-014","2019-09-02T06:07:27Z","P02","[P02; 2019-02-27T04:21:26Z]
+Right, that's what I want.
+
+---
+
+[P02; 2019-07-05T07:49:49Z]
+Modified proposal:
+
+Add to semantics 2.5.1 http URI Scheme and 2.5.2 https URI Scheme:
+
+> It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with lengths of 8000 octets. Note that this implies some structures and on-wire representations (for example, the request line in HTTP/1.1) will necessarily be larger in some cases.
+
+---
+
+[P02; 2019-07-25T21:08:24Z]
+Discussed in Montreal; proposal above, but all uri schemes","Fixes #169.","procedural_update","","not_applicable","records_status","no_signal","implements","","high"
+"DM-015","2019-09-02T07:23:35Z","P03","[P02; 2019-07-05T07:49:49Z]
+Modified proposal:
+
+Add to semantics 2.5.1 http URI Scheme and 2.5.2 https URI Scheme:
+
+> It is recommended that all HTTP senders and recipients support, at a minimum, http(s) URIs with lengths of 8000 octets. Note that this implies some structures and on-wire representations (for example, the request line in HTTP/1.1) will necessarily be larger in some cases.
+
+---
+
+[P02; 2019-07-25T21:08:24Z]
+Discussed in Montreal; proposal above, but all uri schemes
+
+---
+
+[P02; 2019-09-02T06:07:27Z]
+Fixes #169.","DRY. Can we either move it 2.5 (""Resources""), or add another subsection that applies to both http and https?","editorial_suggestion","","not_applicable","revises_wording","no_signal","responds_to","","high"
+"DM-016","2019-09-02T07:44:11Z","P02","[P02; 2019-07-25T21:08:24Z]
+Discussed in Montreal; proposal above, but all uri schemes
+
+---
+
+[P02; 2019-09-02T06:07:27Z]
+Fixes #169.
+
+---
+
+[P03; 2019-09-02T07:23:35Z]
+DRY. Can we either move it 2.5 (""Resources""), or add another subsection that applies to both http and https?","I think we could refactor to have one section for both URI schemes, but that's  different issue.","objection","","not_applicable","contests","defer_or_open","responds_to","","high"
+"DM-017","2019-09-02T07:48:28Z","P03","[P02; 2019-09-02T06:07:27Z]
+Fixes #169.
+
+---
+
+[P03; 2019-09-02T07:23:35Z]
+DRY. Can we either move it 2.5 (""Resources""), or add another subsection that applies to both http and https?
+
+---
+
+[P02; 2019-09-02T07:44:11Z]
+I think we could refactor to have one section for both URI schemes, but that's  different issue.","One section for both schemes would make it harder to reference a specific one.
+
+I think adding a section on limits would fit the overall structure well.","editorial_suggestion","rationale","not_applicable","revises_wording","no_signal","responds_to","","high"
+"DM-018","2019-09-03T23:58:36Z","P04","[P03; 2019-09-02T07:23:35Z]
+DRY. Can we either move it 2.5 (""Resources""), or add another subsection that applies to both http and https?
+
+---
+
+[P02; 2019-09-02T07:44:11Z]
+I think we could refactor to have one section for both URI schemes, but that's  different issue.
+
+---
+
+[P03; 2019-09-02T07:48:28Z]
+One section for both schemes would make it harder to reference a specific one.
+
+I think adding a section on limits would fit the overall structure well.","These limits should have nothing to do with the scheme names or definitions. Can we move this to the end of the section on URI?
+
+  https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#uri
+","editorial_suggestion","rationale","qualifies_or_modifies","revises_wording","no_signal","responds_to","","high"
+"DM-019","2019-09-04T04:50:38Z","P02","[P02; 2019-09-02T07:44:11Z]
+I think we could refactor to have one section for both URI schemes, but that's  different issue.
+
+---
+
+[P03; 2019-09-02T07:48:28Z]
+One section for both schemes would make it harder to reference a specific one.
+
+I think adding a section on limits would fit the overall structure well.
+
+---
+
+[P04; 2019-09-03T23:58:36Z]
+These limits should have nothing to do with the scheme names or definitions. Can we move this to the end of the section on URI?
+
+  https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#uri
+","Yeah, that should work; PTAL. 
+
+While we're there, the split between 2.4 and 2.5 is odd; to me, it'd make more sense if 2.5 became 2.4.1, and 2.5.* became 2.4.* afterwards.
+","acceptance","editorial_suggestion","not_applicable","revises_wording","accept","implements","","high"
+"DM-020","2019-09-04T06:57:59Z","P03","[P03; 2019-09-02T07:48:28Z]
+One section for both schemes would make it harder to reference a specific one.
+
+I think adding a section on limits would fit the overall structure well.
+
+---
+
+[P04; 2019-09-03T23:58:36Z]
+These limits should have nothing to do with the scheme names or definitions. Can we move this to the end of the section on URI?
+
+  https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#uri
+
+
+---
+
+[P02; 2019-09-04T04:50:38Z]
+Yeah, that should work; PTAL. 
+
+While we're there, the split between 2.4 and 2.5 is odd; to me, it'd make more sense if 2.5 became 2.4.1, and 2.5.* became 2.4.* afterwards.
+","I'm ok with the change, but, again, this is a normative change that needs to be mentioned as change from 723x.","acceptance","meta_discussion","supports","records_status","accept","responds_to","","high"
