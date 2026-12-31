@@ -67,3 +67,15 @@ The next stage can use this contract for structured extraction and adjudication:
 - evaluate each normative dimension and semantic-change dimension independently.
 
 No model inference or empirical model evaluation is claimed by this layer.
+
+
+## Human-adjudicated proposition pilot subset
+
+A first human-adjudicated proposition reference set is now stored separately from machine candidates:
+
+- `corpus/annotations/adjudicated_propositions_v1.jsonl` contains 16 records using the proposition v1 schema.
+- `corpus/annotations/adjudicated_proposition_span_provenance_v1.jsonl` supplies the exact source spans, full raw RFCXML SHA-256 digests, pinned commit identifiers, Unicode-code-point offsets, line locators, annotator references, and adjudication method.
+- Three context-inherited propositions are taken from the preceding `ought to` paragraph and linked to the later sentence that applies those considerations to stored and processed request data. The antecedent and application spans are independently recorded.
+- All proposition records are marked `adjudicated`; all requirement-family IDs remain null. The data therefore supports proposition-level extraction evaluation, but it does not yet provide adjudicated cross-version identity or semantic-change labels.
+
+The pilot is small and deliberately heterogeneous. It includes ordinary BCP 14 entities, plain-text `can`, double-negative permission, procedural imperative, coordinated modal scope, URI length recommendations, and contextual inheritance. The sample is useful for controlled error analysis, not for estimating corpus-wide performance.

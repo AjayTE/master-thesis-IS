@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormTrace adjudicated proposition span provenance v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "proposition_id",
+    "candidate_id",
+    "passage_annotation_id",
+    "passage_adjudicated_label",
+    "passage_adjudication_status",
+    "adjudication_status",
+    "adjudication_method",
+    "adjudicated_on",
+    "adjudicator",
+    "ratification_basis",
+    "input_id",
+    "source_document_uri",
+    "commit_sha",
+    "source_document_sha256",
+    "document_locator",
+    "document_span",
+    "input_text_sha256",
+    "input_span",
+    "contextual_application_span",
+    "annotator_span_references",
+    "annotator_span_evidence",
+    "candidate_origin",
+    "alignment_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "proposition_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "candidate_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "passage_annotation_id": {
+      "type": "string"
+    },
+    "passage_adjudicated_label": {
+      "const": "yes"
+    },
+    "passage_adjudication_status": {
+      "const": "finalized"
+    },
+    "adjudication_status": {
+      "const": "finalized"
+    },
+    "adjudication_method": {
+      "type": "string"
+    },
+    "adjudicated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "adjudicator": {
+      "type": "string"
+    },
+    "ratification_basis": {
+      "type": "string"
+    },
+    "input_id": {
+      "type": "string"
+    },
+    "source_document_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "source_document_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "document_locator": {
+      "type": "string"
+    },
+    "document_span": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "surface_text",
+        "source_start",
+        "source_end",
+        "line_start",
+        "line_end",
+        "offset_unit",
+        "surface_sha256",
+        "alignment_status"
+      ],
+      "properties": {
+        "surface_text": {
+          "type": "string"
+        },
+        "source_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "offset_unit": {
+          "const": "python_unicode_codepoint"
+        },
+        "surface_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "alignment_status": {
+          "type": "string"
+        }
+      }
+    },
+    "input_text_sha256": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_span": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "source_start",
+        "source_end",
+        "offset_unit",
+        "source_text_sha256",
+        "alignment_status"
+      ],
+      "properties": {
+        "source_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "offset_unit": {
+          "const": "python_unicode_codepoint"
+        },
+        "source_text_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "alignment_status": {
+          "type": "string"
+        }
+      }
+    },
+    "contextual_application_span": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "surface_text",
+        "source_start",
+        "source_end",
+        "line_start",
+        "line_end",
+        "offset_unit",
+        "surface_sha256",
+        "input_id",
+        "input_start",
+        "input_end",
+        "input_text_sha256",
+        "relation"
+      ],
+      "properties": {
+        "surface_text": {
+          "type": "string"
+        },
+        "source_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "source_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "offset_unit": {
+          "const": "python_unicode_codepoint"
+        },
+        "surface_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "input_id": {
+          "type": "string"
+        },
+        "input_start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "input_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "input_text_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "relation": {
+          "type": "string"
+        }
+      }
+    },
+    "annotator_span_references": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "annotator_span_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "candidate_origin": {
+      "type": "string"
+    },
+    "alignment_note": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}

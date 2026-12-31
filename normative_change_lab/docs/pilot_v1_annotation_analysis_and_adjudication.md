@@ -217,3 +217,39 @@ The candidate set therefore represents three inherited propositions, each linked
 - The IANA span uses the source-exact URL in the candidate record, but A's submitted quote remains preserved as a nonmatching original. This candidate should not be considered independently source-aligned from A.
 - URI threshold placement and force granularity on coordinated `can` alternatives are semantic-slot decisions, not span-boundary disagreements.
 - All 16 records are marked `pending_span_level_ratification`. The passage-level ratification does not automatically ratify proposition boundaries or every proposed semantic slot.
+
+
+## 13. Proposition-level reference set — ratified and frozen
+
+On 2026-12-31, the lead researcher explicitly accepted the proposed proposition structures and normalization conventions. The candidate queue in Section 12 is therefore superseded by a separate finalized reference layer:
+
+- `corpus/annotations/adjudicated_propositions_v1.jsonl`: 16 records conforming to the normative-proposition v1 data contract, each with `annotation_status=adjudicated`.
+- `corpus/annotations/adjudicated_proposition_span_provenance_v1.jsonl`: adjudication method, annotator references, pinned-source hashes, exact full-document offsets, line locators, and contextual application links.
+- `schemas/adjudicated_proposition_span_provenance.schema.json`: schema for the provenance sidecar.
+- `tests/test_adjudicated_propositions.py`: regression tests for schema validation, hashes, direct passage offsets, inherited context, and known adjudication edge cases.
+
+### Frozen reference composition
+
+| Origin | Count | Treatment |
+|---|---:|---|
+| Direct proposition spans | 13 | Exact source span and structured proposition |
+| Context-inherited propositions | 3 | Preceding `ought to` recommendations linked to the target application sentence |
+| **Total** | **16** | **Adjudicated proposition records** |
+
+Of the 13 direct candidates, nine have independently matching A/B span boundaries, one recombines B's two fragments to match A's complete coordinated proposition, two were supplied only by A after the passage-level disagreement was researcher-adjudicated, and one uses a source-corrected quotation after A's shortened IANA URL was identified. The original annotation records remain unchanged and linked.
+
+### Source-level provenance
+
+All 16 proposition surfaces were located exactly in the raw RFCXML files at their pinned commit SHAs. The provenance sidecar stores SHA-256 digests for the full source file and each exact proposition surface, zero-based end-exclusive offsets measured in Python Unicode code points, and corresponding line locators.
+
+For the three contextual records, the exact antecedent recommendation in the preceding paragraph is the proposition surface. The sentence “Similar considerations apply...” is stored separately as the contextual application span, with its own source offsets and input-passage offsets. This represents inherited normative scope without pretending that the target sentence repeats the antecedent action.
+
+Version order is taken from the dedicated versioned-extraction input manifest, not from local order values assigned to sampled control passages. The six version identifiers represented here retain their original chronology values: HTTP-003 orders 0, 1, 5, and 6; HTTP-004 orders 1 and 2.
+
+### Interpretation boundary
+
+- All 16 proposition records are finalized as a small, human-adjudicated pilot reference set. The earlier 17 passage decisions remain a separate layer.
+- These 16 are not 16 independent passages: three are inherited propositions from one contextual passage. Passage-level reliability statistics must continue to use the 17 passage units, not proposition rows.
+- `requirement_family_id` remains null throughout. No cross-version identity or semantic-change direction has been adjudicated by this step.
+- The URI recommendations, coordinated alternatives, double-negative permission, procedural registry instruction, and contextual inheritance are represented explicitly in the structured dimensions.
+- This is not yet a representative benchmark or evidence of generalisation. It is the frozen reference layer for the next controlled extraction and alignment experiments.

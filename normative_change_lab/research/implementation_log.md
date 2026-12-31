@@ -309,3 +309,15 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Normalized the 8000-octet recommendation fields, semantic polarity of double negation, one-modal/multiple-alternative proposition segmentation, modal surface versus normative force, and inferred actor metadata.
 - All 16 records remain `pending_span_level_ratification`; this proposal does not promote proposition boundaries or semantic slots to final gold.
 - Added a JSON Schema and regression tests to verify candidate count, exact offsets for direct spans, and the separate context-application offsets.
+
+
+## 2026-12-31 — proposition-level gold reference set ratified
+
+- The lead researcher ratified all 16 proposition-level candidates and the normalization rules in the working session.
+- Published 16 adjudicated normative-proposition v1 records: 13 direct spans and 3 context-inherited recommendations.
+- Created a separate span-provenance sidecar with exact proposition surface text, 0-based/end-exclusive Python Unicode-code-point offsets into the pinned full RFCXML source, line locators, source-document SHA-256, proposition-surface SHA-256, and provenance back to candidate and annotator records.
+- Retrieved the six raw RFCXML document versions from their immutable Git commit SHAs and verified every proposition surface as a unique exact source match. The three contextual antecedent spans now have exact offsets at lines 9722–9727; the target application sentence is separately linked and offset.
+- Corrected version-order assignment to use the dedicated `versioned_extraction_inputs_v1.jsonl` chronology rather than the local ordering values of sampled control passages. Represented version orders are HTTP-003: 0, 1, 5, 6; HTTP-004: 1, 2.
+- Preserved the IANA URL mismatch from annotator A as an original annotation issue while retaining the source-exact quotation in the adjudicated record. Preserved B's split annotation of NTA-2CD2421269 as evidence and adjudicated the complete modal-coordinated sentence as one proposition.
+- Kept `requirement_family_id` null for all 16 records: cross-version proposition identity and semantic-change direction remain unadjudicated.
+- Added a span-provenance schema and four regression tests. No test execution or CI pass is claimed; the branch workflow backlog remains bypassed with `[skip ci]`.
