@@ -49,8 +49,18 @@ def evaluate(task_results: list[dict[str, Any]], propositions: list[dict[str, An
     labels = {row["input_id"]: row["proposed_adjudicated_label"] for row in adjudication_candidates}
     if len(labels) != len(adjudication_candidates):
         raise ValueError("Duplicate input_id in adjudication candidates")
+    proposition_by_id = {row["proposition_id"]: row for row in propositions}
+    if len(proposition_by_id) != len(propositions):
+        raise ValueError("Duplicate proposition_id in proposition records")
     full_predicted = {row["input_id"] for row in task_results if int(row["candidate_count"]) > 0}
-    explicit_predicted = {row["input_id"] for row in propositions if row.get("modal_encoding") == "rfcxml_entity"}
+    explicit_predicted: set[str] = set()
+    for task in task_results:
+        for proposition_id in task.get("candidate_proposition_ids", []):
+            if proposition_id not in proposition_by_id:
+                raise ValueError(f"Task result references unknown proposition_id {proposition_id!r}")
+            if proposition_by_id[proposition_id].get("modal_encoding") == "rfcxml_entity":
+                explicit_predicted.add(task["input_id"])
+                break
     contextual = {row["input_id"] for row in adjudication_candidates if row.get("context_dependency") is not None}
     registry = {row["input_id"] for row in adjudication_candidates if row.get("annotation_id") == "NTA-F3A4A81621"}
     return {

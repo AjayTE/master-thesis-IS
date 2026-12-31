@@ -276,3 +276,10 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - The false positive is the definitional Max-Forwards “can be forwarded” passage. False negatives are implicit permission (“not prohibited”), a procedural imperative (“Please update”), and a context-inherited recommendation (“Similar considerations apply”).
 - Adding prose `can` improves recall on two versioned HTTP-003 passages but adds one descriptive false positive. This is evidence for semantic disambiguation rather than a keyword-only detector.
 - Results are explicitly provisional: proposed labels, 17 purposively selected passages, seven positive-enriched development examples, four related HTTP-003 versions, and an offline source-logic replay rather than a fresh CLI execution. No generalisation or benchmark claim is made.
+
+
+### Explicit-keyword ablation evaluation correction
+
+- Corrected the explicit BCP 14-only prediction join: proposition records do not contain `input_id`; candidate proposition IDs must be joined back through `task_results.jsonl`.
+- After correction, the explicit BCP 14-only ablation predicts five positive development passages (TP=5, FP=0, FN=5, TN=7), giving recall 50.0%, F1 66.7%, accuracy 70.6%. The full-baseline confusion matrix is unchanged.
+- Updated the evaluation module, CLI, focused test, JSON metrics and report. The initial malformed ablation calculation is superseded; only the corrected figures are retained in the current report.

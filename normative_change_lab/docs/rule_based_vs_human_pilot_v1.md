@@ -9,9 +9,9 @@
 | Variant | TP | FP | FN | TN | Precision | Recall | F1 | Accuracy |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Full rule baseline | 7 | 1 | 3 | 6 | 87.5% | 70.0% | 77.8% | 76.5% |
-| Explicit BCP 14 only | 0 | 0 | 10 | 7 | n/a | 0.0% | n/a | 41.2% |
+| Explicit BCP 14 only | 5 | 0 | 5 | 7 | 100.0% | 50.0% | 66.7% | 70.6% |
 
-The full baseline flags 8/17 passages. The explicit BCP 14-only ablation flags 5/17. Counts are based on the committed offline source-logic replay fixtures; the Python CLI was not executed.
+The full baseline flags 8/17 passages. The explicit BCP 14-only ablation flags 5/17. The ablation maps each candidate proposition ID from `task_results.jsonl` back to `propositions.jsonl` and retains only candidates with `modal_encoding=rfcxml_entity`.
 
 ## 2. Full-baseline confusion matrix
 
@@ -30,7 +30,7 @@ The full baseline flags 8/17 passages. The explicit BCP 14-only ablation flags 5
 **False negatives**
 
 - `NTA-67D5C5F57B` — “not prohibited from storing” is implicit permission expressed without an enumerated modal cue.
-- `NTA-F3A4A81621` — “Please update” is an imperative procedural instruction, outside the modal lexicon.
+- `NTA-F3A4A81621` — “Please update” is an imperative procedural instruction, outside the modal-cue baseline.
 - `NTA-967841BB86` — “Similar considerations apply” inherits recommendations from adjacent context; the target sentence has no local modal cue.
 
 ## 4. What the ablation suggests

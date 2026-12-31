@@ -29,30 +29,25 @@
   },
   "explicit_bcp14_only_ablation": {
     "n": 17,
-    "tp": 0,
+    "tp": 5,
     "fp": 0,
-    "fn": 10,
+    "fn": 5,
     "tn": 7,
-    "precision": null,
-    "recall": 0,
-    "f1": null,
-    "accuracy": 0.4117647058823529,
+    "precision": 1,
+    "recall": 0.5,
+    "f1": 0.6666666666666666,
+    "accuracy": 0.7058823529411765,
     "specificity": 1,
-    "balanced_accuracy": 0.5,
+    "balanced_accuracy": 0.75,
     "false_positive_input_ids": [],
     "false_negative_input_ids": [
-      "HTTP-003-INPUT-003",
       "HTTP-004-PASSAGE-002",
       "HTTP-003-INPUT-002",
       "HTTP-003-INPUT-004",
-      "HTTP-003-INPUT-001",
       "HTTP-003-PASSAGE-005",
-      "HTTP-004-INPUT-002",
-      "HTTP-004-PASSAGE-001",
-      "HTTP-004-INPUT-001",
-      "HTTP-004-INPUT-003"
+      "HTTP-004-PASSAGE-001"
     ],
-    "candidate_input_count": 1,
+    "candidate_input_count": 5,
     "candidate_sentence_count": 5
   },
   "sensitivity_excluding_contextual_inheritance": {
@@ -73,8 +68,7 @@
     "false_negative_input_ids": [
       "HTTP-004-PASSAGE-002",
       "HTTP-003-PASSAGE-005"
-    ],
-    "excluded_annotation_id": "NTA-967841BB86"
+    ]
   },
   "sensitivity_excluding_registry_and_contextual_disputes": {
     "n": 15,
@@ -93,10 +87,6 @@
     ],
     "false_negative_input_ids": [
       "HTTP-003-PASSAGE-005"
-    ],
-    "excluded_annotation_ids": [
-      "NTA-F3A4A81621",
-      "NTA-967841BB86"
     ]
   },
   "errors": {
@@ -137,5 +127,5 @@
     "may_entity": 2,
     "recommended_entity": 3
   },
-  "explicit_only_note": "The explicit BCP 14 ablation is derived by retaining only proposition candidates whose modal_encoding is rfcxml_entity."
+  "explicit_only_note": "Candidate proposition IDs in task_results are joined to propositions.jsonl by proposition_id; only candidates with modal_encoding=rfcxml_entity count toward this ablation."
 }
