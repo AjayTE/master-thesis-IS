@@ -105,7 +105,7 @@ This case allows the framework to test whether it can recover:
 
 ## 8. Annotation and evaluation status
 
-A first-pass discourse annotation batch of 20 distinct non-empty contributions is prepared in `annotation_batches/HTTP-004-discourse-v1/`. It includes one issue opening, 12 issue comments, one PR description, three non-empty PR review bodies and three PR comments. Timeline events and blank review submissions are excluded.
+The completed 20-unit discourse annotation batch in `annotation_batches/HTTP-004-discourse-v1/` includes one issue opening, 12 issue comments, one PR description, three non-empty PR review bodies and three PR comments. Timeline events and blank review submissions are excluded.
 
 The A/B submissions contain the same 20 IDs in different orders. First-pass raw agreement / Cohen's κ was: primary move 90.0% / 0.886; secondary move 70.0% / 0.577; normative stance 80.0% / 0.705; relation to change 70.0% / 0.643; decision signal 90.0% / 0.778; reply relation 50.0% / 0.167; confidence 85.0% / 0.000 (linear-weighted). Exact all-seven-field agreement was 2/20 (10%). Target spans: both blank 16; both selected 3 (all three exact); A-only 1; B-only 0. Three first-pass `relation_to_change` cells used `clarifies`, which is outside the v1 enum; raw values are retained, and the 17-row schema-valid paired subset had 82.4% agreement (κ=0.783). The unit and source-map JSONL files preserve annotation text separately from source IDs and author mapping. The final reference layer contains 20 researcher-approved decisions with rationales. This was researcher-led, AI-assisted adjudication, not a third independent annotation.
 
