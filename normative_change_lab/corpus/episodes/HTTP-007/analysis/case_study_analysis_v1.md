@@ -56,6 +56,18 @@ These agreement figures describe only the independent A/B first pass. The adjudi
 
 The largest single category is objection, followed by clarification, procedural update and editorial suggestion. This is not a transcript containing only proposals and votes. A substantial part of the observed work consists of explaining, challenging, clarifying and reformulating the proposed rule.
 
+### 3.1.1 Temporal phases
+
+| Phase | Contribution range | Units | Main analytical role |
+|---|---|---:|---|
+| Initial issue framing and alternatives | DM-001–DM-010 | 10 | Problem definition and candidate mechanisms |
+| Concrete proposal and normative discussion | DM-011–DM-016 | 6 | `must-understand` proposal and explicit normative-impact discussion |
+| PR opening and initial review | DM-017–DM-030 | 14 | Review of 206/304 exceptions and first list-structure objections |
+| Later wording, scope and structure review | DM-031–DM-040 | 10 | Logical grouping, scope, readability and alternatives |
+| Late directive-naming suggestion | DM-041 | 1 | Naming proposal close to the merge |
+
+Twenty of the 41 units (48.8%) fall in September 2019. The issue opening on 5 July 2018 precedes the concrete proposal on 5 July 2019 by 365 days; the proposal precedes the PR opening by 59 days; the PR then remains open for 154 days before its 3 February 2020 merge. These intervals describe the captured workflow, not necessarily the total deliberation, because related meeting and mailing-list discussions are not fully represented.
+
 ### 3.2 Relationship to the focal change
 
 | Relation to change | n | Share |
@@ -127,11 +139,11 @@ The merged result (SHA `cd4b9f59c7642bf3aacc2abb418ee9462ec9c750`) retains the s
 
 Let:
 
-- (M) mean that the response carries the `must-understand` cache directive;
-- (S) mean that the response status code is 206 or 304;
-- (U) mean that the cache understands the response status-code semantics.
+- \\(M\\) means that the response carries the `must-understand` cache directive;
+- \\(S\\) means that the response status code is 206 or 304;
+- \\(U\\) means that the cache understands the response status-code semantics.
 
-The old status-code gate required (U) generally. The revised gate is:
+The old status-code gate required \\(U\\) generally. The revised gate is:
 
 \[
 (M \lor S) \Rightarrow U
