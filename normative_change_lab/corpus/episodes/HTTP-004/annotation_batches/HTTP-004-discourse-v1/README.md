@@ -2,29 +2,43 @@
 
 ## Status
 
-**Prepared for independent first-pass annotation. No labels have been submitted or adjudicated.**
+**Independent first-pass annotation complete; researcher-led, AI-assisted adjudication in progress (5 of 20 units).**
 
 This batch contains 20 distinct, non-empty contributions from issue #169 and PR #243. It uses discourse-move annotation protocol v1.1 and the repository-level discourse annotation schema.
 
-## Files
+## First-pass quantitative records
 
-- `annotator_A.csv`: blank first-pass packet.
-- `annotator_B.csv`: same 20 annotation IDs in a different order.
-- Episode-level `discourse_annotation_units_v1.jsonl`: utterance text and supplied thread context.
-- Episode-level `discourse_annotation_source_map_v1.jsonl`: original author identifiers, source record IDs and URLs.
-- Episode-level `discourse_annotation_batch_manifest_v1.json`: counts and scope.
+- `annotator_A_coding_v1.csv` and `annotator_B_coding_v1.csv` preserve submitted coding fields, target spans, confidence, and source text/context.
+- `first_pass_agreement_v1.json` reports raw as-submitted agreement and Cohen's kappa before adjudication.
+- Narrative rationale and annotator_notes prose supplied with the submissions is not included in the label-only quantitative exports.
 
-## Scope
+## Adjudication
+
+- `adjudication_v1/researcher_adjudication_v1.jsonl` records researcher-approved decisions and rationale. DM-001 through DM-005 are complete; 15 units remain.
+- Adjudication is researcher-led and AI-assisted, not an independent third-annotator pass.
+- First-pass A/B submissions and agreement metrics remain separate and unchanged. Final flat exports will be produced when all 20 units have been adjudicated.
+
+## First-pass agreement
+
+| Field | Raw agreement | Cohen's kappa |
+|---|---:|---:|
+| Primary move | 90.0% | 0.886 |
+| Secondary move | 70.0% | 0.577 |
+| Normative stance | 80.0% | 0.705 |
+| Relation to change | 70.0% | 0.643 |
+| Decision signal | 90.0% | 0.778 |
+| Reply relation | 50.0% | 0.167 |
+| Confidence | 85.0% | 0.000 (linear-weighted) |
+
+Exact agreement across all seven dimensions: 2/20 (10%). Target spans: both blank 16; both selected 3, all 3 exact; A-only 1; B-only 0.
+
+Three first-pass `relation_to_change` cells use `clarifies`, which is not an allowed v1 value. These labels are kept unchanged in the raw agreement analysis. For the 17 rows where both values are schema-valid, agreement is 14/17 (82.4%), kappa 0.783.
+
+## Scope and interpretation
 
 The 20 units include one issue opening, 12 issue comments, one PR description, three non-empty PR review bodies and three PR comments. Timeline events, commit metadata and empty review submissions are not treated as utterances.
 
-The batch is designed to capture proposal evolution, disagreement over whether the recommendation is merely editorial or normative, scope generalisation, and document-placement discussion. Do not infer consensus from GitHub review status or PR merge.
-
-## Annotation instructions
-
-Use `annotation_id` as the stable join key. Annotators should work independently and should not inspect the other annotator's labels. Preserve exact target spans. Apply the v1.1 codebook and its field-specific vocabularies; `clarifies` is valid only for `reply_relation`, not `relation_to_change`.
-
-After both packets are completed, compute and preserve first-pass agreement before researcher-led adjudication. Keep original submissions unchanged.
+The batch captures proposal evolution, disagreement over whether the recommendation is merely editorial or normative, scope generalisation, and document-placement discussion. Do not infer consensus from GitHub review status or PR merge.
 
 ## Privacy and provenance
 
