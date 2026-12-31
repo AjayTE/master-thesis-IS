@@ -1,4 +1,4 @@
-"""Small, transparent passage-level metrics for the human/rule pilot."""
+"""Passage-level metrics for the adjudicated pilot label set."""
 from __future__ import annotations
 
 from typing import Any
@@ -24,7 +24,7 @@ def score(labels: dict[str, str], predicted: set[str], excluded: set[str] | None
         elif label == "no":
             tn += 1
         else:
-            raise ValueError(f"Unsupported label {label!r} for {input_id}")
+            raise ValueError(f"Unsupported adjudicated label {label!r} for {input_id}")
 
     def ratio(numerator: int, denominator: int) -> float | None:
         return numerator / denominator if denominator else None
@@ -45,10 +45,12 @@ def score(labels: dict[str, str], predicted: set[str], excluded: set[str] | None
     }
 
 
-def evaluate(task_results: list[dict[str, Any]], propositions: list[dict[str, Any]], adjudication_candidates: list[dict[str, Any]]) -> dict[str, Any]:
-    labels = {row["input_id"]: row["proposed_adjudicated_label"] for row in adjudication_candidates}
-    if len(labels) != len(adjudication_candidates):
-        raise ValueError("Duplicate input_id in adjudication candidates")
+def evaluate(task_results: list[dict[str, Any]], propositions: list[dict[str, Any]], adjudicated_labels: list[dict[str, Any]]) -> dict[str, Any]:
+    labels = {row["input_id"]: row["adjudicated_label"] for row in adjudicated_labels}
+    if len(labels) != len(adjudicated_labels):
+        raise ValueError("Duplicate input_id in adjudicated labels")
+    if any(row.get("adjudication_status") != "finalized" for row in adjudicated_labels):
+        raise ValueError("Evaluation requires finalized adjudicated labels")
     proposition_by_id = {row["proposition_id"]: row for row in propositions}
     if len(proposition_by_id) != len(propositions):
         raise ValueError("Duplicate proposition_id in proposition records")
@@ -61,8 +63,8 @@ def evaluate(task_results: list[dict[str, Any]], propositions: list[dict[str, An
             if proposition_by_id[proposition_id].get("modal_encoding") == "rfcxml_entity":
                 explicit_predicted.add(task["input_id"])
                 break
-    contextual = {row["input_id"] for row in adjudication_candidates if row.get("context_dependency") is not None}
-    registry = {row["input_id"] for row in adjudication_candidates if row.get("annotation_id") == "NTA-F3A4A81621"}
+    contextual = {row["input_id"] for row in adjudicated_labels if row.get("context_dependency") is not None}
+    registry = {row["input_id"] for row in adjudicated_labels if row.get("annotation_id") == "NTA-F3A4A81621"}
     return {
         "evaluation_unit": "passage_presence",
         "full_baseline": score(labels, full_predicted),
