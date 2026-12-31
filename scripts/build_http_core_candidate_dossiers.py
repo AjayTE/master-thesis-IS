@@ -513,7 +513,8 @@ def write_report(out_root: Path, input_count: int, success: list[dict[str, Any]]
     if errors:
         lines += ["", "## Errors", "", "| PR | Candidate | Error |", "|---:|---|---|"]
         for err in errors:
-            lines.append(f"| {err.get('pr_number','')} | `{err.get('candidate_id','')}` | {err.get('error','').replace('|','\\|')} |")
+            error_text = str(err.get("error", "")).replace("|", "\\|")
+            lines.append(f"| {err.get('pr_number','')} | `{err.get('candidate_id','')}` | {error_text} |")
     lines += ["", "## Files", "", "- `dossiers/PR<n>/net_merge.patch` — complete first-parent net XML patch for each successful dossier.", "- `dossiers/PR<n>/changed_sections.md` — changed hunks with surrounding context.", "- `dossiers/PR<n>/ancestry_commits_all.csv` — commits in PR branch ancestry relative to first parent.", "- `dossiers/PR<n>/ancestry_commits_spec_files.csv` — ancestry commits touching listed XML files.", "- `candidate_screening_index.csv` — compact index of generated dossiers.", "- `screening_decisions_template.csv` — blank human-screening decision sheet.", "- `phase1_6_manifest.json` — run metadata and hashes.", "- `phase1_6_errors.csv` — candidates that could not be processed.", ""]
     (out_root / "phase1_6_report.md").write_text("\n".join(lines), encoding="utf-8")
 
