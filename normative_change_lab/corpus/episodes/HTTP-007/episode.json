@@ -24,5 +24,24 @@
     "head_line": 341,
     "merge_line": 341,
     "verified_at": "2026-12-31"
-  }
+  },
+  "discourse_annotation_status": "completed_researcher_led_ai_assisted_adjudication_41_units",
+  "case_study_analysis": {
+    "status": "completed_descriptive_single_case_analysis",
+    "analysis_id": "HTTP-007-DISCOURSE-RECONSTRUCTION-V1",
+    "method": "researcher-led, AI-assisted adjudication",
+    "artifact_paths": [
+      "normative_change_lab/corpus/episodes/HTTP-007/analysis/case_study_analysis_v1.md",
+      "normative_change_lab/corpus/episodes/HTTP-007/analysis/discourse_label_summary_v1.json",
+      "normative_change_lab/corpus/episodes/HTTP-007/analysis/reconstruction_timeline_v1.jsonl",
+      "normative_change_lab/corpus/episodes/HTTP-007/analysis/http007_timeline.mmd"
+    ],
+    "completed_on": "2026-12-31"
+  },
+  "remaining_limitations": [
+    "No classifier or LLM model-performance evaluation has been conducted on the 41-unit adjudicated set.",
+    "Intermediate commit-level normative requirement transitions have not yet been exhaustively reconstructed.",
+    "Proposition-level labels for HTTP-007 have not yet been independently annotated or adjudicated.",
+    "Cross-episode generalisation has not been established."
+  ]
 }
