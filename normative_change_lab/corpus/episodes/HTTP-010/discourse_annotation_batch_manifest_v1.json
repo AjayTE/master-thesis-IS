@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "HTTP-010",
+  "batch_id": "HTTP-010-discourse-v1",
+  "source_snapshot_path": "data/processed/http_core/episode_010/complete_collection/source_snapshot.json",
+  "annotation_unit_count": 37,
+  "source_record_count": 39,
+  "selected_record_type_counts": {
+    "issue": 1,
+    "issue_comment": 35,
+    "pull_request": 1
+  },
+  "exclusions": {
+    "empty_pr_reviews": 2,
+    "duplicate_timeline_events": 0
+  },
+  "speaker_codes": {
+    "agebhar1": "P01",
+    "annevk": "P02",
+    "asankah": "P03",
+    "bagder": "P04",
+    "mnot": "P05",
+    "nwgh": "P06",
+    "reschke": "P07",
+    "royfielding": "P08"
+  },
+  "annotation_protocol": "normative_change_lab/docs/discourse_move_annotation_protocol_v1.md",
+  "annotation_schema": "normative_change_lab/schemas/discourse_move_annotation.schema.json",
+  "labels": "First-pass annotation required; all label cells blank.",
+  "case_role": "Negative control for normative-change classification: informative interoperability note added; grammar and BCP14 obligations unchanged.",
+  "privacy_note": "Speaker codes are pseudonyms. Original author mapping and source URLs are retained in a separate source-map file in this public repository; this is not anonymisation."
+}
