@@ -1,0 +1,79 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "HTTP-007",
+  "batch_id": "HTTP-007-discourse-v1",
+  "review_status": "researcher_review_pending_not_gold",
+  "verified_on": "2026-12-31",
+  "counts": {
+    "source_units": 41,
+    "annotator_A_records": 41,
+    "annotator_B_records": 41,
+    "provisional_candidates": 41,
+    "unique_annotation_ids": 41
+  },
+  "input_blobs": {
+    "annotator_A_submission_parsed_v1.jsonl": "f2f58a42a5cae1775f3a488e21803250fc2c2c17",
+    "annotator_B_submission_parsed_v1.jsonl": "5d5a0fb466fc2b82830f1247a6936b18d39fa5f0",
+    "discourse_annotation_units_v1.jsonl": "e7e03ea592db783259f9d83732d518f42c7ec4db"
+  },
+  "checks": {
+    "annotator_A_B_id_sets_equal": true,
+    "candidate_ids_match_source_units": true,
+    "ids_unique_in_all_three_datasets": true,
+    "all_candidate_statuses_pending": true,
+    "all_candidate_categories_valid": true,
+    "candidate_DM003_span_exact": true,
+    "annotator_submissions_preserved_unchanged": true
+  },
+  "known_first_pass_codebook_issue": {
+    "invalid_relation_to_change_cells": 6,
+    "invalid_relation_to_change_units": [
+      "DM-012",
+      "DM-014",
+      "DM-026",
+      "DM-036",
+      "DM-037"
+    ],
+    "invalid_submitted_value": "clarifies",
+    "policy": "Preserve source values; apply v1.1 vocabulary to future annotations and adjudication."
+  },
+  "agreement_reproduced": {
+    "primary_move": {
+      "n": 41,
+      "raw_agreement": 0.8049,
+      "cohen_kappa": 0.777
+    },
+    "secondary_move": {
+      "n": 41,
+      "raw_agreement": 0.6585,
+      "cohen_kappa": 0.5144
+    },
+    "normative_stance": {
+      "n": 41,
+      "raw_agreement": 0.561,
+      "cohen_kappa": 0.4101
+    },
+    "relation_to_change": {
+      "n": 41,
+      "raw_agreement": 0.6585,
+      "cohen_kappa": 0.5648
+    },
+    "decision_signal": {
+      "n": 41,
+      "raw_agreement": 0.6829,
+      "cohen_kappa": 0.2331
+    },
+    "reply_relation": {
+      "n": 41,
+      "raw_agreement": 0.5854,
+      "cohen_kappa": 0.3997
+    },
+    "confidence": {
+      "n": 41,
+      "raw_agreement": 0.878,
+      "cohen_kappa": 0.2205,
+      "method": "linear_weighted_ordinal"
+    }
+  },
+  "important_note": "The above are first-pass agreement metrics only. Research-assistant adjudication proposals are not independent labels, not consensus, and not gold."
+}

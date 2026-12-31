@@ -1,0 +1,875 @@
+annotation_id,observed_at,speaker_code,source_form,utterance_text,thread_context,annotator_A_primary_move,annotator_A_secondary_move,annotator_A_normative_stance,annotator_A_relation_to_change,annotator_A_decision_signal,annotator_A_reply_relation,annotator_A_target_normative_span,annotator_A_confidence,annotator_A_rationale,annotator_A_annotator_notes,annotator_B_primary_move,annotator_B_secondary_move,annotator_B_normative_stance,annotator_B_relation_to_change,annotator_B_decision_signal,annotator_B_reply_relation,annotator_B_target_normative_span,annotator_B_confidence,annotator_B_rationale,annotator_B_annotator_notes,candidate_primary_move,candidate_secondary_move,candidate_normative_stance,candidate_relation_to_change,candidate_decision_signal,candidate_reply_relation,candidate_target_normative_span,candidate_confidence,candidate_rationale,candidate_status,researcher_action,researcher_final_primary_move,researcher_final_secondary_move,researcher_final_normative_stance,researcher_final_relation_to_change,researcher_final_decision_signal,researcher_final_reply_relation,researcher_final_target_normative_span,researcher_final_confidence,researcher_rationale,researcher_notes
+DM-001,2018-07-05T07:15:28Z,P03,issue,"7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.",,problem_statement,question,neutral_or_descriptive,introduces,defer_or_open,no_clear_relation,a response can't be stored if the cache doesn't understand its status code.,high,Opens the issue by quoting RFC 7234's restriction on ununderstood status codes and questioning whether that rule is right.,,problem_statement,,neutral_or_descriptive,introduces,no_signal,no_clear_relation,,high,Opens the issue by questioning whether RFC 7234 accurately states that responses with unknown status codes cannot be stored.,,problem_statement,question,neutral_or_descriptive,introduces,no_signal,no_clear_relation,a response can't be stored if the cache doesn't understand its status code.,medium,"The opening identifies the disputed existing storage rule. It poses an issue, but does not explicitly defer a decision; the paraphrased rule is the object of discussion.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-002,2018-07-05T17:03:32Z,P01,issue_comment,"Particular status codes are defined as cacheable by default or not.  If the status code is unknown, you can't know which it is.  I could see an argument for permitting storage if the response included explicit cacheability information.
+
+Status codes which are statements about the connection and not the resource (421, 502, etc.) should never be cacheable, but it appears that those simply omit the statement of cacheability by default and hope that servers don't include an explicit lifetime on the response.
+
+We could probably craft something tighter here (MUST NOT include freshness on an uncacheable response, MUST only cache unknown status codes with explicit freshness), but avoiding the quagmire seems like a reasonable choice for past-us to have made.","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.",rationale,proposal,qualifies_or_modifies,narrows,no_signal,responds_to,MUST only cache unknown status codes with explicit freshness,medium,Explains why unknown status codes pose default-cacheability ambiguity and suggests tightening the rule to require explicit freshness.,,rationale,proposal,qualifies_or_modifies,explains,no_signal,responds_to,"MUST NOT include freshness on an uncacheable response, MUST only cache unknown status codes with explicit freshness",high,"Analyzes default cacheability vs. connection-level status codes and outlines stricter rules if tightened, while favoring leaving RFC 7234 intact.",,rationale,proposal,qualifies_or_modifies,explains,no_signal,responds_to,"MUST NOT include freshness on an uncacheable response, MUST only cache unknown status codes with explicit freshness",medium,"The contribution explains trade-offs and presents two explicitly worded candidate requirements, while ultimately favouring avoiding the proposed tightening. Both rule fragments are retained.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-003,2018-07-06T00:04:08Z,P03,issue_comment,"""cacheable by default"" means that [heuristic freshness can be applied](https://httpwg.org/specs/rfc7234.html#heuristic.freshness), that's all. The intent was that *any* response with an extension status code can be cached if it has explicit freshness information, but the referenced text above leads the reader to believe otherwise.","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P01; 2018-07-05T17:03:32Z]
+Particular status codes are defined as cacheable by default or not.  If the status code is unknown, you can't know which it is.  I could see an argument for permitting storage if the response included explicit cacheability information.
+
+Status codes which are statements about the connection and not the resource (421, 502, etc.) should never be cacheable, but it appears that those simply omit the statement of cacheability by default and hope that servers don't include an explicit lifetime on the response.
+
+We could probably craft something tighter here (MUST NOT include freshness on an uncacheable response, MUST only cache unknown status codes with explicit freshness), but avoiding the quagmire seems like a reasonable choice for past-us to have made.",clarification,rationale,supports,explains,no_signal,clarifies,*any* response with an extension status code can be cached if it has explicit freshness information,high,Clarifies the meaning of 'cacheable by default' (heuristic freshness) and states the original intent allowing caching with explicit freshness.,,clarification,,neutral_or_descriptive,explains,no_signal,responds_to,,high,Clarifies what 'cacheable by default' means in RFC 7234 and explains the original intent regarding extension status codes.,,clarification,rationale,neutral_or_descriptive,explains,no_signal,clarifies,*any* response with an extension status code can be cached if it has explicit freshness information,medium,"The utterance explains the meaning and intended effect of existing text. It is descriptive clarification, not an endorsement of the later must-understand mechanism. The quotation preserves the source's literal emphasis markers.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-004,2018-07-06T00:22:55Z,P03,issue_comment,"[Background thread](http://www.w3.org/mid/A248E415-4DA9-494F-AC1B-427C3CE028F3@mnot.net) from bis.
+
+Reflecting on this, I think we went the wrong way; deployed implementations do cache responses with explicit freshness, even without understanding the status code.
+
+Furthermore, requiring deployed caches to understand a new status code before it gets cached creates a disincentive to use HTTP properly; new status codes don't get cached, so people will try to work around this by abusing existing ones, etc. 
+
+I'm starting to believe a better solution would be to require new status codes to be designed with this in mind (option a in the linked thread); i.e., they can't carry freshness information if they can't be cached. That prevents us from designing a new e.g., 304 or 206, but I tend to think that tradeoff is OK.","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P01; 2018-07-05T17:03:32Z]
+Particular status codes are defined as cacheable by default or not.  If the status code is unknown, you can't know which it is.  I could see an argument for permitting storage if the response included explicit cacheability information.
+
+Status codes which are statements about the connection and not the resource (421, 502, etc.) should never be cacheable, but it appears that those simply omit the statement of cacheability by default and hope that servers don't include an explicit lifetime on the response.
+
+We could probably craft something tighter here (MUST NOT include freshness on an uncacheable response, MUST only cache unknown status codes with explicit freshness), but avoiding the quagmire seems like a reasonable choice for past-us to have made.
+
+---
+
+[Earlier contribution; P03; 2018-07-06T00:04:08Z]
+""cacheable by default"" means that [heuristic freshness can be applied](https://httpwg.org/specs/rfc7234.html#heuristic.freshness), that's all. The intent was that *any* response with an extension status code can be cached if it has explicit freshness information, but the referenced text above leads the reader to believe otherwise.",proposal,rationale,supports,broadens,no_signal,supports,they can't carry freshness information if they can't be cached.,high,Argues deployed caches already store unknown status codes with explicit freshness and proposes requiring new status codes not to carry freshness if uncacheable.,,proposal,rationale,supports,introduces,no_signal,responds_to,they can't carry freshness information if they can't be cached.,high,Argues deployed caches already cache unknown codes with explicit freshness and proposes requiring uncacheable new status codes not to carry freshness.,,proposal,rationale,supports,introduces,no_signal,contests,they can't carry freshness information if they can't be cached.,high,This contribution advances an alternative design constraint for new status codes; its role is to introduce an alternative proposal.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-005,2018-09-05T22:31:36Z,P03,issue_comment,Also affects [here](https://httpwg.org/specs/rfc7231.html#status.codes) in 7231.,"[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P03; 2018-07-06T00:04:08Z]
+""cacheable by default"" means that [heuristic freshness can be applied](https://httpwg.org/specs/rfc7234.html#heuristic.freshness), that's all. The intent was that *any* response with an extension status code can be cached if it has explicit freshness information, but the referenced text above leads the reader to believe otherwise.
+
+---
+
+[Earlier contribution; P03; 2018-07-06T00:22:55Z]
+[Background thread](http://www.w3.org/mid/A248E415-4DA9-494F-AC1B-427C3CE028F3@mnot.net) from bis.
+
+Reflecting on this, I think we went the wrong way; deployed implementations do cache responses with explicit freshness, even without understanding the status code.
+
+Furthermore, requiring deployed caches to understand a new status code before it gets cached creates a disincentive to use HTTP properly; new status codes don't get cached, so people will try to work around this by abusing existing ones, etc. 
+
+I'm starting to believe a better solution would be to require new status codes to be designed with this in mind (option a in the linked thread); i.e., they can't carry freshness information if they can't be cached. That prevents us from designing a new e.g., 304 or 206, but I tend to think that tradeoff is OK.",clarification,,neutral_or_descriptive,explains,no_signal,clarifies,,high,Notes that the issue also affects the status-code section in RFC 7231.,Cross-reference pointer.,problem_statement,,neutral_or_descriptive,explains,no_signal,no_clear_relation,,high,Notes that the status-code understanding ambiguity in RFC 7234 also affects the status codes section of RFC 7231.,,clarification,,neutral_or_descriptive,explains,no_signal,no_clear_relation,,medium,The cross-reference expands the documentary scope of the issue but does not itself state a problem requiring resolution.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-006,2018-11-05T21:28:02Z,P05,issue_comment,"I guess I fail to see the value in new status codes that can be cached by ignorant caches. I have no problem with discouraging the definition of new status codes, in general, and even less problem with caches being conservative when receiving the unknown.
+
+What's the problem we are trying to fix?","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P03; 2018-07-06T00:22:55Z]
+[Background thread](http://www.w3.org/mid/A248E415-4DA9-494F-AC1B-427C3CE028F3@mnot.net) from bis.
+
+Reflecting on this, I think we went the wrong way; deployed implementations do cache responses with explicit freshness, even without understanding the status code.
+
+Furthermore, requiring deployed caches to understand a new status code before it gets cached creates a disincentive to use HTTP properly; new status codes don't get cached, so people will try to work around this by abusing existing ones, etc. 
+
+I'm starting to believe a better solution would be to require new status codes to be designed with this in mind (option a in the linked thread); i.e., they can't carry freshness information if they can't be cached. That prevents us from designing a new e.g., 304 or 206, but I tend to think that tradeoff is OK.
+
+---
+
+[Earlier contribution; P03; 2018-09-05T22:31:36Z]
+Also affects [here](https://httpwg.org/specs/rfc7231.html#status.codes) in 7231.",objection,question,opposes,contests,defer_or_open,contests,,high,Challenges the need to let ignorant caches store unknown status codes and asks what problem is being solved.,,objection,question,opposes,contests,no_signal,responds_to,,high,Questions the value of allowing ignorant caches to cache new status codes and prefers conservative caching behavior.,,objection,question,opposes,contests,no_signal,contests,,medium,The author directly challenges the proposed benefit and asks what problem is being solved. A question alone is not a decision to defer the issue.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-007,2018-11-06T02:29:34Z,P02,issue_comment,in bkk: no conlusion reached,"[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P03; 2018-09-05T22:31:36Z]
+Also affects [here](https://httpwg.org/specs/rfc7231.html#status.codes) in 7231.
+
+---
+
+[Earlier contribution; P05; 2018-11-05T21:28:02Z]
+I guess I fail to see the value in new status codes that can be cached by ignorant caches. I have no problem with discouraging the definition of new status codes, in general, and even less problem with caches being conservative when receiving the unknown.
+
+What's the problem we are trying to fix?",procedural_update,,not_applicable,records_status,defer_or_open,no_clear_relation,,high,Records the IETF Bangkok meeting status that no conclusion was reached.,,procedural_update,,neutral_or_descriptive,records_status,defer_or_open,no_clear_relation,,high,Records the Bangkok IETF meeting outcome that no conclusion was reached on the issue.,,procedural_update,,not_applicable,records_status,defer_or_open,no_clear_relation,,high,"The note explicitly records that no conclusion was reached at the meeting, so defer_or_open is warranted.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-008,2018-12-18T01:10:53Z,P03,issue_comment,"[7234 8.2.2](https://httpwg.org/specs/rfc7231.html#considerations.for.new.status.codes) says:
+
+> The definition of a new status code ought to specify whether or not it is cacheable. Note that **all status codes can be cached if the response they occur in has explicit freshness information**; however, status codes that are defined as being cacheable are allowed to be cached without explicit freshness information. 
+
+(emphasis added)
+
+... so right now the specification conflicts with itself.
+
+The problem that we're trying to solve here is that many caches have a long deployment cycle, and having them align their behaviour upon a list of specified status codes rather than an in-protocol signal isn't great.
+
+The only reason not to do this, AFAICT, is that a new status code with operation similar to `206 Partial Content` would be cached incorrectly if the cache directives in it don't apply to the response it occurs within.
+
+My reaction to that is that we shouldn't be designing new mechanisms like partial content that mess with the HTTP so deeply; I hope we've learned by now that they don't work well.
+
+However, if we really want to support that, we could do something like:
+
+> Cache-Control: max-age=60, ignore=""206 499""
+
+which says ""this response is fresh for 60 seconds, but not if it occurs in a 206 or 499 response."" 
+
+In the (unlikely) even that we want to introduce a new partial-like response status in the future, we just need to have those responses include this cache-control directive to explicitly mark that response as different.
+
+That way, a generic cache could just look at cache-control to determine how to handle a response, without having to have knowledge of particular status codes.","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P05; 2018-11-05T21:28:02Z]
+I guess I fail to see the value in new status codes that can be cached by ignorant caches. I have no problem with discouraging the definition of new status codes, in general, and even less problem with caches being conservative when receiving the unknown.
+
+What's the problem we are trying to fix?
+
+---
+
+[Earlier contribution; P02; 2018-11-06T02:29:34Z]
+in bkk: no conlusion reached",rationale,proposal,supports,broadens,no_signal,responds_to,all status codes can be cached if the response they occur in has explicit freshness information,high,"Cites conflicting text in RFC 7231 8.2.2, explains deployment-cycle motivation, and proposes an ignore cache-control directive for 206-like status codes.",,problem_statement,proposal,qualifies_or_modifies,introduces,no_signal,responds_to,"Cache-Control: max-age=60, ignore=""206 499""",high,Identifies a spec conflict in RFC 7234 and proposes an explicit 'ignore' cache-control directive instead of hardcoded status-code lists.,,proposal,rationale,qualifies_or_modifies,introduces,no_signal,responds_to,all status codes can be cached if the response they occur in has explicit freshness information,medium,"The main speech act is to introduce an alternative proposal, supported by a rationale about inconsistent specification text and deployment cycles. The RFC quotation is a discussed normative rule; the ignore directive is only an illustrative mechanism.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-009,2018-12-19T02:22:32Z,P03,issue_comment,"FWIW, current behaviours tested at:
+  https://cache-tests.fyi/#status","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P02; 2018-11-06T02:29:34Z]
+in bkk: no conlusion reached
+
+---
+
+[Earlier contribution; P03; 2018-12-18T01:10:53Z]
+[7234 8.2.2](https://httpwg.org/specs/rfc7231.html#considerations.for.new.status.codes) says:
+
+> The definition of a new status code ought to specify whether or not it is cacheable. Note that **all status codes can be cached if the response they occur in has explicit freshness information**; however, status codes that are defined as being cacheable are allowed to be cached without explicit freshness information. 
+
+(emphasis added)
+
+... so right now the specification conflicts with itself.
+
+The problem that we're trying to solve here is that many caches have a long deployment cycle, and having them align their behaviour upon a list of specified status codes rather than an in-protocol signal isn't great.
+
+The only reason not to do this, AFAICT, is that a new status code with operation similar to `206 Partial Content` would be cached incorrectly if the cache directives in it don't apply to the response it occurs within.
+
+My reaction to that is that we shouldn't be designing new mechanisms like partial content that mess with the HTTP so deeply; I hope we've learned by now that they don't work well.
+
+However, if we really want to support that, we could do something like:
+
+> Cache-Control: max-age=60, ignore=""206 499""
+
+which says ""this response is fresh for 60 seconds, but not if it occurs in a 206 or 499 response."" 
+
+In the (unlikely) even that we want to introduce a new partial-like response status in the future, we just need to have those responses include this cache-control directive to explicitly mark that response as different.
+
+That way, a generic cache could just look at cache-control to determine how to handle a response, without having to have knowledge of particular status codes.",rationale,,neutral_or_descriptive,explains,no_signal,supports,,high,Provides a link to cache-tests.fyi documenting current deployed implementation behavior.,,rationale,,neutral_or_descriptive,explains,no_signal,responds_to,,high,Shares a link to live cache test results documenting current deployed behavior across status codes.,,rationale,,neutral_or_descriptive,explains,no_signal,supports,,high,The test-results link is offered as empirical support for the preceding deployment claim.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-010,2019-03-25T16:07:55Z,P02,issue_comment,ietf104: discussion is around how quickly new status codes will be cachable. Roy might be agreeable to allowing unknown status codes to be cached with a mechanism like the ignore directive above.,"[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P03; 2018-12-18T01:10:53Z]
+[7234 8.2.2](https://httpwg.org/specs/rfc7231.html#considerations.for.new.status.codes) says:
+
+> The definition of a new status code ought to specify whether or not it is cacheable. Note that **all status codes can be cached if the response they occur in has explicit freshness information**; however, status codes that are defined as being cacheable are allowed to be cached without explicit freshness information. 
+
+(emphasis added)
+
+... so right now the specification conflicts with itself.
+
+The problem that we're trying to solve here is that many caches have a long deployment cycle, and having them align their behaviour upon a list of specified status codes rather than an in-protocol signal isn't great.
+
+The only reason not to do this, AFAICT, is that a new status code with operation similar to `206 Partial Content` would be cached incorrectly if the cache directives in it don't apply to the response it occurs within.
+
+My reaction to that is that we shouldn't be designing new mechanisms like partial content that mess with the HTTP so deeply; I hope we've learned by now that they don't work well.
+
+However, if we really want to support that, we could do something like:
+
+> Cache-Control: max-age=60, ignore=""206 499""
+
+which says ""this response is fresh for 60 seconds, but not if it occurs in a 206 or 499 response."" 
+
+In the (unlikely) even that we want to introduce a new partial-like response status in the future, we just need to have those responses include this cache-control directive to explicitly mark that response as different.
+
+That way, a generic cache could just look at cache-control to determine how to handle a response, without having to have knowledge of particular status codes.
+
+---
+
+[Earlier contribution; P03; 2018-12-19T02:22:32Z]
+FWIW, current behaviours tested at:
+  https://cache-tests.fyi/#status",procedural_update,,not_applicable,records_status,defer_or_open,no_clear_relation,,high,Summarizes IETF 104 discussion status noting Roy might agree to caching unknown status codes with an ignore-like mechanism.,,procedural_update,,qualifies_or_modifies,records_status,defer_or_open,responds_to,,medium,"Summarizes IETF 104 discussion, noting P04 might accept caching unknown status codes if paired with an ignore-style mechanism.",,procedural_update,,neutral_or_descriptive,records_status,no_signal,no_clear_relation,,medium,"This is a report of meeting discussion and a possible position, not an explicit decision or endorsement.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-011,2019-07-05T04:29:03Z,P03,issue_comment,"Proposal:
+
+All response status codes are cacheable if they have explicit freshness information. However, if a response carries `Cache-Control: must-understand`, a cache MUST NOT store a response unless it understands and implements the relevant semantics of the status code.
+
+(It's not necessary to enumerate the status codes it applies to, because the party generating the status code -- whether the origin or an intermediary -- can append `must-understand` as appropriate.","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P03; 2018-12-19T02:22:32Z]
+FWIW, current behaviours tested at:
+  https://cache-tests.fyi/#status
+
+---
+
+[Earlier contribution; P02; 2019-03-25T16:07:55Z]
+ietf104: discussion is around how quickly new status codes will be cachable. Roy might be agreeable to allowing unknown status codes to be cached with a mechanism like the ignore directive above.",proposal,,supports,narrows,no_signal,responds_to,"All response status codes are cacheable if they have explicit freshness information. However, if a response carries `Cache-Control: must-understand`, a cache MUST NOT store a response unless it understands and implements the relevant semantics of the status code.",high,Advances the concrete normative proposal allowing status codes with explicit freshness to be cached unless `Cache-Control: must-understand` is present.,,proposal,,supports,introduces,no_signal,responds_to,"All response status codes are cacheable if they have explicit freshness information. However, if a response carries `Cache-Control: must-understand`, a cache MUST NOT store a response unless it understands and implements the relevant semantics of the status code.",high,Introduces the concrete normative rule allowing unknown status codes with explicit freshness unless 'must-understand' is present.,,proposal,,supports,introduces,no_signal,responds_to,"All response status codes are cacheable if they have explicit freshness information. However, if a response carries `Cache-Control: must-understand`, a cache MUST NOT store a response unless it understands and implements the relevant semantics of the status code.",high,The contribution expressly labels itself a proposal and states the substantive normative rule. It introduces the concrete mechanism later developed in the PR.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-012,2019-07-05T06:13:04Z,P04,issue_comment,"You mean ""MUST NOT"" store?","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P02; 2019-03-25T16:07:55Z]
+ietf104: discussion is around how quickly new status codes will be cachable. Roy might be agreeable to allowing unknown status codes to be cached with a mechanism like the ignore directive above.
+
+---
+
+[Earlier contribution; P03; 2019-07-05T04:29:03Z]
+Proposal:
+
+All response status codes are cacheable if they have explicit freshness information. However, if a response carries `Cache-Control: must-understand`, a cache MUST NOT store a response unless it understands and implements the relevant semantics of the status code.
+
+(It's not necessary to enumerate the status codes it applies to, because the party generating the status code -- whether the origin or an intermediary -- can append `must-understand` as appropriate.",question,editorial_suggestion,neutral_or_descriptive,revises_wording,no_signal,responds_to,"""MUST NOT"" store",high,Asks for confirmation/clarification on whether the proposed prohibition should use uppercase BCP 14 'MUST NOT' phrasing.,,question,clarification,neutral_or_descriptive,clarifies,no_signal,responds_to,,high,Asks for clarification on whether the proposed prohibition requires 'MUST NOT' store.,,question,,neutral_or_descriptive,revises_wording,no_signal,responds_to,"""MUST NOT"" store",medium,"The reviewer asks about the precise BCP 14 expression. It concerns wording of a normative prohibition, but does not itself accept or reject the proposal.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-013,2019-07-05T06:39:24Z,P03,issue_comment,Yes. Edited.,"[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P03; 2019-07-05T04:29:03Z]
+Proposal:
+
+All response status codes are cacheable if they have explicit freshness information. However, if a response carries `Cache-Control: must-understand`, a cache MUST NOT store a response unless it understands and implements the relevant semantics of the status code.
+
+(It's not necessary to enumerate the status codes it applies to, because the party generating the status code -- whether the origin or an intermediary -- can append `must-understand` as appropriate.
+
+---
+
+[Earlier contribution; P04; 2019-07-05T06:13:04Z]
+You mean ""MUST NOT"" store?",acceptance,procedural_update,supports,revises_wording,accept,implements,,high,Confirms the suggested BCP 14 wording edit and reports that the proposal text has been updated.,,clarification,procedural_update,supports,revises_wording,no_signal,implements,,high,Confirms 'MUST NOT' store was intended and states the proposal text has been edited.,,acceptance,procedural_update,supports,revises_wording,accept,implements,,medium,"The reply confirms the modal wording and reports that the edit was made. This is acceptance plus implementation, rather than a mere clarification.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-014,2019-07-05T07:01:37Z,P04,issue_comment,"So, in theory, this sounds good. But this is a new normative requirement, no?","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P04; 2019-07-05T06:13:04Z]
+You mean ""MUST NOT"" store?
+
+---
+
+[Earlier contribution; P03; 2019-07-05T06:39:24Z]
+Yes. Edited.",question,,qualifies_or_modifies,clarifies,defer_or_open,responds_to,,medium,Acknowledges the proposal sounds good in theory while asking to confirm that this introduces a new normative requirement.,,question,clarification,neutral_or_descriptive,explains,no_signal,responds_to,,high,Confirms understanding of the proposal while noting that it introduces a new normative requirement.,,question,,qualifies_or_modifies,explains,no_signal,responds_to,,medium,The contribution expresses tentative approval but asks whether the rule creates a new normative requirement. The question is not itself a decision to defer.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-015,2019-07-05T08:10:06Z,P03,issue_comment,Yes. That's where discussion took us.,"[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P03; 2019-07-05T06:39:24Z]
+Yes. Edited.
+
+---
+
+[Earlier contribution; P04; 2019-07-05T07:01:37Z]
+So, in theory, this sounds good. But this is a new normative requirement, no?",clarification,,supports,explains,no_signal,clarifies,,high,Confirms that introducing a new normative requirement is indeed the direction the discussion took.,,clarification,,supports,explains,no_signal,responds_to,,high,Confirms P04's characterization that the proposal introduces a new normative requirement.,,clarification,,supports,explains,no_signal,clarifies,,high,The author answers the question by explaining that the discussion led to the new requirement; this is a direct clarification.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-016,2019-07-05T08:14:33Z,P04,issue_comment,"Understood. FWIW, if we're ready to make new normative requirements here, then I'd argue that the discussion about handling quoted cache directive values is misleading; we could raise the bar for that as well (instead of weakening it).
+
+Yes, meta-discussion.","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P04; 2019-07-05T07:01:37Z]
+So, in theory, this sounds good. But this is a new normative requirement, no?
+
+---
+
+[Earlier contribution; P03; 2019-07-05T08:10:06Z]
+Yes. That's where discussion took us.",meta_discussion,objection,qualifies_or_modifies,unrelated,no_signal,responds_to,,high,Explicitly flags a meta-discussion point comparing the willingness to add new normative requirements here versus quoted cache-directive parsing.,,acceptance,proposal,supports,supports,accept,responds_to,,medium,Accepts the direction on new normative requirements while raising a related meta-point about quoted cache directive values.,Contains both acceptance of the focal change and a side proposal.,meta_discussion,proposal,not_applicable,unrelated,no_signal,responds_to,,medium,The utterance explicitly labels its point meta-discussion and shifts to the separate question of quoted directive parsing. The side proposal is secondary and not an acceptance of the focal rule.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-017,2019-09-02T04:53:26Z,P03,issue_comment,"@reschke, that's a very different situation. Here, we only need to get a few implementations to change their behaviour (respecting the MUST NOT above), and there isn't any risk to making that change; it's not going to break any existing content, because sites won't yet be using the new protocol element, and it isn't going to be used until there is a new 206-like status code that needs it. The biggest potential downside here is that implementations might not respect `must-understand`, making the future deployment of a 206-like status code difficult (whenever, if ever that happens).
+
+OTOH, the quoted cache directives discussion is about getting many, many implementations to change their behaviour in a way that will change parsing several billion to trillion times a day. That has a fair amount of inherent risk attached to it, for very little reward (other than conforming to a model of parsing that doesn't match the deployed reality of the Web).","[Issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Earlier contribution; P03; 2019-07-05T08:10:06Z]
+Yes. That's where discussion took us.
+
+---
+
+[Earlier contribution; P04; 2019-07-05T08:14:33Z]
+Understood. FWIW, if we're ready to make new normative requirements here, then I'd argue that the discussion about handling quoted cache directive values is misleading; we could raise the bar for that as well (instead of weakening it).
+
+Yes, meta-discussion.",rationale,clarification,supports,explains,no_signal,responds_to,respecting the MUST NOT above,high,Contrasts the low deployment risk of requiring `must-understand` support against the high risk of changing quoted directive parsing.,,rationale,,supports,explains,no_signal,contests,,high,Argues that adding must-understand carries minimal deployment risk compared to changing quoted cache-directive parsing.,,rationale,,supports,explains,no_signal,contests,,medium,The author gives a deployment-risk rationale in response to the meta-discussion. The phrase referring to the earlier MUST NOT is not itself a newly stated normative span.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-018,2019-09-02T05:26:48Z,P03,pull_request,"… circumstances
+
+Fixes #120.","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.",procedural_update,,not_applicable,records_status,no_signal,implements,,high,Truncated pull-request description linking the PR to resolve issue #120.,Context excerpt truncates the beginning of the PR description.,procedural_update,,supports,records_status,no_signal,implements,,high,Pull request description linking and proposing to resolve issue #120.,,procedural_update,,not_applicable,records_status,no_signal,implements,,high,The visible PR description fragment only links the PR to issue #120. It is procedural and does not demonstrate substantive support or a decision.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-019,2019-09-02T07:32:08Z,P04,pr_review_comment,It took me a moment to parse this. Why do 206 and 304 show up here now? Is this adressing the same issue? Maybe a separate paragraph about what status codes a cache MUST understand would help?,"[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.",question,editorial_suggestion,qualifies_or_modifies,revises_wording,no_signal,responds_to,a separate paragraph about what status codes a cache MUST understand,high,Asks why status codes 206 and 304 appear in the diff and suggests moving mandatory-understanding codes into a separate paragraph.,,question,editorial_suggestion,neutral_or_descriptive,revises_wording,no_signal,responds_to,,high,Questions why 206 and 304 appear in the diff and suggests a separate paragraph on status codes a cache MUST understand.,,question,editorial_suggestion,neutral_or_descriptive,revises_wording,no_signal,responds_to,,medium,"The reviewer asks why 206 and 304 are included and suggests a separate paragraph. This is a question with an editorial suggestion, not a substantive endorsement or qualification.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-020,2019-09-02T07:32:53Z,P04,pr_review_comment,"I'd replace the second bcp14 keyword by prose; it's the same requirement, no?","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T07:32:08Z]
+It took me a moment to parse this. Why do 206 and 304 show up here now? Is this adressing the same issue? Maybe a separate paragraph about what status codes a cache MUST understand would help?",editorial_suggestion,,not_applicable,revises_wording,no_signal,responds_to,,high,Suggests replacing a repeated BCP 14 keyword with plain prose because it expresses the same requirement.,,editorial_suggestion,,not_applicable,revises_wording,no_signal,responds_to,,high,Suggests replacing the second BCP 14 keyword with prose because it expresses the same requirement.,,editorial_suggestion,,not_applicable,revises_wording,no_signal,responds_to,,high,The reviewer proposes a prose/keyword wording change; the central function is editorial.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-021,2019-09-02T07:33:18Z,P04,pr_review,"As these are normative changes, they need to be documented as such.","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T07:32:08Z]
+It took me a moment to parse this. Why do 206 and 304 show up here now? Is this adressing the same issue? Maybe a separate paragraph about what status codes a cache MUST understand would help?
+
+---
+
+[Earlier contribution; P04; 2019-09-02T07:32:53Z]
+I'd replace the second bcp14 keyword by prose; it's the same requirement, no?",meta_discussion,rationale,not_applicable,records_status,no_signal,responds_to,,high,"Notes that because these are normative changes, specification process requires documenting them in the change notes.",,rationale,objection,supports,explains,no_signal,contests,,high,Rejects replacing the second BCP 14 keyword with prose because normative changes must be documented with explicit keywords.,,meta_discussion,rationale,not_applicable,explains,no_signal,contests,,medium,"The comment concerns how normative changes must be documented in the specification process. It is meta-discussion, not technical rationale for the cache rule.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-022,2019-09-02T07:39:27Z,P03,pr_review_comment,"Yes, this was the interesting part. Partial content and validation responses are two parts of HTTP where a cache has to be aware of the semantics of the response to store it; if they aren't, bad things can happen -- and those responses often do carry caching metadata. So calling them out explicitly seemed wise.
+
+This is definitely part of this issue; it's assumed in the current text, but now needs to be explicit because of the change. 
+
+Would it clarify to split these out into a separate bullet point, with a small amount of explanatory text?","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Direct parent of this reply; P04; 2019-09-02T07:32:08Z]
+It took me a moment to parse this. Why do 206 and 304 show up here now? Is this adressing the same issue? Maybe a separate paragraph about what status codes a cache MUST understand would help?
+
+---
+
+[Earlier contribution; P04; 2019-09-02T07:32:53Z]
+I'd replace the second bcp14 keyword by prose; it's the same requirement, no?
+
+---
+
+[Earlier contribution; P04; 2019-09-02T07:33:18Z]
+As these are normative changes, they need to be documented as such.",clarification,editorial_suggestion,supports,explains,no_signal,clarifies,Partial content and validation responses are two parts of HTTP where a cache has to be aware of the semantics of the response to store it,high,Explains why 206 and 304 must be explicitly excluded from ununderstood storage and asks if splitting them into a separate bullet point would help.,,rationale,editorial_suggestion,supports,explains,no_signal,responds_to,,high,Explains why 206 and 304 need explicit callouts and suggests splitting them into a separate bullet with explanatory text.,,rationale,editorial_suggestion,supports,explains,no_signal,clarifies,,medium,The main function is to justify the special treatment of partial-content and validation responses; splitting them into a separate bullet is a secondary editorial suggestion.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-023,2019-09-02T07:42:51Z,P03,pr_review_comment,Fixed.,"[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Direct parent of this reply; P04; 2019-09-02T07:32:53Z]
+I'd replace the second bcp14 keyword by prose; it's the same requirement, no?
+
+---
+
+[Earlier contribution; P04; 2019-09-02T07:33:18Z]
+As these are normative changes, they need to be documented as such.
+
+---
+
+[Earlier contribution; P03; 2019-09-02T07:39:27Z]
+Yes, this was the interesting part. Partial content and validation responses are two parts of HTTP where a cache has to be aware of the semantics of the response to store it; if they aren't, bad things can happen -- and those responses often do carry caching metadata. So calling them out explicitly seemed wise.
+
+This is definitely part of this issue; it's assumed in the current text, but now needs to be explicit because of the change. 
+
+Would it clarify to split these out into a separate bullet point, with a small amount of explanatory text?",procedural_update,,not_applicable,records_status,no_signal,implements,,high,Reports that the suggested editorial revision from the review thread has been applied.,,procedural_update,,not_applicable,revises_wording,no_signal,implements,,high,Reports that the requested editorial split and clarification have been applied to the draft.,,procedural_update,,not_applicable,revises_wording,no_signal,implements,,high,“Fixed” reports that a requested textual edit has been implemented. It is not an explicit decision signal beyond that implementation report.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-024,2019-09-02T07:45:53Z,P04,pr_review_comment,yes.,"[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Direct parent of this reply; P04; 2019-09-02T07:32:08Z]
+It took me a moment to parse this. Why do 206 and 304 show up here now? Is this adressing the same issue? Maybe a separate paragraph about what status codes a cache MUST understand would help?
+
+---
+
+[Earlier contribution; P03; 2019-09-02T07:39:27Z]
+Yes, this was the interesting part. Partial content and validation responses are two parts of HTTP where a cache has to be aware of the semantics of the response to store it; if they aren't, bad things can happen -- and those responses often do carry caching metadata. So calling them out explicitly seemed wise.
+
+This is definitely part of this issue; it's assumed in the current text, but now needs to be explicit because of the change. 
+
+Would it clarify to split these out into a separate bullet point, with a small amount of explanatory text?
+
+---
+
+[Earlier contribution; P03; 2019-09-02T07:42:51Z]
+Fixed.",acceptance,,not_applicable,revises_wording,accept,responds_to,,medium,Replies 'yes.' endorsing P03's proposal to split 206/304 into a separate bullet point with explanatory text.,,acceptance,,not_applicable,revises_wording,accept,responds_to,,medium,Affirms P03's preceding question about splitting 206 and 304 into a separate bullet point with explanatory text.,Short reply ('yes.'); interpreted via direct parent question in context.,acceptance,,not_applicable,revises_wording,accept,responds_to,,high,“Yes” directly accepts the preceding suggestion to split out 206/304 with explanation.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-025,2019-09-02T09:13:16Z,P04,pr_comment,"The combination of ""unless..."" with the conditional list items still scares me.
+
+Maybe define ""needs-to-be-understood"" status codes upfront, and then simplify the list?","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P03; 2019-09-02T07:42:51Z]
+Fixed.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T07:45:53Z]
+yes.",objection,editorial_suggestion,qualifies_or_modifies,revises_wording,no_signal,contests,"define ""needs-to-be-understood"" status codes upfront, and then simplify the list",high,Objects to the readability/safety of combining 'unless...' with conditional list items and proposes defining 'needs-to-be-understood' status codes upfront instead.,,objection,editorial_suggestion,not_applicable,revises_wording,no_signal,responds_to,,high,Objects to combining 'unless...' with conditional list items and suggests defining 'needs-to-be-understood' status codes upfront.,,objection,editorial_suggestion,not_applicable,revises_wording,no_signal,contests,,medium,"The reviewer objects to the combined conditional structure and proposes a clearer organization. This is an editorial objection, not a stance on the technical rule.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-026,2019-09-02T09:25:28Z,P03,pr_comment,"The only place that ""unless"" occurs is in the change notes.","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T07:45:53Z]
+yes.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T09:13:16Z]
+The combination of ""unless..."" with the conditional list items still scares me.
+
+Maybe define ""needs-to-be-understood"" status codes upfront, and then simplify the list?",clarification,,not_applicable,clarifies,no_signal,clarifies,,high,Corrects P04's reading of the diff by stating that the word 'unless' only appears in the change notes.,,clarification,,not_applicable,revises_wording,no_signal,responds_to,,high,Responds to P04's concern about 'unless' by stating it only occurs in the change notes.,,clarification,,not_applicable,explains,no_signal,clarifies,,medium,"The author corrects a factual reading of the diff. This explains the wording context; “clarifies” belongs in reply_relation, not relation_to_change.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-027,2019-09-02T10:04:19Z,P04,pr_comment,"No, it's in the statement that introduces the list.","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T09:13:16Z]
+The combination of ""unless..."" with the conditional list items still scares me.
+
+Maybe define ""needs-to-be-understood"" status codes upfront, and then simplify the list?
+
+---
+
+[Earlier contribution; P03; 2019-09-02T09:25:28Z]
+The only place that ""unless"" occurs is in the change notes.",objection,clarification,not_applicable,contests,no_signal,contests,,high,Disputes P03's statement by pointing out that 'unless' also appears in the sentence introducing the list.,,clarification,objection,not_applicable,revises_wording,no_signal,contests,,high,"Corrects P03 by pointing out that 'unless' appears in the sentence introducing the list, not just the change notes.",,clarification,objection,not_applicable,explains,no_signal,contests,,medium,"The reviewer corrects the previous factual statement with “No”. The primary function is clarification, with an objection-like corrective force.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-028,2019-09-02T11:06:59Z,P03,pr_comment,That sounds like a separate issue; that text is from 7234.,"[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P03; 2019-09-02T09:25:28Z]
+The only place that ""unless"" occurs is in the change notes.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T10:04:19Z]
+No, it's in the statement that introduces the list.",objection,,not_applicable,unrelated,defer_or_open,responds_to,,high,Dismisses the objection to the introductory 'unless' wording as out of scope because that text was inherited unchanged from RFC 7234.,,objection,,not_applicable,revises_wording,no_signal,contests,,high,Dismisses the concern about 'unless' as a separate issue originating from existing RFC 7234 text.,,objection,,not_applicable,unrelated,no_signal,responds_to,,medium,The author argues that the disputed inherited wording is a separate issue. The contribution is unrelated to the focal change and does not explicitly defer a decision.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-029,2019-09-02T11:24:18Z,P04,pr_comment,"Yes, but I think that combining this with conditionals in the list makes things hard to understand.","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T10:04:19Z]
+No, it's in the statement that introduces the list.
+
+---
+
+[Earlier contribution; P03; 2019-09-02T11:06:59Z]
+That sounds like a separate issue; that text is from 7234.",objection,,qualifies_or_modifies,revises_wording,no_signal,contests,,high,Acknowledges the text is from RFC 7234 but maintains that adding the new conditionals to the same list makes it hard to understand.,,objection,,not_applicable,revises_wording,no_signal,contests,,high,Argues that combining the introductory rule with conditionals in the list still makes the text hard to understand.,,objection,,not_applicable,revises_wording,no_signal,contests,,medium,"The reviewer maintains that the new conditionals make the list hard to understand. This is an editorial objection, not a position on the substantive cache rule.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-030,2019-09-02T23:15:41Z,P03,pr_comment,"There are already conditionals in the list; this hasn't caused any confusion to date (and the overwhelming feedback we got in the reviews of 7234 was that this form was much easier to understand).
+
+If you still feel that way, please raise a separate issue.","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P03; 2019-09-02T11:06:59Z]
+That sounds like a separate issue; that text is from 7234.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T11:24:18Z]
+Yes, but I think that combining this with conditionals in the list makes things hard to understand.",objection,procedural_update,supports,revises_wording,reject,contests,,high,Defends keeping the existing list structure based on prior RFC 7234 review feedback and asks P04 to open a separate issue if they still want to restructure it.,,objection,,not_applicable,revises_wording,no_signal,contests,,high,"Pushes back against restructuring the conditional list, arguing it has not caused confusion and suggests opening a separate issue.",,objection,,not_applicable,revises_wording,no_signal,contests,,medium,"The author defends the existing list format and redirects the reviewer to a separate issue. The resistance is clear, but there is no explicit acceptance/rejection marker under the strict decision-signal rule.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-031,2019-09-04T00:15:10Z,P05,pr_review,"I can't understand this even though I know what you are trying to change. ;-)
+
+How about
+  -  the response status code is understood by the cache or, if not understood, the ""must-understand"" cache directive (see &lt;xref target=""header.cache-control"" /&gt;) is not present in the response and the status code is neither 206 or 304 (because these responses need special handling by caches), and","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P04; 2019-09-02T11:24:18Z]
+Yes, but I think that combining this with conditionals in the list makes things hard to understand.
+
+---
+
+[Earlier contribution; P03; 2019-09-02T23:15:41Z]
+There are already conditionals in the list; this hasn't caused any confusion to date (and the overwhelming feedback we got in the reviews of 7234 was that this form was much easier to understand).
+
+If you still feel that way, please raise a separate issue.",objection,proposal,qualifies_or_modifies,revises_wording,no_signal,responds_to,"the response status code is understood by the cache or, if not understood, the ""must-understand"" cache directive (see <xref target=""header.cache-control"" />) is not present in the response and the status code is neither 206 or 304",high,States the current draft text is hard to understand and proposes alternative inline conditional wording for the bullet item.,,objection,editorial_suggestion,not_applicable,revises_wording,no_signal,contests,"the response status code is understood by the cache or, if not understood, the ""must-understand"" cache directive (see &lt;xref target=""header.cache-control"" /&gt;) is not present in the response and the status code is neither 206 or 304 (because these responses need special handling by caches)",high,States the list item is hard to understand and proposes alternative combined list wording.,,proposal,objection,qualifies_or_modifies,revises_wording,no_signal,contests,"the response status code is understood by the cache or, if not understood, the ""must-understand"" cache directive (see &lt;xref target=""header.cache-control"" /&gt;) is not present in the response and the status code is neither 206 or 304 (because these responses need special handling by caches), and",medium,The reviewer proposes a concrete alternative formulation of the normative condition while objecting to the current wording. The span preserves the source’s literal XML entity encoding.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-032,2019-09-04T04:54:33Z,P03,pr_comment,I don't think that helps; the grouping of the _and_ and _or_ is ambiguous (which is why I split it into two list items).,"[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P03; 2019-09-02T23:15:41Z]
+There are already conditionals in the list; this hasn't caused any confusion to date (and the overwhelming feedback we got in the reviews of 7234 was that this form was much easier to understand).
+
+If you still feel that way, please raise a separate issue.
+
+---
+
+[Earlier contribution; P05; 2019-09-04T00:15:10Z]
+I can't understand this even though I know what you are trying to change. ;-)
+
+How about
+  -  the response status code is understood by the cache or, if not understood, the ""must-understand"" cache directive (see &lt;xref target=""header.cache-control"" /&gt;) is not present in the response and the status code is neither 206 or 304 (because these responses need special handling by caches), and",objection,rationale,supports,revises_wording,reject,contests,,high,Rejects P05's alternative wording because combining 'and' and 'or' inside one clause creates grouping ambiguity.,,objection,clarification,not_applicable,revises_wording,no_signal,contests,,high,Rejects P05's single-bullet rewrite because the grouping of 'and' and 'or' becomes ambiguous.,,objection,rationale,not_applicable,revises_wording,reject,contests,,medium,"The author rejects the alternative wording on logical-grouping grounds. This is an editorial objection supported by a rationale, not support for the underlying focal rule.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-033,2019-09-05T14:28:29Z,P01,pr_review_comment,Pre-existing issue:  You're using commas inside a comma-delineated list; the list should be using semicolons.,"[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P05; 2019-09-04T00:15:10Z]
+I can't understand this even though I know what you are trying to change. ;-)
+
+How about
+  -  the response status code is understood by the cache or, if not understood, the ""must-understand"" cache directive (see &lt;xref target=""header.cache-control"" /&gt;) is not present in the response and the status code is neither 206 or 304 (because these responses need special handling by caches), and
+
+---
+
+[Earlier contribution; P03; 2019-09-04T04:54:33Z]
+I don't think that helps; the grouping of the _and_ and _or_ is ambiguous (which is why I split it into two list items).",editorial_suggestion,,not_applicable,revises_wording,no_signal,responds_to,,high,Points out a pre-existing punctuation issue and suggests using semicolons instead of commas in the list.,,editorial_suggestion,,not_applicable,revises_wording,no_signal,responds_to,,high,Points out a punctuation issue in the list and recommends using semicolons instead of commas.,,editorial_suggestion,,not_applicable,revises_wording,no_signal,responds_to,,high,The comment recommends punctuation changes to improve list readability; it is editorial and has no evidenced direct reply relation.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-034,2019-09-05T14:29:41Z,P01,pr_review_comment,"```suggestion
+<section title=""must-understand"" anchor=""cache-response-directive.must-understand"">
+```","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P03; 2019-09-04T04:54:33Z]
+I don't think that helps; the grouping of the _and_ and _or_ is ambiguous (which is why I split it into two list items).
+
+---
+
+[Earlier contribution; P01; 2019-09-05T14:28:29Z]
+Pre-existing issue:  You're using commas inside a comma-delineated list; the list should be using semicolons.",editorial_suggestion,,not_applicable,revises_wording,no_signal,no_clear_relation,,high,Proposes a GitHub suggestion changing the section title and anchor to `must-understand`.,,editorial_suggestion,,not_applicable,revises_wording,no_signal,responds_to,,high,Proposes a concrete RFCXML section title and anchor name ('must-understand') for the directive.,,editorial_suggestion,,not_applicable,revises_wording,no_signal,no_clear_relation,,high,"The suggestion changes a section title and anchor, so it is editorial. No direct parent/referent is established in the supplied context.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-035,2019-09-30T05:46:30Z,P03,pr_comment,@royfielding any other suggestions? I'd like to merge this soon.,"[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P01; 2019-09-05T14:28:29Z]
+Pre-existing issue:  You're using commas inside a comma-delineated list; the list should be using semicolons.
+
+---
+
+[Earlier contribution; P01; 2019-09-05T14:29:41Z]
+```suggestion
+<section title=""must-understand"" anchor=""cache-response-directive.must-understand"">
+```",procedural_update,question,not_applicable,records_status,defer_or_open,no_clear_relation,,high,Asks P05 for any remaining review suggestions and indicates readiness to merge the PR soon.,,procedural_update,question,not_applicable,records_status,no_signal,no_clear_relation,,high,Asks P04 for any remaining suggestions and signals intent to merge the PR soon.,,procedural_update,question,not_applicable,records_status,no_signal,no_clear_relation,,high,"The author asks for remaining review suggestions and states a desire to merge. This is procedural progress, not an explicit defer/accept/reject decision.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-036,2019-09-30T11:26:45Z,P04,pr_review_comment,"Does this apply to just the status code, or to more elements of the response?","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P01; 2019-09-05T14:29:41Z]
+```suggestion
+<section title=""must-understand"" anchor=""cache-response-directive.must-understand"">
+```
+
+---
+
+[Earlier contribution; P03; 2019-09-30T05:46:30Z]
+@royfielding any other suggestions? I'd like to merge this soon.",question,,neutral_or_descriptive,clarifies,defer_or_open,responds_to,,high,Asks whether the requirement applies strictly to the response status code or also to other elements of the response.,,question,,neutral_or_descriptive,clarifies,no_signal,responds_to,,high,Asks whether the proposed rule applies only to the response status code or to additional elements of the response.,,question,,neutral_or_descriptive,unclear,no_signal,no_clear_relation,,medium,The reviewer asks an open scope question without adopting a narrower interpretation. The focal relation is therefore unclear; the reply relation is not inferred from chronology alone.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-037,2019-10-07T07:21:42Z,P03,pr_review_comment,"I think it applies to the response status code, and whatever else it requires. Make sense? If so, will clarify.","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Direct parent of this reply; P04; 2019-09-30T11:26:45Z]
+Does this apply to just the status code, or to more elements of the response?
+
+---
+
+[Earlier contribution; P03; 2019-09-30T05:46:30Z]
+@royfielding any other suggestions? I'd like to merge this soon.",clarification,,supports,clarifies,no_signal,clarifies,"I think it applies to the response status code, and whatever else it requires.",high,"Clarifies that it applies to the status code and any additional semantics that status code requires, offering to clarify the text if agreed.",,clarification,,qualifies_or_modifies,broadens,no_signal,responds_to,,high,"Clarifies that the requirement applies to the status code and whatever else it requires, offering to clarify the text.",,clarification,,neutral_or_descriptive,broadens,no_signal,clarifies,,medium,The author answers the scope question by clarifying that the status code and the semantics it requires are covered. This broadens the articulated scope but is descriptive rather than evaluative.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-038,2019-10-22T22:55:12Z,P05,pr_comment,@mnot I think this is now fixed but needs your careful review,"[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P04; 2019-09-30T11:26:45Z]
+Does this apply to just the status code, or to more elements of the response?
+
+---
+
+[Earlier contribution; P03; 2019-10-07T07:21:42Z]
+I think it applies to the response status code, and whatever else it requires. Make sense? If so, will clarify.",procedural_update,,not_applicable,records_status,defer_or_open,implements,,high,Reports that the issue has been addressed in the PR and requests careful review from P03.,,procedural_update,question,supports,records_status,no_signal,responds_to,,high,Reports that the issue is addressed in the PR and requests careful review from P03.,,procedural_update,question,not_applicable,records_status,no_signal,no_clear_relation,,medium,"The comment reports that the issue appears fixed and requests a careful review. That is a procedural status update, not substantive support or a decision.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-039,2019-10-23T07:01:50Z,P03,pr_comment,"@royfielding honestly, I really don't like it; it's more confusing.
+
+Can I suggest we revert that and split some of the conditional / complex requirements out into separate paragraphs (with their own 2119 language), rather than making one big list?","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P03; 2019-10-07T07:21:42Z]
+I think it applies to the response status code, and whatever else it requires. Make sense? If so, will clarify.
+
+---
+
+[Earlier contribution; P05; 2019-10-22T22:55:12Z]
+@mnot I think this is now fixed but needs your careful review",objection,proposal,qualifies_or_modifies,revises_wording,reject,contests,revert that and split some of the conditional / complex requirements out into separate paragraphs (with their own 2119 language),high,Rejects the revised big-list formatting as more confusing and proposes reverting and splitting complex conditions into separate paragraphs with BCP 14 keywords.,,objection,editorial_suggestion,not_applicable,revises_wording,no_signal,contests,,high,Dislikes the combined list structure as confusing and suggests reverting and splitting conditional requirements into separate paragraphs.,,objection,editorial_suggestion,not_applicable,revises_wording,reject,contests,,medium,"The author explicitly proposes reverting the confusing list structure and splitting requirements into paragraphs. “Revert” is an explicit rejection of the current revision; the target is editorial structure, not a normative rule.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-040,2019-10-25T22:44:55Z,P05,pr_comment,"Sure, but keep in mind that this entire list is already duplicating the requirements stated in more detail in later sections. Perhaps we should simply replace it with an informative checklist pointing to each relevant section?","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Earlier contribution; P05; 2019-10-22T22:55:12Z]
+@mnot I think this is now fixed but needs your careful review
+
+---
+
+[Earlier contribution; P03; 2019-10-23T07:01:50Z]
+@royfielding honestly, I really don't like it; it's more confusing.
+
+Can I suggest we revert that and split some of the conditional / complex requirements out into separate paragraphs (with their own 2119 language), rather than making one big list?",acceptance,proposal,qualifies_or_modifies,revises_wording,accept,responds_to,replace it with an informative checklist pointing to each relevant section,high,Accepts reverting the list and counter-proposes replacing the duplicative list with an informative checklist referencing later sections.,,editorial_suggestion,objection,not_applicable,revises_wording,no_signal,responds_to,,high,Pushes back on splitting into paragraphs and suggests replacing the duplicated list with an informative checklist pointing to later sections.,,editorial_suggestion,acceptance,not_applicable,revises_wording,accept,responds_to,,medium,"“Sure, but” accepts the preceding suggestion in part and advances a different editorial solution: an informative checklist. The primary contribution is the new editorial proposal.",research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
+DM-041,2020-01-12T14:45:38Z,P04,pr_review_comment,"...which makes me think that the cache control directive should be called ""must-understand-status""...","[Linked issue opening context; P03; 2018-07-05T07:15:28Z]
+7234 [says](https://httpwg.org/specs/rfc7234.html#response.cacheability) that a response can't be stored if the cache doesn't understand its status code.
+
+Need to dig around in the history, but I wonder if that's right.
+
+---
+
+[Pull-request description; P03; 2019-09-02T05:26:48Z]
+… circumstances
+
+Fixes #120.
+
+---
+
+[Direct parent of this reply; P04; 2019-09-30T11:26:45Z]
+Does this apply to just the status code, or to more elements of the response?
+
+---
+
+[Earlier contribution; P03; 2019-10-23T07:01:50Z]
+@royfielding honestly, I really don't like it; it's more confusing.
+
+Can I suggest we revert that and split some of the conditional / complex requirements out into separate paragraphs (with their own 2119 language), rather than making one big list?
+
+---
+
+[Earlier contribution; P05; 2019-10-25T22:44:55Z]
+Sure, but keep in mind that this entire list is already duplicating the requirements stated in more detail in later sections. Perhaps we should simply replace it with an informative checklist pointing to each relevant section?",proposal,,qualifies_or_modifies,revises_wording,no_signal,responds_to,"the cache control directive should be called ""must-understand-status""",medium,"Reopening the earlier scope question (whether it applies beyond status codes), suggests renaming the directive to `must-understand-status`.",Direct reply to DM-036; appears after the list-restructuring exchange.,proposal,,qualifies_or_modifies,narrows,no_signal,responds_to,,high,Proposes renaming the directive to 'must-understand-status' to match the narrower scope of status-code understanding.,,editorial_suggestion,,not_applicable,revises_wording,no_signal,responds_to,,medium,The comment proposes a more specific directive name. This is naming/editorial work; it does not itself narrow the technical rule or state a normative requirement.,research_assistant_candidate_pending_researcher_approval,,,,,,,,,,,
