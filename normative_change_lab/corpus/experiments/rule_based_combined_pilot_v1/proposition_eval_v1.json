@@ -1,6 +1,8 @@
 {
+  "evaluation_contract_version": "1.1.0",
   "evaluation_unit": "versioned_proposition_exact_surface_match",
-  "matching": "same source input + version + XML-tag-stripped whitespace-normalized exact surface; one-to-one",
+  "matching": "same source input + immutable version_id + one-to-one XML-tag-stripped, whitespace-normalized exact surface",
+  "semantic_field_scores_are_conditional_on_exact_span_match": true,
   "gold_propositions": 16,
   "system_candidates": 12,
   "tp": 11,
@@ -10,43 +12,161 @@
   "recall": 0.6875,
   "f1": 0.7857142857142857,
   "exact_span_match_rate": 0.6875,
-  "force_correct": 4,
-  "force_accuracy_on_exact_span_matches": 0.36363636363636365,
-  "field_coverage": {
+  "modal_surface_exact": {
+    "correct": 11,
+    "n": 11,
+    "accuracy": 1
+  },
+  "modal_encoding_exact": {
+    "correct": 11,
+    "n": 11,
+    "accuracy": 1
+  },
+  "force": {
+    "n": 11,
+    "correct": 4,
+    "accuracy": 0.36363636363636365,
+    "confusion": {
+      "permission_or_option": {
+        "unclear": 6,
+        "permission": 1
+      },
+      "permission": {
+        "permission": 1
+      },
+      "recommendation": {
+        "recommendation": 3
+      }
+    }
+  },
+  "field_scores": {
     "actor": {
-      "gold_non_null": 11,
-      "predicted_non_null": 0,
-      "coverage": 0
+      "gold_informative": 11,
+      "predicted_raw_non_null": 0,
+      "predicted_informative": 0,
+      "covered_gold": 0,
+      "coverage": 0,
+      "exact_value_matches": 0,
+      "false_positive": 0,
+      "false_negative": 11,
+      "true_negative": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "exact_accuracy_on_gold_informative": 0
     },
     "action": {
-      "gold_non_null": 11,
-      "predicted_non_null": 0,
-      "coverage": 0
+      "gold_informative": 11,
+      "predicted_raw_non_null": 0,
+      "predicted_informative": 0,
+      "covered_gold": 0,
+      "coverage": 0,
+      "exact_value_matches": 0,
+      "false_positive": 0,
+      "false_negative": 11,
+      "true_negative": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "exact_accuracy_on_gold_informative": 0
     },
     "object": {
-      "gold_non_null": 11,
-      "predicted_non_null": 0,
-      "coverage": 0
+      "gold_informative": 11,
+      "predicted_raw_non_null": 0,
+      "predicted_informative": 0,
+      "covered_gold": 0,
+      "coverage": 0,
+      "exact_value_matches": 0,
+      "false_positive": 0,
+      "false_negative": 11,
+      "true_negative": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "exact_accuracy_on_gold_informative": 0
     },
     "scope": {
-      "gold_non_null": 3,
-      "predicted_non_null": 0,
-      "coverage": 0
+      "gold_informative": 3,
+      "predicted_raw_non_null": 0,
+      "predicted_informative": 0,
+      "covered_gold": 0,
+      "coverage": 0,
+      "exact_value_matches": 0,
+      "false_positive": 0,
+      "false_negative": 3,
+      "true_negative": 8,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "exact_accuracy_on_gold_informative": 0
     },
     "condition": {
-      "gold_non_null": 8,
-      "predicted_non_null": 0,
-      "coverage": 0
+      "gold_informative": 8,
+      "predicted_raw_non_null": 0,
+      "predicted_informative": 0,
+      "covered_gold": 0,
+      "coverage": 0,
+      "exact_value_matches": 0,
+      "false_positive": 0,
+      "false_negative": 8,
+      "true_negative": 3,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "exact_accuracy_on_gold_informative": 0
     },
     "polarity": {
-      "gold_non_null": 11,
-      "predicted_non_null": 11,
-      "coverage": 1
+      "gold_informative": 11,
+      "predicted_raw_non_null": 11,
+      "predicted_informative": 0,
+      "covered_gold": 0,
+      "coverage": 0,
+      "exact_value_matches": 0,
+      "false_positive": 0,
+      "false_negative": 11,
+      "true_negative": 0,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "exact_accuracy_on_gold_informative": 0
     },
     "exception": {
-      "gold_non_null": 2,
-      "predicted_non_null": 0,
-      "coverage": 0
+      "gold_informative": 2,
+      "predicted_raw_non_null": 0,
+      "predicted_informative": 0,
+      "covered_gold": 0,
+      "coverage": 0,
+      "exact_value_matches": 0,
+      "false_positive": 0,
+      "false_negative": 2,
+      "true_negative": 9,
+      "precision": null,
+      "recall": 0,
+      "f1": null,
+      "exact_accuracy_on_gold_informative": 0
+    }
+  },
+  "contextual_gold_propositions": 3,
+  "by_episode": {
+    "HTTP-003": {
+      "gold": 9,
+      "candidates": 8,
+      "tp": 8,
+      "fp": 0,
+      "fn": 1,
+      "precision": 1,
+      "recall": 0.8888888888888888,
+      "f1": 0.9411764705882353
+    },
+    "HTTP-004": {
+      "gold": 7,
+      "candidates": 4,
+      "tp": 3,
+      "fp": 1,
+      "fn": 4,
+      "precision": 0.75,
+      "recall": 0.42857142857142855,
+      "f1": 0.5454545454545454
     }
   },
   "false_positive_candidate_ids": [

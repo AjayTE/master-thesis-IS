@@ -321,3 +321,14 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Preserved the IANA URL mismatch from annotator A as an original annotation issue while retaining the source-exact quotation in the adjudicated record. Preserved B's split annotation of NTA-2CD2421269 as evidence and adjudicated the complete modal-coordinated sentence as one proposition.
 - Kept `requirement_family_id` null for all 16 records: cross-version proposition identity and semantic-change direction remain unadjudicated.
 - Added a span-provenance schema and four regression tests. No test execution or CI pass is claimed; the branch workflow backlog remains bypassed with `[skip ci]`.
+
+
+## 2026-12-31 — shared proposition-method evaluation contract v1.1
+
+- Generalised proposition evaluation so the same scorer accepts any method that writes the shared proposition JSONL and per-input task-results format. The evaluator now enforces unique IDs, complete gold-to-input provenance, complete task results, known candidate references, immutable version matching, and one-to-one exact span assignment.
+- Added separate modal-surface and modal-encoding accuracy, normative-force confusion counts, and conditional semantic-field scores for actor, action, object, scope, condition, polarity and exception. Unknown labels (including "unclear") are not counted as informative values.
+- Added episode-level diagnostic results and explicit contextual-gold counts. Context-inherited propositions remain in the end-to-end denominator; single-passage systems are not assumed to have access to their antecedent paragraph.
+- Updated the proposition baseline report and metrics to distinguish perfect modal-cue recovery from weak normative-force classification (4/11) and absent informative semantic-field extraction.
+- Added a shared method-comparison protocol covering the rule, conventional-NLP and LLM tracks, leakage controls, evaluation dimensions, episode-held-out future validation, and the explicit requirement for real model outputs before reporting LLM scores.
+- Current pilot is explicitly treated as a development diagnostic: 17 passages, 16 adjudicated propositions, two episodes, repeated HTTP-003 version checkpoints. It is not a suitable random train/test split or supervised-training set.
+- No live LLM inference or paid API usage was performed. The LLM runner remains implemented but unevaluated; conventional NLP comparison remains to be implemented. Five focused regression tests are committed but have not been executed. No CI pass is claimed.
