@@ -58,7 +58,7 @@
       "focal_question": "How did scheme-specific HTTP/HTTPS URI-length recommendations become a general URI-in-protocol-elements recommendation?",
       "text_units": 20,
       "version_contexts": 8,
-      "annotation_status": "first-pass A/B packets prepared; blank",
+      "annotation_status": "20 dual-annotated; researcher-led, AI-assisted adjudication complete",
       "strengths": [
         "modal continuity tests semantic-scope detection",
         "exact relocation history",
@@ -67,7 +67,49 @@
       ],
       "limitations": [
         "classification as normative change must separate scope generalisation from modal-strength change"
-      ]
+      ],
+      "first_pass_agreement": {
+        "primary_move": {
+          "raw_agreement": 0.9,
+          "cohen_kappa": 0.8863636363636364
+        },
+        "secondary_move": {
+          "raw_agreement": 0.7,
+          "cohen_kappa": 0.5774647887323943
+        },
+        "normative_stance": {
+          "raw_agreement": 0.8,
+          "cohen_kappa": 0.7047970479704798
+        },
+        "relation_to_change": {
+          "raw_agreement": 0.7,
+          "cohen_kappa": 0.6428571428571428
+        },
+        "decision_signal": {
+          "raw_agreement": 0.9,
+          "cohen_kappa": 0.7777777777777778
+        },
+        "reply_relation": {
+          "raw_agreement": 0.5,
+          "cohen_kappa": 0.16666666666666663
+        },
+        "confidence": {
+          "raw_agreement": 0.85,
+          "weighted_kappa": 0,
+          "kappa_type": "linear_weighted"
+        },
+        "exact_all_fields": {
+          "agreement": 2,
+          "total": 20
+        },
+        "relation_to_change_valid_pair_subset": {
+          "n": 17,
+          "agreement": 14,
+          "raw_agreement": 0.8235294117647058,
+          "cohen_kappa": 0.7829787234042552
+        },
+        "invalid_relation_to_change_cells": 3
+      }
     },
     {
       "episode_id": "HTTP-010",
@@ -155,16 +197,15 @@
       "HTTP-010"
     ],
     "discourse_rich_contributions": 114,
-    "completed_dual_annotated_and_adjudicated": 94,
+    "completed_dual_annotated_and_adjudicated": 114,
     "completed_units_by_episode": {
       "HTTP_007": 41,
       "HTTP_006": 16,
+      "HTTP_004": 20,
       "HTTP_010": 37
     },
-    "pending_first_pass_units": 20,
-    "pending_units_by_episode": {
-      "HTTP_004": 20
-    },
+    "pending_first_pass_units": 0,
+    "pending_units_by_episode": {},
     "exact_version_context_rows": 34,
     "exact_version_contexts_by_episode": {
       "HTTP-007": 3,
@@ -179,7 +220,7 @@
     "All current cases come from the same IETF HTTP Core repository; this cannot establish cross-standards-body generalisation.",
     "HTTP-003 is a version-history stress case, not a discourse-classification reliability case.",
     "HTTP-010 is a negative control for normative-rule change, while still containing an informative documentary change.",
-    "HTTP-007, HTTP-006 and HTTP-010 A/B agreement and adjudication cannot stand in for the pending HTTP-004 annotation results.",
+    "All four discourse-rich cases now have episode-specific A/B agreement and researcher-led adjudication; these purposive cases still do not support a probability-sample estimate or cross-standards-body generalisation.",
     "No real LLM inference has been run and no live LLM performance score exists."
   ]
 }
