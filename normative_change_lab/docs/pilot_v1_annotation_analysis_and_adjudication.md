@@ -148,3 +148,8 @@ Machine-readable provisional records are stored in:
 - `corpus/annotations/pilot_v1_span_adjudication_candidates.jsonl` — 14 proposed canonical span/context records.
 
 All candidate labels remain pending researcher ratification; they are not yet a gold-standard release.
+
+
+## 10. First rule-baseline comparison against proposed human labels
+
+A separate report and JSON result are stored at `docs/rule_based_vs_human_pilot_v1.md` and `corpus/experiments/rule_based_combined_pilot_v1/human_eval_v1.json`. This is a pilot passage-presence diagnostic, not a benchmark. It uses proposed adjudication labels, the committed offline source-logic replay output, and explicit limitations around positive enrichment, repeated versions, and non-execution of the repository CLI.

@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0.0",
+  "artifact_id": "normtrace-rule-baseline-human-pilot-evaluation-v1",
+  "evaluation_unit": "passage presence/absence of at least one normative proposition",
+  "label_source": "pilot_v1_adjudication_candidates.jsonl (proposed labels, not ratified gold)",
+  "prediction_source": "committed deterministic rule-baseline replay task_results.jsonl",
+  "full_baseline": {
+    "n": 17,
+    "tp": 7,
+    "fp": 1,
+    "fn": 3,
+    "tn": 6,
+    "precision": 0.875,
+    "recall": 0.7,
+    "f1": 0.7777777777777777,
+    "accuracy": 0.7647058823529411,
+    "specificity": 0.8571428571428571,
+    "balanced_accuracy": 0.7785714285714285,
+    "false_positive_input_ids": [
+      "HTTP-004-PASSAGE-003"
+    ],
+    "false_negative_input_ids": [
+      "HTTP-004-PASSAGE-002",
+      "HTTP-003-PASSAGE-005",
+      "HTTP-004-PASSAGE-001"
+    ],
+    "candidate_input_count": 8,
+    "candidate_sentence_count": 12
+  },
+  "explicit_bcp14_only_ablation": {
+    "n": 17,
+    "tp": 0,
+    "fp": 0,
+    "fn": 10,
+    "tn": 7,
+    "precision": null,
+    "recall": 0,
+    "f1": null,
+    "accuracy": 0.4117647058823529,
+    "specificity": 1,
+    "balanced_accuracy": 0.5,
+    "false_positive_input_ids": [],
+    "false_negative_input_ids": [
+      "HTTP-003-INPUT-003",
+      "HTTP-004-PASSAGE-002",
+      "HTTP-003-INPUT-002",
+      "HTTP-003-INPUT-004",
+      "HTTP-003-INPUT-001",
+      "HTTP-003-PASSAGE-005",
+      "HTTP-004-INPUT-002",
+      "HTTP-004-PASSAGE-001",
+      "HTTP-004-INPUT-001",
+      "HTTP-004-INPUT-003"
+    ],
+    "candidate_input_count": 1,
+    "candidate_sentence_count": 5
+  },
+  "sensitivity_excluding_contextual_inheritance": {
+    "n": 16,
+    "tp": 7,
+    "fp": 1,
+    "fn": 2,
+    "tn": 6,
+    "precision": 0.875,
+    "recall": 0.7777777777777778,
+    "f1": 0.823529411764706,
+    "accuracy": 0.8125,
+    "specificity": 0.8571428571428571,
+    "balanced_accuracy": 0.8174603174603174,
+    "false_positive_input_ids": [
+      "HTTP-004-PASSAGE-003"
+    ],
+    "false_negative_input_ids": [
+      "HTTP-004-PASSAGE-002",
+      "HTTP-003-PASSAGE-005"
+    ],
+    "excluded_annotation_id": "NTA-967841BB86"
+  },
+  "sensitivity_excluding_registry_and_contextual_disputes": {
+    "n": 15,
+    "tp": 7,
+    "fp": 1,
+    "fn": 1,
+    "tn": 6,
+    "precision": 0.875,
+    "recall": 0.875,
+    "f1": 0.875,
+    "accuracy": 0.8666666666666667,
+    "specificity": 0.8571428571428571,
+    "balanced_accuracy": 0.8660714285714286,
+    "false_positive_input_ids": [
+      "HTTP-004-PASSAGE-003"
+    ],
+    "false_negative_input_ids": [
+      "HTTP-003-PASSAGE-005"
+    ],
+    "excluded_annotation_ids": [
+      "NTA-F3A4A81621",
+      "NTA-967841BB86"
+    ]
+  },
+  "errors": {
+    "false_positive": [
+      {
+        "annotation_id": "NTA-04A85898B4",
+        "input_id": "HTTP-004-PASSAGE-003",
+        "reason": "The detector treats descriptive 'can be forwarded' as a candidate modal."
+      }
+    ],
+    "false_negatives": [
+      {
+        "annotation_id": "NTA-67D5C5F57B",
+        "input_id": "HTTP-003-PASSAGE-005",
+        "reason": "Implicit permission via 'not prohibited' is outside the lexical cue inventory."
+      },
+      {
+        "annotation_id": "NTA-F3A4A81621",
+        "input_id": "HTTP-004-PASSAGE-002",
+        "reason": "Imperative procedural instruction 'Please update' is not captured by the modal-cue baseline."
+      },
+      {
+        "annotation_id": "NTA-967841BB86",
+        "input_id": "HTTP-004-PASSAGE-001",
+        "reason": "Context-inherited recommendation has no normative cue in the target passage itself."
+      }
+    ]
+  },
+  "fixture_caveats": [
+    "The 17-item set contains seven positive-enriched versioned development passages and ten purposively sampled controls; it is not representative.",
+    "Four development passages are successive versions of the same HTTP-003 paragraph, so observations are clustered and not independent.",
+    "Three labels involved researcher adjudication proposals rather than agreed annotator labels.",
+    "The rule outputs are committed source-logic replay fixtures; the repository CLI and pytest suite were not executed for this result.",
+    "This is a pilot diagnostic, not a held-out benchmark or generalisation estimate."
+  ],
+  "rule_cue_counts_from_manifest": {
+    "can": 7,
+    "may_entity": 2,
+    "recommended_entity": 3
+  },
+  "explicit_only_note": "The explicit BCP 14 ablation is derived by retaining only proposition candidates whose modal_encoding is rfcxml_entity."
+}

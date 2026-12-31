@@ -266,3 +266,13 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Added a 17-row passage-level adjudication candidate file preserving both original labels and confidence values. Three disagreements are explicitly marked as researcher proposals pending ratification.
 - Added 14 proposed canonical proposition/context records with exact pinned source offsets. NTA-F3A4A81621 uses the source-corrected URL in the proposed source surface and remains flagged because A's submitted quote used a different URL; NTA-967841BB86 is marked as a contextual inheritance proposal with no annotator-supplied span.
 - These files are adjudication aids, not final gold labels. No extraction metric is computed from them.
+
+
+### First rule-baseline versus human-label diagnostic
+
+- Joined 17 passage-level proposed adjudication labels to the committed rule replay task results.
+- Full cue baseline: TP=7, FP=1, FN=3, TN=6; precision 87.5%, recall 70.0%, F1 77.8%, accuracy 76.5%.
+- Explicit RFCXML BCP 14 entity-only ablation: TP=5, FP=0, FN=5, TN=7; precision 100%, recall 50%, F1 66.7%, accuracy 70.6%.
+- The false positive is the definitional Max-Forwards “can be forwarded” passage. False negatives are implicit permission (“not prohibited”), a procedural imperative (“Please update”), and a context-inherited recommendation (“Similar considerations apply”).
+- Adding prose `can` improves recall on two versioned HTTP-003 passages but adds one descriptive false positive. This is evidence for semantic disambiguation rather than a keyword-only detector.
+- Results are explicitly provisional: proposed labels, 17 purposively selected passages, seven positive-enriched development examples, four related HTTP-003 versions, and an offline source-logic replay rather than a fresh CLI execution. No generalisation or benchmark claim is made.
