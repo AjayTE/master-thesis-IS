@@ -1,6 +1,6 @@
 # HTTP-004 — Generalising the 8,000-octet URI-length recommendation
 
-**Status:** exact PR base, initial HTTP/HTTPS edits, relocation commit, upstream merge, change-note commit, final branch head and PR merge text are source-verified. The final recommendation is confirmed in RFC 9110 §2.3. A 20-unit discourse annotation batch is prepared but not yet labelled.
+**Status:** exact PR base, initial HTTP/HTTPS edits, relocation commit, upstream merge, change-note commit, final branch head and PR merge text are source-verified. The final recommendation is confirmed in RFC 9110 §2.3. The 20-unit discourse batch is now dual-annotated and has completed researcher-led, AI-assisted adjudication. First-pass agreement (before adjudication) was 90.0% for primary move (κ=0.886), 70.0% for relation to change (κ=0.643), and 50.0% for reply relation (κ=0.167); exact agreement across all seven dimensions was 2/20. The complete dimension-level results and adjudicated exports are in `annotation_batches/HTTP-004-discourse-v1/adjudication_v1/`.
 
 Issue #169 (opened 11 November 2018) argues that the existing 8,000-octet request-line recommendation was intended to encourage support for longer URIs. The issue author proposes moving the guidance into HTTP Semantics and initially phrases it in terms of HTTP(S) URIs. The discussion later records a modified proposal to cover all URI schemes.
 
@@ -10,7 +10,7 @@ Reviewers discuss whether the limit should be tied to scheme names, where it bel
 
 Eight immutable source contexts are stored in `versioned_requirement_contexts_v1_1.jsonl`. See `analysis/case_study_analysis_v1.md` for the detailed reconstruction and the formal distinction between modal continuity and scope generalisation.
 
-A 20-unit discourse annotation batch is prepared in `annotation_batches/HTTP-004-discourse-v1/`. Both first-pass CSV packets are blank. No agreement or adjudication metrics are claimed for this case yet.
+The 20-unit discourse annotation batch in `annotation_batches/HTTP-004-discourse-v1/` has independent A/B first-pass labels, a frozen agreement report, and completed researcher-led, AI-assisted adjudication. Original A/B labels are preserved separately from the adjudicated dataset; adjudication is not a third independent annotation.
 
 ## Sources
 
