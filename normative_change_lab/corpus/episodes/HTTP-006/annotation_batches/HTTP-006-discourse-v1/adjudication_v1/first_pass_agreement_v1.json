@@ -1,0 +1,90 @@
+{
+  "batch": "HTTP-006-discourse-v1",
+  "n": 16,
+  "join_key": "annotation_id",
+  "same_annotation_ids": true,
+  "metrics": {
+    "primary_move": {
+      "agreement_n": 12,
+      "raw_agreement": 0.75,
+      "cohen_kappa": 0.713,
+      "method": "nominal"
+    },
+    "secondary_move": {
+      "agreement_n": 11,
+      "raw_agreement": 0.6875,
+      "cohen_kappa": 0.6279,
+      "method": "nominal",
+      "blank_treated_as_category": true
+    },
+    "normative_stance": {
+      "agreement_n": 11,
+      "raw_agreement": 0.6875,
+      "cohen_kappa": 0.548,
+      "method": "nominal"
+    },
+    "relation_to_change": {
+      "agreement_n": 11,
+      "raw_agreement": 0.6875,
+      "cohen_kappa": 0.6078,
+      "method": "nominal"
+    },
+    "decision_signal": {
+      "agreement_n": 16,
+      "raw_agreement": 1,
+      "cohen_kappa": 1,
+      "method": "nominal"
+    },
+    "reply_relation": {
+      "agreement_n": 12,
+      "raw_agreement": 0.75,
+      "cohen_kappa": 0.6,
+      "method": "nominal"
+    },
+    "confidence": {
+      "agreement_n": 14,
+      "raw_agreement": 0.875,
+      "cohen_kappa": 0.4483,
+      "method": "linear_weighted_ordinal",
+      "order": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  },
+  "exact_all_seven_fields": {
+    "agreement_n": 4,
+    "raw_agreement": 0.25,
+    "annotation_ids": [
+      "DM-001",
+      "DM-003",
+      "DM-006",
+      "DM-007"
+    ],
+    "fields": [
+      "primary_move",
+      "secondary_move",
+      "normative_stance",
+      "relation_to_change",
+      "decision_signal",
+      "reply_relation",
+      "confidence"
+    ]
+  },
+  "target_span": {
+    "both_blank": 10,
+    "both_filled": 4,
+    "both_filled_exact": 3,
+    "both_filled_different": 1,
+    "annotator_A_only": 2,
+    "annotator_B_only": 0
+  },
+  "notes": [
+    "Cohen's kappa is nominal for categorical fields; confidence uses linear-weighted ordinal kappa.",
+    "Blank secondary_move values are treated as a shared category for agreement calculations.",
+    "Target normative spans are compared separately and are not included in the seven-field exact-match statistic.",
+    "This is first-pass agreement on a purposively selected 16-contribution case, not a population reliability estimate.",
+    "Original annotator submissions are preserved unchanged."
+  ]
+}
