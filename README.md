@@ -29,19 +29,13 @@ See [PROJECT_MAP.md](PROJECT_MAP.md) for a more detailed map.
 
 ## Current empirical assets
 
-The current structured HTTP Core corpus contains **9 working episode bundles, 45 historical/interpretive claims, 49 curated evidence records and 12 proposed change records**. These are working research data, not a fully validated benchmark.
+The repository retains the original nine-episode HTTP Core discovery corpus and now has a five-case contrastive analysis portfolio: HTTP-007 (positive scope narrowing), HTTP-006 (conditional applicability), HTTP-004 (scope generalisation with modal continuity), HTTP-010 (informative-only negative control), and HTTP-003 (sparse-discourse version-history stress case).
 
-The first detailed episode, **HTTP-001 — GET and DELETE request content**, has:
-- a GitHub discussion collection of 127 records across 8 record types;
-- 16 selected document-history commits with exact XML patch files, plus PR target-file commit inventory;
-- 8 working claims, 14 curated evidence items and 3 change records;
-- a separate 44-record independent annotation batch, excluding the 12-record calibration sample.
+The four discourse-rich cases contain **114 text-bearing contributions**. HTTP-007 has completed dual annotation and researcher-led, AI-assisted adjudication for 41 units. The other three discourse-rich batches contain **73 units awaiting first-pass A/B annotation**. HTTP-003 has four text-bearing contributions and is excluded from discourse-reliability estimates.
 
-Provenance is mixed: some intermediate Git-history records in HTTP-001 are inherited reconstructions awaiting fresh source verification. Exact locator matching does not establish semantic support or consensus. See the [implementation log](normative_change_lab/research/implementation_log.md).
+The five cases contain **34 exact version-context snapshots** with commit-pinned source excerpts and locators. The [multi-case evaluation design](normative_change_lab/docs/multi_case_evaluation_design_v1.md) explains the contrastive sampling logic, evaluation layers and inference limits; the [case-selection matrix](normative_change_lab/corpus/case_selection_matrix_v1.json) records the current case inventory.
 
-The second detailed episode, **HTTP-002 — Transfer-Encoding and HTTP/1.0**, now also has a 92-record discussion/timeline/PR snapshot and three target-file commit patches. The proposition seed set contains seven exact-span, source-linked machine candidates across HTTP-003 and HTTP-004; all remain unadjudicated. See the [proposition provenance record](normative_change_lab/docs/proposition_seed_provenance_v1.md). Its source inventory distinguishes an upstream-sync commit that did not touch the episode target XML from the three selected content/documentation/integration patches.
-
-The wider research ambition remains approximately **30–50 well-evidenced episodes**, conditional on source coverage and the screening quality gate. This is a target, not a quota; weak or incomplete episodes should be excluded and documented.
+This is still a purposive sample from one IETF working group. It is not a representative sample of standards development generally. In particular, it does not yet support cross-standards-body generalisation, and no live LLM inference or model-performance score is available.
 
 ## Run the deterministic HTTP-001 baseline
 
