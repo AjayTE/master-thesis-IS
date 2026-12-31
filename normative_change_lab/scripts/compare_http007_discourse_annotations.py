@@ -69,7 +69,7 @@ def normalized_span(value: Any) -> str:
     if value is None:
         return ""
     text = html.unescape(str(value)).strip()
-    return re.sub(r"\\s+", " ", text)
+    return re.sub(r"\s+", " ", text)
 
 
 def summarize(a_rows: list[dict[str, Any]], b_rows: list[dict[str, Any]]) -> dict[str, Any]:
@@ -169,7 +169,7 @@ def main() -> int:
     args = parser.parse_args()
     result = summarize(load_jsonl(args.annotator_a), load_jsonl(args.annotator_b))
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    args.output.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"n": result["n"], "output": str(args.output), "agreement": result["fields"]}, indent=2))
     return 0
 
