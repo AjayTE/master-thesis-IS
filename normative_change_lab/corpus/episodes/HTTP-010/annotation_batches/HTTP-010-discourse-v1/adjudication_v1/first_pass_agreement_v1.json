@@ -1,0 +1,159 @@
+{
+  "batch": "HTTP-010-discourse-v1",
+  "n": 37,
+  "join_key": "annotation_id",
+  "same_ids": true,
+  "metrics": {
+    "primary_move": {
+      "agreement_n": 31,
+      "raw_agreement": 0.8378378378378378,
+      "cohen_kappa": 0.8107416879795396,
+      "kappa_method": "nominal"
+    },
+    "secondary_move": {
+      "agreement_n": 22,
+      "raw_agreement": 0.5945945945945946,
+      "cohen_kappa": 0.3516355140186917,
+      "kappa_method": "nominal"
+    },
+    "normative_stance": {
+      "agreement_n": 31,
+      "raw_agreement": 0.8378378378378378,
+      "cohen_kappa": 0.78019801980198,
+      "kappa_method": "nominal"
+    },
+    "relation_to_change": {
+      "agreement_n": 24,
+      "raw_agreement": 0.6486486486486487,
+      "cohen_kappa": 0.5842696629213483,
+      "kappa_method": "nominal"
+    },
+    "decision_signal": {
+      "agreement_n": 34,
+      "raw_agreement": 0.918918918918919,
+      "cohen_kappa": 0.7869481765834934,
+      "kappa_method": "nominal"
+    },
+    "reply_relation": {
+      "agreement_n": 24,
+      "raw_agreement": 0.6486486486486487,
+      "cohen_kappa": 0.33379501385041566,
+      "kappa_method": "nominal"
+    },
+    "confidence": {
+      "agreement_n": 35,
+      "raw_agreement": 0.9459459459459459,
+      "cohen_kappa": 0,
+      "kappa_method": "linear_weighted_ordinal_low_medium_high"
+    }
+  },
+  "exact_match_ids": [
+    "DM-003",
+    "DM-004",
+    "DM-006",
+    "DM-008",
+    "DM-010",
+    "DM-012",
+    "DM-023",
+    "DM-032",
+    "DM-033"
+  ],
+  "span_agreement": {
+    "both_blank": 28,
+    "both_filled": 6,
+    "both_filled_exact": 3,
+    "both_filled_different": 3,
+    "A_only": 3,
+    "B_only": 0
+  },
+  "exact_all_seven_fields": {
+    "agreement_n": 9,
+    "raw_agreement": 0.24324324324324326,
+    "annotation_ids": [
+      "DM-003",
+      "DM-004",
+      "DM-006",
+      "DM-008",
+      "DM-010",
+      "DM-012",
+      "DM-023",
+      "DM-032",
+      "DM-033"
+    ]
+  },
+  "relation_to_change_valid_pair_subset": {
+    "n": 28,
+    "agreement_n": 20,
+    "raw_agreement": 0.7142857142857143,
+    "kappa": 0.656441717791411,
+    "note": "Only rows with schema-valid values from both annotators; supplement, not a replacement for raw-as-submitted agreement."
+  },
+  "invalid_relation_to_change": {
+    "annotator_A": [
+      {
+        "annotation_id": "DM-003",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-004",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-032",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-033",
+        "value": "clarifies"
+      }
+    ],
+    "annotator_B": [
+      {
+        "annotation_id": "DM-003",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-004",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-005",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-014",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-016",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-026",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-028",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-032",
+        "value": "clarifies"
+      },
+      {
+        "annotation_id": "DM-033",
+        "value": "clarifies"
+      }
+    ]
+  },
+  "invalid_relation_cells_count": 13,
+  "invalid_relation_units_count": 9,
+  "calculation_notes": [
+    "First-pass labels are compared as submitted; non-schema enum values are retained as categories in raw agreement.",
+    "The relation_to_change value 'clarifies' is not in protocol/schema v1. These values are flagged rather than silently normalized.",
+    "Blank secondary_move is treated as a category.",
+    "Confidence uses linear-weighted ordinal kappa. A used only high; B used high except for two medium labels, resulting in kappa 0 despite high raw agreement.",
+    "Target-span comparison is reported separately from the seven-field categorical/confidence exact match.",
+    "The quantitative label export includes coding labels, target spans and confidence. Narrative rationale and annotator_notes prose supplied in the chat is not included in this label-only export."
+  ]
+}
