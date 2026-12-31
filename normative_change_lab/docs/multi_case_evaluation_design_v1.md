@@ -50,7 +50,7 @@ For each discourse-rich case, two annotators independently labelled the same tex
 
 Do not pool all 114 contributions into a single agreement statistic without also reporting episode-specific results. The cases differ in discourse density and topic. An aggregate may conceal a weak dimension or a case-specific codebook problem.
 
-After first-pass metrics are frozen, conduct researcher-led, AI-assisted adjudication using the same transparent procedure as HTTP-007 and HTTP-006. Do not describe that adjudication as an independent third annotator or independent consensus. Keep original A/B labels intact.
+After first-pass metrics were frozen, researcher-led, AI-assisted adjudication was conducted for all four discourse-rich cases. Do not describe that adjudication as an independent third annotator or independent consensus. Original A/B labels remain intact and separate from the final reference layer.
 
 **Current annotation status:** all 114 contributions across the four discourse-rich cases have independent first-pass A/B labels, episode-specific agreement reports and researcher-led, AI-assisted adjudication exports. The original A/B labels remain separate and unchanged. These adjudications are not independent third-annotator passes. All case files are under each episode's `annotation_batches/<episode>-discourse-v1/` folder.
 
@@ -94,7 +94,7 @@ The required size for a broader claim should be informed by the observed prevale
 
 ## 8. Claims the current evidence does and does not support
 
-**Supported now:** the framework's source/version data model can represent several distinct kinds of HTTP Core evolution; exact base/head/merge and published-standard excerpts are available for the five selected cases; All four discourse-rich cases have completed dual annotation and researcher-led, AI-assisted adjudication for 114 units in total; the negative control shows how an informative-only change can be distinguished from a normative-rule change.
+**Supported now:** the framework's source/version data model can represent several distinct kinds of HTTP Core evolution; exact base/head/merge and published-standard excerpts are available for the five selected cases; all four discourse-rich cases have completed dual annotation and researcher-led, AI-assisted adjudication for 114 units in total; the negative control shows how an informative-only change can be distinguished from a normative-rule change.
 
 **Not supported yet:** population-level reliability across IETF; generalisation to other standards communities; model-performance claims on HTTP-006/004/010; a live LLM-vs-baseline comparison; semantic equivalence of HTTP-003's lower-case `can` and BCP 14 `MAY`; or the claim that merge/approval alone proves formal consensus.
 
