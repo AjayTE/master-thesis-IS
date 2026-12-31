@@ -35,12 +35,56 @@
     "episode_id": "HTTP-004",
     "claim_type": "interpretation",
     "status": "analyst_interpretation",
-    "text": "The final text preserves the recommendation modal but generalises its object and scope; the request-line length can consequently be larger than the URI itself.",
+    "text": "The final text preserves the uppercase RECOMMENDED modal surface while generalizing the object from HTTP(S)-specific URI lengths to URI lengths in protocol elements, and places the recommendation in the general URI section.",
     "evidence_ids": [
       "HTTP-004-E01",
       "HTTP-004-E03",
       "HTTP-004-E04",
-      "HTTP-004-E05"
+      "HTTP-004-E05",
+      "HTTP-004-E08"
+    ]
+  },
+  {
+    "claim_id": "HTTP-004-C05",
+    "episode_id": "HTTP-004",
+    "claim_type": "initial_textual_change",
+    "status": "source_verified",
+    "text": "The initial PR commit adds separate uppercase RECOMMENDED paragraphs in the HTTP and HTTPS URI scheme sections, each specifying support for URIs of 8000 octets.",
+    "evidence_ids": [
+      "HTTP-004-E04"
+    ]
+  },
+  {
+    "claim_id": "HTTP-004-C06",
+    "episode_id": "HTTP-004",
+    "claim_type": "scope_generalisation",
+    "status": "source_verified",
+    "text": "The 4 September relocation commit removes the two scheme-specific paragraphs and adds one uppercase RECOMMENDED paragraph in the general URI section for URI lengths of 8000 octets in protocol elements.",
+    "evidence_ids": [
+      "HTTP-004-E05",
+      "HTTP-004-E06"
+    ]
+  },
+  {
+    "claim_id": "HTTP-004-C07",
+    "episode_id": "HTTP-004",
+    "claim_type": "final_version_and_change_log",
+    "status": "source_verified",
+    "text": "The final PR branch head and merge result retain the generalized URI-section wording; a later commit explicitly records the recommendation in the Changes section.",
+    "evidence_ids": [
+      "HTTP-004-E07",
+      "HTTP-004-E08"
+    ]
+  },
+  {
+    "claim_id": "HTTP-004-C08",
+    "episode_id": "HTTP-004",
+    "claim_type": "deliberation",
+    "status": "source_verified",
+    "text": "The issue and PR discussion explicitly explores the scope of the recommendation, the difference between lower-case recommended and uppercase RECOMMENDED, the relationship between URI and request-line lengths, and the placement of the recommendation; a reviewer calls for the normative change to be recorded.",
+    "evidence_ids": [
+      "HTTP-004-E01",
+      "HTTP-004-E09"
     ]
   }
 ]
