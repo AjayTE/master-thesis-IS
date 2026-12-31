@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-003",
+  "analysis_id": "HTTP-003-VERSION-LINEAGE-RECONSTRUCTION-V1",
+  "source_versions": [
+    {
+      "version_order": 0,
+      "version_id": "1e1fd0f74bc56ff1d688ea3e1d5b72a4e70bf596",
+      "version_role": "pre_change_parent",
+      "version_date": "2020-10-08T05:22:16Z",
+      "source_relation": "pre_change_parent",
+      "parents": [],
+      "focal_line": 1032,
+      "blob_sha": "4e7ad627d4af1ed675a58c87981f37b396d9df70"
+    },
+    {
+      "version_order": 1,
+      "version_id": "8bc0ea53faf2cafc076315bd56541781743781e2",
+      "version_role": "initial_change_commit",
+      "version_date": "2020-10-09T03:22:01Z",
+      "source_relation": "commit_snapshot",
+      "parents": [
+        "1e1fd0f74bc56ff1d688ea3e1d5b72a4e70bf596"
+      ],
+      "focal_line": 1032,
+      "blob_sha": "6fc4511d47b963bf5abeb8ab34a7cfb4b7149ed6"
+    },
+    {
+      "version_order": 2,
+      "version_id": "2320687ddbb049b91802128905d83d7000201102",
+      "version_role": "change_note_commit",
+      "version_date": "2020-10-09T03:22:49Z",
+      "source_relation": "commit_snapshot",
+      "parents": [
+        "8bc0ea53faf2cafc076315bd56541781743781e2"
+      ],
+      "focal_line": 1032,
+      "blob_sha": "beceae370ee571f4c2f761818b69afeb00a858b5"
+    },
+    {
+      "version_order": 3,
+      "version_id": "d4ed2b602c5983d68a29b585cfa7f13fa5a24aaf",
+      "version_role": "upstream_sync_commit",
+      "version_date": "2020-10-23T01:37:48Z",
+      "source_relation": "upstream_sync",
+      "parents": [
+        "2320687ddbb049b91802128905d83d7000201102",
+        "d290db83e41691fbf22b493519a852258e3e6b74"
+      ],
+      "focal_line": 1032,
+      "blob_sha": "4ff46fd4fac4247711c19ed891ff01c060c7a255"
+    },
+    {
+      "version_order": 4,
+      "version_id": "49dedf263fbee6bf54301e4b4c9cd741fae5cdee",
+      "version_role": "upstream_sync_commit",
+      "version_date": "2020-10-27T11:30:04Z",
+      "source_relation": "upstream_sync",
+      "parents": [
+        "d4ed2b602c5983d68a29b585cfa7f13fa5a24aaf",
+        "5ee2082eec68f73ac5ca5f862dd85958c734c8b2"
+      ],
+      "focal_line": 1032,
+      "blob_sha": "fe9dcb5a21a3da2a5c05e4b473942a528c9ae631"
+    },
+    {
+      "version_order": 5,
+      "version_id": "91d81ffb1550801b1a35784a43efd1a9aaa3ebe7",
+      "version_role": "pull_request_base",
+      "version_date": "2020-10-29T07:41:13Z",
+      "source_relation": "pull_request_base",
+      "parents": [],
+      "focal_line": 1036,
+      "blob_sha": "034e0a121f2cceffec438707bbb41d1b55d1f7f8"
+    },
+    {
+      "version_order": 6,
+      "version_id": "c3fbc4e25bd8d6e144aeeeb0b4bab714eb6b80b4",
+      "version_role": "upstream_merge_result",
+      "version_date": "2020-10-29T07:43:01Z",
+      "source_relation": "upstream_merge",
+      "parents": [
+        "49dedf263fbee6bf54301e4b4c9cd741fae5cdee",
+        "91d81ffb1550801b1a35784a43efd1a9aaa3ebe7"
+      ],
+      "focal_line": 1036,
+      "blob_sha": "eae61fc982249a4fbc8a02db48e4285dd5afa722"
+    },
+    {
+      "version_order": 7,
+      "version_id": "5c377a6f720fef7e485ae59282399e0770d119ea",
+      "version_role": "review_revision_commit",
+      "version_date": "2020-11-12T05:36:14Z",
+      "source_relation": "review_revision",
+      "parents": [
+        "c3fbc4e25bd8d6e144aeeeb0b4bab714eb6b80b4"
+      ],
+      "focal_line": 1036,
+      "blob_sha": "3c19f78ac92483ee4a36a2c264614ddc6759bca5"
+    },
+    {
+      "version_order": 8,
+      "version_id": "417261caf72d519a0ad619477d505acc6338899e",
+      "version_role": "pull_request_merge_result",
+      "version_date": "2020-11-12T05:37:28Z",
+      "source_relation": "pull_request_merge_result",
+      "parents": [],
+      "focal_line": 1037,
+      "blob_sha": "81b73068de96f22916e225c8c9630499b8c4d758"
+    }
+  ],
+  "modal_surface_trajectory": [
+    "&MAY;",
+    "can",
+    "can",
+    "can",
+    "can",
+    "&MAY;",
+    "&MAY;",
+    "can",
+    "can"
+  ],
+  "transition_interpretation": [
+    {
+      "from": "1e1fd0f74bc56ff1d688ea3e1d5b72a4e70bf596",
+      "to": "8bc0ea53faf2cafc076315bd56541781743781e2",
+      "changes": [
+        "&MAY; -> can",
+        "adds retry validation request"
+      ],
+      "type": "initial_patch"
+    },
+    {
+      "from": "8bc0ea53faf2cafc076315bd56541781743781e2",
+      "to": "2320687ddbb049b91802128905d83d7000201102",
+      "changes": [
+        "adds change-log note"
+      ],
+      "type": "documentation_only"
+    },
+    {
+      "from": "2320687ddbb049b91802128905d83d7000201102",
+      "to": "d4ed2b602c5983d68a29b585cfa7f13fa5a24aaf",
+      "changes": [
+        "focal requirement text unchanged"
+      ],
+      "type": "upstream_sync"
+    },
+    {
+      "from": "d4ed2b602c5983d68a29b585cfa7f13fa5a24aaf",
+      "to": "49dedf263fbee6bf54301e4b4c9cd741fae5cdee",
+      "changes": [
+        "focal requirement text unchanged"
+      ],
+      "type": "upstream_sync"
+    },
+    {
+      "from": "49dedf263fbee6bf54301e4b4c9cd741fae5cdee",
+      "to": "c3fbc4e25bd8d6e144aeeeb0b4bab714eb6b80b4",
+      "changes": [
+        "&MAY; reintroduced",
+        "retry retained",
+        "adds/retains stored-response constraints qualification"
+      ],
+      "type": "upstream_merge_result"
+    },
+    {
+      "from": "c3fbc4e25bd8d6e144aeeeb0b4bab714eb6b80b4",
+      "to": "5c377a6f720fef7e485ae59282399e0770d119ea",
+      "changes": [
+        "&MAY; -> can"
+      ],
+      "type": "review_revision"
+    },
+    {
+      "from": "5c377a6f720fef7e485ae59282399e0770d119ea",
+      "to": "417261caf72d519a0ad619477d505acc6338899e",
+      "changes": [
+        "final PR merge preserves review-revised text"
+      ],
+      "type": "pull_request_merge"
+    }
+  ],
+  "semantic_status": {
+    "modal_surface_change": "verified",
+    "option_expansion": "verified",
+    "deontic_equivalence": "unadjudicated"
+  },
+  "final_rfc9111_section": "4.3.3"
+}
