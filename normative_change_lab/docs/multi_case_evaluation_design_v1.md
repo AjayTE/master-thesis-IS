@@ -18,12 +18,12 @@ The current set is a purposive contrastive sample from the HTTP Core repository.
 | Episode | Analytical role | Text-bearing units | Exact version contexts | Annotation status |
 |---|---|---:|---:|---|
 | HTTP-007 | Positive, discourse-rich anchor: status-code understanding scope narrowed | 41 | 3 | Dual annotated; researcher-led, AI-assisted adjudication complete |
-| HTTP-006 | Positive discourse-rich contrast: If-Unmodified-Since applicability when no modification date exists | 16 | 11 | A/B first-pass packets prepared; blank |
+| HTTP-006 | Positive discourse-rich contrast: If-Unmodified-Since applicability when no modification date exists | 16 | 11 | Dual annotated; researcher-led, AI-assisted adjudication complete |
 | HTTP-004 | Positive scope-generalisation case: HTTP/HTTPS URI recommendation generalised to URI-bearing protocol elements, with `RECOMMENDED` retained | 20 | 8 | A/B first-pass packets prepared; blank |
 | HTTP-010 | Negative control for normative-rule-change detection: informative warning added, grammar and BCP 14 obligations unchanged | 37 | 3 | A/B first-pass packets prepared; blank |
 | HTTP-003 | Sparse-discourse version-history stress case: non-monotonic `MAY → can → MAY → can` trajectory | 4 | 9 | Not included in discourse-reliability sample |
 
-The four discourse-rich cases contain 114 contributions. HTTP-007 is the only one with completed dual annotation and researcher adjudication so far. The other three prepared batches contain 73 contributions awaiting independent first-pass annotation: 16 in HTTP-006, 20 in HTTP-004 and 37 in HTTP-010. HTTP-003 adds a further four text-bearing records but is intentionally not counted as a discourse-reliability case because its captured discussion is too sparse.
+The four discourse-rich cases contain 114 contributions. HTTP-007 and HTTP-006 now have completed dual annotation and researcher-led, AI-assisted adjudication: 41 and 16 contributions respectively, for 57 completed units. The two remaining prepared batches contain 57 contributions awaiting independent first-pass annotation: 20 in HTTP-004 and 37 in HTTP-010. HTTP-003 adds a further four text-bearing records but is intentionally not counted as a discourse-reliability case because its captured discussion is too sparse.
 
 Across the five cases, 34 exact version-context rows have been assembled. These preserve immutable commit-pinned source excerpts and locators, not just issue/PR summaries.
 
@@ -50,9 +50,9 @@ Before researcher adjudication, two annotators should independently label the sa
 
 Do not pool all 114 contributions into a single agreement statistic without also reporting episode-specific results. The cases differ in discourse density and topic. An aggregate may conceal a weak dimension or a case-specific codebook problem.
 
-After first-pass metrics are frozen, conduct researcher-led, AI-assisted adjudication using the same transparent procedure as HTTP-007. Do not describe that adjudication as an independent third annotator or independent consensus. Keep original A/B labels intact.
+After first-pass metrics are frozen, conduct researcher-led, AI-assisted adjudication using the same transparent procedure as HTTP-007 and HTTP-006. Do not describe that adjudication as an independent third annotator or independent consensus. Keep original A/B labels intact.
 
-**Immediate annotation workload:** 73 contributions still need first-pass A/B labels. The prepared files live under each episode's `annotation_batches/<episode>-discourse-v1/` folder. Each A/B packet has the same stable IDs in a different order; labels are blank.
+**Immediate annotation workload:** 57 contributions still need first-pass A/B labels: 20 in HTTP-004 and 37 in HTTP-010. The prepared files live under each episode's `annotation_batches/<episode>-discourse-v1/` folder. Each A/B packet has the same stable IDs in a different order; labels are blank.
 
 ## 5. Evaluation architecture
 
@@ -94,7 +94,7 @@ The required size for a broader claim should be informed by the observed prevale
 
 ## 8. Claims the current evidence does and does not support
 
-**Supported now:** the framework's source/version data model can represent several distinct kinds of HTTP Core evolution; exact base/head/merge and published-standard excerpts are available for the five selected cases; HTTP-007 has one completed 41-unit dual-annotation/adjudication round; the negative control shows how an informative-only change can be distinguished from a normative-rule change.
+**Supported now:** the framework's source/version data model can represent several distinct kinds of HTTP Core evolution; exact base/head/merge and published-standard excerpts are available for the five selected cases; HTTP-007 and HTTP-006 have completed dual annotation and researcher-led, AI-assisted adjudication for 57 units in total; the negative control shows how an informative-only change can be distinguished from a normative-rule change.
 
 **Not supported yet:** population-level reliability across IETF; generalisation to other standards communities; model-performance claims on HTTP-006/004/010; a live LLM-vs-baseline comparison; semantic equivalence of HTTP-003's lower-case `can` and BCP 14 `MAY`; or the claim that merge/approval alone proves formal consensus.
 
