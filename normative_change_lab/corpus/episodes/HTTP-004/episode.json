@@ -31,7 +31,7 @@
     "modal_surface": "&RECOMMENDED; retained across the scope generalisation",
     "scope_trajectory": "separate HTTP URI and HTTPS URI recommendations -> one recommendation for URIs of all schemes in protocol elements"
   },
-  "discourse_annotation_status": "prepared_for_first_pass_annotation_20_units",
+  "discourse_annotation_status": "dual_annotated_researcher_led_ai_assisted_adjudication_complete_20_units",
   "discourse_coverage": {
     "snapshot_records": 54,
     "text_bearing_discussion_units": 20,
@@ -51,5 +51,58 @@
     },
     "annotation_batch": "normative_change_lab/corpus/episodes/HTTP-004/annotation_batches/HTTP-004-discourse-v1/",
     "note": "Twenty distinct non-empty issue and PR contributions. Timeline events and blank review submissions are excluded."
+  },
+  "discourse_annotation_first_pass_agreement": {
+    "n": 20,
+    "metrics": {
+      "primary_move": {
+        "raw_agreement": 0.9,
+        "cohen_kappa": 0.8863636363636364
+      },
+      "secondary_move": {
+        "raw_agreement": 0.7,
+        "cohen_kappa": 0.5774647887323943
+      },
+      "normative_stance": {
+        "raw_agreement": 0.8,
+        "cohen_kappa": 0.7047970479704798
+      },
+      "relation_to_change": {
+        "raw_agreement": 0.7,
+        "cohen_kappa": 0.6428571428571428
+      },
+      "decision_signal": {
+        "raw_agreement": 0.9,
+        "cohen_kappa": 0.7777777777777778
+      },
+      "reply_relation": {
+        "raw_agreement": 0.5,
+        "cohen_kappa": 0.16666666666666663
+      },
+      "confidence": {
+        "raw_agreement": 0.85,
+        "weighted_kappa": 0,
+        "kappa_type": "linear_weighted"
+      }
+    },
+    "exact_all_seven": {
+      "agreement": 2,
+      "total": 20
+    },
+    "target_span_agreement": {
+      "both_blank": 16,
+      "both_filled": 3,
+      "both_filled_exact": 3,
+      "both_filled_different": 0,
+      "annotator_A_only": 1,
+      "annotator_B_only": 0
+    },
+    "relation_to_change_schema_valid_pair_subset": {
+      "n": 17,
+      "agreement": 14,
+      "raw_agreement": 0.8235294117647058,
+      "cohen_kappa": 0.7829787234042552
+    },
+    "note": "First-pass values are preserved as submitted; clarifies is retained as an invalid relation_to_change category in raw agreement, and the schema-valid paired subset is supplementary."
   }
 }
