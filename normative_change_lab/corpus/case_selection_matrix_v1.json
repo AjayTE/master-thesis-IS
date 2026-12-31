@@ -78,7 +78,7 @@
       "focal_question": "Can the framework distinguish documentary additions from normative-rule changes?",
       "text_units": 37,
       "version_contexts": 3,
-      "annotation_status": "first-pass A/B packets prepared; blank",
+      "annotation_status": "37 dual-annotated; researcher-led, AI-assisted adjudication complete",
       "strengths": [
         "35-comment discussion",
         "explicit no-action/warning/exception alternatives",
@@ -86,8 +86,44 @@
         "published RFC confirmation"
       ],
       "limitations": [
-        "negative for normative rule change, not a pure no-document-change case"
-      ]
+        "negative for normative rule change, not a pure no-document-change case",
+        "13 first-pass relation_to_change cells used clarifies, which is not a valid v1 enum; raw values are retained and schema-valid pair agreement is reported separately."
+      ],
+      "first_pass_agreement": {
+        "primary_move": {
+          "raw_agreement": 0.8378378378378378,
+          "cohen_kappa": 0.8107416879795396
+        },
+        "secondary_move": {
+          "raw_agreement": 0.5945945945945946,
+          "cohen_kappa": 0.3516355140186917
+        },
+        "normative_stance": {
+          "raw_agreement": 0.8378378378378378,
+          "cohen_kappa": 0.78019801980198
+        },
+        "relation_to_change": {
+          "raw_agreement": 0.6486486486486487,
+          "cohen_kappa": 0.5842696629213483
+        },
+        "decision_signal": {
+          "raw_agreement": 0.918918918918919,
+          "cohen_kappa": 0.7869481765834934
+        },
+        "reply_relation": {
+          "raw_agreement": 0.6486486486486487,
+          "cohen_kappa": 0.33379501385041566
+        },
+        "confidence": {
+          "raw_agreement": 0.9459459459459459,
+          "weighted_kappa": 0,
+          "kappa_type": "linear_weighted"
+        },
+        "exact_all_fields": {
+          "agreement": 9,
+          "total": 37
+        }
+      }
     },
     {
       "episode_id": "HTTP-003",
@@ -119,15 +155,15 @@
       "HTTP-010"
     ],
     "discourse_rich_contributions": 114,
-    "completed_dual_annotated_and_adjudicated": 57,
+    "completed_dual_annotated_and_adjudicated": 94,
     "completed_units_by_episode": {
-      "HTTP-007": 41,
-      "HTTP-006": 16
+      "HTTP_007": 41,
+      "HTTP_006": 16,
+      "HTTP_010": 37
     },
-    "pending_first_pass_units": 57,
+    "pending_first_pass_units": 20,
     "pending_units_by_episode": {
-      "HTTP-004": 20,
-      "HTTP-010": 37
+      "HTTP_004": 20
     },
     "exact_version_context_rows": 34,
     "exact_version_contexts_by_episode": {
@@ -143,7 +179,7 @@
     "All current cases come from the same IETF HTTP Core repository; this cannot establish cross-standards-body generalisation.",
     "HTTP-003 is a version-history stress case, not a discourse-classification reliability case.",
     "HTTP-010 is a negative control for normative-rule change, while still containing an informative documentary change.",
-    "HTTP-007 and HTTP-006 A/B agreement and adjudication cannot stand in for the pending HTTP-004 or HTTP-010 annotation results.",
+    "HTTP-007, HTTP-006 and HTTP-010 A/B agreement and adjudication cannot stand in for the pending HTTP-004 annotation results.",
     "No real LLM inference has been run and no live LLM performance score exists."
   ]
 }
