@@ -1,0 +1,8 @@
+flowchart TD
+ A["Pre-PR baseline\n80883c3e\nNo 8000-octet recommendation in URI section"] --> B["Initial PR commit\nb194a8d1\nSeparate http + https RECOMMENDED paragraphs"]
+ B --> C["Relocation commit\nefb66fc8\nOne general URI recommendation"]
+ C --> D["Upstream merge\n04e2772d\nGeneral wording preserved"]
+ D --> E["Change-note commit\n3307b221\nNormative change documented"]
+ E --> F["Final PR head\n9451ae09"]
+ F --> G["PR merge result\n2b190fc3\nSame focal section blob"]
+ G --> H["RFC 9110 §2.3\nGeneral URI-in-protocol-elements recommendation"]
