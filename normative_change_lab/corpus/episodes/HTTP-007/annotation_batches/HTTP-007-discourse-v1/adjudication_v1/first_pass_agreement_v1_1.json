@@ -1,0 +1,72 @@
+{
+  "primary_move": {
+    "n": 41,
+    "agreement_n": 33,
+    "raw_agreement": 0.8049,
+    "cohen_kappa": 0.777,
+    "kappa_method": "nominal"
+  },
+  "secondary_move": {
+    "n": 41,
+    "agreement_n": 27,
+    "raw_agreement": 0.6585,
+    "cohen_kappa": 0.5144,
+    "kappa_method": "nominal"
+  },
+  "normative_stance": {
+    "n": 41,
+    "agreement_n": 23,
+    "raw_agreement": 0.561,
+    "cohen_kappa": 0.4101,
+    "kappa_method": "nominal"
+  },
+  "relation_to_change": {
+    "n": 41,
+    "agreement_n": 27,
+    "raw_agreement": 0.6585,
+    "cohen_kappa": 0.5648,
+    "kappa_method": "nominal"
+  },
+  "decision_signal": {
+    "n": 41,
+    "agreement_n": 28,
+    "raw_agreement": 0.6829,
+    "cohen_kappa": 0.2331,
+    "kappa_method": "nominal"
+  },
+  "reply_relation": {
+    "n": 41,
+    "agreement_n": 24,
+    "raw_agreement": 0.5854,
+    "cohen_kappa": 0.3997,
+    "kappa_method": "nominal"
+  },
+  "confidence": {
+    "n": 41,
+    "agreement_n": 36,
+    "raw_agreement": 0.878,
+    "cohen_kappa": 0.2205,
+    "kappa_method": "linear_weighted_ordinal_low_medium_high"
+  },
+  "span_comparison": {
+    "both_blank": 25,
+    "both_filled": 5,
+    "A_only": 11,
+    "B_only": 0,
+    "both_filled_exact": 2
+  },
+  "invalid_relation_to_change_cells": 6,
+  "invalid_relation_to_change_units": 5,
+  "valid_subset_relation_to_change": {
+    "n": 36,
+    "agreement_n": 26,
+    "raw_agreement": 0.7222,
+    "cohen_kappa": 0.633
+  },
+  "notes": [
+    "A and B joined by annotation_id; both have the same 41 IDs.",
+    "Original A/B submissions preserved unchanged separately.",
+    "Agreement is first-pass only; research-assistant adjudication is not independent annotation or gold.",
+    "Confidence is ordinal; weighted kappa is used. Because only high/medium occur, linear and quadratic weighting coincide."
+  ]
+}

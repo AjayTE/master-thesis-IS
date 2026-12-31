@@ -343,3 +343,16 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Updated HTTP-007's case study and evidence graph to record the direct PR base/head/merge textual lineage and the discussion's explicit treatment of the proposal as a new normative requirement. The change is now a source-verified positive scope-narrowing candidate, while formal consensus and human gold labels remain unadjudicated.
 - Added three immutable versioned requirement-context excerpts (PR base, PR head, merge result), plus focused regression tests for dataset completeness, blind packet symmetry and version-pair structure.
 - No new model inference, paid API use, or CI run was performed. Tests are committed but not executed.
+
+
+## 2026-12-31 — HTTP-007 discourse annotation pair analysis and v1.1 clarification
+
+- Received two completed first-pass annotation submissions for the 41-unit HTTP-007 discourse batch; joined records by annotation_id and confirmed identical 41-ID sets.
+- Preserved raw A CSV and raw B Markdown submissions, along with parsed JSONL copies. No first-pass labels were overwritten.
+- Recomputed field-level agreement separately: primary move 33/41 (80.5%, κ=.777); secondary move 27/41 (65.9%, κ=.514); normative stance 23/41 (56.1%, κ=.410); relation-to-change 27/41 (65.9%, κ=.565); decision signal 28/41 (68.3%, κ=.233); reply relation 24/41 (58.5%, κ=.400); confidence 36/41 (87.8%, linear-weighted ordinal κ=.221).
+- Identified six invalid relation-to-change cells across five units because "clarifies" was used in a field where it is not an allowed value. On the 36 units with valid values from both annotators, diagnostic agreement is 26/36 (72.2%, κ=.633); full submitted-value agreement remains the primary result.
+- Target-span inclusion was asymmetric: 25 both blank, 5 both supplied, 11 A-only, 0 B-only; two of the five shared spans match exactly. This points to uncertainty about inclusion criteria as well as boundaries.
+- Added discourse annotation protocol v1.1 clarifying proposal versus editorial suggestion, technical stance versus editorial/process discussion, strict decision-signal thresholds, relation-to-change versus reply-relation, and exact target-span inclusion.
+- Prepared separate provisional research-assistant adjudication candidates for all 41 records with both original annotations and rationale retained. They remain pending researcher approval and are not represented as a third independent annotation or gold labels.
+- Added focused regression tests for pair integrity, enumeration validity, and non-gold status. The three focused tests passed locally in the working environment. This is not a full repository test run and no CI pass is claimed.
+- No LLM inference, paid API use, or CI run was performed.

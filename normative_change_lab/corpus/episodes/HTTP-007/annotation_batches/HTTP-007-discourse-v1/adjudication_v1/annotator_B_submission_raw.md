@@ -1,0 +1,51 @@
+```
+annotation_id,primary_move,secondary_move,normative_stance,relation_to_change,decision_signal,reply_relation,target_normative_span,confidence,rationale,annotator_notes
+"DM-040","editorial_suggestion","objection","not_applicable","revises_wording","no_signal","responds_to","","high","Pushes back on splitting into paragraphs and suggests replacing the duplicated list with an informative checklist pointing to later sections.",""
+"DM-036","question","","neutral_or_descriptive","clarifies","no_signal","responds_to","","high","Asks whether the proposed rule applies only to the response status code or to additional elements of the response.",""
+"DM-024","acceptance","","not_applicable","revises_wording","accept","responds_to","","medium","Affirms P03's preceding question about splitting 206 and 304 into a separate bullet point with explanatory text.","Short reply ('yes.'); interpreted via direct parent question in context."
+"DM-037","clarification","","qualifies_or_modifies","broadens","no_signal","responds_to","","high","Clarifies that the requirement applies to the status code and whatever else it requires, offering to clarify the text.",""
+"DM-027","clarification","objection","not_applicable","revises_wording","no_signal","contests","","high","Corrects P03 by pointing out that 'unless' appears in the sentence introducing the list, not just the change notes.",""
+"DM-034","editorial_suggestion","","not_applicable","revises_wording","no_signal","responds_to","","high","Proposes a concrete RFCXML section title and anchor name ('must-understand') for the directive.",""
+"DM-026","clarification","","not_applicable","revises_wording","no_signal","responds_to","","high","Responds to P04's concern about 'unless' by stating it only occurs in the change notes.",""
+"DM-035","procedural_update","question","not_applicable","records_status","no_signal","no_clear_relation","","high","Asks P04 for any remaining suggestions and signals intent to merge the PR soon.",""
+"DM-021","rationale","objection","supports","explains","no_signal","contests","","high","Rejects replacing the second BCP 14 keyword with prose because normative changes must be documented with explicit keywords.",""
+"DM-020","editorial_suggestion","","not_applicable","revises_wording","no_signal","responds_to","","high","Suggests replacing the second BCP 14 keyword with prose because it expresses the same requirement.",""
+"DM-023","procedural_update","","not_applicable","revises_wording","no_signal","implements","","high","Reports that the requested editorial split and clarification have been applied to the draft.",""
+"DM-022","rationale","editorial_suggestion","supports","explains","no_signal","responds_to","","high","Explains why 206 and 304 need explicit callouts and suggests splitting them into a separate bullet with explanatory text.",""
+"DM-014","question","clarification","neutral_or_descriptive","explains","no_signal","responds_to","","high","Confirms understanding of the proposal while noting that it introduces a new normative requirement.",""
+"DM-015","clarification","","supports","explains","no_signal","responds_to","","high","Confirms P04's characterization that the proposal introduces a new normative requirement.",""
+"DM-016","acceptance","proposal","supports","supports","accept","responds_to","","medium","Accepts the direction on new normative requirements while raising a related meta-point about quoted cache directive values.","Contains both acceptance of the focal change and a side proposal."
+"DM-017","rationale","","supports","explains","no_signal","contests","","high","Argues that adding must-understand carries minimal deployment risk compared to changing quoted cache-directive parsing.",""
+"DM-007","procedural_update","","neutral_or_descriptive","records_status","defer_or_open","no_clear_relation","","high","Records the Bangkok IETF meeting outcome that no conclusion was reached on the issue.",""
+"DM-010","procedural_update","","qualifies_or_modifies","records_status","defer_or_open","responds_to","","medium","Summarizes IETF 104 discussion, noting P04 might accept caching unknown status codes if paired with an ignore-style mechanism.",""
+"DM-006","objection","question","opposes","contests","no_signal","responds_to","","high","Questions the value of allowing ignorant caches to cache new status codes and prefers conservative caching behavior.",""
+"DM-011","proposal","","supports","introduces","no_signal","responds_to","All response status codes are cacheable if they have explicit freshness information. However, if a response carries `Cache-Control: must-understand`, a cache MUST NOT store a response unless it understands and implements the relevant semantics of the status code.","high","Introduces the concrete normative rule allowing unknown status codes with explicit freshness unless 'must-understand' is present.",""
+"DM-005","problem_statement","","neutral_or_descriptive","explains","no_signal","no_clear_relation","","high","Notes that the status-code understanding ambiguity in RFC 7234 also affects the status codes section of RFC 7231.",""
+"DM-012","question","clarification","neutral_or_descriptive","clarifies","no_signal","responds_to","","high","Asks for clarification on whether the proposed prohibition requires 'MUST NOT' store.",""
+"DM-004","proposal","rationale","supports","introduces","no_signal","responds_to","they can't carry freshness information if they can't be cached.","high","Argues deployed caches already cache unknown codes with explicit freshness and proposes requiring uncacheable new status codes not to carry freshness.",""
+"DM-013","clarification","procedural_update","supports","revises_wording","no_signal","implements","","high","Confirms 'MUST NOT' store was intended and states the proposal text has been edited.",""
+"DM-003","clarification","","neutral_or_descriptive","explains","no_signal","responds_to","","high","Clarifies what 'cacheable by default' means in RFC 7234 and explains the original intent regarding extension status codes.",""
+"DM-002","rationale","proposal","qualifies_or_modifies","explains","no_signal","responds_to","MUST NOT include freshness on an uncacheable response, MUST only cache unknown status codes with explicit freshness","high","Analyzes default cacheability vs. connection-level status codes and outlines stricter rules if tightened, while favoring leaving RFC 7234 intact.",""
+"DM-001","problem_statement","","neutral_or_descriptive","introduces","no_signal","no_clear_relation","","high","Opens the issue by questioning whether RFC 7234 accurately states that responses with unknown status codes cannot be stored.",""
+"DM-018","procedural_update","","supports","records_status","no_signal","implements","","high","Pull request description linking and proposing to resolve issue #120.",""
+"DM-019","question","editorial_suggestion","neutral_or_descriptive","revises_wording","no_signal","responds_to","","high","Questions why 206 and 304 appear in the diff and suggests a separate paragraph on status codes a cache MUST understand.",""
+"DM-009","rationale","","neutral_or_descriptive","explains","no_signal","responds_to","","high","Shares a link to live cache test results documenting current deployed behavior across status codes.",""
+"DM-008","problem_statement","proposal","qualifies_or_modifies","introduces","no_signal","responds_to","Cache-Control: max-age=60, ignore=""206 499""","high","Identifies a spec conflict in RFC 7234 and proposes an explicit 'ignore' cache-control directive instead of hardcoded status-code lists.",""
+"DM-038","procedural_update","question","supports","records_status","no_signal","responds_to","","high","Reports that the issue is addressed in the PR and requests careful review from P03.",""
+"DM-039","objection","editorial_suggestion","not_applicable","revises_wording","no_signal","contests","","high","Dislikes the combined list structure as confusing and suggests reverting and splitting conditional requirements into separate paragraphs.",""
+"DM-029","objection","","not_applicable","revises_wording","no_signal","contests","","high","Argues that combining the introductory rule with conditionals in the list still makes the text hard to understand.",""
+"DM-032","objection","clarification","not_applicable","revises_wording","no_signal","contests","","high","Rejects P05's single-bullet rewrite because the grouping of 'and' and 'or' becomes ambiguous.",""
+"DM-028","objection","","not_applicable","revises_wording","no_signal","contests","","high","Dismisses the concern about 'unless' as a separate issue originating from existing RFC 7234 text.",""
+"DM-033","editorial_suggestion","","not_applicable","revises_wording","no_signal","responds_to","","high","Points out a punctuation issue in the list and recommends using semicolons instead of commas.",""
+"DM-030","objection","","not_applicable","revises_wording","no_signal","contests","","high","Pushes back against restructuring the conditional list, arguing it has not caused confusion and suggests opening a separate issue.",""
+"DM-041","proposal","","qualifies_or_modifies","narrows","no_signal","responds_to","","high","Proposes renaming the directive to 'must-understand-status' to match the narrower scope of status-code understanding.",""
+"DM-031","objection","editorial_suggestion","not_applicable","revises_wording","no_signal","contests","the response status code is understood by the cache or, if not understood, the ""must-understand"" cache directive (see &lt;xref target=""header.cache-control"" /&gt;) is not present in the response and the status code is neither 206 or 304 (because these responses need special handling by caches)","high","States the list item is hard to understand and proposes alternative combined list wording.",""
+
+```
+
+Use code with caution.
+
+"DM-025","objection","editorial_suggestion","not_applicable","revises_wording","no_signal","responds_to","","high","Objects to combining 'unless...' with conditional list items and suggests defining 'needs-to-be-understood' status codes upfront.",""
+
+```
+```
