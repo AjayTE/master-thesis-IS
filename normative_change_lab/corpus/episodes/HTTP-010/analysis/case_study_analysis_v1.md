@@ -1,7 +1,7 @@
 # HTTP-010 — WWW-Authenticate: informative interoperability warning without a normative grammar change
 
 **Analysis ID:** `HTTP-010-INFORMATIVE-ONLY-NEGATIVE-CONTROL-V1`  
-**Status:** exact PR base/head/merge section comparison verified; final wording confirmed in RFC 9110 §11.6.1. Thirty-seven text-bearing contributions have been packaged for first-pass annotation; no discourse labels or agreement statistics are claimed yet.  
+**Status:** exact PR base/head/merge section comparison verified; final wording confirmed in RFC 9110 §11.6.1. All 37 text-bearing contributions have completed independent A/B annotation and researcher-led, AI-assisted adjudication. First-pass agreement and final labels are reported separately.  
 **Case function:** negative control for normative-rule-change detection; informative documentary change, no direct BCP 14 requirement delta.
 
 ## 1. Why this is the negative control the study needs
@@ -87,7 +87,7 @@ A pipeline that treats any added prose, any “might”, or any Changes-section 
 
 ## 7. Annotation status and limitations
 
-A first-pass annotation batch of 37 text-bearing contributions is prepared: the issue opening, 35 issue comments and the PR description. The two annotator packets contain the same IDs in different orders and are blank. Two empty PR approval reviews are retained in the normalized source snapshot but excluded from the text-bearing unit set. No agreement or adjudication metrics are claimed for HTTP-010.
+The 37 text-bearing contributions comprise the issue opening, 35 issue comments and the PR description. First-pass raw agreement / Cohen's κ was: primary move 83.8% / 0.811; secondary move 59.5% / 0.352; normative stance 83.8% / 0.780; relation to change 64.9% / 0.584; decision signal 91.9% / 0.787; reply relation 64.9% / 0.334; confidence 94.6% / 0.000 (linear-weighted). Exact all-seven-field agreement was 9/37 (24.3%). Target spans: both blank 28; both filled 6 (3 exact, 3 different); A-only 3; B-only 0. Thirteen first-pass `relation_to_change` cells used `clarifies`, which is outside the v1 enum; the raw labels are preserved and the valid-pair subset is separately reported. All 37 units then received researcher-led, AI-assisted adjudication, which is not an independent third-annotator pass. Two empty PR approval reviews are retained in the normalized source snapshot but excluded from the text-bearing unit set.
 
 The issue comments are a public, single-thread discussion. This negative-control case broadens the sample, but it does not establish generalization beyond IETF HTTP Core.
 
