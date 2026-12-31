@@ -1,0 +1,62 @@
+[
+  {
+    "claim_id": "HTTP-010-C01",
+    "episode_id": "HTTP-010",
+    "claim_type": "problem_and_discussion",
+    "status": "source_verified",
+    "text": "Issue #136 debates whether to change the standard's treatment of multiple WWW-Authenticate challenges on one field line, balancing browser incompatibility against preserving a valid existing grammar and avoiding changes that could disrupt intermediaries or security-sensitive parsing.",
+    "evidence_ids": [
+      "HTTP-010-E01",
+      "HTTP-010-E02"
+    ]
+  },
+  {
+    "claim_id": "HTTP-010-C02",
+    "episode_id": "HTTP-010",
+    "claim_type": "selected_resolution",
+    "status": "source_verified",
+    "text": "The issue's eventual resolution is to add an informative interoperability warning rather than change the WWW-Authenticate list grammar or create a formal field-specific exception.",
+    "evidence_ids": [
+      "HTTP-010-E02",
+      "HTTP-010-E03",
+      "HTTP-010-E07"
+    ]
+  },
+  {
+    "claim_id": "HTTP-010-C03",
+    "episode_id": "HTTP-010",
+    "claim_type": "version_delta",
+    "status": "source_verified",
+    "text": "The PR adds an informative statement and a Changes-section note, while the WWW-Authenticate grammar production and the BCP 14 server MUST, server MAY, and proxy MUST NOT requirements remain unchanged from the PR base.",
+    "evidence_ids": [
+      "HTTP-010-E03",
+      "HTTP-010-E04",
+      "HTTP-010-E05"
+    ]
+  },
+  {
+    "claim_id": "HTTP-010-C04",
+    "episode_id": "HTTP-010",
+    "claim_type": "published_standard",
+    "status": "published",
+    "text": "RFC 9110 §11.6.1 retains the same WWW-Authenticate list grammar and normative requirements while including the informative interoperability warning added by PR #438.",
+    "evidence_ids": [
+      "HTTP-010-E05",
+      "HTTP-010-E06"
+    ]
+  },
+  {
+    "claim_id": "HTTP-010-C05",
+    "episode_id": "HTTP-010",
+    "claim_type": "negative_control_interpretation",
+    "status": "analyst_interpretation",
+    "text": "HTTP-010 is a negative control for normative-requirement-change detection: the documentary text grows, but the focal grammar and BCP 14 requirements do not change. A system that labels any added sentence or change-note entry as a normative rule change would produce a false positive.",
+    "evidence_ids": [
+      "HTTP-010-E01",
+      "HTTP-010-E02",
+      "HTTP-010-E03",
+      "HTTP-010-E04",
+      "HTTP-010-E05"
+    ]
+  }
+]
