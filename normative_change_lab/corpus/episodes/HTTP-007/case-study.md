@@ -21,6 +21,7 @@ The key comparison is in the `response.cacheability` section of the same XML doc
 - **PR base** `ddc769a6954324e481a49bf6a04692eb8c4763c4` — line 339 states the general condition: the response status code is understood by the cache.
 - **PR head** `93f0cace285ab9496d09ca4ec9e6a89a69268055` — line 341 replaces it with a conditional clause: when the `must-understand` directive is present or the response status is 206 or 304, the cache understands the status code.
 - **Merged result** `cd4b9f59c7642bf3aacc2abb418ee9462ec9c750` — line 341 retains the same captured section text as the PR head.
+- **Published standard** RFC 9111 (June 2022), §3, retains the same logical condition, listing 206/304 before the `must-understand` directive. The disjunction is equivalent to the PR-head formulation: https://www.rfc-editor.org/rfc/rfc9111.html#section-3.
 
 This is a substantive narrowing of the applicability of the status-code-understanding prerequisite, not simply deletion of a MUST keyword. The overall MUST-NOT-store rule remains; what changes is the condition under which status-code understanding is required.
 
