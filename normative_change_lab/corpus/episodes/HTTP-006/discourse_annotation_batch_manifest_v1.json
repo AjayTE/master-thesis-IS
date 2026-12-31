@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "episode_id": "HTTP-006",
+  "batch_id": "HTTP-006-discourse-v1",
+  "source_snapshot_path": "data/processed/http_core/episode_006/complete_collection/source_snapshot.json",
+  "source_snapshot_blob_sha": "b26fe18a0a040c2ab9df94826057368a38f4b687",
+  "source_snapshot_record_count": 48,
+  "annotation_unit_count": 16,
+  "selected_record_type_counts": {
+    "issue": 1,
+    "issue_comment": 2,
+    "pull_request": 1,
+    "pr_review_comment": 7,
+    "pr_review": 2,
+    "pr_comment": 3
+  },
+  "excluded": {
+    "blank_or_empty_text_records": "All blank bodies and empty review submissions excluded.",
+    "timeline_events": "Timeline events excluded from annotation units to avoid duplication with underlying source records.",
+    "duplicate_text": "No deduplication of actual non-empty comments; the two issue and two PR contributions with similar topic remain distinct."
+  },
+  "speaker_codes": {
+    "evert": "P01",
+    "mnot": "P02",
+    "reschke": "P03",
+    "royfielding": "P04"
+  },
+  "annotation_protocol": "normative_change_lab/docs/discourse_move_annotation_protocol_v1.md",
+  "annotation_schema": "normative_change_lab/schemas/discourse_move_annotation.schema.json",
+  "labels": "First-pass annotation required; all label cells blank.",
+  "provenance_note": "Speaker codes are pseudonyms. Original authors and source URLs are retained in a separate source-map file within this public repository; this is not anonymisation."
+}
