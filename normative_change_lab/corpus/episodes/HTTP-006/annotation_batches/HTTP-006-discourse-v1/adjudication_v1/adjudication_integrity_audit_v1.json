@@ -1,0 +1,25 @@
+{
+  "batch_id": "HTTP-006-discourse-v1",
+  "completed_date": "2026-12-31",
+  "annotation_units": 16,
+  "annotator_A_rows": 16,
+  "annotator_B_rows": 16,
+  "matching_annotation_ids": true,
+  "first_pass_agreement_computed_before_adjudication": true,
+  "researcher_adjudication_rows": 16,
+  "unique_adjudicated_ids": 16,
+  "missing_ids": [],
+  "duplicate_ids": [],
+  "accepted_decisions": 16,
+  "deferred_decisions": 0,
+  "rows_with_researcher_rationale": 16,
+  "final_export_rows": 16,
+  "schema_enum_check": "passed by value inspection against discourse_move_annotation.schema.json",
+  "original_submissions_preserved": true,
+  "adjudication_description": "Researcher-led, AI-assisted adjudication. The researcher reviewed and explicitly accepted each proposed decision in conversation; this is not an independent third-annotator pass.",
+  "limitations": [
+    "The 16 units are a purposively selected case from one HTTP working-group repository.",
+    "First-pass agreement is descriptive and should not be generalized to standards-development discussions overall.",
+    "Researcher adjudication is not independent annotation and does not replace the first-pass agreement statistics."
+  ]
+}
