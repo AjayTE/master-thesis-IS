@@ -1,24 +1,24 @@
-# HTTP-004 — Relocating and generalising the 8,000-octet length recommendation
+# HTTP-004 — Generalising the 8,000-octet URI-length recommendation
 
-**Status:** strong candidate; issue and final RFC wording are visible; the exact PR #243 patch and old/new draft lineage remain to be inspected.
+**Status:** exact PR base, initial HTTP/HTTPS edits, relocation commit, upstream merge, change-note commit, final branch head and PR merge text are source-verified. The final recommendation is confirmed in RFC 9110 §2.3. A 20-unit discourse annotation batch is prepared but not yet labelled.
 
-## Problem and proposal
+Issue #169 (opened 11 November 2018) argues that the existing 8,000-octet request-line recommendation was intended to encourage support for longer URIs. The issue author proposes moving the guidance into HTTP Semantics and initially phrases it in terms of HTTP(S) URIs. The discussion later records a modified proposal to cover all URI schemes.
 
-Issue #169 (opened 11 November 2018) notes that RFC 7230's recommendation concerns support for request-line lengths of at least 8,000 octets, while its primary purpose is to encourage support for longer URIs. The issue author proposes moving the guidance into HTTP Semantics and phrasing it in terms of HTTP(S) URIs.
+The initial PR commit adds separate uppercase `&RECOMMENDED;` paragraphs to the HTTP and HTTPS URI scheme sections. On 4 September 2019, a relocation commit removes both and adds one recommendation in the general Uniform Resource Identifiers section: support URIs with lengths of 8000 octets in protocol elements. The modal surface remains unchanged; the object and scope are generalized. The document explicitly notes that serialized structures such as HTTP/1.1 request lines can be larger than the URI itself.
 
-The issue page links PR #243 and is closed. RFC 9110 §2.3 now states: “It is RECOMMENDED that all senders and recipients support, at a minimum, URIs with lengths of 8000 octets in protocol elements.” It also explains that the request line can necessarily be larger than the URI itself.
+Reviewers discuss whether the limit should be tied to scheme names, where it belongs in the document, and whether the edit should be noted as a normative change. A 30 September commit adds a change-log note. The final PR branch head and merge result contain the same target-section blob. RFC 9110 §2.3 retains the generalized uppercase RECOMMENDED wording.
 
-## Analytical interpretation
+Eight immutable source contexts are stored in `versioned_requirement_contexts_v1_1.jsonl`. See `analysis/case_study_analysis_v1.md` for the detailed reconstruction and the formal distinction between modal continuity and scope generalisation.
 
-This is not just relocation. The recommended capability's object changes from a request-line length to URI lengths across protocol elements. The final wording is more general than the issue's initial HTTP(S)-URI formulation. The recommendation retains uppercase `RECOMMENDED` surface form, so a keyword-only method might classify it as no modal change; a semantic comparison must capture the change in object, scope and protocol layer.
-
-## Limits
-
-The visible issue body and final RFC wording support a high-quality candidate dossier. The precise edit path, contributors' discussion and whether the final generalisation was introduced in PR #243 or during later editorial work should be verified from the PR patch and versioned drafts.
+A 20-unit discourse annotation batch is prepared in `annotation_batches/HTTP-004-discourse-v1/`. Both first-pass CSV packets are blank. No agreement or adjudication metrics are claimed for this case yet.
 
 ## Sources
 
 - Issue #169: https://github.com/httpwg/http-core/issues/169
-- Linked PR #243: https://github.com/httpwg/http-core/pull/243
-- RFC 7230: https://www.rfc-editor.org/rfc/rfc7230.html
-- RFC 9110 §2.3: https://www.rfc-editor.org/rfc/rfc9110.html
+- PR #243: https://github.com/httpwg/http-core/pull/243
+- Initial change: https://github.com/httpwg/http-core/commit/b194a8d1040ff69a2287edbb5882f5fe50975afe
+- Relocation: https://github.com/httpwg/http-core/commit/efb66fc82a3fc8402eed7521d6cf0b198d989448
+- Upstream merge: https://github.com/httpwg/http-core/commit/04e2772d2a2dce427e86c6853c3dbeddc200cb96
+- Change note: https://github.com/httpwg/http-core/commit/3307b22107b287c857e2cb2d48b26e6a6b6dc08e
+- PR merge: https://github.com/httpwg/http-core/commit/2b190fc3a46f74e812a9d032a7d2626d23ef550b
+- RFC 9110 §2.3: https://www.rfc-editor.org/rfc/rfc9110.html#section-2.3
