@@ -118,7 +118,7 @@
   "fixture_caveats": [
     "The 17-item set contains seven positive-enriched versioned development passages and ten purposively sampled controls; it is not representative.",
     "Four development passages are successive versions of the same HTTP-003 paragraph, so observations are clustered and not independent.",
-    "Three labels involved researcher adjudication proposals rather than agreed annotator labels.",
+    "Three items were finalized by researcher adjudication after independent annotator disagreement; these are final project labels but remain judgment-based rather than unanimous.",
     "The rule outputs are committed source-logic replay fixtures; the repository CLI and pytest suite were not executed for this result.",
     "This is a pilot diagnostic, not a held-out benchmark or generalisation estimate."
   ],

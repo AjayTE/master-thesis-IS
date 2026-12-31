@@ -1,6 +1,6 @@
 # Rule baseline versus human pilot v1
 
-**Status:** provisional diagnostic comparison against proposed human labels, not a final benchmark result.  
+**Status:** provisional diagnostic comparison against adjudicated human pilot labels, not a final benchmark result.  
 **Evaluation unit:** whether each passage contains at least one normative proposition.  
 **Sample:** 17 passages (7 versioned development positives; 10 purposively sampled controls).
 
@@ -48,6 +48,6 @@ These are sensitivity analyses over alternate label inclusion choices, not stati
 
 ## 6. Limitations
 
-This set is small and deliberately mixed. Seven examples are positive-enriched development passages derived from existing seed propositions; four are successive versions of one HTTP-003 paragraph. The ten controls were sampled purposively to expose descriptive, ambiguous-modal, and implicit-normative language. They are not a random sample. The three disputed passage labels use researcher proposals, not independent agreement. Consequently, these metrics must not be presented as population performance, a generalisation result, or benchmark performance.
+This set is small and deliberately mixed. Seven examples are positive-enriched development passages derived from existing seed propositions; four are successive versions of one HTTP-003 paragraph. The ten controls were sampled purposively to expose descriptive, ambiguous-modal, and implicit-normative language. They are not a random sample. Three disputed passage labels were finalized through researcher adjudication after independent annotator disagreement; the remaining fourteen were finalized by independent agreement. Consequently, these metrics must not be presented as population performance, a generalisation result, or benchmark performance.
 
 The replay manifest records `execution_mode=offline_python_source_logic_replay`; it explicitly says the repository CLI and pytest suite were not invoked. This analysis therefore evaluates the committed replay fixture, not a fresh execution of the Python package. Re-run the CLI and tests before treating the experiment as computationally reproduced.

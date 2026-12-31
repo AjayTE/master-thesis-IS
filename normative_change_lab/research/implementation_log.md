@@ -293,3 +293,9 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Updated the passage-level evaluation artifact's label source to the finalized adjudicated dataset. Metric values remain unchanged because all three ratified labels were already proposed as yes.
 - Span-level candidates remain provisional. A's IANA quotation mismatch remains flagged, and the contextual inherited recommendation does not become an ordinary standalone sentence-level span.
 - No Actions workflow was triggered; changes use `[skip ci]`. Unit tests were added in follow-up code changes but are not claimed as executed here.
+
+
+### Documentation synchronization after researcher ratification
+
+- Updated the rule-baseline evaluation report and metric metadata to state that the three disputed passage labels were ratified by researcher adjudication on 2026-12-31. The label source is now the finalized passage-decision dataset; metric values are unchanged.
+- The evaluation code and CLI now consume finalized labels only and reject pending candidate records. Test cases cover this guard, duplicate labels, and the explicit BCP 14 cue-ID join. Tests have been committed but not executed.
