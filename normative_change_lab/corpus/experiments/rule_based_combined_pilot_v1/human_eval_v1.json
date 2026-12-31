@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "artifact_id": "normtrace-rule-baseline-human-pilot-evaluation-v1",
   "evaluation_unit": "passage presence/absence of at least one normative proposition",
-  "label_source": "pilot_v1_adjudication_candidates.jsonl (proposed labels, not ratified gold)",
+  "label_source": "corpus/annotations/adjudicated_passage_decisions_v1.jsonl",
   "prediction_source": "committed deterministic rule-baseline replay task_results.jsonl",
   "full_baseline": {
     "n": 17,
@@ -127,5 +127,9 @@
     "may_entity": 2,
     "recommended_entity": 3
   },
-  "explicit_only_note": "Candidate proposition IDs in task_results are joined to propositions.jsonl by proposition_id; only candidates with modal_encoding=rfcxml_entity count toward this ablation."
+  "explicit_only_note": "Candidate proposition IDs in task_results are joined to propositions.jsonl by proposition_id; only candidates with modal_encoding=rfcxml_entity count toward this ablation.",
+  "label_status": "ratified_adjudicated_passage_labels",
+  "adjudicated_passage_count": 17,
+  "researcher_adjudicated_disagreements": 3,
+  "metrics_unchanged_after_ratification": true
 }

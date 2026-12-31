@@ -1,0 +1,226 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormTrace adjudicated passage decision record v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "annotation_id",
+    "input_id",
+    "episode_id",
+    "document_id",
+    "version_id",
+    "commit_sha",
+    "document_uri",
+    "document_locator",
+    "source_text_sha256",
+    "evidence_ids",
+    "dataset_group",
+    "annotator_a",
+    "annotator_b",
+    "raw_agreement",
+    "adjudicated_label",
+    "adjudication_method",
+    "adjudication_status",
+    "adjudicated_on",
+    "adjudicator",
+    "adjudication_rationale",
+    "context_dependency"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "annotation_id": {
+      "type": "string",
+      "pattern": "^NTA-[0-9A-F]{10}$"
+    },
+    "input_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "episode_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "document_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "commit_sha": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "document_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "document_locator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_text_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "dataset_group": {
+      "enum": [
+        "versioned_seed_development",
+        "independently_sampled_control"
+      ]
+    },
+    "annotator_a": {
+      "$ref": "#/$defs/annotator"
+    },
+    "annotator_b": {
+      "$ref": "#/$defs/annotator"
+    },
+    "raw_agreement": {
+      "type": "boolean"
+    },
+    "adjudicated_label": {
+      "enum": [
+        "yes",
+        "no"
+      ]
+    },
+    "adjudication_method": {
+      "enum": [
+        "independent_annotator_agreement",
+        "researcher_adjudication"
+      ]
+    },
+    "adjudication_status": {
+      "const": "finalized"
+    },
+    "adjudicated_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "adjudicator": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adjudication_rationale": {
+      "type": "string",
+      "minLength": 1
+    },
+    "context_dependency": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "normative_realisation": {
+      "type": "string"
+    },
+    "normative_interpretation": {
+      "type": "string"
+    },
+    "adjudication_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "uri",
+          "relevance"
+        ],
+        "properties": {
+          "type": {
+            "type": "string"
+          },
+          "uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "relevance": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "normative_subtype": {
+      "type": "string"
+    },
+    "scope_note": {
+      "type": "string"
+    },
+    "span_alignment_status": {
+      "type": "string"
+    },
+    "span_alignment_note": {
+      "type": "string"
+    },
+    "context_evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "document_uri",
+          "document_locator",
+          "source_excerpt",
+          "relation",
+          "inherited_recommendation_count"
+        ],
+        "properties": {
+          "document_uri": {
+            "type": "string",
+            "format": "uri"
+          },
+          "document_locator": {
+            "type": "string"
+          },
+          "source_excerpt": {
+            "type": "string"
+          },
+          "relation": {
+            "type": "string"
+          },
+          "inherited_recommendation_count": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "annotator": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "label",
+        "confidence"
+      ],
+      "properties": {
+        "label": {
+          "enum": [
+            "yes",
+            "no",
+            "uncertain"
+          ]
+        },
+        "confidence": {
+          "enum": [
+            "high",
+            "medium",
+            "low"
+          ]
+        }
+      }
+    }
+  }
+}

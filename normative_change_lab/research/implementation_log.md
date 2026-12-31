@@ -283,3 +283,13 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Corrected the explicit BCP 14-only prediction join: proposition records do not contain `input_id`; candidate proposition IDs must be joined back through `task_results.jsonl`.
 - After correction, the explicit BCP 14-only ablation predicts five positive development passages (TP=5, FP=0, FN=5, TN=7), giving recall 50.0%, F1 66.7%, accuracy 70.6%. The full-baseline confusion matrix is unchanged.
 - Updated the evaluation module, CLI, focused test, JSON metrics and report. The initial malformed ablation calculation is superseded; only the corrected figures are retained in the current report.
+
+
+## 2026-12-31 — ratification of disputed human passage labels
+
+- Researcher explicitly accepted all three proposed passage-level adjudications: NTA-864842CBFD = yes (ordinary-language permission/options after MAY-to-prose edit); NTA-F3A4A81621 = yes (procedural registry instruction); NTA-967841BB86 = yes (contextual inheritance of three adjacent ought-to recommendations).
+- Promoted all 17 passage decisions into `corpus/annotations/adjudicated_passage_decisions_v1.jsonl`. Fourteen records are finalized on independent annotator agreement; three records are finalized by researcher adjudication. Every record preserves both original annotator labels and confidence values, source identity/hash, rationale and date.
+- Added a strict JSON Schema. The contextual-inheritance record preserves its preceding normative context as evidence. The registry instruction carries a scope note separating registry maintenance from protocol implementation. The plain-text can case links the issue and commit history.
+- Updated the passage-level evaluation artifact's label source to the finalized adjudicated dataset. Metric values remain unchanged because all three ratified labels were already proposed as yes.
+- Span-level candidates remain provisional. A's IANA quotation mismatch remains flagged, and the contextual inherited recommendation does not become an ordinary standalone sentence-level span.
+- No Actions workflow was triggered; changes use `[skip ci]`. Unit tests were added in follow-up code changes but are not claimed as executed here.

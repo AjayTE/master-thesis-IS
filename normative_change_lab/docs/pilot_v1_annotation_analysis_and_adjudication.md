@@ -153,3 +153,18 @@ All candidate labels remain pending researcher ratification; they are not yet a 
 ## 10. First rule-baseline comparison against proposed human labels
 
 A separate report and JSON result are stored at `docs/rule_based_vs_human_pilot_v1.md` and `corpus/experiments/rule_based_combined_pilot_v1/human_eval_v1.json`. This is a pilot passage-presence diagnostic, not a benchmark. It uses proposed adjudication labels, the committed offline source-logic replay output, and explicit limitations around positive enrichment, repeated versions, and non-execution of the repository CLI.
+
+
+## 11. Researcher ratification of the three disputed passage labels — 2026-12-31
+
+The researcher explicitly accepted all three proposed adjudications. The passage-level dataset is now promoted to finalized adjudicated labels:
+
+| Annotation ID | A | B | Final label | Adjudication |
+|---|---|---|---|---|
+| NTA-864842CBFD | Yes | No | **Yes** | Plain-text `can` expresses options in the revised passage. The issue explicitly proposed expressing MAY in prose; this is ordinary-language permission/option, not a formal BCP 14 cue. |
+| NTA-F3A4A81621 | Yes | Uncertain | **Yes** | “Please update” is a procedural registry instruction within the codebook. It is not classified as a protocol-implementation requirement. A's copied span had an altered URL, retained as a separate span-integrity issue. |
+| NTA-967841BB86 | No | Uncertain | **Yes — contextual** | “Similar considerations apply” inherits the three ought-to recommendations in the preceding security paragraph. The record stores the context dependency and inherited source excerpt explicitly. |
+
+The finalized passage-level file is `corpus/annotations/adjudicated_passage_decisions_v1.jsonl`, validated against `schemas/adjudicated_passage_decision.schema.json`. All 17 records retain both independent annotators' raw labels and confidence values. Fourteen labels were finalized through independent agreement; three were finalized through researcher adjudication.
+
+**Scope of ratification:** this decision finalizes passage-level yes/no labels. It does not silently promote all 14 span candidates to final gold propositions. Proposition boundary, semantic-slot and context-inheritance representations remain separately documented candidates pending span-level review. The altered IANA URL quotation has no fabricated offset.
