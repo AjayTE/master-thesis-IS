@@ -299,3 +299,13 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 
 - Updated the rule-baseline evaluation report and metric metadata to state that the three disputed passage labels were ratified by researcher adjudication on 2026-12-31. The label source is now the finalized passage-decision dataset; metric values are unchanged.
 - The evaluation code and CLI now consume finalized labels only and reject pending candidate records. Test cases cover this guard, duplicate labels, and the explicit BCP 14 cue-ID join. Tests have been committed but not executed.
+
+
+## 2026-12-31 — proposition-level adjudication proposal v1
+
+- Created 13 direct proposition-span candidates from the supplied annotator spans, with exact source strings and 0-based, end-exclusive offsets into the pinned passage inputs.
+- Added three distinct context-inherited proposition candidates for NTA-967841BB86. Each preserves one of the preceding paragraph's three ought-to recommendations and links it to the target sentence “Similar considerations apply...”. The inherited source excerpt is pinned to the same RFCXML revision; complete-file character offsets were not fabricated.
+- Preserved original annotator span fields and alignment statuses as evidence. NTA-F3A4A81621 uses the source-exact IANA URI in the candidate surface while retaining A's original shortened-URL mismatch in the annotator evidence.
+- Normalized the 8000-octet recommendation fields, semantic polarity of double negation, one-modal/multiple-alternative proposition segmentation, modal surface versus normative force, and inferred actor metadata.
+- All 16 records remain `pending_span_level_ratification`; this proposal does not promote proposition boundaries or semantic slots to final gold.
+- Added a JSON Schema and regression tests to verify candidate count, exact offsets for direct spans, and the separate context-application offsets.

@@ -168,3 +168,52 @@ The researcher explicitly accepted all three proposed adjudications. The passage
 The finalized passage-level file is `corpus/annotations/adjudicated_passage_decisions_v1.jsonl`, validated against `schemas/adjudicated_passage_decision.schema.json`. All 17 records retain both independent annotators' raw labels and confidence values. Fourteen labels were finalized through independent agreement; three were finalized through researcher adjudication.
 
 **Scope of ratification:** this decision finalizes passage-level yes/no labels. It does not silently promote all 14 span candidates to final gold propositions. Proposition boundary, semantic-slot and context-inheritance representations remain separately documented candidates pending span-level review. The altered IANA URL quotation has no fabricated offset.
+
+
+## 12. Proposition-level adjudication proposal v1
+
+**Passage-level labels are finalized; proposition-level structures remain proposals.** This package contains 13 direct-span candidates reconstructed from the supplied A/B span tables and 3 contextual-inheritance candidates for NTA-967841BB86.
+
+### Candidate inventory
+
+| Passage | Candidate propositions | Evidence status |
+|---|---:|---|
+| NTA-88E05032B1 | 2 | Shared A/B boundaries |
+| NTA-539D2D6227 | 1 | Shared boundary; slot normalization |
+| NTA-67D5C5F57B | 1 | Shared boundary; polarity normalization |
+| NTA-864842CBFD | 2 | A-only spans; passage label ratified yes |
+| NTA-D5D5E82A8E | 1 | Shared boundary; slot normalization |
+| NTA-E19AFABEA4 | 2 | Shared boundaries; force normalization |
+| NTA-F42405D998 | 1 | Shared boundary; slot normalization |
+| NTA-2CD2421269 | 2 | First boundary shared; second is A's full span versus B's two fragments |
+| NTA-F3A4A81621 | 1 | A-only span; source-corrected quotation |
+| NTA-967841BB86 | 3 | Researcher reconstruction from preceding normative context |
+
+The machine-readable candidate file is `corpus/annotations/human_proposition_adjudication_candidates_v1.jsonl`; its structure is defined in `schemas/human_proposition_adjudication_candidate.schema.json`.
+
+### Normalization decisions proposed
+
+1. **Modal surface and normative force are separate.** Preserve `can`, `&MAY;`, `&RECOMMENDED;`, `not prohibited`, and imperative `Please update` as observed surface forms. Do not infer force only from the cue string.
+2. **Coordinated alternatives share one proposition when one modal governs them.** In NTA-2CD2421269, B's fragments “MAY send...” and “or retry...” are recombined into the one full source sentence. This is a segmentation normalization, not an additional proposition.
+3. **Action and object are separated from the threshold/domain.** URI recommendations use action=`support`, object=URI type, and scope=the 8000-octet minimum and, where applicable, protocol elements.
+4. **Semantic polarity is not grammatical polarity.** “Not prohibited from storing” is positive permission. The double negative is preserved as the modal realisation, not encoded as a negative permission.
+5. **Explicit exceptions stay separate.** “Subject to its constraints on doing so” remains the exception on the cache's stored-response option.
+6. **Inferred actors are marked.** The IANA registry maintainer and context-inherited resource-implementation actor are explicitly marked as inferred from context.
+
+### Context-inherited proposition treatment
+
+NTA-967841BB86 is not one free-standing instruction. The target sentence says that “similar considerations apply” to request data when stored and later processed. The immediately preceding paragraph supplies three distinct `ought to` recommendations:
+
+- resource implementations ought to avoid use of request data in instruction-processing contexts;
+- parameters ought to be compared to fixed strings and acted upon accordingly rather than passed through an interface unprepared for untrusted data;
+- received data not based on fixed parameters ought to be filtered or encoded to prevent misinterpretation.
+
+The candidate set therefore represents three inherited propositions, each linked to the exact target application passage. The source excerpt was retrieved from the pinned RFCXML revision. Character offsets into the complete XML file were not calculated for those three contextual source quotations; none are invented. The target application sentence itself has checked offsets in the pinned input passage.
+
+### Span-level evidence and unresolved items
+
+- 13 direct candidates are proposed; 10 derive from source boundaries supplied by both annotators, while 3 derive from a single annotator's span or a source-corrected reconstruction after passage-level adjudication.
+- On the seven passages where both annotators independently selected “yes”, nine corresponding proposition boundaries match exactly. NTA-2CD2421269's second proposition is the one segmentation disagreement.
+- The IANA span uses the source-exact URL in the candidate record, but A's submitted quote remains preserved as a nonmatching original. This candidate should not be considered independently source-aligned from A.
+- URI threshold placement and force granularity on coordinated `can` alternatives are semantic-slot decisions, not span-boundary disagreements.
+- All 16 records are marked `pending_span_level_ratification`. The passage-level ratification does not automatically ratify proposition boundaries or every proposed semantic slot.
