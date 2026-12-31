@@ -135,6 +135,10 @@ The immutable PR base, head and merge snapshots provide the exact document linea
 
 The merged result (SHA `cd4b9f59c7642bf3aacc2abb418ee9462ec9c750`) retains the same captured section text as the PR head.
 
+### Published specification check
+
+The later published standard confirms that the revised condition survived beyond the PR merge. RFC 9111, published in June 2022, states in §3 that the cache must understand the status-code semantics when the response status is 206 or 304, or when the `must-understand` cache directive is present ([RFC 9111 §3](https://www.rfc-editor.org/rfc/rfc9111.html#section-3)). The final RFC reverses the order of the two alternatives compared with the captured PR-head clause, but the logical condition is equivalent: \\(S \\lor M\\) implies \\(U\\). RFC 9111 is an Internet Standards Track document and describes itself as representing IETF community consensus. This publication record is stronger evidence of the final standardized outcome than the GitHub merge event alone.
+
 ## 5. Formal statement of the textual change
 
 Let:
@@ -149,7 +153,7 @@ The old status-code gate required \\(U\\) generally. The revised gate is:
 (M \lor S) \Rightarrow U
 \]
 
-Equivalently, the status-code-understanding condition is satisfied when (\neg(M \lor S) \lor U).
+Equivalently, the status-code-understanding condition is satisfied when \(\neg(M \lor S) \lor U\).
 
 This is a narrowing of the *applicability of the status-code-understanding prerequisite*: the condition is no longer imposed on every response, but it remains mandatory when the directive is present or when the status is 206/304. The general MUST NOT-store rule remains, as do other independent storage conditions. Satisfying this one gate does not, by itself, make a response cacheable.
 
