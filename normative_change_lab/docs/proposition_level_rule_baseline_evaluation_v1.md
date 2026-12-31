@@ -23,7 +23,7 @@ The false positive is the Max-Forwards definition: the phrase can be forwarded d
 
 ## Semantic field coverage
 
-The baseline emits no actor, action, object, scope, condition, polarity, or exception values. Field coverage is therefore 0% for every field with a non-null gold value. This is a deliberate boundary of the cue-and-span baseline, not a failed extraction of values it attempted to produce.
+The baseline emits no actor, action, object, scope, condition, or exception values. It emits a polarity value for every matched proposition, but that value is the uninformative label unclear rather than the positive gold polarity. Field population coverage is 0/11 for actor, 0/11 for action, 0/11 for object, 0/3 for scope, 0/8 for condition, 11/11 for polarity (but semantically uninformative), and 0/2 for exception. These are coverage figures, not field-accuracy scores. This is a deliberate boundary of the cue-and-span baseline, not a failed extraction of values it attempted to produce.
 
 ## Force classification
 
