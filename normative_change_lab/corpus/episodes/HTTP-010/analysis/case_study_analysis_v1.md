@@ -1,0 +1,106 @@
+# HTTP-010 — WWW-Authenticate: informative interoperability warning without a normative grammar change
+
+**Analysis ID:** `HTTP-010-INFORMATIVE-ONLY-NEGATIVE-CONTROL-V1`  
+**Status:** exact PR base/head/merge section comparison verified; final wording confirmed in RFC 9110 §11.6.1. Thirty-seven text-bearing contributions have been packaged for first-pass annotation; no discourse labels or agreement statistics are claimed yet.  
+**Case function:** negative control for normative-rule-change detection; informative documentary change, no direct BCP 14 requirement delta.
+
+## 1. Why this is the negative control the study needs
+
+The original nine candidate episodes were selected because they appeared to contain normative changes. That is a positive-enriched sample and cannot establish how reliably the framework distinguishes normative changes from discussions that result only in explanation, clarification or editorial warning.
+
+Issue #136 and PR #438 provide a useful contrast. The issue has 35 comments across nearly two years and discusses whether browsers' handling of multiple `WWW-Authenticate` challenges should cause a standards change. The eventual PR adds an interoperability warning and a Changes-section entry. Yet the field grammar and the existing BCP 14 server/proxy requirements remain unchanged.
+
+This is not a case where “nothing happened”: the standard gains a meaningful warning about interoperability. It is a **negative case for normative requirement change**, not for all documentary change.
+
+## 2. Discussion and decision pathway
+
+Issue #136 opens on 21 September 2018. It reports that browsers do not handle a valid `WWW-Authenticate` field value containing multiple challenges on one field line, although the same challenges work when sent on separate lines.
+
+The discussion exposes two competing concerns:
+
+- **Preserve the existing protocol grammar.** Participants argue that intermediaries can combine field lines, that the list grammar allows multiple challenges, and that browser parsers should implement the specification rather than forcing the specification to conform to a subset of browser behaviour.
+- **Avoid breaking deployed behaviour.** Other participants worry that changing how browsers parse this security-sensitive field could create new bugs, particularly given uncertain behaviour of intermediaries and long-standing implementation quirks.
+
+The thread also clarifies that parsing cannot be reduced to splitting on every comma because quoted authentication parameters can contain commas. A proposed one-challenge-per-field restriction is challenged on the grounds that HTTP intermediaries are allowed to coalesce field instances and that multiple authentication schemes are already used by non-browser clients.
+
+On 7 January 2020, a participant proposes closing the issue with no action. In August 2020, the editor lists three options: do nothing; add a warning that multiple challenges on a single field line may not be interoperable; or create a formal exception like the one for Set-Cookie. A participant prefers doing nothing but is open to the warning. The issue then asks whether anyone objects to the warning. Six days later, PR #438 implements that narrow, informative option.
+
+The sequence matters: the final outcome is neither a grammar change nor a field-specific exception. It is a documented interoperability caveat.
+
+## 3. Exact PR base / head / merge comparison
+
+Three immutable versions of `draft-ietf-httpbis-semantics-latest.xml` are preserved in `versioned_requirement_contexts_v1_1.jsonl`:
+
+| Version | SHA | Focal status |
+|---|---|---|
+| PR base | `298e0ce67e793dddea0fb4a294a19e7f3660b4b2` | Existing grammar and MUST/MAY statements; no interoperability warning |
+| PR head | `4abe5262608b5b1e75cc25af854eec40a72367ac` | Adds one informative paragraph and a Changes entry |
+| PR merge | `c9b6682853e04071695e9d9d314520c41e60297e` | Same target file blob as PR head |
+
+The grammar line is identical in base and head:
+
+```text
+WWW-Authenticate = #challenge
+```
+
+The existing BCP 14 requirements also remain the same:
+
+- A server generating a 401 response **MUST** send a WWW-Authenticate field with at least one challenge.
+- A server **MAY** send the field in other responses.
+- A proxy forwarding a response **MUST NOT** modify WWW-Authenticate fields.
+
+The PR adds only this explanatory statement to the focal section:
+
+> Some user agents do not recognise this form, however. As a result, sending a WWW-Authenticate field value with more than one member on the same field line might not be interoperable.
+
+The word “might” is not a BCP 14 modal keyword in this context. The sentence reports a possible interoperability limitation; it does not create a new sender, recipient or intermediary MUST/SHOULD/MAY requirement. The PR also adds a corresponding item to the Changes section. That change-log entry is evidence that the document changed, not evidence that a new normative requirement was introduced.
+
+## 4. Published-standard check
+
+RFC 9110 §11.6.1 retains `WWW-Authenticate = #challenge`, the existing server MUST/MAY rules and the proxy MUST NOT rule, while preserving the informative warning about multiple challenges on one field line ([RFC 9110 §11.6.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.1)). This confirms the PR's informative-only outcome in the published standard.
+
+## 5. Formal decision label
+
+Let (G) be the `WWW-Authenticate = #challenge` grammar, (N) the set of BCP 14 requirements in the focal section, and (I) the informative interoperability explanation.
+
+The version comparison establishes:
+
+[
+G_{base}=G_{head}=G_{merge}
+]
+
+[
+N_{base}=N_{head}=N_{merge}
+]
+
+[
+I_{base}=arnothing,qquad I_{head}=I_{merge}
+earnothing
+]
+
+Thus the documentary delta is non-zero, but the focal normative-rule delta is zero. This is the intended negative-control label. It does not imply the warning has no practical significance; it means that the PR does not change the protocol's normative grammar or BCP 14 obligations.
+
+## 6. What the framework should learn from this case
+
+A successful reconstruction should:
+
+1. Recover the issue's implementation-compatibility debate and the explicit alternatives considered.
+2. Link the final PR to the “add an interoperability warning” option rather than to the rejected grammar exception.
+3. Detect the new informative sentence and change-log entry.
+4. Verify that the grammar production and BCP 14 requirements are unchanged across base/head/merge.
+5. Predict **no normative requirement change**, while still reporting an informative/documentary change.
+
+A pipeline that treats any added prose, any “might”, or any Changes-section entry as a normative change will fail this case. Conversely, a pipeline that only searches for BCP 14 tokens may miss the meaningful informational outcome. The task therefore requires separate labels for normative-rule change and informative/documentary change.
+
+## 7. Annotation status and limitations
+
+A first-pass annotation batch of 37 text-bearing contributions is prepared: the issue opening, 35 issue comments and the PR description. The two annotator packets contain the same IDs in different orders and are blank. Two empty PR approval reviews are retained in the normalized source snapshot but excluded from the text-bearing unit set. No agreement or adjudication metrics are claimed for HTTP-010.
+
+The issue comments are a public, single-thread discussion. This negative-control case broadens the sample, but it does not establish generalization beyond IETF HTTP Core.
+
+## Sources
+
+- [Issue #136](https://github.com/httpwg/http-core/issues/136)
+- [PR #438](https://github.com/httpwg/http-core/pull/438)
+- [PR diff](https://github.com/httpwg/http-core/pull/438/files)
+- [RFC 9110 §11.6.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.1)
