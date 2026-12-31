@@ -70,11 +70,11 @@ The original screening corpus contained nine working HTTP Core case candidates. 
 |---|---|---:|---:|---|
 | HTTP-007 | Positive scope-narrowing anchor | 41 | 3 | Dual annotated; researcher-led, AI-assisted adjudication complete |
 | HTTP-006 | Conditional applicability / no modification date | 16 | 11 | Dual annotated; researcher-led, AI-assisted adjudication complete |
-| HTTP-004 | URI recommendation scope generalisation; modal retained | 20 | 8 | A/B first-pass packets prepared |
+| HTTP-004 | URI recommendation scope generalisation; modal retained | 20 | 8 | Dual annotated; researcher-led, AI-assisted adjudication complete |
 | HTTP-010 | Informative-only negative control | 37 | 3 | Dual annotated; researcher-led, AI-assisted adjudication complete |
 | HTTP-003 | Sparse-discourse non-monotonic version-history stress case | 4 | 9 | Version history analysed; not used for discourse-reliability estimates |
 
-The four discourse-rich cases comprise **114 text-bearing contributions**. Of these, **94** have completed dual annotation and researcher-led, AI-assisted adjudication (HTTP-007, HTTP-006 and HTTP-010); **20** in HTTP-004 are awaiting independent first-pass A/B labels. HTTP-003 contributes four text-bearing records but is intentionally excluded from discourse-reliability comparisons because the captured discussion is too sparse.
+The four discourse-rich cases comprise **114 text-bearing contributions**, all with completed independent A/B annotation and researcher-led, AI-assisted adjudication. HTTP-003 contributes four text-bearing records but is intentionally excluded from discourse-reliability comparisons because the captured discussion is too sparse.
 
 Across the five cases, **34 exact version-context snapshots** have been assembled with immutable commit-pinned source excerpts and locators. The machine-readable selection matrix is [case_selection_matrix_v1.json](corpus/case_selection_matrix_v1.json), and the cross-case sampling and evaluation rationale is in [multi_case_evaluation_design_v1.md](docs/multi_case_evaluation_design_v1.md).
 
