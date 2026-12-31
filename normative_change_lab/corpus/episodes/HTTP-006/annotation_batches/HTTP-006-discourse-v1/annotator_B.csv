@@ -1,0 +1,365 @@
+annotation_id,observed_at,speaker_code,thread_context,utterance_text,primary_move,secondary_move,normative_stance,relation_to_change,decision_signal,reply_relation,target_normative_span,confidence,rationale,annotator_notes
+DM-016,2020-05-07T03:44:52Z,P03,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P03; 2020-05-06T11:31:32Z]
+I still believe we need to call this out as normative change, even if it's almost just a bug fix.
+
+---
+
+[P02; 2020-05-06T23:55:38Z]
+Personally, I think that reduces the utility of the ""changes from..."" sections -- if we start noting changes this small, they're going to be swamped. I'm not going to refuse to put that in, but I don't think it's the right thing to do. @royfielding thoughts?","I consider the ""changes from"" sections the place where an implementor would need to go to see what might need to be changed in an implementation. (so yes, this is an edge case, but shouldn't we include it in this case?)",,,,,,,,,,
+DM-015,2020-05-06T23:55:38Z,P02,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P02; 2020-05-05T07:52:35Z]
+It's already implied by the new clause above, I think it's OK to just delete this new requirement.
+
+---
+
+[P03; 2020-05-06T11:31:32Z]
+I still believe we need to call this out as normative change, even if it's almost just a bug fix.","Personally, I think that reduces the utility of the ""changes from..."" sections -- if we start noting changes this small, they're going to be swamped. I'm not going to refuse to put that in, but I don't think it's the right thing to do. @royfielding thoughts?",,,,,,,,,,
+DM-014,2020-05-06T11:31:32Z,P03,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P04; 2020-04-28T19:26:47Z]
+Perhaps it would be easier to state that the condition evaluates to false if the target resource has no selected representation or if the selected representation has no last modification date available, since both would indicate that the resource has changed.
+
+---
+
+[P02; 2020-05-05T07:52:35Z]
+It's already implied by the new clause above, I think it's OK to just delete this new requirement.","I still believe we need to call this out as normative change, even if it's almost just a bug fix.",,,,,,,,,,
+DM-013,2020-05-05T07:52:35Z,P02,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P03; 2020-04-28T08:53:31Z]
+That's a new normative requirement, right? I do not object, but it would need to be called out in changes-from-rfc723*.
+
+---
+
+[P04; 2020-04-28T19:26:47Z]
+Perhaps it would be easier to state that the condition evaluates to false if the target resource has no selected representation or if the selected representation has no last modification date available, since both would indicate that the resource has changed.","It's already implied by the new clause above, I think it's OK to just delete this new requirement.",,,,,,,,,,
+DM-012,2020-04-28T19:26:47Z,P04,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P02; 2020-04-28T04:01:30Z]
+After merging this, we should align IMS and IUS with the approach taken in #357 
+
+---
+
+[P03; 2020-04-28T08:53:31Z]
+That's a new normative requirement, right? I do not object, but it would need to be called out in changes-from-rfc723*.","Perhaps it would be easier to state that the condition evaluates to false if the target resource has no selected representation or if the selected representation has no last modification date available, since both would indicate that the resource has changed.",,,,,,,,,,
+DM-011,2020-04-28T08:53:31Z,P03,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P04; 2020-04-27T19:09:50Z]
+Minor preference over multiple ""it"" usage:
+
+```
+   If the selected representation has a last modification date, the
+   origin server MUST NOT perform the requested method if that
+   date is more recent than the date provided in the field value.
+```  
+
+---
+
+[P02; 2020-04-28T04:01:30Z]
+After merging this, we should align IMS and IUS with the approach taken in #357 ","That's a new normative requirement, right? I do not object, but it would need to be called out in changes-from-rfc723*.",,,,,,,,,,
+DM-010,2020-04-28T04:01:30Z,P02,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P02; 2020-04-27T05:50:41Z]
+Looking at this again, I don't think this change is supportable; it works that way in a couple of major servers that I spot checked. So, change backed out.
+
+---
+
+[P04; 2020-04-27T19:09:50Z]
+Minor preference over multiple ""it"" usage:
+
+```
+   If the selected representation has a last modification date, the
+   origin server MUST NOT perform the requested method if that
+   date is more recent than the date provided in the field value.
+```  ","After merging this, we should align IMS and IUS with the approach taken in #357 ",,,,,,,,,,
+DM-009,2020-04-27T19:09:50Z,P04,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P03; 2020-04-22T12:15:06Z]
+This is a normative change that we should discuss on the mailing list. It would be good to understand why this change is being made, and if we do it, we need to list it in the Changes section.
+
+---
+
+[P02; 2020-04-27T05:50:41Z]
+Looking at this again, I don't think this change is supportable; it works that way in a couple of major servers that I spot checked. So, change backed out.","Minor preference over multiple ""it"" usage:
+
+```
+   If the selected representation has a last modification date, the
+   origin server MUST NOT perform the requested method if that
+   date is more recent than the date provided in the field value.
+```  ",,,,,,,,,,
+DM-008,2020-04-27T06:59:56Z,P02,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-20T06:12:59Z]
+It's a fair question.
+
+I think we should explicitly state that an origin server can ignore this header if the resource does not have a concept of modification time.
+
+Furthermore, I suspect that I-U-S should change this requirement:
+
+> An origin server that receives an If-Unmodified-Since header field must evaluate the condition prior to performing the method (Section 8.2.1).
+
+to something like:
+
+> An origin server that receives an If-Unmodified-Since header field must evaluate the condition  (Section 8.2.1) prior to performing an unsafe method (Section 7.2.1).","Hm. In Evaluation, we say:
+
+>    Likewise, a server &MUST; ignore the conditional request header fields
+   defined by this specification when received with a request method that does
+   not involve the selection or modification of a
+   <x:ref>selected representation</x:ref>, such as CONNECT, OPTIONS, or TRACE.
+
+It seems like we need to reference that if we're placing requirements around methods later on.
+
+(now #358)",,,,,,,,,,
+DM-007,2020-04-27T05:50:41Z,P02,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P02; 2020-03-23T06:09:55Z]
+Yes. Requiring servers to support If-Unmodified-Since on all resources for all request methods isn't viable. Happy to take it to the list if you're concerned, though.
+
+---
+
+[P03; 2020-04-22T12:15:06Z]
+This is a normative change that we should discuss on the mailing list. It would be good to understand why this change is being made, and if we do it, we need to list it in the Changes section.
+
+---
+
+[Direct parent]
+[P03; 2020-03-23T05:21:42Z]
+This changes the requirement to apply only to unsafe methods. Is this really intended?","Looking at this again, I don't think this change is supportable; it works that way in a couple of major servers that I spot checked. So, change backed out.",,,,,,,,,,
+DM-006,2020-04-22T12:15:06Z,P03,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P03; 2020-03-23T05:21:42Z]
+This changes the requirement to apply only to unsafe methods. Is this really intended?
+
+---
+
+[P02; 2020-03-23T06:09:55Z]
+Yes. Requiring servers to support If-Unmodified-Since on all resources for all request methods isn't viable. Happy to take it to the list if you're concerned, though.","This is a normative change that we should discuss on the mailing list. It would be good to understand why this change is being made, and if we do it, we need to list it in the Changes section.",,,,,,,,,,
+DM-005,2020-03-23T06:09:55Z,P02,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326
+
+---
+
+[P03; 2020-03-23T05:21:42Z]
+This changes the requirement to apply only to unsafe methods. Is this really intended?","Yes. Requiring servers to support If-Unmodified-Since on all resources for all request methods isn't viable. Happy to take it to the list if you're concerned, though.",,,,,,,,,,
+DM-004,2020-03-23T05:21:42Z,P03,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-03-22T23:01:15Z]
+Fixes #326",This changes the requirement to apply only to unsafe methods. Is this really intended?,,,,,,,,,,
+DM-003,2020-03-22T23:01:15Z,P02,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.
+
+---
+
+[P02; 2020-04-27T06:59:56Z]
+Hm. In Evaluation, we say:
+
+>    Likewise, a server &MUST; ignore the conditional request header fields
+   defined by this specification when received with a request method that does
+   not involve the selection or modification of a
+   <x:ref>selected representation</x:ref>, such as CONNECT, OPTIONS, or TRACE.
+
+It seems like we need to reference that if we're placing requirements around methods later on.
+
+(now #358)",Fixes #326,,,,,,,,,,
+DM-002,2020-03-20T06:12:59Z,P02,"[P01; 2020-03-07T22:03:49Z]
+I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.","It's a fair question.
+
+I think we should explicitly state that an origin server can ignore this header if the resource does not have a concept of modification time.
+
+Furthermore, I suspect that I-U-S should change this requirement:
+
+> An origin server that receives an If-Unmodified-Since header field must evaluate the condition prior to performing the method (Section 8.2.1).
+
+to something like:
+
+> An origin server that receives an If-Unmodified-Since header field must evaluate the condition  (Section 8.2.1) prior to performing an unsafe method (Section 7.2.1).",,,,,,,,,,
+DM-001,2020-03-07T22:03:49Z,P01,,"I'm working on a new implementation of conditionals, and I'm a little confused about `If-Unmodified-Since`.
+
+What should a server do if a client passed an `If-Unmodified-Since` header, but the target resource does not know its own modification date?
+
+My intuition is that without a `Last-Modified` header, we should assume that the request is *always fresh*, and given that `If-Unmodified-Since` is used to protect against the 'lost update' problem, we should default to returning `412` if the last modification date could not be determined.
+
+I don't think the current draft covers this case, but perhaps I've missed something.",,,,,,,,,,
