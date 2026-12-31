@@ -14,37 +14,37 @@
   "force_accuracy_on_exact_span_matches": 0.36363636363636365,
   "field_coverage": {
     "actor": {
-      "gold_non_null": null,
+      "gold_non_null": 11,
       "predicted_non_null": 0,
       "coverage": 0
     },
     "action": {
-      "gold_non_null": null,
+      "gold_non_null": 11,
       "predicted_non_null": 0,
       "coverage": 0
     },
     "object": {
-      "gold_non_null": null,
+      "gold_non_null": 11,
       "predicted_non_null": 0,
       "coverage": 0
     },
     "scope": {
-      "gold_non_null": null,
+      "gold_non_null": 3,
       "predicted_non_null": 0,
       "coverage": 0
     },
     "condition": {
-      "gold_non_null": null,
+      "gold_non_null": 8,
       "predicted_non_null": 0,
       "coverage": 0
     },
     "polarity": {
-      "gold_non_null": null,
-      "predicted_non_null": 0,
-      "coverage": 0
+      "gold_non_null": 11,
+      "predicted_non_null": 11,
+      "coverage": 1
     },
     "exception": {
-      "gold_non_null": null,
+      "gold_non_null": 2,
       "predicted_non_null": 0,
       "coverage": 0
     }
