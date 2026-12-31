@@ -61,5 +61,25 @@
     "annotation_batch": "normative_change_lab/corpus/episodes/HTTP-006/annotation_batches/HTTP-006-discourse-v1/",
     "note": "Sixteen non-empty text-bearing source records; timeline-event duplicates and empty review submissions are not counted. Two issue comments and seven inline review comments are retained as distinct contributions."
   },
-  "discourse_annotation_status": "prepared_for_first_pass_annotation_16_units"
+  "discourse_annotation_status": "prepared_for_first_pass_annotation_16_units",
+  "case_study_analysis": {
+    "status": "completed_source_verified_version_lineage_with_annotation_pending",
+    "analysis_id": "HTTP-006-VERSION-AND-DISCUSSION-RECONSTRUCTION-V1",
+    "annotation_batch": "HTTP-006-discourse-v1",
+    "annotation_status": "prepared_16_units_first_pass_pending",
+    "artifact_paths": [
+      "normative_change_lab/corpus/episodes/HTTP-006/analysis/case_study_analysis_v1.md",
+      "normative_change_lab/corpus/episodes/HTTP-006/analysis/lineage_reconstruction_v1.json",
+      "normative_change_lab/corpus/episodes/HTTP-006/analysis/commit_lineage.mmd",
+      "normative_change_lab/corpus/episodes/HTTP-006/analysis/reconstruction_timeline_v1.jsonl"
+    ],
+    "completed_on": "2026-12-31"
+  },
+  "remaining_limitations": [
+    "The 16-unit HTTP-006 first-pass annotation packets are prepared but not completed.",
+    "No HTTP-006 inter-annotator agreement or adjudicated discourse-label metrics are reported.",
+    "The PR review's request for mailing-list discussion is not evidence that such a discussion took place.",
+    "The final RFC's explicit MUST-ignore sentence is not verbatim identical to the final PR merge clause.",
+    "Cross-episode generalisation has not been established."
+  ]
 }
