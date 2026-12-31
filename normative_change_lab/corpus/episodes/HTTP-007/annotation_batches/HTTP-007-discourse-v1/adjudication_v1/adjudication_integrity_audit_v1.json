@@ -1,20 +1,27 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "episode_id": "HTTP-007",
   "batch_id": "HTTP-007-discourse-v1",
-  "review_status": "researcher_review_pending_not_gold",
+  "review_status": "researcher_adjudication_complete_researcher_led_ai_assisted",
   "verified_on": "2026-12-31",
   "counts": {
     "source_units": 41,
     "annotator_A_records": 41,
     "annotator_B_records": 41,
     "provisional_candidates": 41,
+    "researcher_decisions": 41,
+    "accepted_candidates": 38,
+    "edited_candidates": 3,
+    "deferred": 0,
+    "adjudicated_records": 41,
     "unique_annotation_ids": 41
   },
   "input_blobs": {
     "annotator_A_submission_parsed_v1.jsonl": "f2f58a42a5cae1775f3a488e21803250fc2c2c17",
     "annotator_B_submission_parsed_v1.jsonl": "5d5a0fb466fc2b82830f1247a6936b18d39fa5f0",
-    "discourse_annotation_units_v1.jsonl": "e7e03ea592db783259f9d83732d518f42c7ec4db"
+    "discourse_annotation_units_v1.jsonl": "e7e03ea592db783259f9d83732d518f42c7ec4db",
+    "researcher_adjudication_review_v1.csv": "f2fdad5626f49ef5af0bd00ab263107e7de0e3ef",
+    "adjudicated_discourse_annotations_v1.jsonl": "001abc8d262d97067b1af065143ea81f20ffe7f8"
   },
   "checks": {
     "annotator_A_B_id_sets_equal": true,
@@ -23,7 +30,15 @@
     "all_candidate_statuses_pending": true,
     "all_candidate_categories_valid": true,
     "candidate_DM003_span_exact": true,
-    "annotator_submissions_preserved_unchanged": true
+    "annotator_submissions_preserved_unchanged": true,
+    "all_researcher_decisions_present": true,
+    "no_deferred_decisions": true,
+    "adjudicated_ids_match_source_units": true,
+    "all_adjudicated_categories_valid": true,
+    "all_final_required_fields_present": true,
+    "adjudicated_rows_unique": true,
+    "researcher_sheet_preserves_A_B_annotations": true,
+    "first_pass_agreement_left_unchanged": true
   },
   "known_first_pass_codebook_issue": {
     "invalid_relation_to_change_cells": 6,
@@ -75,5 +90,20 @@
       "method": "linear_weighted_ordinal"
     }
   },
-  "important_note": "The above are first-pass agreement metrics only. Research-assistant adjudication proposals are not independent labels, not consensus, and not gold."
+  "important_note": "The above are first-pass agreement metrics only. Research-assistant adjudication proposals are not independent labels, not consensus, and not gold.",
+  "completed_on": "2026-12-31",
+  "adjudication": {
+    "method": "researcher-led, AI-assisted adjudication",
+    "interpretation": "Researcher reviewed the utterance and supplied context, both original annotator submissions, and a provisional AI-generated recommendation; final labels were accepted or edited by the researcher.",
+    "independent_third_annotation": false,
+    "decision_counts": {
+      "accept_candidate": 38,
+      "edit_candidate": 3,
+      "defer": 0
+    },
+    "final_dataset_path": "normative_change_lab/corpus/episodes/HTTP-007/annotation_batches/HTTP-007-discourse-v1/adjudication_v1/adjudicated_discourse_annotations_v1.jsonl",
+    "final_dataset_schema": "normative_change_lab/schemas/discourse_move_annotation.schema.json",
+    "schema_validation": "Required fields and enumerated field vocabularies checked against the repository schema; no invalid final labels.",
+    "note": "DM-036 relation_to_change was set to unclear because clarifies is not an allowed v1.1 value for that field; clarifies remains valid for reply_relation. The utterance asks a scope question without asserting a broadened or narrowed rule."
+  }
 }
