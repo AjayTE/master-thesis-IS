@@ -186,7 +186,7 @@ def evaluate_propositions(
             "precision": ep_precision, "recall": ep_recall, "f1": ep_f1,
         }
 
-    modal_surface = sum(normalize_value(g.get("modal_surface")) == normalize_value(p.get("modal_surface")) for g, p in matches)
+    modal_surface = sum(g.get("modal_surface") == p.get("modal_surface") for g, p in matches)
     modal_encoding = sum(g.get("modal_encoding") == p.get("modal_encoding") for g, p in matches)
     contextual_gold = sum(row.get("context_dependency") is not None for row in gold)
     force = _categorical_score(matches, "force")
