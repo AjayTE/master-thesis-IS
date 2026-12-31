@@ -1,0 +1,109 @@
+# Combined human annotation pilot v1 — analysis and adjudication register
+
+**Status:** first-pass annotations received; adjudication recommendations recorded but not yet ratified as gold labels.  
+**Items:** 17 passages; two independent annotators.  
+**Inputs:** the 17 source-pinned records in `corpus/experiments/rule_based_combined_pilot_v1/inputs.jsonl`.  
+**Decision table:** `corpus/annotations/pilot_v1_passage_decisions.jsonl`.
+
+## 1. Passage-level agreement
+
+The ID-labelled submissions give this three-category confusion matrix (rows are A; columns are B):
+
+| A \\ B | Yes | No | Uncertain | Total |
+|---|---:|---:|---:|---:|
+| Yes | 7 | 1 | 1 | 9 |
+| No | 0 | 7 | 1 | 8 |
+| Uncertain | 0 | 0 | 0 | 0 |
+| **Total** | **7** | **8** | **2** | **17** |
+
+- Exact raw agreement: **14/17 = 82.4%**.
+- Among the 15 items for which B selected a determinate yes/no label: **14/15 = 93.3%**. This is a supplementary conditional figure, not the primary reliability statistic.
+- Three-category, unweighted Cohen's kappa: **0.685**. The calculation uses observed agreement (14/17) and chance-expected agreement ((9×7 + 8×8 + 0×2)/17^2 = 127/289).
+- A selected 9 yes / 8 no; B selected 7 yes / 8 no / 2 uncertain.
+
+Interpret kappa cautiously. This is a 17-item pilot, not a representative sample. Seven items are versioned, positive-enriched development passages and ten are independently sampled controls. Multiple items are successive versions of closely related text in the same HTTP-003 episode, so the items are not fully independent. Do not present this as a stable reliability estimate or a benchmark result. A confidence interval and cluster-aware analysis should wait until the sample is expanded.
+
+## 2. Passage-level cases requiring adjudication
+
+### NTA-864842CBFD — plain-text “can” after removal of RFCXML MAY
+
+- A: yes; B: no.
+- Source: HTTP-003 input 002, commit [8bc0ea53](https://github.com/httpwg/http-core/commit/8bc0ea53faf2cafc076315bd56541781743781e2).
+- Related issue: [HTTP Core issue 462](https://github.com/httpwg/http-core/issues/462) says the MAY should be expressed in prose and asks to add retrying as an option. The commit changes `&MAY;` to `can` and adds `or retry the validation request`.
+- **Recommended adjudication: yes**, with force `permission_or_option`, medium confidence, and a distinct encoding/realisation note: *ordinary-language option; not an RFC 2119/BCP 14 keyword*. The sentence presents actions available to the cache, rather than merely describing an inherent capability. Keep B's concern in the adjudication rationale: a plain-text cue is not automatically normative.
+
+This decision is important for the research question. The lexical form changed, but whether the underlying allowed behaviour remained the same is a semantic interpretation, not a cue lookup.
+
+### NTA-F3A4A81621 — imperative registry instruction
+
+- A: yes; B: uncertain.
+- Source: HTTP-004, [Media Types registry passage](https://github.com/httpwg/http-core/blob/efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L10179-L10183).
+- **Recommended adjudication: yes**, as an explicit procedural instruction under the current codebook, which includes imperatives and procedural wording. Suggested force: `obligation`; actor: IANA (inferred from the registry being addressed, and should be marked as inferred); action: update the Media Types registry with the multipart/byteranges registration information.
+- Scope boundary: retain a note that this is a registry-maintenance instruction, not a protocol-implementation requirement. If the intended construct were restricted to protocol requirements, the codebook would need to say so before annotation; it currently does not.
+
+### NTA-967841BB86 — context-dependent cross-reference
+
+- A: no; B: uncertain.
+- Source: HTTP-004, [security considerations passage and its preceding paragraph](https://github.com/httpwg/http-core/blob/efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L9714-L9733).
+- The target says “Similar considerations apply” to request data stored and later processed. The immediately preceding paragraph gives three recommendations using “ought to”.
+- **Recommended adjudication: yes, context-dependent**, with a provenance note that the action content is inherited from the preceding security guidance rather than repeated in the target sentence. Preserve B's uncertain first-pass label: the target alone does not spell out the actions. This should become a test case for context retrieval and evidence-linked proposition reconstruction, not an ordinary standalone sentence-level extraction example.
+
+## 3. Span and dimension reconciliation
+
+These are span-level issues even when the passage-level yes/no decisions agree.
+
+### Coordinated alternatives — NTA-2CD2421269
+
+A treats “send a previously stored response … or retry the validation request” as one proposition. B splits it into a MAY-send span and a separate “or retry” span. The modal governs the coordinated alternatives in one construction. **Recommended canonical representation:** one permission/option proposition with the complete coordinated action span, preserving both alternatives. Do not count the second verb phrase as a separate proposition merely because it lacks a repeated modal.
+
+### Implicit permission and polarity — NTA-67D5C5F57B
+
+Both annotators identify “not prohibited from storing” as permission. A labels polarity positive; B labels it mixed. **Recommended representation:** force = permission; semantic polarity = positive. Record the grammatical double negation in notes or a separate surface-form feature. Do not let grammatical negation turn an allowed action into a prohibition.
+
+### Plain-text can and force granularity — NTA-E19AFABEA4
+
+Both annotators label the passage yes. A uses `permission_or_option`; B uses `permission`. **Recommended representation:** `permission_or_option`, because the wording explicitly enumerates alternatives. Separately record that `can` is plain text and is not an RFCXML BCP 14 entity.
+
+### URI-length recommendations — NTA-539D2D6227, NTA-D5D5E82A8E, NTA-F42405D998
+
+Both annotators agree on recommendation force. Their differences concern where to put the threshold (object, scope or condition). Use a consistent normalized representation:
+
+- actor: all senders and recipients;
+- action: support;
+- object: HTTPS URIs, HTTP URIs, or URIs, respectively;
+- scope: protocol elements where stated;
+- condition/threshold: minimum supported URI length of 8000 octets.
+
+Keep the exact source span unchanged. Slot normalization must not alter or paraphrase the source quotation.
+
+### Explicit MAY with coordinated alternatives — NTA-88E05032B1
+
+Both annotators agree that the first `can either … or …` construction and the following `&MAY;` sentence express options/permission. Preserve them as two propositions because they are separate sentence-level claims: the first offers validation-failure handling alternatives; the second grants permission to send a stored response.
+
+## 4. Span integrity and data handling
+
+The returned span tables contain copied surface text and semantic fields, but not zero-based character offsets. Do not invent offsets. The next data-processing step is to align each supplied span to the exact `source_text`, applying only reversible presentation unescaping from the pasted CSV (for example, transport escapes around XML tags/entities). Store the original submitted surface string and the aligned source substring separately. Any zero-match or multiple-match result must be flagged for review rather than silently repaired.
+
+The passage-level labels are fully ID-linked. The span submissions remain human text annotations and are not yet a validated offset-level gold set.
+
+## 5. Proposed adjudicated labels (pending researcher ratification)
+
+| Annotation ID | A | B | Proposed label | Adjudication rationale |
+|---|---|---|---|---|
+| NTA-864842CBFD | Yes | No | **Yes** | Ordinary-language permission/option; explicitly distinguished from formal BCP 14 MAY. |
+| NTA-F3A4A81621 | Yes | Uncertain | **Yes** | Explicit procedural imperative is within the current codebook. |
+| NTA-967841BB86 | No | Uncertain | **Yes — contextual** | “Similar considerations apply” inherits the adjacent “ought to” guidance; retain inherited-context provenance. |
+
+These are researcher recommendations, not a claim that the annotators independently agreed. Preserve A and B's original first-pass labels unchanged. Any final gold record must keep both original labels, adjudicated label, adjudicator rationale, context evidence, and adjudication date as separate fields.
+
+## 6. Interpretation boundary
+
+This pilot demonstrates that two annotators can apply the current codebook consistently to many obvious cases while surfacing meaningful disagreements over plain-text modal language, administrative imperatives, and cross-paragraph normative inheritance. It does **not** establish extraction performance, generalisation, or a benchmark-quality gold standard. Do not report precision, recall or F1 from this pilot.
+
+## 7. Source links
+
+- [HTTP-003 issue 462](https://github.com/httpwg/http-core/issues/462) and [PR 468](https://github.com/httpwg/http-core/pull/468).
+- [HTTP-003 commit changing MAY to prose](https://github.com/httpwg/http-core/commit/8bc0ea53faf2cafc076315bd56541781743781e2).
+- [HTTP-004 URI recommendation](https://github.com/httpwg/http-core/blob/efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L654-L659).
+- [HTTP-004 media-type registry instruction](https://github.com/httpwg/http-core/blob/efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L10179-L10183).
+- [HTTP-004 security considerations and inherited “ought to” context](https://github.com/httpwg/http-core/blob/efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L9714-L9733).

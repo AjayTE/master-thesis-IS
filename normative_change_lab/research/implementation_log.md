@@ -230,3 +230,21 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Added an error-analysis report distinguishing lexical triggers and likely misses from gold labels. Diagnostic examples include the definitional Max-Forwards use of `can`, the unrecognised “not prohibited” construction, and the imperative “Please update” instruction. These are review hypotheses for annotators, not adjudicated labels.
 - Added two independently shuffled, opaque-ID annotation batches, a JSON Schema and an annotation protocol. The researcher key retains source identifiers, version links and sampling strata; the initial annotator files omit them.
 - No model inference, provider API call, paid service, or GitHub Actions run was used. No precision/recall/F1 or generalisation result is claimed.
+
+
+## 2026-12-31 — human annotation pilot analysis and CI syntax repair
+
+### Human annotation analysis
+
+- Ingested the two ID-labelled passage-decision submissions for all 17 pilot passages; preserved first-pass labels, confidence and decision disagreements in `corpus/annotations/pilot_v1_passage_decisions.jsonl`.
+- Computed the three-category confusion matrix: A=yes/B=yes 7; A=yes/B=no 1; A=yes/B=uncertain 1; A=no/B=no 7; A=no/B=uncertain 1. Raw agreement is 14/17 (82.4%); three-category nominal Cohen's kappa is 0.685. Conditional agreement on 15 determinate B labels is 14/15 (93.3%), reported only as a supplementary descriptive figure.
+- Documented the three passage-level adjudication cases, source-context checks, coordinated-action span split, implicit-permission polarity difference, URI recommendation slot-normalization differences, and span-offset validation requirement in `docs/pilot_v1_annotation_analysis_and_adjudication.md`.
+- Proposed, but did not silently promote, adjudicated labels for the three disagreements. The proposals retain original annotator labels and rationale separately. The cross-reference case NTA-967841BB86 requires inherited-context provenance; NTA-864842CBFD is an ordinary-language option, not a formal BCP 14 MAY; NTA-F3A4A81621 is an explicit procedural imperative under the current codebook.
+- The pilot remains small, mixed between positive-enriched development items and independent controls, and includes related successive text versions. Kappa is descriptive only; no benchmark or extraction-performance claim is made.
+- The supplied proposition spans contain copied surface strings but no character offsets. Offsets have not been fabricated; source alignment and exact-span validation remain pending.
+
+### CI failure diagnosis and correction
+
+- Inspected Actions run 52812432948 (commit a463a802e6c8287ec0b6e3df799aee6aff7d08ab). The runner successfully provisioned, checked out the branch and installed dependencies; pytest collection failed before test execution.
+- Root cause: Python SyntaxError at `scripts/build_http_core_candidate_dossiers.py:516`, caused by a backslash in an f-string expression. The Node.js 20 deprecation annotation was a separate warning, not the cause.
+- Fixed by computing the pipe-escaped error string before formatting it in the f-string. Committed as `bdbe8083687f85cd8a44c01600759f163aac0c8f` with `[skip ci]`; branch read-back confirmed the correction. CI was intentionally not re-triggered, so no passing-test claim is made.
