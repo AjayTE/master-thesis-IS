@@ -1,0 +1,130 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-006",
+  "analysis_id": "HTTP-006-VERSION-AND-DISCUSSION-RECONSTRUCTION-V1",
+  "source_versions": [
+    {
+      "order": 0,
+      "sha": "0555a98be0554c420bfcb6258416c77bc0e57797",
+      "date": "2020-03-22T11:01:32Z",
+      "role": "pre-change parent",
+      "line": 5859,
+      "blob": "9876d3a4e63d4fd8a60087a8880724a694085959",
+      "description": "general rule"
+    },
+    {
+      "order": 1,
+      "sha": "c3859ef880aeecee4956e4ff3f6bd79183cc647a",
+      "date": "2020-03-22T23:00:03Z",
+      "role": "initial change commit",
+      "line": 5859,
+      "blob": "6c0bc5fac518639de34c43bd6740bda58d127c19",
+      "description": "unsafe-method limitation added; conditional modification-date clause"
+    },
+    {
+      "order": 2,
+      "sha": "2bf4caa79cb8a58e9826525b618a9a604919e20a",
+      "date": "2020-04-27T05:46:56Z",
+      "role": "review revision",
+      "line": 5859,
+      "blob": "b60c9408838ab4a733a8dd8f46e8d7468f01e198",
+      "description": "unsafe-method limitation backed out"
+    },
+    {
+      "order": 3,
+      "sha": "285b227304a069d5efd3bf2ef1b41d2dfe9d3768",
+      "date": "2020-04-27T05:48:42Z",
+      "role": "review revision",
+      "line": 5859,
+      "blob": "b915b98e55a4153b9b2c2a00662b5d1bbc8ee3e8",
+      "description": "separate no-date paragraph added with If-Modified-Since field-name typo"
+    },
+    {
+      "order": 4,
+      "sha": "86d03ca61631c88c89d3a05dfa95381d83a55d96",
+      "date": "2020-04-27T05:48:57Z",
+      "role": "integration merge",
+      "line": 5868,
+      "blob": "4ddf3232515fb8191148005507fc9049eac765d9",
+      "description": "merge preserves paragraph"
+    },
+    {
+      "order": 5,
+      "sha": "2c61c08e3e3385a8daf513542122111d7d672b54",
+      "date": "2020-04-28T00:00:23Z",
+      "role": "review revision",
+      "line": 5868,
+      "blob": "0a77e928b78e069fd4bfbbf13e62db85e729d131",
+      "description": "wording about selected representation's date clarified"
+    },
+    {
+      "order": 6,
+      "sha": "7c6e10bf2aa0ea345c09ec619641de5b99b3e356",
+      "date": "2020-04-28T04:03:49Z",
+      "role": "change-note update",
+      "line": 5873,
+      "blob": "06b34ae79d7b3bb1c32a9825408c80df688cfd5f",
+      "description": "change note removes unsafe-method restriction"
+    },
+    {
+      "order": 7,
+      "sha": "b6088a8b3be54133d6055bf339e99db8be07564b",
+      "date": "2020-05-05T07:52:08Z",
+      "role": "review revision",
+      "line": 5873,
+      "blob": "c1e40e66fadea07e8d557d8713f17248fd241102",
+      "description": "separate no-date paragraph removed; conditional date scope retained"
+    },
+    {
+      "order": 8,
+      "sha": "c83b5417ffca7f4dbdeb4f0c22c7fbd86dbcc9fc",
+      "date": "2020-05-18T06:18:12Z",
+      "role": "PR base",
+      "line": 5892,
+      "blob": "08ad4e7918c7ed369cddeb5a2b7f898ae64433a1",
+      "description": "general baseline rule"
+    },
+    {
+      "order": 9,
+      "sha": "13968d04e8f9a007f0217d33899741f15055bddc",
+      "date": "2020-05-18T06:18:12Z",
+      "role": "PR branch head",
+      "line": 5892,
+      "blob": "6f85ec1be50bb3b029cb3a4ea4c29db87fd144dd",
+      "description": "final branch conditional applicability formulation"
+    },
+    {
+      "order": 10,
+      "sha": "0e6043c714529a6407da3bbe547f5b262054295a",
+      "date": "2020-05-19T16:58:13Z",
+      "role": "PR merge result",
+      "line": 5898,
+      "blob": "aa645593e76c5078b78ab14b58b8a51c8478bc63",
+      "description": "merge preserves branch formulation and change note"
+    }
+  ],
+  "trajectory": [
+    "general pre-change rule",
+    "temporary unsafe-method limitation",
+    "unsafe-method limitation withdrawn",
+    "no-date exception articulated as a separate paragraph (with a field-name typo)",
+    "conditional requirement refined",
+    "explicit no-date paragraph deleted as redundant",
+    "final PR condition applies only if a last modification date exists",
+    "RFC 9110 explicitly says to MUST ignore If-Unmodified-Since when no modification date exists"
+  ],
+  "final_standard": {
+    "name": "RFC 9110: HTTP Semantics",
+    "section": "13.1.4",
+    "published": "2022-06",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.4",
+    "text": "A recipient MUST ignore the If-Unmodified-Since header field if the resource does not have a modification date available.",
+    "relation_to_pr": "Substantively aligned with the PR's conditional applicability clause but stated explicitly in the published RFC; not verbatim identical."
+  },
+  "methodological_cautions": [
+    "The initial unsafe-method limitation was withdrawn; it is not the final change.",
+    "The intermediate no-date paragraph contains an erroneous If-Modified-Since field name and is preserved verbatim.",
+    "The final PR's conditional clause differs textually from the explicit MUST-ignore sentence in RFC 9110.",
+    "The issue/PR snapshot contains 16 distinct text-bearing items, but a second first-pass annotation is still pending."
+  ]
+}
