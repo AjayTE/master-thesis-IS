@@ -30,5 +30,26 @@
     "final_standard": "RFC 9110 §2.3",
     "modal_surface": "&RECOMMENDED; retained across the scope generalisation",
     "scope_trajectory": "separate HTTP URI and HTTPS URI recommendations -> one recommendation for URIs of all schemes in protocol elements"
+  },
+  "discourse_annotation_status": "prepared_for_first_pass_annotation_20_units",
+  "discourse_coverage": {
+    "snapshot_records": 54,
+    "text_bearing_discussion_units": 20,
+    "issue_opening": 1,
+    "issue_comments": 12,
+    "pull_request_description": 1,
+    "pr_review_bodies": 3,
+    "pr_comments": 3,
+    "timeline_events_excluded": 22,
+    "empty_review_submissions_excluded": 2,
+    "source_forms": {
+      "issue": 1,
+      "issue_comment": 12,
+      "pull_request": 1,
+      "pr_review": 3,
+      "pr_comment": 3
+    },
+    "annotation_batch": "normative_change_lab/corpus/episodes/HTTP-004/annotation_batches/HTTP-004-discourse-v1/",
+    "note": "Twenty distinct non-empty issue and PR contributions. Timeline events and blank review submissions are excluded."
   }
 }
