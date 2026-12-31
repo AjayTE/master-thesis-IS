@@ -1,0 +1,62 @@
+{
+  "evaluation_unit": "versioned_proposition_exact_surface_match",
+  "matching": "same source input + version + XML-tag-stripped whitespace-normalized exact surface; one-to-one",
+  "gold_propositions": 16,
+  "system_candidates": 12,
+  "tp": 11,
+  "fp": 1,
+  "fn": 5,
+  "precision": 0.9166666666666666,
+  "recall": 0.6875,
+  "f1": 0.7857142857142857,
+  "exact_span_match_rate": 0.6875,
+  "force_correct": 4,
+  "force_accuracy_on_exact_span_matches": 0.36363636363636365,
+  "field_coverage": {
+    "actor": {
+      "gold_non_null": null,
+      "predicted_non_null": 0,
+      "coverage": 0
+    },
+    "action": {
+      "gold_non_null": null,
+      "predicted_non_null": 0,
+      "coverage": 0
+    },
+    "object": {
+      "gold_non_null": null,
+      "predicted_non_null": 0,
+      "coverage": 0
+    },
+    "scope": {
+      "gold_non_null": null,
+      "predicted_non_null": 0,
+      "coverage": 0
+    },
+    "condition": {
+      "gold_non_null": null,
+      "predicted_non_null": 0,
+      "coverage": 0
+    },
+    "polarity": {
+      "gold_non_null": null,
+      "predicted_non_null": 0,
+      "coverage": 0
+    },
+    "exception": {
+      "gold_non_null": null,
+      "predicted_non_null": 0,
+      "coverage": 0
+    }
+  },
+  "false_positive_candidate_ids": [
+    "HTTP-004-PROP-6973de2b78d555cb24bc"
+  ],
+  "false_negative_gold_ids": [
+    "HTTP-003-PROP-57fde11878ca3553a5cb",
+    "HTTP-004-PROP-d9075c4df6d62fbc607b",
+    "HTTP-004-PROP-7783be8876a8c5421d4b",
+    "HTTP-004-PROP-e7bc4a1941cd7da3b4af",
+    "HTTP-004-PROP-bb802417e90a0d55fe5f"
+  ]
+}
