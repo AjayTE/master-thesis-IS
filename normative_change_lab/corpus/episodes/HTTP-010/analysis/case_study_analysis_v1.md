@@ -61,22 +61,15 @@ RFC 9110 §11.6.1 retains `WWW-Authenticate = #challenge`, the existing server M
 
 ## 5. Formal decision label
 
-Let (G) be the `WWW-Authenticate = #challenge` grammar, (N) the set of BCP 14 requirements in the focal section, and (I) the informative interoperability explanation.
+Let `G` be the `WWW-Authenticate = #challenge` grammar, `N` the set of BCP 14 requirements in the focal section, and `I` the informative interoperability explanation.
 
 The version comparison establishes:
 
-[
-G_{base}=G_{head}=G_{merge}
-]
-
-[
-N_{base}=N_{head}=N_{merge}
-]
-
-[
-I_{base}=arnothing,qquad I_{head}=I_{merge}
-earnothing
-]
+```text
+G_base = G_head = G_merge
+N_base = N_head = N_merge
+I_base = absent; I_head = I_merge = present
+```
 
 Thus the documentary delta is non-zero, but the focal normative-rule delta is zero. This is the intended negative-control label. It does not imply the warning has no practical significance; it means that the PR does not change the protocol's normative grammar or BCP 14 obligations.
 
