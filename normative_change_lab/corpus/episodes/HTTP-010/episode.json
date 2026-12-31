@@ -45,5 +45,24 @@
   "annotation_status": "prepared_for_first_pass_annotation",
   "annotation_batch": "normative_change_lab/corpus/episodes/HTTP-010/annotation_batches/HTTP-010-discourse-v1/",
   "version_context_path": "normative_change_lab/corpus/episodes/HTTP-010/versioned_requirement_contexts_v1_1.jsonl",
-  "analysis_status": "source_verified_negative_normative_control"
+  "analysis_status": "source_verified_negative_normative_control",
+  "case_study_analysis": {
+    "status": "completed_source_verified_negative_control",
+    "analysis_id": "HTTP-010-INFORMATIVE-ONLY-NEGATIVE-CONTROL-V1",
+    "annotation_batch": "HTTP-010-discourse-v1",
+    "annotation_status": "prepared_37_units_first_pass_pending",
+    "artifact_paths": [
+      "normative_change_lab/corpus/episodes/HTTP-010/analysis/case_study_analysis_v1.md",
+      "normative_change_lab/corpus/episodes/HTTP-010/analysis/lineage_reconstruction_v1.json",
+      "normative_change_lab/corpus/episodes/HTTP-010/analysis/reconstruction_timeline_v1.jsonl",
+      "normative_change_lab/corpus/episodes/HTTP-010/analysis/commit_lineage.mmd"
+    ],
+    "completed_on": "2026-12-31"
+  },
+  "normative_change_status": "no_direct_normative_requirement_delta_in_focal_WWW-Authenticate_rule; informative_interoperability_warning_added",
+  "remaining_limitations": [
+    "First-pass annotation of 37 units is pending.",
+    "One case in one repository; no external standards-body replication.",
+    "Informative interoperability note can have practical significance without modifying the normative grammar or BCP14 obligations."
+  ]
 }
