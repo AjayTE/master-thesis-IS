@@ -1,0 +1,9 @@
+flowchart LR
+  A["Pre-change parent\n1e1fd0f\nMAY; no retry"] --> B["Initial patch\n8bc0ea53\ncan + retry"]
+  B --> C["Change note\n2320687d"]
+  C --> D["Upstream sync\nd4ed2b60\ncan retained"]
+  D --> E["Upstream sync\n49dedf26\ncan retained"]
+  E --> F["Two-parent merge\nc3fbc4e2\nMAY reintroduced"]
+  G["PR base\n91d81ffb\nMAY"] --> F
+  F --> H["Review revision\n5c377a6f\ncan restored"]
+  H --> I["PR merge result\n417261ca\ncan + retry"]
