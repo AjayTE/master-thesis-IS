@@ -31,7 +31,7 @@ See [PROJECT_MAP.md](PROJECT_MAP.md) for a more detailed map.
 
 The repository retains the original nine-episode HTTP Core discovery corpus and now has a five-case contrastive analysis portfolio: HTTP-007 (positive scope narrowing), HTTP-006 (conditional applicability), HTTP-004 (scope generalisation with modal continuity), HTTP-010 (informative-only negative control), and HTTP-003 (sparse-discourse version-history stress case).
 
-The four discourse-rich cases contain **114 text-bearing contributions**. HTTP-007, HTTP-006 and HTTP-010 have completed dual annotation and researcher-led, AI-assisted adjudication for **94 units** in total. The remaining **20 units** in HTTP-004 await first-pass A/B annotation. HTTP-003 has four text-bearing contributions and is excluded from discourse-reliability estimates.
+The four discourse-rich cases contain **114 text-bearing contributions**, all with completed independent A/B annotation and researcher-led, AI-assisted adjudication. HTTP-003 has four text-bearing contributions and is excluded from discourse-reliability estimates.
 
 The five cases contain **34 exact version-context snapshots** with commit-pinned source excerpts and locators. The [multi-case evaluation design](normative_change_lab/docs/multi_case_evaluation_design_v1.md) explains the contrastive sampling logic, evaluation layers and inference limits; the [case-selection matrix](normative_change_lab/corpus/case_selection_matrix_v1.json) records the current case inventory.
 
