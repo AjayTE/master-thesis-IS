@@ -10,8 +10,43 @@
     326
   ],
   "candidate_stratum": "different proposal and final action",
-  "screening_status": "high_priority_candidate",
-  "evidence_coverage": "issue_and_final_rfc; exact_pr_diff_pending",
-  "provenance": "mixed_prior_session_and_public_primary_sources",
-  "version": "1.0-working"
+  "screening_status": "verified_positive_normative_scope_change_candidate",
+  "evidence_coverage": "issue_and_PR_discussion_plus_11_exact_versioned_RFCXML_contexts_and_final_RFC9110",
+  "provenance": "public_primary_sources_viewed_via_GitHub_connector_and_RFC_editor",
+  "version": "1.1-working",
+  "normative_change_status": "conditional_applicability_scope_change_verified; final_RFC_explicit_ignore_rule_published",
+  "version_lineage": {
+    "status": "source_verified",
+    "dataset_path": "normative_change_lab/corpus/episodes/HTTP-006/versioned_requirement_contexts_v1_1.jsonl",
+    "context_rows": 11,
+    "relevant_commits": [
+      "0555a98be0554c420bfcb6258416c77bc0e57797",
+      "c3859ef880aeecee4956e4ff3f6bd79183cc647a",
+      "2bf4caa79cb8a58e9826525b618a9a604919e20a",
+      "285b227304a069d5efd3bf2ef1b41d2dfe9d3768",
+      "86d03ca61631c88c89d3a05dfa95381d83a55d96",
+      "2c61c08e3e3385a8daf513542122111d7d672b54",
+      "7c6e10bf2aa0ea345c09ec619641de5b99b3e356",
+      "b6088a8b3be54133d6055bf339e99db8be07564b",
+      "c83b5417ffca7f4dbdeb4f0c22c7fbd86dbcc9fc",
+      "13968d04e8f9a007f0217d33899741f15055bddc",
+      "0e6043c714529a6407da3bbe547f5b262054295a"
+    ],
+    "key_trajectory": "general If-Unmodified-Since condition -> initial unsafe-method limitation -> unsafe-method limitation backed out -> no-date condition articulated -> separate no-date paragraph removed while conditional applicability retained",
+    "final_pr_head": "13968d04e8f9a007f0217d33899741f15055bddc",
+    "pr_base": "c83b5417ffca7f4dbdeb4f0c22c7fbd86dbcc9fc",
+    "pr_merge": "0e6043c714529a6407da3bbe547f5b262054295a",
+    "final_standard": "RFC 9110 §13.1.4",
+    "semantic_status": "source_verified_with_researcher_interpretation"
+  },
+  "discourse_coverage": {
+    "source_snapshot_records": 48,
+    "text_bearing_discussion_items": 18,
+    "issue_and_issue_comments": 3,
+    "pr_description": 1,
+    "pr_review_comments": 7,
+    "pr_comments": 3,
+    "substantive_review_body_records": 4,
+    "note": "Non-empty content includes a small number of substantive review bodies. Timeline events and empty review submissions are not counted as discourse utterances."
+  }
 }
