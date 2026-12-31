@@ -43,5 +43,13 @@
     "Intermediate commit-level normative requirement transitions have not yet been exhaustively reconstructed.",
     "Proposition-level labels for HTTP-007 have not yet been independently annotated or adjudicated.",
     "Cross-episode generalisation has not been established."
-  ]
+  ],
+  "final_standard_confirmation": {
+    "document": "RFC 9111",
+    "section": "3",
+    "published": "2022-06",
+    "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-3",
+    "logical_condition_matches_pr_head": true,
+    "note": "The published RFC lists 206/304 before must-understand; the disjunction is logically equivalent."
+  }
 }
