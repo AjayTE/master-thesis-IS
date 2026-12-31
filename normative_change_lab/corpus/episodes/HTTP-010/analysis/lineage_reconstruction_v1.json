@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-010",
+  "analysis_id": "HTTP-010-INFORMATIVE-ONLY-NEGATIVE-CONTROL-V1",
+  "versions": [
+    {
+      "order": 0,
+      "role": "PR base",
+      "sha": "298e0ce67e793dddea0fb4a294a19e7f3660b4b2",
+      "blob_sha": "4081e84c811f54e8378d81243f94c65fe9cd9c55",
+      "locator": "field.www-authenticate#L10616-L10667",
+      "contains_warning": false
+    },
+    {
+      "order": 1,
+      "role": "PR head",
+      "sha": "4abe5262608b5b1e75cc25af854eec40a72367ac",
+      "blob_sha": "757d9fd775092b5d96c7fc06ab3b39952b8571cc",
+      "locator": "field.www-authenticate#L10616-L10672",
+      "contains_warning": true
+    },
+    {
+      "order": 2,
+      "role": "PR merge",
+      "sha": "c9b6682853e04071695e9d9d314520c41e60297e",
+      "blob_sha": "757d9fd775092b5d96c7fc06ab3b39952b8571cc",
+      "locator": "field.www-authenticate#L10616-L10672",
+      "contains_warning": true
+    }
+  ],
+  "comparison": {
+    "grammar_base": "WWW-Authenticate = #challenge",
+    "grammar_head": "WWW-Authenticate = #challenge",
+    "bcp14_base": [
+      "&MUST;",
+      "&MAY;",
+      "&MUST-NOT;"
+    ],
+    "bcp14_head": [
+      "&MUST;",
+      "&MAY;",
+      "&MUST-NOT;"
+    ],
+    "normative_rule_delta": false,
+    "informative_note_added": true,
+    "changes_entry_added": true,
+    "head_merge_same_blob": true
+  },
+  "published_standard": {
+    "name": "RFC 9110",
+    "section": "11.6.1",
+    "date": "2022-06",
+    "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.1",
+    "grammar_unchanged": true,
+    "warning_retained": true
+  },
+  "decision": "negative_control_for_normative_change_detection"
+}
