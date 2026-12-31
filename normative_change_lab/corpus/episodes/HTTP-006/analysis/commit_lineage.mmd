@@ -1,0 +1,12 @@
+flowchart TD
+ A["Pre-change rule\n0555a98\nGeneral IUS evaluation and 412/2xx consequence"] --> B["Initial PR patch\nc3859ef\nLimit to unsafe methods; apply date test if date exists"]
+ B --> C["Reviewer challenges method scope\n23 March"]
+ C --> D["Back out unsafe-method limitation\n2bf4caa"]
+ D --> E["Add no-date paragraph\n285b227\nContains If-Modified-Since typo"]
+ E --> F["Clarify selected representation wording\n2c61c08"]
+ F --> G["Change-note scope refined\n7c6e10bf"]
+ G --> H["Remove separate no-date paragraph\nb6088a8\nConditional date clause retained"]
+ I["PR base\nc83b5417\nGeneral rule"] --> J["PR branch head\n13968d04\nConditional date applicability"]
+ H --> J
+ J --> K["PR merge\n0e6043c7"]
+ K --> L["RFC 9110 §13.1.4\nMUST ignore IUS if no modification date"]
