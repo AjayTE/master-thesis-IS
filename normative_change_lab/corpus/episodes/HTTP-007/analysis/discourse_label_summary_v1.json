@@ -522,6 +522,16 @@
       "base_gate": "U",
       "revised_gate": "(M OR S) IMPLIES U",
       "note": "This gate is one necessary condition in a larger conjunction of storage requirements; the revised implication does not itself guarantee that a response may be stored."
+    },
+    "published_standard": {
+      "name": "RFC 9111: HTTP Caching",
+      "published": "2022-06",
+      "status": "Internet Standards Track",
+      "section": "3",
+      "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-3",
+      "text": "if the response status code is 206 or 304, or the must-understand cache directive is present: the cache understands the response status code",
+      "logical_equivalence_to_pr_clause": true,
+      "note": "Final standard reverses the order of the disjunctive conditions compared with captured PR head; logical condition is unchanged."
     }
   },
   "time_intervals_days": {
