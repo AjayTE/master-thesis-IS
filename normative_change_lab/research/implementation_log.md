@@ -257,3 +257,12 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - 23 spans have unique source matches with 0-based, end-exclusive Python code-point offsets. One span does not match exactly: Annotator A's IANA registry instruction quote uses `https://iana.org`; the assigned pinned source uses `https://www.iana.org/assignments/media-types`. No offset was invented. The passage-level label remains usable; the quoted span is flagged.
 - For NTA-2CD2421269, B splits the coordinated second sentence into the MAY-send fragment and a separate “or retry” fragment, while A marks the full coordinated alternative as one span. The two B fragments can be recombined across the intervening comma and space.
 - No span boundary or semantic field has been promoted to adjudicated gold merely because its quote aligned to source.
+
+
+### Span-level reconciliation and candidate reference set
+
+- Compared source-aligned proposition boundaries and semantic slots for all jointly-positive passages. Nine corresponding boundaries are identical across annotators; NTA-2CD2421269's second sentence is one coordinated proposition split into two B fragments versus one A span.
+- Recorded field normalization proposals: 8000-octet threshold as condition; coordinated modal alternatives as one proposition; semantic positive polarity for “not prohibited”; permission_or_option where one modal governs multiple alternatives.
+- Added a 17-row passage-level adjudication candidate file preserving both original labels and confidence values. Three disagreements are explicitly marked as researcher proposals pending ratification.
+- Added 14 proposed canonical proposition/context records with exact pinned source offsets. NTA-F3A4A81621 uses the source-corrected URL in the proposed source surface and remains flagged because A's submitted quote used a different URL; NTA-967841BB86 is marked as a contextual inheritance proposal with no annotator-supplied span.
+- These files are adjudication aids, not final gold labels. No extraction metric is computed from them.

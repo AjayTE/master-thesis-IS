@@ -117,3 +117,34 @@ This pilot demonstrates that two annotators can apply the current codebook consi
 - The sole nonmatch is A's span for `NTA-F3A4A81621`: the quote uses `https://iana.org`, while the assigned passage and pinned source contain `https://www.iana.org/assignments/media-types`. No offsets are fabricated. The passage-level yes label remains unaffected, but this span requires manual correction or exclusion from span-level gold.
 - For `NTA-2CD2421269`, A marks the coordinated `MAY send ... or retry` content as one span; B separates the second alternative into a third span. B's two adjacent pieces can be recombined across the comma-space boundary to reproduce A's span. This is a segmentation disagreement, not necessarily a disagreement about the underlying proposition.
 - The 23 successful alignments are technical source-match validation only. They do not establish that the annotators selected ideal proposition boundaries or that the semantic slots are correct. Both original annotator records remain preserved.
+
+
+## 9. Span-level comparison and proposed canonical representations
+
+### Shared passages with both annotators marking yes
+
+| Passage | Span comparison | Semantic-field comparison | Proposed handling |
+|---|---|---|---|
+| NTA-88E05032B1 | Both spans have identical source boundaries (2 pairs). | Force and actor agree; action wording differs slightly. | Retain two propositions; normalize the action descriptions without changing source spans. |
+| NTA-539D2D6227 | Identical source boundary. | Both use recommendation; the 8000-octet threshold is placed in object by A and scope by B. | Actor = all senders and recipients; action = support; object = HTTPS URIs; condition = minimum length 8000 octets. |
+| NTA-67D5C5F57B | Identical source boundary. | Both use permission; A says positive polarity, B mixed. | Semantic polarity = positive; record the grammatical double negative separately. |
+| NTA-2CD2421269 | First span identical. A uses one span for the second sentence; B splits the MAY-send and retry alternatives. | B's p2 and p3 together express the same coordinated action as A's p2. | Combine B p2+p3 (restoring the comma-space boundary) as one proposition governed by MAY. |
+| NTA-E19AFABEA4 | Identical source boundaries (2 pairs). | p1 aligns. For p2, A says permission_or_option and B permission; both include send-or-retry wording. | Normalize p2 as permission_or_option because one modal governs two alternatives. |
+| NTA-D5D5E82A8E | Identical source boundary. | Both use recommendation; threshold is distributed differently across object/scope. | Same slot convention as NTA-539D2D6227, with HTTP URIs. |
+| NTA-F42405D998 | Identical source boundary. | Both use recommendation; object, scope and condition division differs. | Actor = all senders and recipients; action = support; object = URIs; scope = protocol elements; condition = minimum length 8000 octets. |
+
+Among the seven passages on which both annotators chose yes, nine proposition boundaries are identical. The second sentence of NTA-2CD2421269 is the one segmentation difference: B's two adjacent fragments recombine into A's single span. This is not a 9/10 accuracy metric; it is a descriptive boundary comparison on the jointly-positive cases only.
+
+### Provisional canonical field conventions
+
+1. Keep source spans immutable; normalize only the semantic slots.
+2. Keep the 8000-octet threshold in `condition`, rather than mixing it into `object` or `scope`.
+3. Use `permission_or_option` when one modal governs explicitly coordinated alternatives.
+4. Distinguish semantic polarity from grammatical negation. “Not prohibited from storing” is positive permission.
+5. Where context supplies the proposition, explicitly mark inherited/contextual force and preserve the linked context evidence.
+
+Machine-readable provisional records are stored in:
+- `corpus/annotations/pilot_v1_adjudication_candidates.jsonl` — 17 passage-level candidate decisions, retaining both raw labels.
+- `corpus/annotations/pilot_v1_span_adjudication_candidates.jsonl` — 14 proposed canonical span/context records.
+
+All candidate labels remain pending researcher ratification; they are not yet a gold-standard release.
