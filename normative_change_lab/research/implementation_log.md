@@ -356,3 +356,10 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Prepared separate provisional research-assistant adjudication candidates for all 41 records with both original annotations and rationale retained. They remain pending researcher approval and are not represented as a third independent annotation or gold labels.
 - Added focused regression tests for pair integrity, enumeration validity, and non-gold status. The three focused tests passed locally in the working environment. This is not a full repository test run and no CI pass is claimed.
 - No LLM inference, paid API use, or CI run was performed.
+
+
+## 2026-12-31 — HTTP-007 discourse agreement reproduction script
+
+- Added a dependency-free Python script to recalculate nominal Cohen's kappa for categorical fields and linear-weighted Cohen's kappa for ordinal confidence from the preserved A/B parsed JSONL submissions.
+- The script also verifies paired annotation IDs, reports category distributions and invalid relation-to-change values, calculates the valid-schema diagnostic subset, and compares target-span selection after whitespace/entity normalization without modifying source submissions.
+- Added known-value and corpus-regression tests. Five focused tests across the adjudication-pair and agreement-metric test modules passed locally. This is not a full repository test run; no CI run or full-suite result is claimed.

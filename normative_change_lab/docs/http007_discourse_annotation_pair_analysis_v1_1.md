@@ -88,3 +88,8 @@ The separate candidate file contains all 41 IDs, both unchanged annotator record
 5. A final gold layer requires explicit human researcher approval and date.
 
 The pilot does not invalidate the project. It exposes a tractable codebook problem and several dimensions requiring better operational definitions. The next stage should rigorously separate original agreement, provisional adjudication, and researcher-approved gold data.
+
+
+## Reproducibility
+
+Run normative_change_lab/scripts/compare_http007_discourse_annotations.py with Python 3 to recalculate the first-pass agreement, the invalid relation-to-change values, and the target-span diagnostics from the preserved parsed A/B JSONL records. The script uses only the Python standard library. The output JSON is written beside the paired submissions by default.
