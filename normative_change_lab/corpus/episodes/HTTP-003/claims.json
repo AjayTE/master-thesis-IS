@@ -43,5 +43,40 @@
       "HTTP-003-E05",
       "HTTP-003-E06"
     ]
+  },
+  {
+    "claim_id": "HTTP-003-C05",
+    "episode_id": "HTTP-003",
+    "claim_type": "version_lineage",
+    "status": "source_verified",
+    "text": "The initial feature-branch patch changed &MAY; to lower-case 'can' and added retry; two upstream synchronization merges preserved that wording, but the 29 October merge with the PR base branch reintroduced &MAY; while retaining retry and the stored-response constraints.",
+    "evidence_ids": [
+      "HTTP-003-E04",
+      "HTTP-003-E07",
+      "HTTP-003-E08",
+      "HTTP-003-E05"
+    ]
+  },
+  {
+    "claim_id": "HTTP-003-C06",
+    "episode_id": "HTTP-003",
+    "claim_type": "final_version",
+    "status": "source_verified",
+    "text": "The 12 November review-revision commit changed &MAY; back to lower-case 'can', retaining the stored-response constraints and retry alternative; the PR merge result preserves that version, and RFC 9111 §4.3.3 publishes the same wording.",
+    "evidence_ids": [
+      "HTTP-003-E06",
+      "HTTP-003-E09",
+      "HTTP-003-E03"
+    ]
+  },
+  {
+    "claim_id": "HTTP-003-C07",
+    "episode_id": "HTTP-003",
+    "claim_type": "deliberation_coverage",
+    "status": "source_verified_limited",
+    "text": "The captured PR record contains two approval submissions and two commented submissions, with two identical inline one-line suggestions; it contains little substantive review rationale and does not support a rich reconstruction of group deliberation.",
+    "evidence_ids": [
+      "HTTP-003-E10"
+    ]
   }
 ]
