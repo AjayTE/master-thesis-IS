@@ -1,0 +1,9 @@
+{"id":"T01","date":"2020-03-07","title":"Issue author proposes 412 when no modification date is available","unit_ids":["DM-001"],"type":"problem_framing"}
+{"id":"T02","date":"2020-03-20","title":"A response proposes ignoring the field and separately suggests unsafe-method scope","unit_ids":["DM-002"],"type":"alternative_proposals"}
+{"id":"T03","date":"2020-03-22/2020-03-23","title":"Initial PR limits evaluation to unsafe methods; reviewer challenges the scope","unit_ids":["DM-003","DM-004","DM-005"],"type":"temporary_scope_change"}
+{"id":"T04","date":"2020-04-22","title":"Reviewer identifies normative change and asks for mailing-list discussion and change-log treatment","unit_ids":["DM-006"],"type":"normative_meta_discussion"}
+{"id":"T05","date":"2020-04-27","title":"Unsafe-method limitation is backed out; explicit no-date paragraph is added","unit_ids":["DM-007","DM-008"],"type":"retraction_and_revision"}
+{"id":"T06","date":"2020-04-28","title":"The condition is reformulated around availability of a selected representation's modification date","unit_ids":["DM-009","DM-010","DM-011"],"type":"scope_refinement"}
+{"id":"T07","date":"2020-05-05/2020-05-07","title":"Separate no-date sentence removed as implied; normative change-note debate continues","unit_ids":["DM-012","DM-013","DM-014","DM-015","DM-016"],"type":"redundancy_and_change_documentation"}
+{"id":"T08","date":"2020-05-18/2020-05-19","title":"Final conditional clause appears in PR branch and merge result","unit_ids":[],"type":"version_verification"}
+{"id":"T09","date":"2022-06","title":"RFC 9110 §13.1.4 explicitly requires ignoring If-Unmodified-Since when no modification date is available","unit_ids":[],"type":"published_standard_confirmation","url":"https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.4"}
