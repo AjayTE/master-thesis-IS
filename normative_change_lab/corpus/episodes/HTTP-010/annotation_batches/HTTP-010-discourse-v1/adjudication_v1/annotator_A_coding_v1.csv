@@ -1,0 +1,761 @@
+"annotation_id","observed_at","speaker_code","thread_context","utterance_text","primary_move","secondary_move","normative_stance","relation_to_change","decision_signal","reply_relation","target_normative_span","confidence"
+"DM-001","2018-09-21T16:48:01Z","P02","","These are probably just implementation bugs, but it's somewhat curious that no browser handles
+`WWW-Authenticate: Newauth realm=""apps"", type=1, title=""Login to \""apps\"""", Basic realm=""simple""` from the standard correctly. They all do handle
+```http
+WWW-Authenticate: Newauth realm=""apps"", type=1, title=""Login to \""apps\""""
+WWW-Authenticate: Basic realm=""simple""
+```
+correctly on the other hand.
+
+I'll create some manual tests for web-platform-tests, unless someone has a good idea on how to automate this...","problem_statement","procedural_update","neutral_or_descriptive","introduces","defer_or_open","no_clear_relation","","high"
+"DM-002","2018-09-21T17:02:47Z","P01","[P02; 2018-09-21T16:48:01Z]
+These are probably just implementation bugs, but it's somewhat curious that no browser handles
+`WWW-Authenticate: Newauth realm=""apps"", type=1, title=""Login to \""apps\"""", Basic realm=""simple""` from the standard correctly. They all do handle
+```http
+WWW-Authenticate: Newauth realm=""apps"", type=1, title=""Login to \""apps\""""
+WWW-Authenticate: Basic realm=""simple""
+```
+correctly on the other hand.
+
+I'll create some manual tests for web-platform-tests, unless someone has a good idea on how to automate this...","At [4.1 WWW-Authenticate](https://httpwg.org/specs/rfc7235.html#rfc.section.4.1) it's defined by
+```
+WWW-Authenticate = 1#challenge
+```
+and [challenge](https://httpwg.org/specs/rfc7235.html#challenge.and.response) by
+```
+challenge   = auth-scheme [ 1*SP ( token68 / #auth-param ) ]
+```
+with
+```
+auth-scheme    = token
+auth-param     = token BWS ""="" BWS ( token / quoted-string )
+atoken68        = 1*( ALPHA / DIGIT /
+                       ""-"" / ""."" / ""_"" / ""~"" / ""+"" / ""/"" ) *""="" 
+```
+
+But in the [collected section](https://httpwg.org/specs/rfc7235.html#collected.abnf) it is:
+```
+WWW-Authenticate = *( "","" OWS ) challenge *( OWS "","" [ OWS challenge
+ ] )
+```
+
+:confused: ","question","clarification","neutral_or_descriptive","explains","no_signal","responds_to","WWW-Authenticate = 1#challenge","high"
+"DM-003","2018-09-22T05:54:01Z","P07","[P02; 2018-09-21T16:48:01Z]
+These are probably just implementation bugs, but it's somewhat curious that no browser handles
+`WWW-Authenticate: Newauth realm=""apps"", type=1, title=""Login to \""apps\"""", Basic realm=""simple""` from the standard correctly. They all do handle
+```http
+WWW-Authenticate: Newauth realm=""apps"", type=1, title=""Login to \""apps\""""
+WWW-Authenticate: Basic realm=""simple""
+```
+correctly on the other hand.
+
+I'll create some manual tests for web-platform-tests, unless someone has a good idea on how to automate this...
+
+---
+
+[P01; 2018-09-21T17:02:47Z]
+At [4.1 WWW-Authenticate](https://httpwg.org/specs/rfc7235.html#rfc.section.4.1) it's defined by
+```
+WWW-Authenticate = 1#challenge
+```
+and [challenge](https://httpwg.org/specs/rfc7235.html#challenge.and.response) by
+```
+challenge   = auth-scheme [ 1*SP ( token68 / #auth-param ) ]
+```
+with
+```
+auth-scheme    = token
+auth-param     = token BWS ""="" BWS ( token / quoted-string )
+atoken68        = 1*( ALPHA / DIGIT /
+                       ""-"" / ""."" / ""_"" / ""~"" / ""+"" / ""/"" ) *""="" 
+```
+
+But in the [collected section](https://httpwg.org/specs/rfc7235.html#collected.abnf) it is:
+```
+WWW-Authenticate = *( "","" OWS ) challenge *( OWS "","" [ OWS challenge
+ ] )
+```
+
+:confused: ","What exactly do you mean by ""but""?","question","","neutral_or_descriptive","clarifies","no_signal","responds_to","","high"
+"DM-004","2018-09-22T06:22:25Z","P01","[P02; 2018-09-21T16:48:01Z]
+These are probably just implementation bugs, but it's somewhat curious that no browser handles
+`WWW-Authenticate: Newauth realm=""apps"", type=1, title=""Login to \""apps\"""", Basic realm=""simple""` from the standard correctly. They all do handle
+```http
+WWW-Authenticate: Newauth realm=""apps"", type=1, title=""Login to \""apps\""""
+WWW-Authenticate: Basic realm=""simple""
+```
+correctly on the other hand.
+
+I'll create some manual tests for web-platform-tests, unless someone has a good idea on how to automate this...
+
+---
+
+[P01; 2018-09-21T17:02:47Z]
+At [4.1 WWW-Authenticate](https://httpwg.org/specs/rfc7235.html#rfc.section.4.1) it's defined by
+```
+WWW-Authenticate = 1#challenge
+```
+and [challenge](https://httpwg.org/specs/rfc7235.html#challenge.and.response) by
+```
+challenge   = auth-scheme [ 1*SP ( token68 / #auth-param ) ]
+```
+with
+```
+auth-scheme    = token
+auth-param     = token BWS ""="" BWS ( token / quoted-string )
+atoken68        = 1*( ALPHA / DIGIT /
+                       ""-"" / ""."" / ""_"" / ""~"" / ""+"" / ""/"" ) *""="" 
+```
+
+But in the [collected section](https://httpwg.org/specs/rfc7235.html#collected.abnf) it is:
+```
+WWW-Authenticate = *( "","" OWS ) challenge *( OWS "","" [ OWS challenge
+ ] )
+```
+
+:confused: 
+
+---
+
+[P07; 2018-09-22T05:54:01Z]
+What exactly do you mean by ""but""?","You're right. My fault. I didn't read the `1#` correctly. Where is the alternative [variable repetition](https://tools.ietf.org/html/rfc5234#section-3.6) defined? Thank you for your assistance.","clarification","question","neutral_or_descriptive","clarifies","no_signal","responds_to","","high"
+"DM-005","2018-09-22T06:23:41Z","P07","[P01; 2018-09-21T17:02:47Z]
+At [4.1 WWW-Authenticate](https://httpwg.org/specs/rfc7235.html#rfc.section.4.1) it's defined by
+```
+WWW-Authenticate = 1#challenge
+```
+and [challenge](https://httpwg.org/specs/rfc7235.html#challenge.and.response) by
+```
+challenge   = auth-scheme [ 1*SP ( token68 / #auth-param ) ]
+```
+with
+```
+auth-scheme    = token
+auth-param     = token BWS ""="" BWS ( token / quoted-string )
+atoken68        = 1*( ALPHA / DIGIT /
+                       ""-"" / ""."" / ""_"" / ""~"" / ""+"" / ""/"" ) *""="" 
+```
+
+But in the [collected section](https://httpwg.org/specs/rfc7235.html#collected.abnf) it is:
+```
+WWW-Authenticate = *( "","" OWS ) challenge *( OWS "","" [ OWS challenge
+ ] )
+```
+
+:confused: 
+
+---
+
+[P07; 2018-09-22T05:54:01Z]
+What exactly do you mean by ""but""?
+
+---
+
+[P01; 2018-09-22T06:22:25Z]
+You're right. My fault. I didn't read the `1#` correctly. Where is the alternative [variable repetition](https://tools.ietf.org/html/rfc5234#section-3.6) defined? Thank you for your assistance.","See https://httpwg.org/specs/rfc7235.html#notation and the links from there.","clarification","","neutral_or_descriptive","explains","no_signal","clarifies","","high"
+"DM-006","2018-09-22T06:26:23Z","P01","[P07; 2018-09-22T05:54:01Z]
+What exactly do you mean by ""but""?
+
+---
+
+[P01; 2018-09-22T06:22:25Z]
+You're right. My fault. I didn't read the `1#` correctly. Where is the alternative [variable repetition](https://tools.ietf.org/html/rfc5234#section-3.6) defined? Thank you for your assistance.
+
+---
+
+[P07; 2018-09-22T06:23:41Z]
+See https://httpwg.org/specs/rfc7235.html#notation and the links from there.","Thank you and sorry for the noise.","response","","not_applicable","unrelated","no_signal","responds_to","","high"
+"DM-007","2018-09-24T14:47:39Z","P02","[P01; 2018-09-22T06:22:25Z]
+You're right. My fault. I didn't read the `1#` correctly. Where is the alternative [variable repetition](https://tools.ietf.org/html/rfc5234#section-3.6) defined? Thank you for your assistance.
+
+---
+
+[P07; 2018-09-22T06:23:41Z]
+See https://httpwg.org/specs/rfc7235.html#notation and the links from there.
+
+---
+
+[P01; 2018-09-22T06:26:23Z]
+Thank you and sorry for the noise.","Basic manual test at https://github.com/web-platform-tests/wpt/pull/13189 including links to browser bugs (all browsers fail).","procedural_update","","not_applicable","records_status","no_signal","no_clear_relation","","high"
+"DM-008","2018-09-24T16:58:24Z","P07","[P07; 2018-09-22T06:23:41Z]
+See https://httpwg.org/specs/rfc7235.html#notation and the links from there.
+
+---
+
+[P01; 2018-09-22T06:26:23Z]
+Thank you and sorry for the noise.
+
+---
+
+[P02; 2018-09-24T14:47:39Z]
+Basic manual test at https://github.com/web-platform-tests/wpt/pull/13189 including links to browser bugs (all browsers fail).","When I wrote tests around seven years ago, Konqueror was fixed to pass most of them. That seems to indicate that it's possible to implement the spec.
+","rationale","","opposes","explains","no_signal","responds_to","","high"
+"DM-009","2018-09-24T17:12:22Z","P02","[P01; 2018-09-22T06:26:23Z]
+Thank you and sorry for the noise.
+
+---
+
+[P02; 2018-09-24T14:47:39Z]
+Basic manual test at https://github.com/web-platform-tests/wpt/pull/13189 including links to browser bugs (all browsers fail).
+
+---
+
+[P07; 2018-09-24T16:58:24Z]
+When I wrote tests around seven years ago, Konqueror was fixed to pass most of them. That seems to indicate that it's possible to implement the spec.
+","Oooh, can we convert those to web-platform-tests somehow, even if only manual for now? (I got some pushback from at least one Firefox developer on fixing this and given it's HTTP authentication I suspect most people won't be too enthused, but it also seems worth fixing as having separate parser requirements for any header between a single comma-separated and two headers is just bad and not really compatible with how HTTP is defined.)","question","rationale","opposes","explains","no_signal","supports","","high"
+"DM-010","2018-09-24T17:17:31Z","P07","[P02; 2018-09-24T14:47:39Z]
+Basic manual test at https://github.com/web-platform-tests/wpt/pull/13189 including links to browser bugs (all browsers fail).
+
+---
+
+[P07; 2018-09-24T16:58:24Z]
+When I wrote tests around seven years ago, Konqueror was fixed to pass most of them. That seems to indicate that it's possible to implement the spec.
+
+
+---
+
+[P02; 2018-09-24T17:12:22Z]
+Oooh, can we convert those to web-platform-tests somehow, even if only manual for now? (I got some pushback from at least one Firefox developer on fixing this and given it's HTTP authentication I suspect most people won't be too enthused, but it also seems worth fixing as having separate parser requirements for any header between a single comma-separated and two headers is just bad and not really compatible with how HTTP is defined.)","Feel free to steal from http://test.greenbytes.de/tech/tc/httpauth ...","response","","not_applicable","unrelated","no_signal","responds_to","","high"
+"DM-011","2018-09-25T14:10:55Z","P03","[P07; 2018-09-24T16:58:24Z]
+When I wrote tests around seven years ago, Konqueror was fixed to pass most of them. That seems to indicate that it's possible to implement the spec.
+
+
+---
+
+[P02; 2018-09-24T17:12:22Z]
+Oooh, can we convert those to web-platform-tests somehow, even if only manual for now? (I got some pushback from at least one Firefox developer on fixing this and given it's HTTP authentication I suspect most people won't be too enthused, but it also seems worth fixing as having separate parser requirements for any header between a single comma-separated and two headers is just bad and not really compatible with how HTTP is defined.)
+
+---
+
+[P07; 2018-09-24T17:17:31Z]
+Feel free to steal from http://test.greenbytes.de/tech/tc/httpauth ...","While it's possible to implement the spec, given that none of the browsers implement it and doing so won't really make anything possible that isn't possible now, could we limit to one challenge per header?","proposal","question","supports","introduces","defer_or_open","responds_to","limit to one challenge per header","high"
+"DM-012","2018-09-25T14:19:57Z","P07","[P02; 2018-09-24T17:12:22Z]
+Oooh, can we convert those to web-platform-tests somehow, even if only manual for now? (I got some pushback from at least one Firefox developer on fixing this and given it's HTTP authentication I suspect most people won't be too enthused, but it also seems worth fixing as having separate parser requirements for any header between a single comma-separated and two headers is just bad and not really compatible with how HTTP is defined.)
+
+---
+
+[P07; 2018-09-24T17:17:31Z]
+Feel free to steal from http://test.greenbytes.de/tech/tc/httpauth ...
+
+---
+
+[P03; 2018-09-25T14:10:55Z]
+While it's possible to implement the spec, given that none of the browsers implement it and doing so won't really make anything possible that isn't possible now, could we limit to one challenge per header?","In HTTP, intermediaries are allowed to coalesce multiple field instances into a single one, no matter what the field name is. So if you have two header instances, it's legal to combine them into a single one.
+
+RFC 7230 made one exception for cookies, because they break otherwise. We looked at WWW-Authenticate and verified that no exception is needed here.
+
+So my position remains: implement the spec, or otherwise prove that it's impossible/would break existing use cases.","objection","rationale","opposes","contests","reject","contests","intermediaries are allowed to coalesce multiple field instances into a single one","high"
+"DM-013","2018-09-25T15:51:10Z","P06","[P07; 2018-09-24T17:17:31Z]
+Feel free to steal from http://test.greenbytes.de/tech/tc/httpauth ...
+
+---
+
+[P03; 2018-09-25T14:10:55Z]
+While it's possible to implement the spec, given that none of the browsers implement it and doing so won't really make anything possible that isn't possible now, could we limit to one challenge per header?
+
+---
+
+[P07; 2018-09-25T14:19:57Z]
+In HTTP, intermediaries are allowed to coalesce multiple field instances into a single one, no matter what the field name is. So if you have two header instances, it's legal to combine them into a single one.
+
+RFC 7230 made one exception for cookies, because they break otherwise. We looked at WWW-Authenticate and verified that no exception is needed here.
+
+So my position remains: implement the spec, or otherwise prove that it's impossible/would break existing use cases.","I'm the one Anne talked to. He's right, I'm not particularly excited about the idea of making this change - none of the browsers handle it right now, and with the ambiguity around commas in the grammar, making this change is on the higher side of the ""likely to introduce terrible bugs"" scale. 
+
+Not to mention there may be intermediaries somewhere that depend on the current behaviour. Changing this could also result in interop issues there, which will be much more difficult to fix than upgrading clients.
+
+Given all that, this seems like a case where changing the spec would be more appropriate.","proposal","rationale","supports","supports","no_signal","contests","changing the spec would be more appropriate","high"
+"DM-014","2018-09-25T18:24:54Z","P07","[P03; 2018-09-25T14:10:55Z]
+While it's possible to implement the spec, given that none of the browsers implement it and doing so won't really make anything possible that isn't possible now, could we limit to one challenge per header?
+
+---
+
+[P07; 2018-09-25T14:19:57Z]
+In HTTP, intermediaries are allowed to coalesce multiple field instances into a single one, no matter what the field name is. So if you have two header instances, it's legal to combine them into a single one.
+
+RFC 7230 made one exception for cookies, because they break otherwise. We looked at WWW-Authenticate and verified that no exception is needed here.
+
+So my position remains: implement the spec, or otherwise prove that it's impossible/would break existing use cases.
+
+---
+
+[P06; 2018-09-25T15:51:10Z]
+I'm the one Anne talked to. He's right, I'm not particularly excited about the idea of making this change - none of the browsers handle it right now, and with the ambiguity around commas in the grammar, making this change is on the higher side of the ""likely to introduce terrible bugs"" scale. 
+
+Not to mention there may be intermediaries somewhere that depend on the current behaviour. Changing this could also result in interop issues there, which will be much more difficult to fix than upgrading clients.
+
+Given all that, this seems like a case where changing the spec would be more appropriate.","> Not to mention there may be intermediaries somewhere that depend on the current behaviour. 
+
+How exactly would those be affected?","question","","opposes","contests","no_signal","responds_to","","high"
+"DM-015","2018-09-25T18:25:26Z","P02","[P07; 2018-09-25T14:19:57Z]
+In HTTP, intermediaries are allowed to coalesce multiple field instances into a single one, no matter what the field name is. So if you have two header instances, it's legal to combine them into a single one.
+
+RFC 7230 made one exception for cookies, because they break otherwise. We looked at WWW-Authenticate and verified that no exception is needed here.
+
+So my position remains: implement the spec, or otherwise prove that it's impossible/would break existing use cases.
+
+---
+
+[P06; 2018-09-25T15:51:10Z]
+I'm the one Anne talked to. He's right, I'm not particularly excited about the idea of making this change - none of the browsers handle it right now, and with the ambiguity around commas in the grammar, making this change is on the higher side of the ""likely to introduce terrible bugs"" scale. 
+
+Not to mention there may be intermediaries somewhere that depend on the current behaviour. Changing this could also result in interop issues there, which will be much more difficult to fix than upgrading clients.
+
+Given all that, this seems like a case where changing the spec would be more appropriate.
+
+---
+
+[P07; 2018-09-25T18:24:54Z]
+> Not to mention there may be intermediaries somewhere that depend on the current behaviour. 
+
+How exactly would those be affected?","Even if you change the standard, some browsers might still have to change their code as https://bugs.chromium.org/p/chromium/issues/detail?id=872772#c18 indicates that, e.g., `WWW-Authenticate: Basic realm=""CUPS"", Local` parses differently across browsers. That doesn't really seem like an acceptable outcome whatever we do.","rationale","","opposes","contests","no_signal","responds_to","","high"
+"DM-016","2018-09-25T18:41:00Z","P07","[P06; 2018-09-25T15:51:10Z]
+I'm the one Anne talked to. He's right, I'm not particularly excited about the idea of making this change - none of the browsers handle it right now, and with the ambiguity around commas in the grammar, making this change is on the higher side of the ""likely to introduce terrible bugs"" scale. 
+
+Not to mention there may be intermediaries somewhere that depend on the current behaviour. Changing this could also result in interop issues there, which will be much more difficult to fix than upgrading clients.
+
+Given all that, this seems like a case where changing the spec would be more appropriate.
+
+---
+
+[P07; 2018-09-25T18:24:54Z]
+> Not to mention there may be intermediaries somewhere that depend on the current behaviour. 
+
+How exactly would those be affected?
+
+---
+
+[P02; 2018-09-25T18:25:26Z]
+Even if you change the standard, some browsers might still have to change their code as https://bugs.chromium.org/p/chromium/issues/detail?id=872772#c18 indicates that, e.g., `WWW-Authenticate: Basic realm=""CUPS"", Local` parses differently across browsers. That doesn't really seem like an acceptable outcome whatever we do.","FWIW,  that's a parse error according to the ABNF.
+
+EDIT: in the meantime I realized that the syntax is ok.","clarification","","neutral_or_descriptive","explains","no_signal","responds_to","","high"
+"DM-017","2018-09-25T18:45:38Z","P03","[P07; 2018-09-25T18:24:54Z]
+> Not to mention there may be intermediaries somewhere that depend on the current behaviour. 
+
+How exactly would those be affected?
+
+---
+
+[P02; 2018-09-25T18:25:26Z]
+Even if you change the standard, some browsers might still have to change their code as https://bugs.chromium.org/p/chromium/issues/detail?id=872772#c18 indicates that, e.g., `WWW-Authenticate: Basic realm=""CUPS"", Local` parses differently across browsers. That doesn't really seem like an acceptable outcome whatever we do.
+
+---
+
+[P07; 2018-09-25T18:41:00Z]
+FWIW,  that's a parse error according to the ABNF.
+
+EDIT: in the meantime I realized that the syntax is ok.","@reschke : Currently one can embed a comma somewhere in the auth challenge. These will break if browsers change behavior.
+
+Given how long this bug has been around, it's difficult to estimate the effect of such a change. Both FF and Chrome have telemetry, but at least from the perspective of Chrome, we don't have much insight into many corporate or closed networks where middle boxes tend to be much more prevalent.
+
+The change itself is fairly trivial from a code perspective. And I understand that either option isn't great. However IMHO the reward doesn't seem to justify the risk of changing browser behavior here.","rationale","","supports","supports","no_signal","responds_to","","high"
+"DM-018","2018-09-25T18:46:56Z","P07","[P02; 2018-09-25T18:25:26Z]
+Even if you change the standard, some browsers might still have to change their code as https://bugs.chromium.org/p/chromium/issues/detail?id=872772#c18 indicates that, e.g., `WWW-Authenticate: Basic realm=""CUPS"", Local` parses differently across browsers. That doesn't really seem like an acceptable outcome whatever we do.
+
+---
+
+[P07; 2018-09-25T18:41:00Z]
+FWIW,  that's a parse error according to the ABNF.
+
+EDIT: in the meantime I realized that the syntax is ok.
+
+---
+
+[P03; 2018-09-25T18:45:38Z]
+@reschke : Currently one can embed a comma somewhere in the auth challenge. These will break if browsers change behavior.
+
+Given how long this bug has been around, it's difficult to estimate the effect of such a change. Both FF and Chrome have telemetry, but at least from the perspective of Chrome, we don't have much insight into many corporate or closed networks where middle boxes tend to be much more prevalent.
+
+The change itself is fairly trivial from a code perspective. And I understand that either option isn't great. However IMHO the reward doesn't seem to justify the risk of changing browser behavior here.","> @reschke : Currently one can embed a comma somewhere in the auth challenge. These will break if browsers change behavior.
+
+No, it doesn't, if the parsing is done correctly. Please give an example if you think otherwise.
+","objection","","opposes","contests","no_signal","contests","","high"
+"DM-019","2018-09-25T19:43:56Z","P06","[P07; 2018-09-25T18:41:00Z]
+FWIW,  that's a parse error according to the ABNF.
+
+EDIT: in the meantime I realized that the syntax is ok.
+
+---
+
+[P03; 2018-09-25T18:45:38Z]
+@reschke : Currently one can embed a comma somewhere in the auth challenge. These will break if browsers change behavior.
+
+Given how long this bug has been around, it's difficult to estimate the effect of such a change. Both FF and Chrome have telemetry, but at least from the perspective of Chrome, we don't have much insight into many corporate or closed networks where middle boxes tend to be much more prevalent.
+
+The change itself is fairly trivial from a code perspective. And I understand that either option isn't great. However IMHO the reward doesn't seem to justify the risk of changing browser behavior here.
+
+---
+
+[P07; 2018-09-25T18:46:56Z]
+> @reschke : Currently one can embed a comma somewhere in the auth challenge. These will break if browsers change behavior.
+
+No, it doesn't, if the parsing is done correctly. Please give an example if you think otherwise.
+","> > Not to mention there may be intermediaries somewhere that depend on the current behaviour.
+> 
+> How exactly would those be affected?
+
+I don't know, and that's what scares me. Intermediaries have all kinds of busted behaviour already, and changing the way the WWW-Authenticate header is parsed _in practice_ (spec notwithstanding) could have unintended consequences (dropped as a malformed header is the first possibility that comes to mind).","rationale","","supports","supports","no_signal","responds_to","","high"
+"DM-020","2018-09-25T19:56:08Z","P07","[P03; 2018-09-25T18:45:38Z]
+@reschke : Currently one can embed a comma somewhere in the auth challenge. These will break if browsers change behavior.
+
+Given how long this bug has been around, it's difficult to estimate the effect of such a change. Both FF and Chrome have telemetry, but at least from the perspective of Chrome, we don't have much insight into many corporate or closed networks where middle boxes tend to be much more prevalent.
+
+The change itself is fairly trivial from a code perspective. And I understand that either option isn't great. However IMHO the reward doesn't seem to justify the risk of changing browser behavior here.
+
+---
+
+[P07; 2018-09-25T18:46:56Z]
+> @reschke : Currently one can embed a comma somewhere in the auth challenge. These will break if browsers change behavior.
+
+No, it doesn't, if the parsing is done correctly. Please give an example if you think otherwise.
+
+
+---
+
+[P06; 2018-09-25T19:43:56Z]
+> > Not to mention there may be intermediaries somewhere that depend on the current behaviour.
+> 
+> How exactly would those be affected?
+
+I don't know, and that's what scares me. Intermediaries have all kinds of busted behaviour already, and changing the way the WWW-Authenticate header is parsed _in practice_ (spec notwithstanding) could have unintended consequences (dropped as a malformed header is the first possibility that comes to mind).","It would be helpful if you gave at least one concrete example.","question","","opposes","contests","no_signal","responds_to","","high"
+"DM-021","2018-09-25T20:26:00Z","P08","[P07; 2018-09-25T18:46:56Z]
+> @reschke : Currently one can embed a comma somewhere in the auth challenge. These will break if browsers change behavior.
+
+No, it doesn't, if the parsing is done correctly. Please give an example if you think otherwise.
+
+
+---
+
+[P06; 2018-09-25T19:43:56Z]
+> > Not to mention there may be intermediaries somewhere that depend on the current behaviour.
+> 
+> How exactly would those be affected?
+
+I don't know, and that's what scares me. Intermediaries have all kinds of busted behaviour already, and changing the way the WWW-Authenticate header is parsed _in practice_ (spec notwithstanding) could have unintended consequences (dropped as a malformed header is the first possibility that comes to mind).
+
+---
+
+[P07; 2018-09-25T19:56:08Z]
+It would be helpful if you gave at least one concrete example.","HTTP is not defined by browser behavior after receipt of a valid message. Even if five major browsers caught fire and imploded upon receipt of multiple challenges, that would only increase the need for those parsers to be fixed (somehow). We can't control the bits received. The easiest fix is to simply parse the field as specified, since that's what the non-browser UAs have been doing for ages.","objection","rationale","opposes","contests","reject","contests","The easiest fix is to simply parse the field as specified","high"
+"DM-022","2018-09-25T22:13:17Z","P06","[P06; 2018-09-25T19:43:56Z]
+> > Not to mention there may be intermediaries somewhere that depend on the current behaviour.
+> 
+> How exactly would those be affected?
+
+I don't know, and that's what scares me. Intermediaries have all kinds of busted behaviour already, and changing the way the WWW-Authenticate header is parsed _in practice_ (spec notwithstanding) could have unintended consequences (dropped as a malformed header is the first possibility that comes to mind).
+
+---
+
+[P07; 2018-09-25T19:56:08Z]
+It would be helpful if you gave at least one concrete example.
+
+---
+
+[P08; 2018-09-25T20:26:00Z]
+HTTP is not defined by browser behavior after receipt of a valid message. Even if five major browsers caught fire and imploded upon receipt of multiple challenges, that would only increase the need for those parsers to be fixed (somehow). We can't control the bits received. The easiest fix is to simply parse the field as specified, since that's what the non-browser UAs have been doing for ages.","@reschke unfortunately I can't, as I have neither the time nor the resources to test even the most common intermediaries. I've just been around long enough to not trust them to not be doing something horrible.
+
+@royfielding your hyperbole is not at all useful here, thanks. I'm glad you're confident in all the major browser vendors being so perfect as to not accidentally introduce some corner-case parsing bug that is potentially catastrophic for the security of WWW-Authenticate. I would prefer to be conservative, and recognize the fact that this is the way the internet has operated for years (decades?) and we're probably better off taking the safe course of changing the spec over changing every single browser on the planet's handling of a security-sensitive header.","objection","rationale","supports","supports","no_signal","contests","taking the safe course of changing the spec over changing every single browser on the planet's handling of a security-sensitive header.","high"
+"DM-023","2018-09-25T22:29:15Z","P08","[P07; 2018-09-25T19:56:08Z]
+It would be helpful if you gave at least one concrete example.
+
+---
+
+[P08; 2018-09-25T20:26:00Z]
+HTTP is not defined by browser behavior after receipt of a valid message. Even if five major browsers caught fire and imploded upon receipt of multiple challenges, that would only increase the need for those parsers to be fixed (somehow). We can't control the bits received. The easiest fix is to simply parse the field as specified, since that's what the non-browser UAs have been doing for ages.
+
+---
+
+[P06; 2018-09-25T22:13:17Z]
+@reschke unfortunately I can't, as I have neither the time nor the resources to test even the most common intermediaries. I've just been around long enough to not trust them to not be doing something horrible.
+
+@royfielding your hyperbole is not at all useful here, thanks. I'm glad you're confident in all the major browser vendors being so perfect as to not accidentally introduce some corner-case parsing bug that is potentially catastrophic for the security of WWW-Authenticate. I would prefer to be conservative, and recognize the fact that this is the way the internet has operated for years (decades?) and we're probably better off taking the safe course of changing the spec over changing every single browser on the planet's handling of a security-sensitive header.","@nwgh What hyperbole? Changing the spec is not a ""safe course"", no matter how you look at it. There exist cases where multiple schemes are in use today. There exist many intermediaries that will, without question, merge those multiple field names into a single field value regardless of sender's choice to send multiple fields. There exist many clients (e.g., API clients) that currently support multiple auth schemes and choose one, which is the primary audience for this bit of the protocol. The only question here is what should a browser do given the same bits received. Regardless of that answer, the spec will not be changed.","objection","rationale","opposes","contests","reject","contests","Regardless of that answer, the spec will not be changed.","high"
+"DM-024","2018-09-25T22:50:23Z","P06","[P08; 2018-09-25T20:26:00Z]
+HTTP is not defined by browser behavior after receipt of a valid message. Even if five major browsers caught fire and imploded upon receipt of multiple challenges, that would only increase the need for those parsers to be fixed (somehow). We can't control the bits received. The easiest fix is to simply parse the field as specified, since that's what the non-browser UAs have been doing for ages.
+
+---
+
+[P06; 2018-09-25T22:13:17Z]
+@reschke unfortunately I can't, as I have neither the time nor the resources to test even the most common intermediaries. I've just been around long enough to not trust them to not be doing something horrible.
+
+@royfielding your hyperbole is not at all useful here, thanks. I'm glad you're confident in all the major browser vendors being so perfect as to not accidentally introduce some corner-case parsing bug that is potentially catastrophic for the security of WWW-Authenticate. I would prefer to be conservative, and recognize the fact that this is the way the internet has operated for years (decades?) and we're probably better off taking the safe course of changing the spec over changing every single browser on the planet's handling of a security-sensitive header.
+
+---
+
+[P08; 2018-09-25T22:29:15Z]
+@nwgh What hyperbole? Changing the spec is not a ""safe course"", no matter how you look at it. There exist cases where multiple schemes are in use today. There exist many intermediaries that will, without question, merge those multiple field names into a single field value regardless of sender's choice to send multiple fields. There exist many clients (e.g., API clients) that currently support multiple auth schemes and choose one, which is the primary audience for this bit of the protocol. The only question here is what should a browser do given the same bits received. Regardless of that answer, the spec will not be changed.","OK, if the answer I give doesn't matter, and the spec won't be changed, then no point engaging.","response","","not_applicable","unrelated","no_signal","responds_to","","high"
+"DM-025","2018-09-26T01:50:37Z","P08","[P06; 2018-09-25T22:13:17Z]
+@reschke unfortunately I can't, as I have neither the time nor the resources to test even the most common intermediaries. I've just been around long enough to not trust them to not be doing something horrible.
+
+@royfielding your hyperbole is not at all useful here, thanks. I'm glad you're confident in all the major browser vendors being so perfect as to not accidentally introduce some corner-case parsing bug that is potentially catastrophic for the security of WWW-Authenticate. I would prefer to be conservative, and recognize the fact that this is the way the internet has operated for years (decades?) and we're probably better off taking the safe course of changing the spec over changing every single browser on the planet's handling of a security-sensitive header.
+
+---
+
+[P08; 2018-09-25T22:29:15Z]
+@nwgh What hyperbole? Changing the spec is not a ""safe course"", no matter how you look at it. There exist cases where multiple schemes are in use today. There exist many intermediaries that will, without question, merge those multiple field names into a single field value regardless of sender's choice to send multiple fields. There exist many clients (e.g., API clients) that currently support multiple auth schemes and choose one, which is the primary audience for this bit of the protocol. The only question here is what should a browser do given the same bits received. Regardless of that answer, the spec will not be changed.
+
+---
+
+[P06; 2018-09-25T22:50:23Z]
+OK, if the answer I give doesn't matter, and the spec won't be changed, then no point engaging.","We cannot change HTTP (for which there exist thousands of independent implementations) just because a few browser implementations choose to ignore a valid header field value. We can only make a change when *all* deployed implementations do the same thing, or when failing to implement it correctly is either impossible or known to be insecure.
+
+Servers compensate by not delivering the same options to bug-present user agents that they do for API clients, or rely on a TLS connection being sufficient to prevent most intermediaries from joining field values (which can lead to gateway/CDN issues, etc.).
+
+This has never been good for the security of browsers. They get stuck with Basic while the rest of the HTTP universe is using better auth schemes. Nevertheless, we can't change the spec to prevent header field joining, which deployed implementations have always done, nor can we disallow multiple auth schemes that current APIs depend upon. Hence, an implementation can choose to magically ignore some parts of the field and occasionally fail to support certain (usually more secure) auth schemes when an intermediary is present, or we can get past the FUD and just implement the field as specified. That is an implementation choice, not a spec choice.","rationale","objection","opposes","contests","reject","responds_to","we can't change the spec to prevent header field joining, which deployed implementations have always done, nor can we disallow multiple auth schemes that current APIs depend upon.","high"
+"DM-026","2018-09-26T05:07:14Z","P07","[P08; 2018-09-25T22:29:15Z]
+@nwgh What hyperbole? Changing the spec is not a ""safe course"", no matter how you look at it. There exist cases where multiple schemes are in use today. There exist many intermediaries that will, without question, merge those multiple field names into a single field value regardless of sender's choice to send multiple fields. There exist many clients (e.g., API clients) that currently support multiple auth schemes and choose one, which is the primary audience for this bit of the protocol. The only question here is what should a browser do given the same bits received. Regardless of that answer, the spec will not be changed.
+
+---
+
+[P06; 2018-09-25T22:50:23Z]
+OK, if the answer I give doesn't matter, and the spec won't be changed, then no point engaging.
+
+---
+
+[P08; 2018-09-26T01:50:37Z]
+We cannot change HTTP (for which there exist thousands of independent implementations) just because a few browser implementations choose to ignore a valid header field value. We can only make a change when *all* deployed implementations do the same thing, or when failing to implement it correctly is either impossible or known to be insecure.
+
+Servers compensate by not delivering the same options to bug-present user agents that they do for API clients, or rely on a TLS connection being sufficient to prevent most intermediaries from joining field values (which can lead to gateway/CDN issues, etc.).
+
+This has never been good for the security of browsers. They get stuck with Basic while the rest of the HTTP universe is using better auth schemes. Nevertheless, we can't change the spec to prevent header field joining, which deployed implementations have always done, nor can we disallow multiple auth schemes that current APIs depend upon. Hence, an implementation can choose to magically ignore some parts of the field and occasionally fail to support certain (usually more secure) auth schemes when an intermediary is present, or we can get past the FUD and just implement the field as specified. That is an implementation choice, not a spec choice.","FWIW, I believe there is some confusion about what a conforming client is supposed to do. Hint: it's not ""splitting where a comma is"". That's why I'm asking for examples.","clarification","","opposes","explains","no_signal","clarifies","","high"
+"DM-027","2018-09-26T06:37:55Z","P01","[P06; 2018-09-25T22:50:23Z]
+OK, if the answer I give doesn't matter, and the spec won't be changed, then no point engaging.
+
+---
+
+[P08; 2018-09-26T01:50:37Z]
+We cannot change HTTP (for which there exist thousands of independent implementations) just because a few browser implementations choose to ignore a valid header field value. We can only make a change when *all* deployed implementations do the same thing, or when failing to implement it correctly is either impossible or known to be insecure.
+
+Servers compensate by not delivering the same options to bug-present user agents that they do for API clients, or rely on a TLS connection being sufficient to prevent most intermediaries from joining field values (which can lead to gateway/CDN issues, etc.).
+
+This has never been good for the security of browsers. They get stuck with Basic while the rest of the HTTP universe is using better auth schemes. Nevertheless, we can't change the spec to prevent header field joining, which deployed implementations have always done, nor can we disallow multiple auth schemes that current APIs depend upon. Hence, an implementation can choose to magically ignore some parts of the field and occasionally fail to support certain (usually more secure) auth schemes when an intermediary is present, or we can get past the FUD and just implement the field as specified. That is an implementation choice, not a spec choice.
+
+---
+
+[P07; 2018-09-26T05:07:14Z]
+FWIW, I believe there is some confusion about what a conforming client is supposed to do. Hint: it's not ""splitting where a comma is"". That's why I'm asking for examples.","@asankah if I'm not totally wrong a `,` is not allowed within a [token](https://httpwg.org/specs/rfc7230.html#rule.token.separators)
+```
+  token          = 1*tchar
+  tchar          = ""!"" / ""#"" / ""$"" / ""%"" / ""&"" / ""'"" / ""*""
+                 / ""+"" / ""-"" / ""."" / ""^"" / ""_"" / ""`"" / ""|"" / ""~"" 
+                 / DIGIT / ALPHA
+                 ; any VCHAR, except delimiters
+```
+only in a (double) quoted string
+```
+  quoted-string  = DQUOTE *( qdtext / quoted-pair ) DQUOTE
+  qdtext         = HTAB / SP /%x21 / %x23-5B / %x5D-7E / obs-text
+  obs-text       = %x80-FF
+```
+So parsing is not straight forward ""splitting where a comma is"".","clarification","","opposes","explains","no_signal","supports","","high"
+"DM-028","2018-09-26T06:58:56Z","P07","[P08; 2018-09-26T01:50:37Z]
+We cannot change HTTP (for which there exist thousands of independent implementations) just because a few browser implementations choose to ignore a valid header field value. We can only make a change when *all* deployed implementations do the same thing, or when failing to implement it correctly is either impossible or known to be insecure.
+
+Servers compensate by not delivering the same options to bug-present user agents that they do for API clients, or rely on a TLS connection being sufficient to prevent most intermediaries from joining field values (which can lead to gateway/CDN issues, etc.).
+
+This has never been good for the security of browsers. They get stuck with Basic while the rest of the HTTP universe is using better auth schemes. Nevertheless, we can't change the spec to prevent header field joining, which deployed implementations have always done, nor can we disallow multiple auth schemes that current APIs depend upon. Hence, an implementation can choose to magically ignore some parts of the field and occasionally fail to support certain (usually more secure) auth schemes when an intermediary is present, or we can get past the FUD and just implement the field as specified. That is an implementation choice, not a spec choice.
+
+---
+
+[P07; 2018-09-26T05:07:14Z]
+FWIW, I believe there is some confusion about what a conforming client is supposed to do. Hint: it's not ""splitting where a comma is"". That's why I'm asking for examples.
+
+---
+
+[P01; 2018-09-26T06:37:55Z]
+@asankah if I'm not totally wrong a `,` is not allowed within a [token](https://httpwg.org/specs/rfc7230.html#rule.token.separators)
+```
+  token          = 1*tchar
+  tchar          = ""!"" / ""#"" / ""$"" / ""%"" / ""&"" / ""'"" / ""*""
+                 / ""+"" / ""-"" / ""."" / ""^"" / ""_"" / ""`"" / ""|"" / ""~"" 
+                 / DIGIT / ALPHA
+                 ; any VCHAR, except delimiters
+```
+only in a (double) quoted string
+```
+  quoted-string  = DQUOTE *( qdtext / quoted-pair ) DQUOTE
+  qdtext         = HTAB / SP /%x21 / %x23-5B / %x5D-7E / obs-text
+  obs-text       = %x80-FF
+```
+So parsing is not straight forward ""splitting where a comma is"".","@agebhar1 - that is true, but it *is* allowed in a parameter value (when using quoted-string syntax).
+
+FWIW, this syntax is common across many many HTTP header fields. A common parser library should do the trick.","clarification","","opposes","explains","no_signal","supports","","high"
+"DM-029","2018-09-26T07:05:22Z","P01","[P07; 2018-09-26T05:07:14Z]
+FWIW, I believe there is some confusion about what a conforming client is supposed to do. Hint: it's not ""splitting where a comma is"". That's why I'm asking for examples.
+
+---
+
+[P01; 2018-09-26T06:37:55Z]
+@asankah if I'm not totally wrong a `,` is not allowed within a [token](https://httpwg.org/specs/rfc7230.html#rule.token.separators)
+```
+  token          = 1*tchar
+  tchar          = ""!"" / ""#"" / ""$"" / ""%"" / ""&"" / ""'"" / ""*""
+                 / ""+"" / ""-"" / ""."" / ""^"" / ""_"" / ""`"" / ""|"" / ""~"" 
+                 / DIGIT / ALPHA
+                 ; any VCHAR, except delimiters
+```
+only in a (double) quoted string
+```
+  quoted-string  = DQUOTE *( qdtext / quoted-pair ) DQUOTE
+  qdtext         = HTAB / SP /%x21 / %x23-5B / %x5D-7E / obs-text
+  obs-text       = %x80-FF
+```
+So parsing is not straight forward ""splitting where a comma is"".
+
+---
+
+[P07; 2018-09-26T06:58:56Z]
+@agebhar1 - that is true, but it *is* allowed in a parameter value (when using quoted-string syntax).
+
+FWIW, this syntax is common across many many HTTP header fields. A common parser library should do the trick.","@reschke definitely, do parsing not by yourself. But I've no idea how many libraries/frameworks does it correctly beside of browsers.","response","","neutral_or_descriptive","unrelated","no_signal","responds_to","","high"
+"DM-030","2018-11-20T21:51:36Z","P04","[P01; 2018-09-26T06:37:55Z]
+@asankah if I'm not totally wrong a `,` is not allowed within a [token](https://httpwg.org/specs/rfc7230.html#rule.token.separators)
+```
+  token          = 1*tchar
+  tchar          = ""!"" / ""#"" / ""$"" / ""%"" / ""&"" / ""'"" / ""*""
+                 / ""+"" / ""-"" / ""."" / ""^"" / ""_"" / ""`"" / ""|"" / ""~"" 
+                 / DIGIT / ALPHA
+                 ; any VCHAR, except delimiters
+```
+only in a (double) quoted string
+```
+  quoted-string  = DQUOTE *( qdtext / quoted-pair ) DQUOTE
+  qdtext         = HTAB / SP /%x21 / %x23-5B / %x5D-7E / obs-text
+  obs-text       = %x80-FF
+```
+So parsing is not straight forward ""splitting where a comma is"".
+
+---
+
+[P07; 2018-09-26T06:58:56Z]
+@agebhar1 - that is true, but it *is* allowed in a parameter value (when using quoted-string syntax).
+
+FWIW, this syntax is common across many many HTTP header fields. A common parser library should do the trick.
+
+---
+
+[P01; 2018-09-26T07:05:22Z]
+@reschke definitely, do parsing not by yourself. But I've no idea how many libraries/frameworks does it correctly beside of browsers.","> no browser handles
+
+Let me just gently remind the audience here that authentication if anything is possibly even more widely implemented and used in and by *non-browser* HTTP user-agents.
+
+Then, I could add that curl also doesn't parse these headers ""correctly"" and assumes multi-line. And I don't think we've *ever* had a bug report about it...","rationale","","supports","supports","no_signal","responds_to","","high"
+"DM-031","2020-01-07T11:16:48Z","P07","[P07; 2018-09-26T06:58:56Z]
+@agebhar1 - that is true, but it *is* allowed in a parameter value (when using quoted-string syntax).
+
+FWIW, this syntax is common across many many HTTP header fields. A common parser library should do the trick.
+
+---
+
+[P01; 2018-09-26T07:05:22Z]
+@reschke definitely, do parsing not by yourself. But I've no idea how many libraries/frameworks does it correctly beside of browsers.
+
+---
+
+[P04; 2018-11-20T21:51:36Z]
+> no browser handles
+
+Let me just gently remind the audience here that authentication if anything is possibly even more widely implemented and used in and by *non-browser* HTTP user-agents.
+
+Then, I could add that curl also doesn't parse these headers ""correctly"" and assumes multi-line. And I don't think we've *ever* had a bug report about it...","I believe this issue should be closed with no action.","proposal","","opposes","contests","reject","responds_to","","high"
+"DM-032","2020-08-03T09:54:20Z","P05","[P01; 2018-09-26T07:05:22Z]
+@reschke definitely, do parsing not by yourself. But I've no idea how many libraries/frameworks does it correctly beside of browsers.
+
+---
+
+[P04; 2018-11-20T21:51:36Z]
+> no browser handles
+
+Let me just gently remind the audience here that authentication if anything is possibly even more widely implemented and used in and by *non-browser* HTTP user-agents.
+
+Then, I could add that curl also doesn't parse these headers ""correctly"" and assumes multi-line. And I don't think we've *ever* had a bug report about it...
+
+---
+
+[P07; 2020-01-07T11:16:48Z]
+I believe this issue should be closed with no action.","@bagder does ""assumes multi-line"" mean ""only supports multiple challenges if they're on different lines""?","question","","neutral_or_descriptive","clarifies","no_signal","responds_to","","high"
+"DM-033","2020-08-03T09:58:31Z","P04","[P04; 2018-11-20T21:51:36Z]
+> no browser handles
+
+Let me just gently remind the audience here that authentication if anything is possibly even more widely implemented and used in and by *non-browser* HTTP user-agents.
+
+Then, I could add that curl also doesn't parse these headers ""correctly"" and assumes multi-line. And I don't think we've *ever* had a bug report about it...
+
+---
+
+[P07; 2020-01-07T11:16:48Z]
+I believe this issue should be closed with no action.
+
+---
+
+[P05; 2020-08-03T09:54:20Z]
+@bagder does ""assumes multi-line"" mean ""only supports multiple challenges if they're on different lines""?","ah yes, exactly.","clarification","","neutral_or_descriptive","clarifies","no_signal","clarifies","","high"
+"DM-034","2020-08-07T03:10:49Z","P05","[P07; 2020-01-07T11:16:48Z]
+I believe this issue should be closed with no action.
+
+---
+
+[P05; 2020-08-03T09:54:20Z]
+@bagder does ""assumes multi-line"" mean ""only supports multiple challenges if they're on different lines""?
+
+---
+
+[P04; 2020-08-03T09:58:31Z]
+ah yes, exactly.","I think the options available to us are:
+
+1. Do nothing (i.e., close this issue without action)
+2. Include text advising that putting more than one `WWW-Authenticate` on a header field line may not be interoperable
+3. Create a formal exception for `WWW-Authenticate` (like Cookies)","proposal","","qualifies_or_modifies","narrows","defer_or_open","responds_to","Include text advising that putting more than one `WWW-Authenticate` on a header field line may not be interoperable","high"
+"DM-035","2020-08-13T05:22:53Z","P07","[P05; 2020-08-03T09:54:20Z]
+@bagder does ""assumes multi-line"" mean ""only supports multiple challenges if they're on different lines""?
+
+---
+
+[P04; 2020-08-03T09:58:31Z]
+ah yes, exactly.
+
+---
+
+[P05; 2020-08-07T03:10:49Z]
+I think the options available to us are:
+
+1. Do nothing (i.e., close this issue without action)
+2. Include text advising that putting more than one `WWW-Authenticate` on a header field line may not be interoperable
+3. Create a formal exception for `WWW-Authenticate` (like Cookies)","I don't see why a formal exception is needed; the situation is different from Cookies (cookies do not work without the exception, but WWW-A does).
+
+My preference is (1), but I could be persuaded to do (2).","objection","proposal","qualifies_or_modifies","narrows","no_signal","responds_to","","high"
+"DM-036","2020-08-13T06:22:40Z","P05","[P04; 2020-08-03T09:58:31Z]
+ah yes, exactly.
+
+---
+
+[P05; 2020-08-07T03:10:49Z]
+I think the options available to us are:
+
+1. Do nothing (i.e., close this issue without action)
+2. Include text advising that putting more than one `WWW-Authenticate` on a header field line may not be interoperable
+3. Create a formal exception for `WWW-Authenticate` (like Cookies)
+
+---
+
+[P07; 2020-08-13T05:22:53Z]
+I don't see why a formal exception is needed; the situation is different from Cookies (cookies do not work without the exception, but WWW-A does).
+
+My preference is (1), but I could be persuaded to do (2).","Does anyone object to (2)? If so, why?","question","","qualifies_or_modifies","narrows","defer_or_open","responds_to","","high"
+"DM-037","2020-08-19T07:55:51Z","P05","[P05; 2020-08-07T03:10:49Z]
+I think the options available to us are:
+
+1. Do nothing (i.e., close this issue without action)
+2. Include text advising that putting more than one `WWW-Authenticate` on a header field line may not be interoperable
+3. Create a formal exception for `WWW-Authenticate` (like Cookies)
+
+---
+
+[P07; 2020-08-13T05:22:53Z]
+I don't see why a formal exception is needed; the situation is different from Cookies (cookies do not work without the exception, but WWW-A does).
+
+My preference is (1), but I could be persuaded to do (2).
+
+---
+
+[P05; 2020-08-13T06:22:40Z]
+Does anyone object to (2)? If so, why?","Fixes #136","procedural_update","","not_applicable","records_status","no_signal","implements","","high"
