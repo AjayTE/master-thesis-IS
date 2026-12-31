@@ -36,7 +36,7 @@
       "focal_question": "How does If-Unmodified-Since apply when a resource has no modification date?",
       "text_units": 16,
       "version_contexts": 11,
-      "annotation_status": "first-pass A/B packets prepared; blank",
+      "annotation_status": "16 dual-annotated; researcher-led, AI-assisted adjudication complete",
       "strengths": [
         "competing initial proposal and final outcome",
         "withdrawal of an intermediate unsafe-method restriction",
@@ -119,10 +119,13 @@
       "HTTP-010"
     ],
     "discourse_rich_contributions": 114,
-    "completed_dual_annotated_and_adjudicated": 41,
-    "pending_first_pass_units": 73,
+    "completed_dual_annotated_and_adjudicated": 57,
+    "completed_units_by_episode": {
+      "HTTP-007": 41,
+      "HTTP-006": 16
+    },
+    "pending_first_pass_units": 57,
     "pending_units_by_episode": {
-      "HTTP-006": 16,
       "HTTP-004": 20,
       "HTTP-010": 37
     },
@@ -140,7 +143,7 @@
     "All current cases come from the same IETF HTTP Core repository; this cannot establish cross-standards-body generalisation.",
     "HTTP-003 is a version-history stress case, not a discourse-classification reliability case.",
     "HTTP-010 is a negative control for normative-rule change, while still containing an informative documentary change.",
-    "HTTP-007 A/B agreement and adjudication cannot stand in for the pending HTTP-006, HTTP-004 or HTTP-010 annotation results.",
+    "HTTP-007 and HTTP-006 A/B agreement and adjudication cannot stand in for the pending HTTP-004 or HTTP-010 annotation results.",
     "No real LLM inference has been run and no live LLM performance score exists."
   ]
 }
