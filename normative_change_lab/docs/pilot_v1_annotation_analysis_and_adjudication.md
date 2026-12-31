@@ -107,3 +107,13 @@ This pilot demonstrates that two annotators can apply the current codebook consi
 - [HTTP-004 URI recommendation](https://github.com/httpwg/http-core/blob/efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L654-L659).
 - [HTTP-004 media-type registry instruction](https://github.com/httpwg/http-core/blob/efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L10179-L10183).
 - [HTTP-004 security considerations and inherited “ought to” context](https://github.com/httpwg/http-core/blob/efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L9714-L9733).
+
+
+## 8. Source alignment of returned proposition spans
+
+- Compared both blinded-batch passage texts against the source-pinned extraction input. All 17/17 passages in each batch match the corresponding pinned source text exactly.
+- Transcribed the supplied A and B proposition-span CSVs into a 24-record span dataset (13 A spans; 11 B spans) and aligned each quotation against its exact source passage.
+- **23/24 spans (95.8%)** have unique source matches after reversible display/CSV unescaping and whitespace normalization. Source offsets are 0-based Python Unicode code-point offsets, end-exclusive, into the exact pinned `source_text`. Exact source substrings are stored with their offsets.
+- The sole nonmatch is A's span for `NTA-F3A4A81621`: the quote uses `https://iana.org`, while the assigned passage and pinned source contain `https://www.iana.org/assignments/media-types`. No offsets are fabricated. The passage-level yes label remains unaffected, but this span requires manual correction or exclusion from span-level gold.
+- For `NTA-2CD2421269`, A marks the coordinated `MAY send ... or retry` content as one span; B separates the second alternative into a third span. B's two adjacent pieces can be recombined across the comma-space boundary to reproduce A's span. This is a segmentation disagreement, not necessarily a disagreement about the underlying proposition.
+- The 23 successful alignments are technical source-match validation only. They do not establish that the annotators selected ideal proposition boundaries or that the semantic slots are correct. Both original annotator records remain preserved.

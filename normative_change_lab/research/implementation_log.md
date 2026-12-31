@@ -248,3 +248,12 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Inspected Actions run 52812432948 (commit a463a802e6c8287ec0b6e3df799aee6aff7d08ab). The runner successfully provisioned, checked out the branch and installed dependencies; pytest collection failed before test execution.
 - Root cause: Python SyntaxError at `scripts/build_http_core_candidate_dossiers.py:516`, caused by a backslash in an f-string expression. The Node.js 20 deprecation annotation was a separate warning, not the cause.
 - Fixed by computing the pipe-escaped error string before formatting it in the f-string. Committed as `bdbe8083687f85cd8a44c01600759f163aac0c8f` with `[skip ci]`; branch read-back confirmed the correction. CI was intentionally not re-triggered, so no passing-test claim is made.
+
+
+### Proposition-span source alignment
+
+- Confirmed that both committed blind batches contain exactly the same 17 passage strings as the pinned extraction inputs (17/17 each).
+- Transcribed 24 returned proposition spans (A: 13; B: 11) and aligned them against the exact pinned source strings using reversible transport/CSV unescaping and whitespace-normalized matching.
+- 23 spans have unique source matches with 0-based, end-exclusive Python code-point offsets. One span does not match exactly: Annotator A's IANA registry instruction quote uses `https://iana.org`; the assigned pinned source uses `https://www.iana.org/assignments/media-types`. No offset was invented. The passage-level label remains usable; the quoted span is flagged.
+- For NTA-2CD2421269, B splits the coordinated second sentence into the MAY-send fragment and a separate “or retry” fragment, while A marks the full coordinated alternative as one span. The two B fragments can be recombined across the intervening comma and space.
+- No span boundary or semantic field has been promoted to adjudicated gold merely because its quote aligned to source.
