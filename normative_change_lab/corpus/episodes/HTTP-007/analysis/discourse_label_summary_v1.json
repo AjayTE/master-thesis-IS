@@ -1,0 +1,539 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-007",
+  "analysis_id": "HTTP-007-DISCOURSE-RECONSTRUCTION-V1",
+  "generated_from": {
+    "adjudicated_labels_path": "normative_change_lab/corpus/episodes/HTTP-007/annotation_batches/HTTP-007-discourse-v1/adjudication_v1/adjudicated_discourse_annotations_v1.jsonl",
+    "source_units_path": "normative_change_lab/corpus/episodes/HTTP-007/discourse_annotation_units_v1.jsonl",
+    "source_map_path": "normative_change_lab/corpus/episodes/HTTP-007/discourse_annotation_source_map_v1.jsonl",
+    "version_contexts_path": "normative_change_lab/corpus/episodes/HTTP-007/versioned_requirement_contexts_v1.jsonl",
+    "agreement_report_path": "normative_change_lab/corpus/episodes/HTTP-007/annotation_batches/HTTP-007-discourse-v1/adjudication_v1/first_pass_agreement_v1_1.json"
+  },
+  "annotation_method": "researcher-led, AI-assisted adjudication",
+  "dataset": {
+    "normalized_snapshot_records": 101,
+    "annotated_text_units": 41,
+    "issue_thread_units": 17,
+    "pull_request_units": 24,
+    "source_form_counts": {
+      "issue": 1,
+      "issue_comment": 16,
+      "pull_request": 1,
+      "pr_review_comment": 10,
+      "pr_review": 2,
+      "pr_comment": 11
+    },
+    "first_observed_at": "2018-07-05T07:15:28Z",
+    "last_observed_at": "2020-01-12T14:45:38Z",
+    "observed_span_days": 556,
+    "monthly_counts": {
+      "2018-07": 4,
+      "2018-09": 1,
+      "2018-11": 2,
+      "2018-12": 2,
+      "2019-03": 1,
+      "2019-07": 6,
+      "2019-09": 20,
+      "2019-10": 4,
+      "2020-01": 1
+    },
+    "yearly_counts": {
+      "2018": 9,
+      "2019": 31,
+      "2020": 1
+    },
+    "target_normative_span_selected": 9,
+    "target_normative_span_not_selected": 32,
+    "adjudication_actions": {
+      "accept_candidate": 38,
+      "edit_candidate": 3,
+      "defer": 0
+    }
+  },
+  "label_distributions": {
+    "primary_move": {
+      "objection": {
+        "count": 7,
+        "share": 0.1707
+      },
+      "clarification": {
+        "count": 6,
+        "share": 0.1463
+      },
+      "procedural_update": {
+        "count": 6,
+        "share": 0.1463
+      },
+      "editorial_suggestion": {
+        "count": 5,
+        "share": 0.122
+      },
+      "rationale": {
+        "count": 4,
+        "share": 0.0976
+      },
+      "proposal": {
+        "count": 4,
+        "share": 0.0976
+      },
+      "question": {
+        "count": 4,
+        "share": 0.0976
+      },
+      "acceptance": {
+        "count": 2,
+        "share": 0.0488
+      },
+      "meta_discussion": {
+        "count": 2,
+        "share": 0.0488
+      },
+      "problem_statement": {
+        "count": 1,
+        "share": 0.0244
+      }
+    },
+    "secondary_move": {
+      "(none)": {
+        "count": 23,
+        "share": 0.561
+      },
+      "question": {
+        "count": 4,
+        "share": 0.0976
+      },
+      "rationale": {
+        "count": 4,
+        "share": 0.0976
+      },
+      "editorial_suggestion": {
+        "count": 4,
+        "share": 0.0976
+      },
+      "proposal": {
+        "count": 2,
+        "share": 0.0488
+      },
+      "objection": {
+        "count": 2,
+        "share": 0.0488
+      },
+      "procedural_update": {
+        "count": 1,
+        "share": 0.0244
+      },
+      "acceptance": {
+        "count": 1,
+        "share": 0.0244
+      }
+    },
+    "normative_stance": {
+      "not_applicable": {
+        "count": 21,
+        "share": 0.5122
+      },
+      "neutral_or_descriptive": {
+        "count": 9,
+        "share": 0.2195
+      },
+      "supports": {
+        "count": 6,
+        "share": 0.1463
+      },
+      "qualifies_or_modifies": {
+        "count": 4,
+        "share": 0.0976
+      },
+      "opposes": {
+        "count": 1,
+        "share": 0.0244
+      }
+    },
+    "relation_to_change": {
+      "revises_wording": {
+        "count": 16,
+        "share": 0.3902
+      },
+      "explains": {
+        "count": 11,
+        "share": 0.2683
+      },
+      "records_status": {
+        "count": 5,
+        "share": 0.122
+      },
+      "introduces": {
+        "count": 4,
+        "share": 0.0976
+      },
+      "unrelated": {
+        "count": 2,
+        "share": 0.0488
+      },
+      "contests": {
+        "count": 1,
+        "share": 0.0244
+      },
+      "unclear": {
+        "count": 1,
+        "share": 0.0244
+      },
+      "broadens": {
+        "count": 1,
+        "share": 0.0244
+      }
+    },
+    "decision_signal": {
+      "no_signal": {
+        "count": 35,
+        "share": 0.8537
+      },
+      "accept": {
+        "count": 3,
+        "share": 0.0732
+      },
+      "reject": {
+        "count": 2,
+        "share": 0.0488
+      },
+      "defer_or_open": {
+        "count": 1,
+        "share": 0.0244
+      }
+    },
+    "reply_relation": {
+      "responds_to": {
+        "count": 12,
+        "share": 0.2927
+      },
+      "no_clear_relation": {
+        "count": 10,
+        "share": 0.2439
+      },
+      "contests": {
+        "count": 10,
+        "share": 0.2439
+      },
+      "clarifies": {
+        "count": 5,
+        "share": 0.122
+      },
+      "implements": {
+        "count": 3,
+        "share": 0.0732
+      },
+      "supports": {
+        "count": 1,
+        "share": 0.0244
+      }
+    },
+    "confidence": {
+      "medium": {
+        "count": 31,
+        "share": 0.7561
+      },
+      "high": {
+        "count": 10,
+        "share": 0.2439
+      }
+    }
+  },
+  "first_pass_inter_annotator_agreement": {
+    "primary_move": {
+      "n": 41,
+      "agreement_n": 33,
+      "raw_agreement": 0.8049,
+      "cohen_kappa": 0.777,
+      "kappa_method": "nominal"
+    },
+    "secondary_move": {
+      "n": 41,
+      "agreement_n": 27,
+      "raw_agreement": 0.6585,
+      "cohen_kappa": 0.5144,
+      "kappa_method": "nominal"
+    },
+    "normative_stance": {
+      "n": 41,
+      "agreement_n": 23,
+      "raw_agreement": 0.561,
+      "cohen_kappa": 0.4101,
+      "kappa_method": "nominal"
+    },
+    "relation_to_change": {
+      "n": 41,
+      "agreement_n": 27,
+      "raw_agreement": 0.6585,
+      "cohen_kappa": 0.5648,
+      "kappa_method": "nominal"
+    },
+    "decision_signal": {
+      "n": 41,
+      "agreement_n": 28,
+      "raw_agreement": 0.6829,
+      "cohen_kappa": 0.2331,
+      "kappa_method": "nominal"
+    },
+    "reply_relation": {
+      "n": 41,
+      "agreement_n": 24,
+      "raw_agreement": 0.5854,
+      "cohen_kappa": 0.3997,
+      "kappa_method": "nominal"
+    },
+    "confidence": {
+      "n": 41,
+      "agreement_n": 36,
+      "raw_agreement": 0.878,
+      "cohen_kappa": 0.2205,
+      "kappa_method": "linear_weighted_ordinal_low_medium_high"
+    },
+    "span_comparison": {
+      "both_blank": 25,
+      "both_filled": 5,
+      "A_only": 11,
+      "B_only": 0,
+      "both_filled_exact": 2
+    },
+    "invalid_relation_to_change_cells": 6,
+    "invalid_relation_to_change_units": 5,
+    "valid_subset_relation_to_change": {
+      "n": 36,
+      "agreement_n": 26,
+      "raw_agreement": 0.7222,
+      "cohen_kappa": 0.633
+    },
+    "notes": [
+      "A and B joined by annotation_id; both have the same 41 IDs.",
+      "Original A/B submissions preserved unchanged separately.",
+      "Agreement is first-pass only; research-assistant adjudication is not independent annotation or gold.",
+      "Confidence is ordinal; weighted kappa is used. Because only high/medium occur, linear and quadratic weighting coincide."
+    ]
+  },
+  "temporal_phases": [
+    {
+      "phase_id": "P1",
+      "label": "Initial issue framing and competing alternatives",
+      "first": "DM-001",
+      "last": "DM-010",
+      "ids": [
+        "DM-001",
+        "DM-002",
+        "DM-003",
+        "DM-004",
+        "DM-005",
+        "DM-006",
+        "DM-007",
+        "DM-008",
+        "DM-009",
+        "DM-010"
+      ],
+      "start": "2018-07-05",
+      "end": "2019-03-25",
+      "n": 10,
+      "primary_moves": {
+        "problem_statement": 1,
+        "rationale": 2,
+        "clarification": 2,
+        "proposal": 2,
+        "objection": 1,
+        "procedural_update": 2
+      },
+      "relations": {
+        "introduces": 3,
+        "explains": 4,
+        "contests": 1,
+        "records_status": 2
+      },
+      "decision_signals": {
+        "no_signal": 9,
+        "defer_or_open": 1
+      }
+    },
+    {
+      "phase_id": "P2",
+      "label": "Concrete proposal and explicit normative discussion",
+      "first": "DM-011",
+      "last": "DM-016",
+      "ids": [
+        "DM-011",
+        "DM-012",
+        "DM-013",
+        "DM-014",
+        "DM-015",
+        "DM-016"
+      ],
+      "start": "2019-07-05",
+      "end": "2019-07-05",
+      "n": 6,
+      "primary_moves": {
+        "proposal": 1,
+        "question": 2,
+        "acceptance": 1,
+        "clarification": 1,
+        "meta_discussion": 1
+      },
+      "relations": {
+        "introduces": 1,
+        "revises_wording": 2,
+        "explains": 2,
+        "unrelated": 1
+      },
+      "decision_signals": {
+        "no_signal": 5,
+        "accept": 1
+      }
+    },
+    {
+      "phase_id": "P3",
+      "label": "PR opening and initial review",
+      "first": "DM-017",
+      "last": "DM-030",
+      "ids": [
+        "DM-017",
+        "DM-018",
+        "DM-019",
+        "DM-020",
+        "DM-021",
+        "DM-022",
+        "DM-023",
+        "DM-024",
+        "DM-025",
+        "DM-026",
+        "DM-027",
+        "DM-028",
+        "DM-029",
+        "DM-030"
+      ],
+      "start": "2019-09-02",
+      "end": "2019-09-02",
+      "n": 14,
+      "primary_moves": {
+        "rationale": 2,
+        "procedural_update": 2,
+        "question": 1,
+        "editorial_suggestion": 1,
+        "meta_discussion": 1,
+        "acceptance": 1,
+        "objection": 4,
+        "clarification": 2
+      },
+      "relations": {
+        "explains": 5,
+        "records_status": 1,
+        "revises_wording": 7,
+        "unrelated": 1
+      },
+      "decision_signals": {
+        "no_signal": 13,
+        "accept": 1
+      }
+    },
+    {
+      "phase_id": "P4",
+      "label": "Later wording, scope and structure review",
+      "first": "DM-031",
+      "last": "DM-040",
+      "ids": [
+        "DM-031",
+        "DM-032",
+        "DM-033",
+        "DM-034",
+        "DM-035",
+        "DM-036",
+        "DM-037",
+        "DM-038",
+        "DM-039",
+        "DM-040"
+      ],
+      "start": "2019-09-04",
+      "end": "2019-10-25",
+      "n": 10,
+      "primary_moves": {
+        "proposal": 1,
+        "objection": 2,
+        "editorial_suggestion": 3,
+        "procedural_update": 2,
+        "question": 1,
+        "clarification": 1
+      },
+      "relations": {
+        "revises_wording": 6,
+        "records_status": 2,
+        "unclear": 1,
+        "broadens": 1
+      },
+      "decision_signals": {
+        "no_signal": 7,
+        "reject": 2,
+        "accept": 1
+      }
+    },
+    {
+      "phase_id": "P5",
+      "label": "Late directive-naming suggestion",
+      "first": "DM-041",
+      "last": "DM-041",
+      "ids": [
+        "DM-041"
+      ],
+      "start": "2020-01-12",
+      "end": "2020-01-12",
+      "n": 1,
+      "primary_moves": {
+        "editorial_suggestion": 1
+      },
+      "relations": {
+        "revises_wording": 1
+      },
+      "decision_signals": {
+        "no_signal": 1
+      }
+    }
+  ],
+  "document_lineage": {
+    "base": {
+      "sha": "ddc769a6954324e481a49bf6a04692eb8c4763c4",
+      "date": "2020-02-03T09:50:20Z",
+      "locator": "response.cacheability#L331-L369",
+      "focal_line": 339
+    },
+    "head": {
+      "sha": "93f0cace285ab9496d09ca4ec9e6a89a69268055",
+      "date": "2020-02-03T11:21:20Z",
+      "locator": "response.cacheability#L331-L370",
+      "focal_line": 341
+    },
+    "merge": {
+      "sha": "cd4b9f59c7642bf3aacc2abb418ee9462ec9c750",
+      "date": "2020-02-03T11:22:00Z",
+      "locator": "response.cacheability#L331-L370",
+      "focal_line": 341
+    },
+    "head_merge_section_text_identical": true,
+    "old_requirement": "A cache must understand the response status code as a general condition in the storage-condition list.",
+    "new_requirement": "The cache must understand the response status code if the must-understand directive is present OR the response status code is 206 or 304.",
+    "formalization": {
+      "symbols": {
+        "M": "response carries Cache-Control: must-understand",
+        "S": "response status code is 206 or 304",
+        "U": "cache understands the response status-code semantics"
+      },
+      "base_gate": "U",
+      "revised_gate": "(M OR S) IMPLIES U",
+      "note": "This gate is one necessary condition in a larger conjunction of storage requirements; the revised implication does not itself guarantee that a response may be stored."
+    }
+  },
+  "time_intervals_days": {
+    "issue_open_to_concrete_proposal": 365,
+    "concrete_proposal_to_pr_open": 59,
+    "pr_open_to_merge": 154
+  },
+  "methodological_notes": [
+    "Counts treat one primary label and one relation_to_change label per utterance; secondary moves are separately tabulated.",
+    "Percentages use 41 adjudicated utterances as the denominator.",
+    "Agreement statistics are the original A/B first-pass results; researcher adjudication does not enter those statistics.",
+    "A decision_signal is a local utterance-level label, not a vote on the entire normative change or a measure of consensus.",
+    "The three requirement-context snapshots establish base-to-head and head-to-merge lineage, not every intermediate commit-level transition."
+  ]
+}
