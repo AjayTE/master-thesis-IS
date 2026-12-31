@@ -10,8 +10,25 @@
     169
   ],
   "candidate_stratum": "semantic scope change with retained modal surface",
-  "screening_status": "high_priority_candidate",
-  "evidence_coverage": "issue_and_final_rfc; exact_pr_diff_pending",
-  "provenance": "mixed_prior_session_and_public_primary_sources",
-  "version": "1.0-working"
+  "screening_status": "verified_positive_normative_scope_generalisation",
+  "evidence_coverage": "issue_and_PR_discussion_plus_exact_PR_base_initial_http_https_paragraphs_relocation_merge_final_head_and_merge_RFCXML_versions_and_final_RFC9110",
+  "provenance": "public_primary_sources_viewed_via_GitHub_connector_and_RFC_editor",
+  "version": "1.1-working",
+  "normative_change_status": "RECOMMENDED_surface_retained_scope_generalised_from_scheme_specific_uris_to_all_uris_in_protocol_elements",
+  "version_lineage": {
+    "status": "source_verified",
+    "dataset_path": "normative_change_lab/corpus/episodes/HTTP-004/versioned_requirement_contexts_v1_1.jsonl",
+    "context_rows": 8,
+    "base_sha": "80883c3e9535af4d5250a089a8cf9d8febffaee3",
+    "initial_commit": "b194a8d1040ff69a2287edbb5882f5fe50975afe",
+    "relocation_commit": "efb66fc82a3fc8402eed7521d6cf0b198d989448",
+    "upstream_merge": "04e2772d2a2dce427e86c6853c3dbeddc200cb96",
+    "change_note_commit": "3307b22107b287c857e2cb2d48b26e6a6b6dc08e",
+    "final_head": "9451ae092ed862c46e00f43c4ac07cc5c541ea35",
+    "pr_merge": "2b190fc3a46f74e812a9d032a7d2626d23ef550b",
+    "final_section_blob_sha": "6ce72f2bc17c9e626d8910991a56f1c9e590b1e0",
+    "final_standard": "RFC 9110 §2.3",
+    "modal_surface": "&RECOMMENDED; retained across the scope generalisation",
+    "scope_trajectory": "separate HTTP URI and HTTPS URI recommendations -> one recommendation for URIs of all schemes in protocol elements"
+  }
 }
