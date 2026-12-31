@@ -1,0 +1,49 @@
+{
+  "episode_id": "HTTP-010",
+  "repository": "httpwg/http-core",
+  "title": "WWW-Authenticate multiple challenges: informative interoperability warning without normative grammar change",
+  "topic": "authentication / field parsing / interop",
+  "candidate_prs": [
+    438
+  ],
+  "related_issue_ids": [
+    136
+  ],
+  "candidate_stratum": "negative-control; informative-note-only; no direct normative rule change",
+  "screening_status": "verified_negative_normative_rule_change_informative_interop_note_added",
+  "evidence_coverage": "issue_discussion_35_comments_PR438_diff_base_head_merge_XML_and_RFC9110",
+  "provenance": "public_primary_sources_viewed_via_GitHub_connector_and_RFC_editor",
+  "version": "1.0-working",
+  "source_verification": {
+    "issue_url": "https://github.com/httpwg/http-core/issues/136",
+    "pr_url": "https://github.com/httpwg/http-core/pull/438",
+    "issue_created_at": "2018-09-21T16:48:01Z",
+    "issue_closed_at": "2020-08-19T14:41:25Z",
+    "pr_created_at": "2020-08-19T07:55:51Z",
+    "pr_merged_at": "2020-08-19T14:41:24Z",
+    "base_sha": "298e0ce67e793dddea0fb4a294a19e7f3660b4b2",
+    "head_sha": "4abe5262608b5b1e75cc25af854eec40a72367ac",
+    "merge_sha": "c9b6682853e04071695e9d9d314520c41e60297e",
+    "base_blob_sha": "4081e84c811f54e8378d81243f94c65fe9cd9c55",
+    "head_blob_sha": "757d9fd775092b5d96c7fc06ab3b39952b8571cc",
+    "merge_blob_sha": "757d9fd775092b5d96c7fc06ab3b39952b8571cc",
+    "base_head_grammar_same": true,
+    "base_head_bcp14_tokens_same": true,
+    "note_added_in_head": true,
+    "head_merge_blob_same": true
+  },
+  "discussion_coverage": {
+    "issue_comments": 35,
+    "pr_reviews": 2,
+    "text_units": 37,
+    "source_types": {
+      "issue": 1,
+      "issue_comment": 35,
+      "pull_request": 1
+    }
+  },
+  "annotation_status": "prepared_for_first_pass_annotation",
+  "annotation_batch": "normative_change_lab/corpus/episodes/HTTP-010/annotation_batches/HTTP-010-discourse-v1/",
+  "version_context_path": "normative_change_lab/corpus/episodes/HTTP-010/versioned_requirement_contexts_v1_1.jsonl",
+  "analysis_status": "source_verified_negative_normative_control"
+}
