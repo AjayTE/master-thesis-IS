@@ -2,7 +2,7 @@ from normtrace.proposition_evaluation import evaluate_propositions, normalize_su
 
 
 def test_normalization_strips_xml_wrappers_but_preserves_modal_entities():
-    assert normalize_surface("<li> It is &RECOMMENDED; to support\\n URIs. </li>") == "It is &RECOMMENDED; to support URIs."
+    assert normalize_surface("<li> It is &RECOMMENDED; to support\n URIs. </li>") == "It is &RECOMMENDED; to support URIs."
 
 
 def test_exact_versioned_matching_and_semantic_field_scores():
