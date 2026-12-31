@@ -11,14 +11,14 @@ UNKNOWN_VALUES = {"", "unclear", "unknown", "unspecified", "n/a", "none", "null"
 
 def normalize_surface(text: str) -> str:
     """Strip XML wrapper tags and collapse whitespace, preserving entity tokens."""
-    return re.sub(r"\\s+", " ", re.sub(r"</?[A-Za-z][^>]*>", " ", text)).strip()
+    return re.sub(r"\s+", " ", re.sub(r"</?[A-Za-z][^>]*>", " ", text)).strip()
 
 
 def normalize_value(value: Any) -> str | None:
     """Normalize scalar annotation values for strict, case-insensitive comparison."""
     if value is None:
         return None
-    normalized = re.sub(r"\\s+", " ", str(value)).strip().casefold()
+    normalized = re.sub(r"\s+", " ", str(value)).strip().casefold()
     return normalized or None
 
 
