@@ -69,12 +69,12 @@ The original screening corpus contained nine working HTTP Core case candidates. 
 | Episode | Role | Discussion units | Version contexts | Annotation status |
 |---|---|---:|---:|---|
 | HTTP-007 | Positive scope-narrowing anchor | 41 | 3 | Dual annotated; researcher-led, AI-assisted adjudication complete |
-| HTTP-006 | Conditional applicability / no modification date | 16 | 11 | A/B first-pass packets prepared |
+| HTTP-006 | Conditional applicability / no modification date | 16 | 11 | Dual annotated; researcher-led, AI-assisted adjudication complete |
 | HTTP-004 | URI recommendation scope generalisation; modal retained | 20 | 8 | A/B first-pass packets prepared |
 | HTTP-010 | Informative-only negative control | 37 | 3 | A/B first-pass packets prepared |
 | HTTP-003 | Sparse-discourse non-monotonic version-history stress case | 4 | 9 | Version history analysed; not used for discourse-reliability estimates |
 
-The four discourse-rich cases comprise **114 text-bearing contributions**. Of these, **41** have completed dual annotation and researcher-led, AI-assisted adjudication (HTTP-007); **73** are awaiting independent first-pass A/B labels (HTTP-006, HTTP-004 and HTTP-010). HTTP-003 contributes four text-bearing records but is intentionally excluded from discourse-reliability comparisons because the captured discussion is too sparse.
+The four discourse-rich cases comprise **114 text-bearing contributions**. Of these, **57** have completed dual annotation and researcher-led, AI-assisted adjudication (HTTP-007 and HTTP-006); **57** are awaiting independent first-pass A/B labels (HTTP-004 and HTTP-010). HTTP-003 contributes four text-bearing records but is intentionally excluded from discourse-reliability comparisons because the captured discussion is too sparse.
 
 Across the five cases, **34 exact version-context snapshots** have been assembled with immutable commit-pinned source excerpts and locators. The machine-readable selection matrix is [case_selection_matrix_v1.json](corpus/case_selection_matrix_v1.json), and the cross-case sampling and evaluation rationale is in [multi_case_evaluation_design_v1.md](docs/multi_case_evaluation_design_v1.md).
 
