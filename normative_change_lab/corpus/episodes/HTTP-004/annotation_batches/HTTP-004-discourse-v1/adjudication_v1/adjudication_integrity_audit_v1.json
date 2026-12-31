@@ -1,0 +1,27 @@
+{
+  "batch_id": "HTTP-004-discourse-v1",
+  "annotation_units": 20,
+  "first_pass_annotator_A_rows": 20,
+  "first_pass_annotator_B_rows": 20,
+  "matching_first_pass_ids": true,
+  "adjudication_method": "Researcher-led, AI-assisted adjudication. Researcher explicitly approved proposed decisions in conversation; not a third independent annotator pass.",
+  "researcher_adjudication_rows": 20,
+  "unique_adjudicated_ids": 20,
+  "missing_adjudications": [],
+  "duplicate_adjudication_ids": [],
+  "accepted_candidate_count": 17,
+  "edited_candidate_count": 3,
+  "deferred_count": 0,
+  "all_rationales_present": true,
+  "final_enum_validation": "passed",
+  "exact_target_span_validation": "passed",
+  "flat_export_rows": 20,
+  "first_pass_agreement_reference": "first_pass_agreement_v1.json; calculated from the original A/B submitted coding fields before adjudication and preserved separately",
+  "limitations": [
+    "Purposive single-episode case from HTTP Core; not a representative sample.",
+    "First-pass agreement is descriptive for 20 text-bearing contributions.",
+    "Three first-pass relation_to_change cells used clarifies, which is not an allowed v1 value. Original labels are preserved; valid-pair agreement is supplementary.",
+    "The quantitative first-pass exports retain coding labels, spans, confidence, and source text/context, but not the full narrative rationale and annotator_notes prose supplied with submissions in chat.",
+    "The decision_signal labels identify signals in individual contributions and do not establish group consensus; PR merge and issue closure are not treated as consensus."
+  ]
+}
