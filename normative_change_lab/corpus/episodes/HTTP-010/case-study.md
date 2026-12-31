@@ -10,7 +10,7 @@ The exact PR base/head/merge XML comparison verifies that the grammar line `WWW-
 
 This episode is a negative control for normative-change classification: a method that treats every text addition or change-log entry as a new normative requirement will produce a false positive. It is not a no-documentary-change case; it is an informative-only change.
 
-See `analysis/case_study_analysis_v1.md` and `versioned_requirement_contexts_v1_1.jsonl` for the discussion reconstruction and exact version contexts. A 37-unit first-pass annotation packet is prepared; no labels have been completed.
+See `analysis/case_study_analysis_v1.md` and `versioned_requirement_contexts_v1_1.jsonl` for the discussion reconstruction and exact version contexts. All 37 discussion units now have independent A/B first-pass labels and researcher-led, AI-assisted adjudication. First-pass agreement ranged from 59.5% for secondary move (κ=0.352) to 94.6% for confidence (weighted κ=0.000); exact agreement across all seven dimensions was 9/37 (24.3%). The original A/B labels and first-pass report remain separate from the final adjudicated layer.
 
 ## Sources
 
