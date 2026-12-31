@@ -10,8 +10,56 @@
     462
   ],
   "candidate_stratum": "surface modal change plus option expansion",
-  "screening_status": "high_priority_candidate",
-  "evidence_coverage": "issue_and_final_rfc; exact_pr_diff_pending",
-  "provenance": "mixed_prior_session_and_public_primary_sources",
-  "version": "1.0-working"
+  "screening_status": "verified_positive_textual_change_candidate_semantic_force_unadjudicated",
+  "evidence_coverage": "issue_and_PR_metadata_two_inline_review_suggestions_exact_prechange_initial_patch_upstream_syncs_PR_base_merge_review_revision_PR_merge_and_final_RFC",
+  "provenance": "public_primary_sources_viewed_via_GitHub_connector_and_RFC_editor",
+  "version": "1.1-working",
+  "normative_change_status": "modal_surface_reversion_and_option_expansion_textual_lineage_verified_semantic_force_unadjudicated",
+  "version_lineage": {
+    "status": "source_verified",
+    "dataset_path": "normative_change_lab/corpus/episodes/HTTP-003/versioned_requirement_contexts_v1_1.jsonl",
+    "schema_path": "normative_change_lab/schemas/versioned_requirement_context_v1_1.schema.json",
+    "context_rows": 9,
+    "relevant_commits": [
+      "1e1fd0f74bc56ff1d688ea3e1d5b72a4e70bf596",
+      "8bc0ea53faf2cafc076315bd56541781743781e2",
+      "2320687ddbb049b91802128905d83d7000201102",
+      "d4ed2b602c5983d68a29b585cfa7f13fa5a24aaf",
+      "49dedf263fbee6bf54301e4b4c9cd741fae5cdee",
+      "91d81ffb1550801b1a35784a43efd1a9aaa3ebe7",
+      "c3fbc4e25bd8d6e144aeeeb0b4bab714eb6b80b4",
+      "5c377a6f720fef7e485ae59282399e0770d119ea",
+      "417261caf72d519a0ad619477d505acc6338899e"
+    ],
+    "trajectory": "MAY -> can -> MAY -> can",
+    "final_text_matches_published_RFC9111": true,
+    "semantic_force": "unadjudicated"
+  },
+  "discourse_coverage": {
+    "snapshot_records": 19,
+    "nonempty_text_contributions": 4,
+    "breakdown": {
+      "issue_description": 1,
+      "pr_description": 1,
+      "inline_review_comments": 2
+    },
+    "pr_review_submissions": 4,
+    "approval_submissions": 2,
+    "commented_submissions": 2,
+    "identical_inline_suggestions": 2,
+    "interpretation": "Sparse discourse evidence; suitable as a version-history contrast case, not a second discourse reliability sample."
+  },
+  "case_study_analysis": {
+    "status": "completed_source_verified_version_lineage",
+    "analysis_id": "HTTP-003-VERSION-LINEAGE-RECONSTRUCTION-V1",
+    "artifact_paths": [
+      "normative_change_lab/corpus/episodes/HTTP-003/analysis/case_study_analysis_v1.md",
+      "normative_change_lab/corpus/episodes/HTTP-003/versioned_requirement_contexts_v1_1.jsonl"
+    ],
+    "limitations": [
+      "lower-case can normative force not independently adjudicated",
+      "sparse discourse corpus does not support a rich deliberation reconstruction",
+      "no independent proposition gold for this episode"
+    ]
+  }
 }
