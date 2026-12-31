@@ -2,7 +2,7 @@
 
 ## Status
 
-**Independent first-pass annotation complete; researcher-led, AI-assisted adjudication in progress (15 of 20 units).**
+**Independent first-pass annotation and researcher-led, AI-assisted adjudication complete (20 of 20 units).**
 
 This batch contains 20 distinct, non-empty contributions from issue #169 and PR #243. It uses discourse-move annotation protocol v1.1 and the repository-level discourse annotation schema.
 
@@ -14,9 +14,9 @@ This batch contains 20 distinct, non-empty contributions from issue #169 and PR 
 
 ## Adjudication
 
-- `adjudication_v1/researcher_adjudication_v1.jsonl` records researcher-approved decisions and rationale. DM-001 through DM-015 are complete; 5 units remain.
+- `adjudication_v1/researcher_adjudication_v1.jsonl` records researcher-approved decisions and rationale. DM-001 through DM-020 are complete; no units remain.
 - Adjudication is researcher-led and AI-assisted, not an independent third-annotator pass.
-- First-pass A/B submissions and agreement metrics remain separate and unchanged. Final flat exports will be produced when all 20 units have been adjudicated.
+- First-pass A/B submissions and agreement metrics remain separate and unchanged. Final flat exports are available as `adjudication_v1/adjudicated_annotations_v1.jsonl` and `.csv`; the integrity audit records 20 unique decisions and validates final enums and target spans.
 
 ## First-pass agreement
 
