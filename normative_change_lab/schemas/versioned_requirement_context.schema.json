@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/normtrace/schemas/versioned_requirement_context.schema.json",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "input_id",
+    "comparison_group_id",
+    "episode_id",
+    "document_id",
+    "version_id",
+    "version_order",
+    "version_role",
+    "version_date",
+    "document_uri",
+    "document_locator",
+    "focal_line",
+    "source_text",
+    "evidence_ids",
+    "source_record_ids",
+    "source_relation"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "input_id": {
+      "type": "string"
+    },
+    "comparison_group_id": {
+      "type": "string"
+    },
+    "episode_id": {
+      "const": "HTTP-007"
+    },
+    "document_id": {
+      "type": "string"
+    },
+    "version_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{40}$"
+    },
+    "version_order": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "version_role": {
+      "enum": [
+        "pr_base",
+        "pr_head",
+        "merge_result"
+      ]
+    },
+    "version_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "document_uri": {
+      "type": "string",
+      "format": "uri"
+    },
+    "document_locator": {
+      "type": "string"
+    },
+    "focal_line": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1
+    },
+    "source_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_record_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_relation": {
+      "enum": [
+        "pull_request_base",
+        "pull_request_head",
+        "pull_request_merge"
+      ]
+    }
+  }
+}

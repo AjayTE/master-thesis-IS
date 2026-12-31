@@ -1,0 +1,35 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_id": "HTTP-007-DISCOURSE-ANNOTATION-V1",
+  "episode_id": "HTTP-007",
+  "unit_of_annotation": "one non-empty source-authored issue or pull-request message/review text record",
+  "selection_method": "census of every non-empty issue, issue-comment, pull-request description, PR-comment, PR-inline-review-comment and PR-review-body record in the normalized source snapshot; blank review-state records and timeline duplicates excluded",
+  "unit_count": 41,
+  "record_type_counts": {
+    "issue": 1,
+    "issue_comment": 16,
+    "pull_request": 1,
+    "pr_review_comment": 10,
+    "pr_review": 2,
+    "pr_comment": 11
+  },
+  "unique_speaker_count": 5,
+  "source_snapshot": "data/processed/http_core/episode_007/complete_collection/source_snapshot.json",
+  "source_snapshot_blob_sha": "46de858d3016d57e8f0d246101cb4fdafb18bc7c",
+  "source_snapshot_is": "normalized public-source snapshot, not byte-for-byte raw API archive",
+  "blind_packets": {
+    "annotator_A": "annotation_batches/HTTP-007-discourse-v1/annotator_A.csv",
+    "annotator_B": "annotation_batches/HTTP-007-discourse-v1/annotator_B.csv",
+    "same_unit_ids": true,
+    "shuffled_order": true,
+    "no_system_predictions_or_gold_labels": true
+  },
+  "context_policy": "Each row includes the linked issue opening and/or PR description plus up to two preceding text-bearing contributions; direct parent comments are included when the connector exposes an in_reply_to_id. Speaker identities are replaced by stable P-codes in annotator packets.",
+  "annotation_status": "awaiting_independent_annotation",
+  "notes": [
+    "This is a third episode with a source-verified positive normative scope change, but its proposition-level labels are not yet human-adjudicated.",
+    "Annotation units capture argument/discourse moves, not normative proposition gold spans.",
+    "The 41 units are a census of captured text-bearing records, not a random sample from all HTTP standards discussions.",
+    "The source map is retained for reproducibility. The repository is public, so speaker codes and IDs are pseudonyms, not a security or confidentiality measure."
+  ]
+}

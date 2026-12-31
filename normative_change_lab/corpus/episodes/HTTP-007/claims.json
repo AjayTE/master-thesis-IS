@@ -49,5 +49,36 @@
       "HTTP-007-E02",
       "HTTP-007-E03"
     ]
+  },
+  {
+    "claim_id": "HTTP-007-C06",
+    "episode_id": "HTTP-007",
+    "claim_type": "direct_versioned_text_difference",
+    "status": "source_verified",
+    "text": "The exact PR #241 base and head RFCXML versions show the general requirement that a cache understand every response status code replaced by a conditional requirement: understanding is required when the must-understand cache directive is present or when the response status code is 206 or 304.",
+    "evidence_ids": [
+      "HTTP-007-E05",
+      "HTTP-007-E06"
+    ]
+  },
+  {
+    "claim_id": "HTTP-007-C07",
+    "episode_id": "HTTP-007",
+    "claim_type": "normative_change_deliberation",
+    "status": "observed_discussion",
+    "text": "The issue and PR discussion explicitly identifies the proposal as a new normative requirement, explains its intended rationale, and includes reviewer requests to document the change and clarify its conditions.",
+    "evidence_ids": [
+      "HTTP-007-E08"
+    ]
+  },
+  {
+    "claim_id": "HTTP-007-C08",
+    "episode_id": "HTTP-007",
+    "claim_type": "merge_result_verification",
+    "status": "source_verified",
+    "text": "The PR merge result retains the same conditional status-code-understanding rule as the PR head version.",
+    "evidence_ids": [
+      "HTTP-007-E07"
+    ]
   }
 ]

@@ -11,12 +11,15 @@
       "exception_structure",
       "action"
     ],
-    "status": "published_text_difference_lineage_pending",
+    "status": "direct_pr_base_head_text_lineage_verified",
     "evidence_ids": [
       "HTTP-007-E02",
       "HTTP-007-E03",
-      "HTTP-007-E04"
+      "HTTP-007-E05",
+      "HTTP-007-E06",
+      "HTTP-007-E07",
+      "HTTP-007-E08"
     ],
-    "notes": "Before/after standards text verified; exact PR and draft lineage still pending."
+    "notes": "Exact RFCXML in the PR base (ddc769a, line 339) has a general status-code-understanding condition. The PR head (93f0cac, line 341) and merge result (cd4b9f5, line 341) have the conditional must-understand / 206 / 304 formulation. Discussion records identify this as a new normative requirement. This verifies the text lineage; it does not by itself establish unanimous consensus or prove that PR closure equals consensus."
   }
 ]

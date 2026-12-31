@@ -10,8 +10,19 @@
     120
   ],
   "candidate_stratum": "scope narrowing; semantic requirement change",
-  "screening_status": "high_priority_candidate_lineage_pending",
-  "evidence_coverage": "issue body plus direct RFC 7234 / RFC 9111 before-after text; PR diff pending",
+  "screening_status": "verified_positive_normative_scope_change_candidate",
+  "evidence_coverage": "issue_and_PR_discussion_plus_exact_PR_base_head_and_merge_RFCXML_versions",
   "provenance": "public_primary_sources_viewed",
-  "version": "1.0-working"
+  "version": "1.0-working",
+  "normative_change_status": "direct_PR_textual_scope_narrowing_verified",
+  "source_verification": {
+    "pull_request": 241,
+    "base_sha": "ddc769a6954324e481a49bf6a04692eb8c4763c4",
+    "pr_head_sha": "93f0cace285ab9496d09ca4ec9e6a89a69268055",
+    "merge_sha": "cd4b9f59c7642bf3aacc2abb418ee9462ec9c750",
+    "base_line": 339,
+    "head_line": 341,
+    "merge_line": 341,
+    "verified_at": "2026-12-31"
+  }
 }
