@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-004",
+  "analysis_id": "HTTP-004-SCOPE-GENERALISATION-RECONSTRUCTION-V1",
+  "dataset": {
+    "normalized_snapshot_records": 54,
+    "text_bearing_discussion_units": 20,
+    "source_form_counts": {
+      "issue": 1,
+      "issue_comment": 12,
+      "pull_request": 1,
+      "pr_review": 3,
+      "pr_comment": 3
+    },
+    "annotation_status": "prepared_for_first_pass_annotation",
+    "annotator_A_rows": 20,
+    "annotator_B_rows": 20,
+    "adjudicated_rows": 0,
+    "agreement_metrics": null
+  },
+  "modal_surface": {
+    "before": "existing RFC 7230 request-line-length recommendation uses uppercase RECOMMENDED",
+    "initial_PR": "&RECOMMENDED; in separate HTTP and HTTPS URI scheme sections",
+    "final_PR": "&RECOMMENDED; in the general URI section, applying to URIs of 8000 octets in protocol elements",
+    "retained": "RECOMMENDED",
+    "interpretation": "Modal surface is preserved; object and scope of the recommendation are generalised."
+  },
+  "scope_transition": {
+    "initial_change": {
+      "uri_schemes": [
+        "http",
+        "https"
+      ],
+      "target": "scheme-specific URI lengths",
+      "location": "http URI Scheme and https URI Scheme sections"
+    },
+    "final_change": {
+      "uri_schemes": "all URI schemes represented by URI syntax in HTTP protocol elements",
+      "target": "URI lengths of at least 8000 octets in protocol elements",
+      "location": "Uniform Resource Identifiers section"
+    },
+    "on_wire_implication": "Some serialized protocol structures, including HTTP/1.1 request lines, necessarily exceed URI length because they contain additional framing and other components."
+  },
+  "document_lineage": [
+    {
+      "order": 0,
+      "version": "PR base",
+      "sha": "80883c3e9535af4d5250a089a8cf9d8febffaee3",
+      "date": "2019-10-28T23:25:21Z",
+      "blob_sha": "47431bce303508a2bebf687dd2056373ade71ce2",
+      "locator": "uri#L606-L661",
+      "content": "No 8000-octet URI recommendation in the general URI section."
+    },
+    {
+      "order": 1,
+      "version": "Initial commit",
+      "sha": "b194a8d1040ff69a2287edbb5882f5fe50975afe",
+      "date": "2019-09-02T06:07:04Z",
+      "blob_sha": "69bff0bb579e59ef1028521ba2115699b5902a8d",
+      "locator": "http.uri#L701-L790 and https.uri#L792-L836",
+      "content": "Adds two separate RECOMMENDED paragraphs for http and https URIs of 8000 octets."
+    },
+    {
+      "order": 2,
+      "version": "Relocation commit",
+      "sha": "efb66fc82a3fc8402eed7521d6cf0b198d989448",
+      "date": "2019-09-04T04:48:23Z",
+      "blob_sha": "851360ae8f244be054a5e1147573f279c60f2a93",
+      "locator": "uri#L599-L660",
+      "content": "Removes scheme-specific paragraphs and adds one general recommendation for URIs in protocol elements."
+    },
+    {
+      "order": 3,
+      "version": "Upstream merge",
+      "sha": "04e2772d2a2dce427e86c6853c3dbeddc200cb96",
+      "date": "2019-09-04T04:51:28Z",
+      "blob_sha": "0abdd81497a6360bdabb45860a4933b4b9010b28",
+      "locator": "uri#L599-L660",
+      "content": "General recommendation retained; merge also changes unrelated cache wording elsewhere."
+    },
+    {
+      "order": 4,
+      "version": "Change-note commit",
+      "sha": "3307b22107b287c857e2cb2d48b26e6a6b6dc08e",
+      "date": "2019-09-30T05:33:28Z",
+      "blob_sha": "324e1057ce22513cac3a04d9e4adceba466f8958",
+      "locator": "uri#L599-L660",
+      "content": "General recommendation unchanged; adds note to the Changes section."
+    },
+    {
+      "order": 5,
+      "version": "Final PR branch head",
+      "sha": "9451ae092ed862c46e00f43c4ac07cc5c541ea35",
+      "date": "2019-10-29T13:53:26Z",
+      "blob_sha": "6ce72f2bc17c9e626d8910991a56f1c9e590b1e0",
+      "locator": "uri#L606-L667",
+      "content": "General recommendation retained."
+    },
+    {
+      "order": 6,
+      "version": "PR merge result",
+      "sha": "2b190fc3a46f74e812a9d032a7d2626d23ef550b",
+      "date": "2019-10-29T17:59:16Z",
+      "blob_sha": "6ce72f2bc17c9e626d8910991a56f1c9e590b1e0",
+      "locator": "uri#L606-L667",
+      "content": "Same URI-section blob as final PR branch head."
+    }
+  ],
+  "interpretation": {
+    "claim": "The PR moves the recommendation from scheme-specific URI sections to the general URI section and broadens the stated scope from HTTP/HTTPS URIs to URIs in protocol elements.",
+    "modal_force": "No modal-token change is visible; &RECOMMENDED; remains present.",
+    "nuance": "The issue author's early idea and later July 2019 statement discuss HTTP(S) and then all URI schemes. The exact final wording is a general recommendation about URI lengths in protocol elements.",
+    "boundary": "The PR does not recommend that the entire HTTP/1.1 request line be limited to 8000 octets; it explicitly notes the line can be larger than the URI."
+  },
+  "annotation_status": "pending_first_pass",
+  "methodological_notes": [
+    "No discourse label distribution or agreement estimate is produced before both annotator packets are completed.",
+    "The 20 units are all captured non-empty text-bearing issue and PR records; timeline events and blank review submissions are excluded.",
+    "PR approval and merge events are workflow evidence, not by themselves a formal consensus record.",
+    "The first issue proposal and later broadening are linked to exact document versions; do not infer every semantic transition from the final RFC alone."
+  ]
+}
