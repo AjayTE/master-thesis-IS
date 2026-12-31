@@ -1,6 +1,106 @@
 [
- {"claim_id":"HTTP-006-C01","episode_id":"HTTP-006","claim_type":"proposal","status":"observed","text":"Issue #326 author suggests returning 412 when If-Unmodified-Since is supplied but the resource modification date is unknown, to protect against lost updates.","evidence_ids":["HTTP-006-E01"]},
- {"claim_id":"HTTP-006-C02","episode_id":"HTTP-006","claim_type":"procedural_status","status":"observed","text":"Issue #326 is closed and links PR #348.","evidence_ids":["HTTP-006-E02"]},
- {"claim_id":"HTTP-006-C03","episode_id":"HTTP-006","claim_type":"final_requirement","status":"published","text":"RFC 9110 §13.1.4 says a recipient MUST ignore If-Unmodified-Since if the resource does not have a modification date available.","evidence_ids":["HTTP-006-E03"]},
- {"claim_id":"HTTP-006-C04","episode_id":"HTTP-006","claim_type":"interpretation","status":"analyst_interpretation","text":"The visible proposed default (412) differs from the final rule (ignore the conditional field); the causal deliberative path and rationale remain unverified.","evidence_ids":["HTTP-006-E01","HTTP-006-E03"]}
+  {
+    "claim_id": "HTTP-006-C01",
+    "episode_id": "HTTP-006",
+    "claim_type": "proposal",
+    "status": "observed",
+    "text": "Issue #326 author suggests returning 412 when If-Unmodified-Since is supplied but the resource modification date is unknown, to protect against lost updates.",
+    "evidence_ids": [
+      "HTTP-006-E01"
+    ]
+  },
+  {
+    "claim_id": "HTTP-006-C02",
+    "episode_id": "HTTP-006",
+    "claim_type": "procedural_status",
+    "status": "observed",
+    "text": "Issue #326 is closed and links PR #348.",
+    "evidence_ids": [
+      "HTTP-006-E02"
+    ]
+  },
+  {
+    "claim_id": "HTTP-006-C03",
+    "episode_id": "HTTP-006",
+    "claim_type": "final_requirement",
+    "status": "published",
+    "text": "RFC 9110 §13.1.4 says a recipient MUST ignore If-Unmodified-Since if the resource does not have a modification date available.",
+    "evidence_ids": [
+      "HTTP-006-E03"
+    ]
+  },
+  {
+    "claim_id": "HTTP-006-C04",
+    "episode_id": "HTTP-006",
+    "claim_type": "interpretation",
+    "status": "analyst_interpretation",
+    "text": "The visible proposed default (412) differs from the final rule (ignore the conditional field); the causal deliberative path and rationale remain unverified.",
+    "evidence_ids": [
+      "HTTP-006-E01",
+      "HTTP-006-E03"
+    ]
+  },
+  {
+    "claim_id": "HTTP-006-C05",
+    "episode_id": "HTTP-006",
+    "claim_type": "baseline_requirement",
+    "status": "source_verified",
+    "text": "The pre-change text applies the If-Unmodified-Since condition generally and requires 412 or a qualifying 2xx when the selected representation's last modification date is more recent than the field date; it has no special case for resources with no modification date.",
+    "evidence_ids": [
+      "HTTP-006-E04",
+      "HTTP-006-E11"
+    ]
+  },
+  {
+    "claim_id": "HTTP-006-C06",
+    "episode_id": "HTTP-006",
+    "claim_type": "version_lineage",
+    "status": "source_verified",
+    "text": "The PR initially restricted evaluation to unsafe methods, later backed out that restriction, added an explicit no-date paragraph with an erroneous If-Modified-Since field reference, and ultimately removed that separate paragraph while retaining a conditional If-Unmodified-Since prohibition that applies only when a modification date exists.",
+    "evidence_ids": [
+      "HTTP-006-E05",
+      "HTTP-006-E06",
+      "HTTP-006-E07",
+      "HTTP-006-E08",
+      "HTTP-006-E10",
+      "HTTP-006-E11",
+      "HTTP-006-E12"
+    ]
+  },
+  {
+    "claim_id": "HTTP-006-C07",
+    "episode_id": "HTTP-006",
+    "claim_type": "normative_change_deliberation",
+    "status": "source_verified",
+    "text": "Reviewers explicitly characterize the no-modification-date change as normative and debate whether it should appear in the Changes section; the final PR change note describes it as clarifying that If-Unmodified-Since does not apply to a resource without a concept of modification time.",
+    "evidence_ids": [
+      "HTTP-006-E08",
+      "HTTP-006-E09",
+      "HTTP-006-E10",
+      "HTTP-006-E12"
+    ]
+  },
+  {
+    "claim_id": "HTTP-006-C08",
+    "episode_id": "HTTP-006",
+    "claim_type": "final_standard",
+    "status": "published",
+    "text": "RFC 9110 §13.1.4 explicitly requires a recipient to ignore If-Unmodified-Since when the resource does not have a modification date available.",
+    "evidence_ids": [
+      "HTTP-006-E13"
+    ]
+  },
+  {
+    "claim_id": "HTTP-006-C09",
+    "episode_id": "HTTP-006",
+    "claim_type": "analyst_interpretation",
+    "status": "analyst_interpretation",
+    "text": "The final result differs from the issue author's proposed default of 412: when no modification date exists, the condition is ignored. The PR merge expresses the core condition through a scope-limited prohibition, while RFC 9110 later states the ignore outcome explicitly. This is a normative applicability/scope clarification, not merely a change of modal token.",
+    "evidence_ids": [
+      "HTTP-006-E01",
+      "HTTP-006-E11",
+      "HTTP-006-E12",
+      "HTTP-006-E13"
+    ]
+  }
 ]
