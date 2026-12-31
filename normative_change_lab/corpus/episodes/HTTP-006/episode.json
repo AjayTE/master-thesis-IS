@@ -40,13 +40,26 @@
     "semantic_status": "source_verified_with_researcher_interpretation"
   },
   "discourse_coverage": {
-    "source_snapshot_records": 48,
-    "text_bearing_discussion_items": 18,
-    "issue_and_issue_comments": 3,
-    "pr_description": 1,
+    "snapshot_records": 48,
+    "text_bearing_discussion_units": 16,
+    "issue_opening": 1,
+    "issue_comments": 2,
+    "pull_request_description": 1,
     "pr_review_comments": 7,
+    "pr_review_bodies": 2,
     "pr_comments": 3,
-    "substantive_review_body_records": 4,
-    "note": "Non-empty content includes a small number of substantive review bodies. Timeline events and empty review submissions are not counted as discourse utterances."
-  }
+    "timeline_events_excluded": 8,
+    "empty_review_submissions_excluded": 9,
+    "source_forms": {
+      "issue": 1,
+      "issue_comment": 2,
+      "pull_request": 1,
+      "pr_review_comment": 7,
+      "pr_review": 2,
+      "pr_comment": 3
+    },
+    "annotation_batch": "normative_change_lab/corpus/episodes/HTTP-006/annotation_batches/HTTP-006-discourse-v1/",
+    "note": "Sixteen non-empty text-bearing source records; timeline-event duplicates and empty review submissions are not counted. Two issue comments and seven inline review comments are retained as distinct contributions."
+  },
+  "discourse_annotation_status": "prepared_for_first_pass_annotation_16_units"
 }
