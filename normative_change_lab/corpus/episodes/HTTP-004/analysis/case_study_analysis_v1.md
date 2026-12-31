@@ -1,7 +1,7 @@
 # HTTP-004 — Generalising the 8,000-octet URI-length recommendation
 
 **Analysis ID:** `HTTP-004-SCOPE-GENERALISATION-RECONSTRUCTION-V1`  
-**Status:** exact PR base, initial HTTP/HTTPS edits, relocation commit, upstream merge, change-note commit, final branch head and PR merge text have been inspected at immutable Git revisions. The final recommendation is confirmed in RFC 9110 §2.3. A 20-unit discourse annotation batch is prepared but not yet labelled.
+**Status:** exact PR base, initial HTTP/HTTPS edits, relocation commit, upstream merge, change-note commit, final branch head and PR merge text have been inspected at immutable Git revisions. The final recommendation is confirmed in RFC 9110 §2.3. The 20-unit discourse batch has completed independent A/B annotation and researcher-led, AI-assisted adjudication. The first-pass report is preserved separately from the adjudicated labels.
 
 ## 1. Why this is a useful contrast case
 
@@ -107,11 +107,11 @@ This case allows the framework to test whether it can recover:
 
 A first-pass discourse annotation batch of 20 distinct non-empty contributions is prepared in `annotation_batches/HTTP-004-discourse-v1/`. It includes one issue opening, 12 issue comments, one PR description, three non-empty PR review bodies and three PR comments. Timeline events and blank review submissions are excluded.
 
-The annotator A and B CSVs contain the same 20 IDs in different orders and have blank labels. No HTTP-004 inter-annotator agreement, adjudication or discourse-label distribution is reported yet. The unit and source-map JSONL files preserve annotation text separately from source IDs and author mapping.
+The A/B submissions contain the same 20 IDs in different orders. First-pass raw agreement / Cohen's κ was: primary move 90.0% / 0.886; secondary move 70.0% / 0.577; normative stance 80.0% / 0.705; relation to change 70.0% / 0.643; decision signal 90.0% / 0.778; reply relation 50.0% / 0.167; confidence 85.0% / 0.000 (linear-weighted). Exact all-seven-field agreement was 2/20 (10%). Target spans: both blank 16; both selected 3 (all three exact); A-only 1; B-only 0. Three first-pass `relation_to_change` cells used `clarifies`, which is outside the v1 enum; raw values are retained, and the 17-row schema-valid paired subset had 82.4% agreement (κ=0.783). The unit and source-map JSONL files preserve annotation text separately from source IDs and author mapping. The final reference layer contains 20 researcher-approved decisions with rationales. This was researcher-led, AI-assisted adjudication, not a third independent annotation.
 
 ## 9. Limitations
 
-- The annotation batch is prepared, not yet independently labelled by two annotators.
+- This remains a purposive single-case sample; the annotation metrics describe these 20 contributions and do not establish population-level reliability.
 - The case comes from one IETF repository and one URI-length discussion; it does not establish generalization across standards bodies.
 - The exact text lineage confirms scope generalisation, but does not itself quantify how reliably a model can infer that change from the discussion.
 - GitHub review status and merge are workflow evidence, not by themselves a complete formal consensus record.
