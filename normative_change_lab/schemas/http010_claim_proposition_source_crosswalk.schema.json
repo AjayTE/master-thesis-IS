@@ -1,0 +1,110 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http010-claim-proposition-source-crosswalk.schema.json",
+  "title": "HTTP-010 proposed claim-to-proposition/source crosswalk row",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "crosswalk_id",
+    "episode_id",
+    "claim_id",
+    "claim_type",
+    "claim_status",
+    "claim_text",
+    "episode_evidence_ids",
+    "proposed_proposition_links",
+    "proposed_contextual_proposition_links",
+    "evidence_to_version_trace",
+    "evidence_ids_without_shared_proposition_pointer",
+    "coverage_note",
+    "status",
+    "adjudication_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "crosswalk_id": {
+      "const": "HTTP-010-CLAIM-PROPOSITION-SOURCE-CROSSWALK-V1"
+    },
+    "episode_id": {
+      "const": "HTTP-010"
+    },
+    "claim_id": {
+      "enum": [
+        "HTTP-010-C01",
+        "HTTP-010-C02",
+        "HTTP-010-C03",
+        "HTTP-010-C04",
+        "HTTP-010-C05"
+      ]
+    },
+    "episode_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HTTP-010-E0[1-7]$"
+      }
+    },
+    "proposed_proposition_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "proposition_id",
+          "relation_semantics",
+          "evidence_id_overlap",
+          "version_id",
+          "version_order",
+          "version_role",
+          "version_context_id",
+          "source_type",
+          "document_locator",
+          "source_node_status"
+        ],
+        "properties": {
+          "relation_semantics": {
+            "const": "shared_episode_evidence_pointer_not_independent_evidence_claim"
+          },
+          "evidence_id_overlap": {
+            "type": "array",
+            "minItems": 1
+          },
+          "source_node_status": {
+            "const": "researcher_ratified_adjudicated_span"
+          }
+        }
+      }
+    },
+    "proposed_contextual_proposition_links": {
+      "type": "array",
+      "maxItems": 0
+    },
+    "evidence_to_version_trace": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "evidence_id",
+          "source_type",
+          "source_id",
+          "date",
+          "url",
+          "version_context_ids",
+          "related_context_ids",
+          "note"
+        ]
+      }
+    },
+    "evidence_ids_without_shared_proposition_pointer": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "const": "pending_researcher_review"
+    }
+  }
+}
