@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/cross-case-evaluation-plan-v1.schema.json",
+  "title": "NormTrace cross-case evaluation plan v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "plan_id",
+    "created_on",
+    "status",
+    "research_question",
+    "study_claim_boundary",
+    "portfolio",
+    "case_matrix",
+    "task_specs",
+    "method_conditions",
+    "split_and_leakage_policy",
+    "human_reference_gate",
+    "statistical_reporting",
+    "error_taxonomy",
+    "execution_gates",
+    "frozen_inputs",
+    "output_contract"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "plan_id": {
+      "const": "NORMTRACE-CROSS-CASE-EVALUATION-V1"
+    },
+    "created_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "status": {
+      "const": "evaluation_design_only_no_new_model_runs"
+    },
+    "research_question": {
+      "type": "string"
+    },
+    "portfolio": {
+      "type": "object",
+      "required": [
+        "episodes",
+        "claims",
+        "episode_evidence_records",
+        "adjudicated_proposition_reference_rows",
+        "direct_shared_evidence_pointer_links",
+        "contextual_only_claim_source_links",
+        "discussion_to_claim_rows_with_adjudicated_links",
+        "discussion_to_claim_links",
+        "ratified_proposition_lineage_edges",
+        "gold_status"
+      ]
+    },
+    "case_matrix": {
+      "type": "array",
+      "minItems": 5,
+      "maxItems": 5
+    },
+    "task_specs": {
+      "type": "array",
+      "minItems": 9,
+      "maxItems": 9
+    },
+    "method_conditions": {
+      "type": "array",
+      "minItems": 4
+    },
+    "execution_gates": {
+      "type": "array",
+      "minItems": 7
+    },
+    "frozen_inputs": {
+      "type": "array",
+      "minItems": 20
+    },
+    "output_contract": {
+      "type": "object",
+      "required": [
+        "run_manifest",
+        "task_result_denominator",
+        "preserve_raw",
+        "no_overwrite",
+        "ci_policy"
+      ]
+    }
+  }
+}
