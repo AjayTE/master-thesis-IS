@@ -23,7 +23,9 @@
     "supplementary_commit_pinned_section_windows_added": 3,
     "final_commit_pinned_text_windows": 37,
     "published_standard_text_excerpts": 2,
-    "note": "The earlier count discrepancy is reconciled for this annotation packet by adding three exact section-level source windows from already-pinned commits. These are supplementary windows, not additional versions. Three separate official RFC locator-only tasks are additional annotation units beyond the 39 text excerpts."
+    "additional_official_source_locator_tasks": 3,
+    "status": "reconciled_for_annotation_window_inventory",
+    "note": "The original context-file enumeration contained 34 commit-context rows plus two published excerpts. Three supplementary section windows from those same immutable commits bring the embedded inventory to 37 commit-pinned windows plus two published-standard excerpts. Three locator-only RFC tasks are additional annotation units beyond the 39 embedded text windows."
   },
   "source_files": [
     {
@@ -78,16 +80,16 @@
     "end_offset_exclusive": true
   },
   "alignment_key": {
-    "path": "researcher_gold_alignment_key_v1.jsonl",
+    "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/researcher_gold_alignment_key_v1.jsonl",
     "git_blob_sha": "4c65de62586f4dacf3ba68ca820abd57889c119b",
     "count": 82,
-    "counts": {
+    "alignment_status_counts": {
       "exact_substring": 80,
       "official_locator_only": 2
     }
   },
   "source_master": {
-    "path": "source_windows_master_v1.jsonl",
+    "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/source_windows_master_v1.jsonl",
     "git_blob_sha": "3ac80b1f6cf7541ac35ec760581f8fd9b4c9fa90",
     "count": 42
   },
@@ -116,7 +118,18 @@
       "version_date"
     ],
     "distribution_rule": "Share only one annotator packet with each annotator. Do not share source master, alignment key, manifest or repository access before both submissions are locked.",
-    "limitation": "The repository is public; this is operational blinding, not access control."
+    "limitation": "The repository is public; this is operational blinding, not access control.",
+    "order_method": "FNV-1a 32-bit ordering over annotator label and opaque annotation ID; deterministic permutation, not a security mechanism."
   },
-  "integrity_status": "Packet data structurally assembled; tests authored but not executed; no first-pass annotation results yet."
+  "integrity_status": "42 annotation units assembled; all 82 existing proposition rows aligned; tests authored_not_executed; no annotator submissions received.",
+  "alignment_audit": {
+    "source_gold": "normative_change_lab/corpus/annotations/adjudicated_propositions_v6.jsonl",
+    "source_gold_git_blob_sha": "a38eab9f2c6e0cfdc311f9e4b507ce2d21ede764",
+    "gold_count": 82,
+    "aligned_count": 82,
+    "exact_substring": 80,
+    "official_locator_only": 2,
+    "unmapped": 0,
+    "note": "All 82 current proposition references align to an inline exact source span or a locator-only official RFC task. This checks coverage of the existing reference layer, not exhaustiveness of the reference set."
+  }
 }
