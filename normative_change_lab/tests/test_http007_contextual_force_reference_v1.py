@@ -44,6 +44,10 @@ def test_commit_pinned_surface_and_context_offsets_resolve_without_copying_full_
         assert digest(source_text) == ref["full_context_sha256"]
         list_text = codepoint_slice(source_text, ref["full_list_start"], ref["full_list_end"])
         assert digest(list_text) == ref["full_list_sha256"]
+        force_start, force_end = ref["force_paragraph_start"], ref["force_paragraph_end"]
+        force_text = codepoint_slice(source_text, force_start, force_end)
+        assert force_text == row["source_spans"]["force_paragraph"]["surface_text"]
+        assert digest(force_text) == ref["force_paragraph_sha256"]
         start, end = ref["target_item_start"], ref["target_item_end"]
         assert codepoint_slice(source_text, start, end) == row["proposed_proposition"]["surface_text"]
         assert digest(row["proposed_proposition"]["surface_text"]) == row["source_spans"]["target_item"]["surface_sha256"]
