@@ -36,3 +36,31 @@ def test_claim_proposition_crosswalk_uses_only_exact_evidence_intersections_for_
             assert link["evidence_id_overlap"]
             assert set(link["evidence_id_overlap"]).issubset(claim_evidence)
             assert link["relation_semantics"] == "shared_episode_evidence_pointer_not_independent_evidence_claim"
+
+
+
+def test_http006_adjudicated_crosswalk_records_two_ratified_batches_without_promoting_context_links():
+    rows = read_jsonl(AUDIT / "http006_discussion_claim_crosswalk_v1_adjudicated.jsonl")
+    assert len(rows) == 10
+    assert {row["annotation_id"] for row in rows} == {f"DM-{i:03d}" for i in range(1, 11)}
+    assert all(row["adjudication_status"] == "researcher_ratified" for row in rows)
+    by_id = {row["annotation_id"]: row for row in rows}
+    assert [link["claim_id"] for link in by_id["DM-006"]["adjudicated_claim_links"]] == ["HTTP-006-C06"]
+    assert [link["claim_id"] for link in by_id["DM-007"]["adjudicated_claim_links"]] == ["HTTP-006-C06"]
+    assert by_id["DM-008"]["adjudicated_claim_links"][0]["claim_id"] == "HTTP-006-C06"
+    assert by_id["DM-008"]["adjudicated_claim_links"][0]["proposed_strength"] == "low"
+    assert by_id["DM-009"]["adjudicated_claim_links"] == []
+    assert by_id["DM-010"]["adjudicated_claim_links"] == []
+    assert all(row["adjudicated_proposition_context_ids"] == [] for row in rows)
+
+
+def test_http006_decision_ledger_has_ten_ratified_and_six_pending_units():
+    rows = read_jsonl(AUDIT / "http006_discussion_claim_decisions_v1.jsonl")
+    assert len(rows) == 16
+    ratified = [row for row in rows if row["status"] == "researcher_ratified"]
+    pending = [row for row in rows if row["status"] == "pending_researcher_ratification"]
+    assert len(ratified) == 10
+    assert len(pending) == 6
+    batch2 = {row["annotation_id"]: row for row in ratified if row["review_batch"] == "batch_2"}
+    assert set(batch2) == {f"DM-{i:03d}" for i in range(6, 11)}
+    assert all(row["decision"] == "accept_as_proposed" for row in batch2.values())
