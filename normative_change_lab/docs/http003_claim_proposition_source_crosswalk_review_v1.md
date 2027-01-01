@@ -1,6 +1,6 @@
 # HTTP-003 claim-to-proposition/source crosswalk — review v1
 
-**Status:** Seven-claim proposal pending researcher review. Prepared 2027-01-01. No claim, evidence, proposition, source-provenance or version-context source records are modified.
+**Status:** Batch 1 (C01–C05) is researcher-ratified; Batch 2 (C06–C07) remains pending. Prepared 2027-01-01. No claim, evidence, proposition, source-provenance or version-context source records are modified.
 
 ## Purpose
 
@@ -80,3 +80,12 @@ E10 describes two approval submissions, two commented submissions, and duplicate
 - **Batch 2:** C06–C07 (two rows; three direct pointers and no contextual links).
 
 Accepting a row adjudicates only the claim-to-proposition/source relation. It does not change proposition gold, promote source candidates, decide modal equivalence, or add causal/temporal edges. Original proposal and decision files remain pending until the researcher explicitly ratifies them.
+
+
+## Batch 1 ratification — 2027-01-01
+
+The researcher explicitly accepted C01–C05 exactly as proposed with the text “Yess sounds good”. The five-row adjudicated layer contains fourteen direct shared-evidence-pointer links and one contextual-only reference. C01 retains two direct pointers; C02 is unlinked as workflow metadata; C03 points to the published RFC candidate; C04 retains five direct documentary pointers and one contextual-only formal-notation reference to RFC 9111 §1.1; C05 retains six direct links across the initial patch, two upstream-sync snapshots, PR base and upstream merge.
+
+The question of whether lowercase **can** was intended to carry exactly the same normative force as BCP 14 **MAY** remains unresolved. The RFC §1.1 contextual link frames the all-capitals convention but does not settle authorial intent. The PR-base snapshot remains a branch comparison, not the chronological parent. The existing version-order discrepancy between proposition records and context rows is preserved explicitly; no source record is rewritten.
+
+The [Batch 1 adjudicated layer](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl), [Batch 1 decision ledger](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_decisions_batch1_adjudicated.jsonl), [seven-row status ledger](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_decisions_v2_status.jsonl), and [partial manifest v2](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_crosswalk_manifest_v2.json) record the decision. C06–C07 remain pending with three direct pointers and no contextual links. The original seven-row proposal and initial pending ledger remain unchanged. Candidate source nodes remain candidate-only; no proposition gold, source provenance, temporal edges or causal claims are changed. Tests are authored but not executed.
