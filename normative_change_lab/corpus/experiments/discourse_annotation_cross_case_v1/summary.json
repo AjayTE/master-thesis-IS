@@ -1,0 +1,2443 @@
+{
+  "analysis_id": "DISCOURSE-ANNOTATION-CROSS-CASE-V1",
+  "n_total": 114,
+  "case_order": [
+    "HTTP-007",
+    "HTTP-006",
+    "HTTP-004",
+    "HTTP-010"
+  ],
+  "per_case": {
+    "HTTP-007": {
+      "n": 41,
+      "fields": {
+        "primary_move": {
+          "n": 41,
+          "agreement_n": 33,
+          "raw_agreement": 0.8048780487804879,
+          "cohen_kappa": 0.7770224337185588,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "acceptance": 0.07317073170731707,
+            "clarification": 0.14634146341463414,
+            "editorial_suggestion": 0.07317073170731707,
+            "meta_discussion": 0.04878048780487805,
+            "objection": 0.21951219512195122,
+            "problem_statement": 0.024390243902439025,
+            "procedural_update": 0.14634146341463414,
+            "proposal": 0.07317073170731707,
+            "question": 0.0975609756097561,
+            "rationale": 0.0975609756097561
+          },
+          "annotator_B_prevalence": {
+            "acceptance": 0.04878048780487805,
+            "clarification": 0.14634146341463414,
+            "editorial_suggestion": 0.0975609756097561,
+            "meta_discussion": 0,
+            "objection": 0.1951219512195122,
+            "problem_statement": 0.07317073170731707,
+            "procedural_update": 0.14634146341463414,
+            "proposal": 0.07317073170731707,
+            "question": 0.0975609756097561,
+            "rationale": 0.12195121951219512
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "clarification -> problem_statement",
+              "count": 1
+            },
+            {
+              "pair": "rationale -> problem_statement",
+              "count": 1
+            },
+            {
+              "pair": "acceptance -> clarification",
+              "count": 1
+            },
+            {
+              "pair": "meta_discussion -> acceptance",
+              "count": 1
+            },
+            {
+              "pair": "meta_discussion -> rationale",
+              "count": 1
+            },
+            {
+              "pair": "clarification -> rationale",
+              "count": 1
+            },
+            {
+              "pair": "objection -> clarification",
+              "count": 1
+            },
+            {
+              "pair": "acceptance -> editorial_suggestion",
+              "count": 1
+            }
+          ]
+        },
+        "secondary_move": {
+          "n": 41,
+          "agreement_n": 27,
+          "raw_agreement": 0.6585365853658537,
+          "cohen_kappa": 0.5143824027072758,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "": 0.4878048780487805,
+            "clarification": 0.04878048780487805,
+            "editorial_suggestion": 0.0975609756097561,
+            "objection": 0.024390243902439025,
+            "procedural_update": 0.04878048780487805,
+            "proposal": 0.12195121951219512,
+            "question": 0.07317073170731707,
+            "rationale": 0.0975609756097561
+          },
+          "annotator_B_prevalence": {
+            "": 0.5365853658536586,
+            "clarification": 0.07317073170731707,
+            "editorial_suggestion": 0.12195121951219512,
+            "objection": 0.07317073170731707,
+            "procedural_update": 0.024390243902439025,
+            "proposal": 0.07317073170731707,
+            "question": 0.07317073170731707,
+            "rationale": 0.024390243902439025
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "proposal -> editorial_suggestion",
+              "count": 2
+            },
+            {
+              "pair": "question -> ",
+              "count": 1
+            },
+            {
+              "pair": "rationale -> ",
+              "count": 1
+            },
+            {
+              "pair": "editorial_suggestion -> clarification",
+              "count": 1
+            },
+            {
+              "pair": " -> clarification",
+              "count": 1
+            },
+            {
+              "pair": "objection -> proposal",
+              "count": 1
+            },
+            {
+              "pair": "clarification -> ",
+              "count": 1
+            },
+            {
+              "pair": "rationale -> objection",
+              "count": 1
+            },
+            {
+              "pair": "clarification -> objection",
+              "count": 1
+            },
+            {
+              "pair": "procedural_update -> ",
+              "count": 1
+            },
+            {
+              "pair": "rationale -> clarification",
+              "count": 1
+            },
+            {
+              "pair": " -> question",
+              "count": 1
+            },
+            {
+              "pair": "proposal -> objection",
+              "count": 1
+            }
+          ]
+        },
+        "normative_stance": {
+          "n": 41,
+          "agreement_n": 23,
+          "raw_agreement": 0.5609756097560976,
+          "cohen_kappa": 0.4100719424460432,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "neutral_or_descriptive": 0.12195121951219512,
+            "not_applicable": 0.34146341463414637,
+            "opposes": 0.024390243902439025,
+            "qualifies_or_modifies": 0.24390243902439024,
+            "supports": 0.2682926829268293
+          },
+          "annotator_B_prevalence": {
+            "neutral_or_descriptive": 0.21951219512195122,
+            "not_applicable": 0.3902439024390244,
+            "opposes": 0.024390243902439025,
+            "qualifies_or_modifies": 0.12195121951219512,
+            "supports": 0.24390243902439024
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "qualifies_or_modifies -> not_applicable",
+              "count": 5
+            },
+            {
+              "pair": "not_applicable -> supports",
+              "count": 3
+            },
+            {
+              "pair": "supports -> qualifies_or_modifies",
+              "count": 2
+            },
+            {
+              "pair": "qualifies_or_modifies -> neutral_or_descriptive",
+              "count": 2
+            },
+            {
+              "pair": "supports -> not_applicable",
+              "count": 2
+            },
+            {
+              "pair": "supports -> neutral_or_descriptive",
+              "count": 1
+            },
+            {
+              "pair": "not_applicable -> neutral_or_descriptive",
+              "count": 1
+            },
+            {
+              "pair": "not_applicable -> qualifies_or_modifies",
+              "count": 1
+            },
+            {
+              "pair": "qualifies_or_modifies -> supports",
+              "count": 1
+            }
+          ]
+        },
+        "relation_to_change": {
+          "n": 41,
+          "agreement_n": 27,
+          "raw_agreement": 0.6585365853658537,
+          "cohen_kappa": 0.5648218347232753,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "broadens": 0.04878048780487805,
+            "clarifies": 0.0975609756097561,
+            "contests": 0.04878048780487805,
+            "explains": 0.14634146341463414,
+            "introduces": 0.024390243902439025,
+            "narrows": 0.04878048780487805,
+            "records_status": 0.17073170731707318,
+            "revises_wording": 0.36585365853658536,
+            "supports": 0,
+            "unrelated": 0.04878048780487805
+          },
+          "annotator_B_prevalence": {
+            "broadens": 0.024390243902439025,
+            "clarifies": 0.04878048780487805,
+            "contests": 0.024390243902439025,
+            "explains": 0.21951219512195122,
+            "introduces": 0.0975609756097561,
+            "narrows": 0.024390243902439025,
+            "records_status": 0.12195121951219512,
+            "revises_wording": 0.4146341463414634,
+            "supports": 0.024390243902439025,
+            "unrelated": 0
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "broadens -> introduces",
+              "count": 2
+            },
+            {
+              "pair": "narrows -> explains",
+              "count": 1
+            },
+            {
+              "pair": "narrows -> introduces",
+              "count": 1
+            },
+            {
+              "pair": "revises_wording -> clarifies",
+              "count": 1
+            },
+            {
+              "pair": "clarifies -> explains",
+              "count": 1
+            },
+            {
+              "pair": "unrelated -> supports",
+              "count": 1
+            },
+            {
+              "pair": "records_status -> explains",
+              "count": 1
+            },
+            {
+              "pair": "records_status -> revises_wording",
+              "count": 1
+            },
+            {
+              "pair": "clarifies -> revises_wording",
+              "count": 1
+            },
+            {
+              "pair": "contests -> revises_wording",
+              "count": 1
+            },
+            {
+              "pair": "unrelated -> revises_wording",
+              "count": 1
+            },
+            {
+              "pair": "clarifies -> broadens",
+              "count": 1
+            },
+            {
+              "pair": "revises_wording -> narrows",
+              "count": 1
+            }
+          ]
+        },
+        "decision_signal": {
+          "n": 41,
+          "agreement_n": 28,
+          "raw_agreement": 0.6829268292682927,
+          "cohen_kappa": 0.23309352517985626,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "accept": 0.07317073170731707,
+            "defer_or_open": 0.21951219512195122,
+            "no_signal": 0.6341463414634146,
+            "reject": 0.07317073170731707
+          },
+          "annotator_B_prevalence": {
+            "accept": 0.04878048780487805,
+            "defer_or_open": 0.04878048780487805,
+            "no_signal": 0.9024390243902439,
+            "reject": 0
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "defer_or_open -> no_signal",
+              "count": 7
+            },
+            {
+              "pair": "reject -> no_signal",
+              "count": 3
+            },
+            {
+              "pair": "accept -> no_signal",
+              "count": 2
+            },
+            {
+              "pair": "no_signal -> accept",
+              "count": 1
+            }
+          ]
+        },
+        "reply_relation": {
+          "n": 41,
+          "agreement_n": 24,
+          "raw_agreement": 0.5853658536585366,
+          "cohen_kappa": 0.3996554694229113,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "clarifies": 0.14634146341463414,
+            "contests": 0.17073170731707318,
+            "implements": 0.0975609756097561,
+            "no_clear_relation": 0.12195121951219512,
+            "responds_to": 0.4146341463414634,
+            "supports": 0.04878048780487805
+          },
+          "annotator_B_prevalence": {
+            "clarifies": 0,
+            "contests": 0.21951219512195122,
+            "implements": 0.07317073170731707,
+            "no_clear_relation": 0.0975609756097561,
+            "responds_to": 0.6097560975609756,
+            "supports": 0
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "clarifies -> responds_to",
+              "count": 5
+            },
+            {
+              "pair": "responds_to -> contests",
+              "count": 4
+            },
+            {
+              "pair": "supports -> responds_to",
+              "count": 2
+            },
+            {
+              "pair": "contests -> responds_to",
+              "count": 2
+            },
+            {
+              "pair": "no_clear_relation -> responds_to",
+              "count": 2
+            },
+            {
+              "pair": "clarifies -> no_clear_relation",
+              "count": 1
+            },
+            {
+              "pair": "implements -> responds_to",
+              "count": 1
+            }
+          ]
+        },
+        "confidence": {
+          "n": 41,
+          "agreement_n": 36,
+          "raw_agreement": 0.8780487804878049,
+          "cohen_kappa": 0.2205323193916351,
+          "kappa_method": "linear_weighted_ordinal_low_medium_high",
+          "annotator_A_prevalence": {
+            "high": 0.9024390243902439,
+            "medium": 0.0975609756097561
+          },
+          "annotator_B_prevalence": {
+            "high": 0.926829268292683,
+            "medium": 0.07317073170731707
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "medium -> high",
+              "count": 3
+            },
+            {
+              "pair": "high -> medium",
+              "count": 2
+            }
+          ]
+        }
+      },
+      "exact_match_counts": {
+        "six_categorical_fields": 3,
+        "seven_fields_including_confidence": 3
+      },
+      "target_span": {
+        "both_blank": 25,
+        "both_filled": 5,
+        "both_filled_exact": 2,
+        "both_filled_different": 3,
+        "A_only": 11,
+        "B_only": 0
+      },
+      "invalid_relation_to_change_cells": 6,
+      "invalid_relation_to_change_units": 5,
+      "valid_relation_to_change_pair_subset": {
+        "n": 36,
+        "agreement_n": 26,
+        "raw_agreement": 0.7222222222222222,
+        "cohen_kappa": 0.6330275229357798,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "broadens": 0.05555555555555555,
+          "contests": 0.05555555555555555,
+          "explains": 0.16666666666666666,
+          "introduces": 0.027777777777777776,
+          "narrows": 0.05555555555555555,
+          "records_status": 0.19444444444444445,
+          "revises_wording": 0.3888888888888889,
+          "supports": 0,
+          "unrelated": 0.05555555555555555
+        },
+        "annotator_B_prevalence": {
+          "broadens": 0,
+          "contests": 0.027777777777777776,
+          "explains": 0.2222222222222222,
+          "introduces": 0.1111111111111111,
+          "narrows": 0.027777777777777776,
+          "records_status": 0.1388888888888889,
+          "revises_wording": 0.4444444444444444,
+          "supports": 0.027777777777777776,
+          "unrelated": 0
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "broadens -> introduces",
+            "count": 2
+          },
+          {
+            "pair": "narrows -> explains",
+            "count": 1
+          },
+          {
+            "pair": "narrows -> introduces",
+            "count": 1
+          },
+          {
+            "pair": "unrelated -> supports",
+            "count": 1
+          },
+          {
+            "pair": "records_status -> explains",
+            "count": 1
+          },
+          {
+            "pair": "records_status -> revises_wording",
+            "count": 1
+          },
+          {
+            "pair": "contests -> revises_wording",
+            "count": 1
+          },
+          {
+            "pair": "unrelated -> revises_wording",
+            "count": 1
+          },
+          {
+            "pair": "revises_wording -> narrows",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "HTTP-006": {
+      "n": 16,
+      "fields": {
+        "primary_move": {
+          "n": 16,
+          "agreement_n": 12,
+          "raw_agreement": 0.75,
+          "cohen_kappa": 0.7130044843049327,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "clarification": 0,
+            "editorial_suggestion": 0.0625,
+            "meta_discussion": 0.3125,
+            "objection": 0.0625,
+            "problem_statement": 0.125,
+            "procedural_update": 0.125,
+            "proposal": 0.125,
+            "question": 0.0625,
+            "rationale": 0.0625,
+            "rejection_or_withdrawal": 0.0625
+          },
+          "annotator_B_prevalence": {
+            "clarification": 0.0625,
+            "editorial_suggestion": 0.0625,
+            "meta_discussion": 0.1875,
+            "objection": 0.125,
+            "problem_statement": 0.125,
+            "procedural_update": 0.0625,
+            "proposal": 0.1875,
+            "question": 0.125,
+            "rationale": 0,
+            "rejection_or_withdrawal": 0.0625
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "rationale -> clarification",
+              "count": 1
+            },
+            {
+              "pair": "procedural_update -> proposal",
+              "count": 1
+            },
+            {
+              "pair": "meta_discussion -> question",
+              "count": 1
+            },
+            {
+              "pair": "meta_discussion -> objection",
+              "count": 1
+            }
+          ]
+        },
+        "secondary_move": {
+          "n": 16,
+          "agreement_n": 11,
+          "raw_agreement": 0.6875,
+          "cohen_kappa": 0.627906976744186,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "": 0.25,
+            "editorial_suggestion": 0,
+            "meta_discussion": 0,
+            "objection": 0.25,
+            "procedural_update": 0,
+            "proposal": 0.1875,
+            "question": 0.125,
+            "rationale": 0.1875
+          },
+          "annotator_B_prevalence": {
+            "": 0.1875,
+            "editorial_suggestion": 0.0625,
+            "meta_discussion": 0.125,
+            "objection": 0.1875,
+            "procedural_update": 0.0625,
+            "proposal": 0.0625,
+            "question": 0.0625,
+            "rationale": 0.25
+          },
+          "disagreement_pairs": [
+            {
+              "pair": " -> rationale",
+              "count": 1
+            },
+            {
+              "pair": "proposal -> editorial_suggestion",
+              "count": 1
+            },
+            {
+              "pair": "proposal -> procedural_update",
+              "count": 1
+            },
+            {
+              "pair": "question -> meta_discussion",
+              "count": 1
+            },
+            {
+              "pair": "objection -> meta_discussion",
+              "count": 1
+            }
+          ]
+        },
+        "normative_stance": {
+          "n": 16,
+          "agreement_n": 11,
+          "raw_agreement": 0.6875,
+          "cohen_kappa": 0.5480225988700564,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "neutral_or_descriptive": 0,
+            "not_applicable": 0.1875,
+            "opposes": 0.0625,
+            "qualifies_or_modifies": 0.625,
+            "supports": 0.125
+          },
+          "annotator_B_prevalence": {
+            "neutral_or_descriptive": 0.0625,
+            "not_applicable": 0.125,
+            "opposes": 0.0625,
+            "qualifies_or_modifies": 0.375,
+            "supports": 0.375
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "qualifies_or_modifies -> supports",
+              "count": 3
+            },
+            {
+              "pair": "qualifies_or_modifies -> neutral_or_descriptive",
+              "count": 1
+            },
+            {
+              "pair": "not_applicable -> supports",
+              "count": 1
+            }
+          ]
+        },
+        "relation_to_change": {
+          "n": 16,
+          "agreement_n": 11,
+          "raw_agreement": 0.6875,
+          "cohen_kappa": 0.6078431372549019,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "contests": 0.1875,
+            "explains": 0.1875,
+            "introduces": 0.0625,
+            "narrows": 0.125,
+            "records_status": 0.3125,
+            "revises_wording": 0.125
+          },
+          "annotator_B_prevalence": {
+            "contests": 0.0625,
+            "explains": 0.125,
+            "introduces": 0.0625,
+            "narrows": 0.125,
+            "records_status": 0.375,
+            "revises_wording": 0.25
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "contests -> narrows",
+              "count": 1
+            },
+            {
+              "pair": "records_status -> revises_wording",
+              "count": 1
+            },
+            {
+              "pair": "narrows -> revises_wording",
+              "count": 1
+            },
+            {
+              "pair": "contests -> records_status",
+              "count": 1
+            },
+            {
+              "pair": "explains -> records_status",
+              "count": 1
+            }
+          ]
+        },
+        "decision_signal": {
+          "n": 16,
+          "agreement_n": 16,
+          "raw_agreement": 1,
+          "cohen_kappa": 1,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "defer_or_open": 0.25,
+            "no_signal": 0.6875,
+            "reject": 0.0625
+          },
+          "annotator_B_prevalence": {
+            "defer_or_open": 0.25,
+            "no_signal": 0.6875,
+            "reject": 0.0625
+          },
+          "disagreement_pairs": []
+        },
+        "reply_relation": {
+          "n": 16,
+          "agreement_n": 12,
+          "raw_agreement": 0.75,
+          "cohen_kappa": 0.6,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "clarifies": 0,
+            "contests": 0.125,
+            "implements": 0.0625,
+            "no_clear_relation": 0.1875,
+            "responds_to": 0.625
+          },
+          "annotator_B_prevalence": {
+            "clarifies": 0.0625,
+            "contests": 0.1875,
+            "implements": 0.0625,
+            "no_clear_relation": 0.1875,
+            "responds_to": 0.5
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "responds_to -> clarifies",
+              "count": 1
+            },
+            {
+              "pair": "responds_to -> no_clear_relation",
+              "count": 1
+            },
+            {
+              "pair": "no_clear_relation -> responds_to",
+              "count": 1
+            },
+            {
+              "pair": "responds_to -> contests",
+              "count": 1
+            }
+          ]
+        },
+        "confidence": {
+          "n": 16,
+          "agreement_n": 14,
+          "raw_agreement": 0.875,
+          "cohen_kappa": 0.4482758620689655,
+          "kappa_method": "linear_weighted_ordinal_low_medium_high",
+          "annotator_A_prevalence": {
+            "high": 0.9375,
+            "medium": 0.0625
+          },
+          "annotator_B_prevalence": {
+            "high": 0.8125,
+            "medium": 0.1875
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "high -> medium",
+              "count": 2
+            }
+          ]
+        }
+      },
+      "exact_match_counts": {
+        "six_categorical_fields": 6,
+        "seven_fields_including_confidence": 4
+      },
+      "target_span": {
+        "both_blank": 10,
+        "both_filled": 4,
+        "both_filled_exact": 3,
+        "both_filled_different": 1,
+        "A_only": 2,
+        "B_only": 0
+      },
+      "invalid_relation_to_change_cells": 0,
+      "invalid_relation_to_change_units": 0,
+      "valid_relation_to_change_pair_subset": {
+        "n": 16,
+        "agreement_n": 11,
+        "raw_agreement": 0.6875,
+        "cohen_kappa": 0.6078431372549019,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "contests": 0.1875,
+          "explains": 0.1875,
+          "introduces": 0.0625,
+          "narrows": 0.125,
+          "records_status": 0.3125,
+          "revises_wording": 0.125
+        },
+        "annotator_B_prevalence": {
+          "contests": 0.0625,
+          "explains": 0.125,
+          "introduces": 0.0625,
+          "narrows": 0.125,
+          "records_status": 0.375,
+          "revises_wording": 0.25
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "contests -> narrows",
+            "count": 1
+          },
+          {
+            "pair": "records_status -> revises_wording",
+            "count": 1
+          },
+          {
+            "pair": "narrows -> revises_wording",
+            "count": 1
+          },
+          {
+            "pair": "contests -> records_status",
+            "count": 1
+          },
+          {
+            "pair": "explains -> records_status",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "HTTP-004": {
+      "n": 20,
+      "fields": {
+        "primary_move": {
+          "n": 20,
+          "agreement_n": 18,
+          "raw_agreement": 0.9,
+          "cohen_kappa": 0.8863636363636364,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "acceptance": 0.15,
+            "clarification": 0.05,
+            "editorial_suggestion": 0.15,
+            "objection": 0.15,
+            "problem_statement": 0.05,
+            "procedural_update": 0.1,
+            "proposal": 0.1,
+            "question": 0.1,
+            "rationale": 0.15
+          },
+          "annotator_B_prevalence": {
+            "acceptance": 0.2,
+            "clarification": 0.05,
+            "editorial_suggestion": 0.15,
+            "objection": 0.1,
+            "problem_statement": 0.1,
+            "procedural_update": 0.1,
+            "proposal": 0.1,
+            "question": 0.1,
+            "rationale": 0.1
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "objection -> acceptance",
+              "count": 1
+            },
+            {
+              "pair": "rationale -> problem_statement",
+              "count": 1
+            }
+          ]
+        },
+        "secondary_move": {
+          "n": 20,
+          "agreement_n": 14,
+          "raw_agreement": 0.7,
+          "cohen_kappa": 0.5774647887323943,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "": 0.5,
+            "editorial_suggestion": 0.1,
+            "meta_discussion": 0.05,
+            "objection": 0.05,
+            "proposal": 0.15,
+            "question": 0,
+            "rationale": 0.15
+          },
+          "annotator_B_prevalence": {
+            "": 0.45,
+            "editorial_suggestion": 0.1,
+            "meta_discussion": 0.05,
+            "objection": 0,
+            "proposal": 0.25,
+            "question": 0.05,
+            "rationale": 0.1
+          },
+          "disagreement_pairs": [
+            {
+              "pair": " -> proposal",
+              "count": 1
+            },
+            {
+              "pair": "editorial_suggestion -> ",
+              "count": 1
+            },
+            {
+              "pair": "rationale -> proposal",
+              "count": 1
+            },
+            {
+              "pair": "objection -> ",
+              "count": 1
+            },
+            {
+              "pair": " -> question",
+              "count": 1
+            },
+            {
+              "pair": " -> editorial_suggestion",
+              "count": 1
+            }
+          ]
+        },
+        "normative_stance": {
+          "n": 20,
+          "agreement_n": 16,
+          "raw_agreement": 0.8,
+          "cohen_kappa": 0.7047970479704798,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "neutral_or_descriptive": 0.05,
+            "not_applicable": 0.25,
+            "opposes": 0.05,
+            "qualifies_or_modifies": 0.2,
+            "supports": 0.45
+          },
+          "annotator_B_prevalence": {
+            "neutral_or_descriptive": 0.05,
+            "not_applicable": 0.25,
+            "opposes": 0.05,
+            "qualifies_or_modifies": 0.15,
+            "supports": 0.5
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "qualifies_or_modifies -> supports",
+              "count": 1
+            },
+            {
+              "pair": "supports -> qualifies_or_modifies",
+              "count": 1
+            },
+            {
+              "pair": "not_applicable -> supports",
+              "count": 1
+            },
+            {
+              "pair": "qualifies_or_modifies -> not_applicable",
+              "count": 1
+            }
+          ]
+        },
+        "relation_to_change": {
+          "n": 20,
+          "agreement_n": 14,
+          "raw_agreement": 0.7,
+          "cohen_kappa": 0.6428571428571428,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "broadens": 0.05,
+            "clarifies": 0.05,
+            "contests": 0.1,
+            "explains": 0.2,
+            "introduces": 0.05,
+            "narrows": 0,
+            "records_status": 0.1,
+            "revises_wording": 0.4,
+            "supports": 0.05,
+            "unrelated": 0
+          },
+          "annotator_B_prevalence": {
+            "broadens": 0.05,
+            "clarifies": 0.1,
+            "contests": 0.05,
+            "explains": 0.15,
+            "introduces": 0.1,
+            "narrows": 0.1,
+            "records_status": 0.1,
+            "revises_wording": 0.25,
+            "supports": 0.05,
+            "unrelated": 0.05
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "clarifies -> narrows",
+              "count": 1
+            },
+            {
+              "pair": "revises_wording -> introduces",
+              "count": 1
+            },
+            {
+              "pair": "revises_wording -> clarifies",
+              "count": 1
+            },
+            {
+              "pair": "explains -> clarifies",
+              "count": 1
+            },
+            {
+              "pair": "revises_wording -> narrows",
+              "count": 1
+            },
+            {
+              "pair": "contests -> unrelated",
+              "count": 1
+            }
+          ]
+        },
+        "decision_signal": {
+          "n": 20,
+          "agreement_n": 18,
+          "raw_agreement": 0.9,
+          "cohen_kappa": 0.7777777777777779,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "accept": 0.1,
+            "defer_or_open": 0.1,
+            "no_signal": 0.75,
+            "reject": 0.05
+          },
+          "annotator_B_prevalence": {
+            "accept": 0.15,
+            "defer_or_open": 0.05,
+            "no_signal": 0.7,
+            "reject": 0.1
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "no_signal -> accept",
+              "count": 1
+            },
+            {
+              "pair": "defer_or_open -> reject",
+              "count": 1
+            }
+          ]
+        },
+        "reply_relation": {
+          "n": 20,
+          "agreement_n": 10,
+          "raw_agreement": 0.5,
+          "cohen_kappa": 0.16666666666666663,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "clarifies": 0.05,
+            "contests": 0.1,
+            "implements": 0.1,
+            "no_clear_relation": 0.1,
+            "responds_to": 0.5,
+            "supports": 0.15
+          },
+          "annotator_B_prevalence": {
+            "clarifies": 0,
+            "contests": 0.1,
+            "implements": 0.05,
+            "no_clear_relation": 0.1,
+            "responds_to": 0.75,
+            "supports": 0
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "supports -> responds_to",
+              "count": 2
+            },
+            {
+              "pair": "contests -> responds_to",
+              "count": 2
+            },
+            {
+              "pair": "clarifies -> responds_to",
+              "count": 1
+            },
+            {
+              "pair": "supports -> contests",
+              "count": 1
+            },
+            {
+              "pair": "no_clear_relation -> responds_to",
+              "count": 1
+            },
+            {
+              "pair": "responds_to -> no_clear_relation",
+              "count": 1
+            },
+            {
+              "pair": "responds_to -> contests",
+              "count": 1
+            },
+            {
+              "pair": "implements -> responds_to",
+              "count": 1
+            }
+          ]
+        },
+        "confidence": {
+          "n": 20,
+          "agreement_n": 17,
+          "raw_agreement": 0.85,
+          "cohen_kappa": -2.220446049250313e-16,
+          "kappa_method": "linear_weighted_ordinal_low_medium_high",
+          "annotator_A_prevalence": {
+            "high": 1,
+            "medium": 0
+          },
+          "annotator_B_prevalence": {
+            "high": 0.85,
+            "medium": 0.15
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "high -> medium",
+              "count": 3
+            }
+          ]
+        }
+      },
+      "exact_match_counts": {
+        "six_categorical_fields": 2,
+        "seven_fields_including_confidence": 2
+      },
+      "target_span": {
+        "both_blank": 16,
+        "both_filled": 3,
+        "both_filled_exact": 3,
+        "both_filled_different": 0,
+        "A_only": 1,
+        "B_only": 0
+      },
+      "invalid_relation_to_change_cells": 3,
+      "invalid_relation_to_change_units": 3,
+      "valid_relation_to_change_pair_subset": {
+        "n": 17,
+        "agreement_n": 14,
+        "raw_agreement": 0.8235294117647058,
+        "cohen_kappa": 0.7829787234042552,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "broadens": 0.058823529411764705,
+          "contests": 0.11764705882352941,
+          "explains": 0.17647058823529413,
+          "introduces": 0.058823529411764705,
+          "narrows": 0,
+          "records_status": 0.11764705882352941,
+          "revises_wording": 0.4117647058823529,
+          "supports": 0.058823529411764705,
+          "unrelated": 0
+        },
+        "annotator_B_prevalence": {
+          "broadens": 0.058823529411764705,
+          "contests": 0.058823529411764705,
+          "explains": 0.17647058823529413,
+          "introduces": 0.11764705882352941,
+          "narrows": 0.058823529411764705,
+          "records_status": 0.11764705882352941,
+          "revises_wording": 0.29411764705882354,
+          "supports": 0.058823529411764705,
+          "unrelated": 0.058823529411764705
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "revises_wording -> introduces",
+            "count": 1
+          },
+          {
+            "pair": "revises_wording -> narrows",
+            "count": 1
+          },
+          {
+            "pair": "contests -> unrelated",
+            "count": 1
+          }
+        ]
+      }
+    },
+    "HTTP-010": {
+      "n": 37,
+      "fields": {
+        "primary_move": {
+          "n": 37,
+          "agreement_n": 31,
+          "raw_agreement": 0.8378378378378378,
+          "cohen_kappa": 0.8107416879795396,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "clarification": 0.1891891891891892,
+            "objection": 0.16216216216216217,
+            "other": 0,
+            "problem_statement": 0.02702702702702703,
+            "procedural_update": 0.05405405405405406,
+            "proposal": 0.10810810810810811,
+            "question": 0.1891891891891892,
+            "rationale": 0.16216216216216217,
+            "response": 0.10810810810810811
+          },
+          "annotator_B_prevalence": {
+            "clarification": 0.1891891891891892,
+            "objection": 0.16216216216216217,
+            "other": 0.02702702702702703,
+            "problem_statement": 0.05405405405405406,
+            "procedural_update": 0.05405405405405406,
+            "proposal": 0.10810810810810811,
+            "question": 0.13513513513513514,
+            "rationale": 0.1891891891891892,
+            "response": 0.08108108108108109
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "question -> problem_statement",
+              "count": 1
+            },
+            {
+              "pair": "question -> proposal",
+              "count": 1
+            },
+            {
+              "pair": "proposal -> rationale",
+              "count": 1
+            },
+            {
+              "pair": "objection -> rationale",
+              "count": 1
+            },
+            {
+              "pair": "response -> other",
+              "count": 1
+            },
+            {
+              "pair": "rationale -> objection",
+              "count": 1
+            }
+          ]
+        },
+        "secondary_move": {
+          "n": 37,
+          "agreement_n": 22,
+          "raw_agreement": 0.5945945945945946,
+          "cohen_kappa": 0.3516355140186916,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "": 0.6756756756756757,
+            "acceptance": 0,
+            "clarification": 0.02702702702702703,
+            "objection": 0.02702702702702703,
+            "procedural_update": 0.02702702702702703,
+            "proposal": 0.02702702702702703,
+            "question": 0.05405405405405406,
+            "rationale": 0.16216216216216217
+          },
+          "annotator_B_prevalence": {
+            "": 0.4864864864864865,
+            "acceptance": 0.02702702702702703,
+            "clarification": 0,
+            "objection": 0.10810810810810811,
+            "procedural_update": 0,
+            "proposal": 0.02702702702702703,
+            "question": 0.13513513513513514,
+            "rationale": 0.21621621621621623
+          },
+          "disagreement_pairs": [
+            {
+              "pair": " -> objection",
+              "count": 3
+            },
+            {
+              "pair": " -> question",
+              "count": 3
+            },
+            {
+              "pair": " -> rationale",
+              "count": 2
+            },
+            {
+              "pair": "procedural_update -> ",
+              "count": 1
+            },
+            {
+              "pair": "clarification -> question",
+              "count": 1
+            },
+            {
+              "pair": "question -> rationale",
+              "count": 1
+            },
+            {
+              "pair": "rationale -> proposal",
+              "count": 1
+            },
+            {
+              "pair": "rationale -> objection",
+              "count": 1
+            },
+            {
+              "pair": "objection -> rationale",
+              "count": 1
+            },
+            {
+              "pair": "proposal -> acceptance",
+              "count": 1
+            }
+          ]
+        },
+        "normative_stance": {
+          "n": 37,
+          "agreement_n": 31,
+          "raw_agreement": 0.8378378378378378,
+          "cohen_kappa": 0.78019801980198,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "neutral_or_descriptive": 0.24324324324324326,
+            "not_applicable": 0.13513513513513514,
+            "opposes": 0.3783783783783784,
+            "qualifies_or_modifies": 0.08108108108108109,
+            "supports": 0.16216216216216217
+          },
+          "annotator_B_prevalence": {
+            "neutral_or_descriptive": 0.2972972972972973,
+            "not_applicable": 0.05405405405405406,
+            "opposes": 0.3783783783783784,
+            "qualifies_or_modifies": 0.05405405405405406,
+            "supports": 0.21621621621621623
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "not_applicable -> supports",
+              "count": 2
+            },
+            {
+              "pair": "not_applicable -> neutral_or_descriptive",
+              "count": 1
+            },
+            {
+              "pair": "opposes -> neutral_or_descriptive",
+              "count": 1
+            },
+            {
+              "pair": "supports -> opposes",
+              "count": 1
+            },
+            {
+              "pair": "qualifies_or_modifies -> supports",
+              "count": 1
+            }
+          ]
+        },
+        "relation_to_change": {
+          "n": 37,
+          "agreement_n": 24,
+          "raw_agreement": 0.6486486486486487,
+          "cohen_kappa": 0.5842696629213483,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "clarifies": 0.10810810810810811,
+            "contests": 0.24324324324324326,
+            "explains": 0.21621621621621623,
+            "introduces": 0.05405405405405406,
+            "narrows": 0.08108108108108109,
+            "records_status": 0.05405405405405406,
+            "supports": 0.13513513513513514,
+            "unrelated": 0.10810810810810811
+          },
+          "annotator_B_prevalence": {
+            "clarifies": 0.24324324324324326,
+            "contests": 0.21621621621621623,
+            "explains": 0.24324324324324326,
+            "introduces": 0.08108108108108109,
+            "narrows": 0.02702702702702703,
+            "records_status": 0.08108108108108109,
+            "supports": 0.02702702702702703,
+            "unrelated": 0.08108108108108109
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "explains -> clarifies",
+              "count": 4
+            },
+            {
+              "pair": "supports -> explains",
+              "count": 4
+            },
+            {
+              "pair": "contests -> clarifies",
+              "count": 1
+            },
+            {
+              "pair": "contests -> explains",
+              "count": 1
+            },
+            {
+              "pair": "unrelated -> contests",
+              "count": 1
+            },
+            {
+              "pair": "narrows -> introduces",
+              "count": 1
+            },
+            {
+              "pair": "narrows -> records_status",
+              "count": 1
+            }
+          ]
+        },
+        "decision_signal": {
+          "n": 37,
+          "agreement_n": 34,
+          "raw_agreement": 0.918918918918919,
+          "cohen_kappa": 0.7869481765834934,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "defer_or_open": 0.10810810810810811,
+            "no_signal": 0.7567567567567568,
+            "reject": 0.13513513513513514
+          },
+          "annotator_B_prevalence": {
+            "defer_or_open": 0.10810810810810811,
+            "no_signal": 0.7837837837837838,
+            "reject": 0.10810810810810811
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "defer_or_open -> no_signal",
+              "count": 1
+            },
+            {
+              "pair": "reject -> no_signal",
+              "count": 1
+            },
+            {
+              "pair": "no_signal -> defer_or_open",
+              "count": 1
+            }
+          ]
+        },
+        "reply_relation": {
+          "n": 37,
+          "agreement_n": 24,
+          "raw_agreement": 0.6486486486486487,
+          "cohen_kappa": 0.33379501385041555,
+          "kappa_method": "nominal",
+          "annotator_A_prevalence": {
+            "clarifies": 0.08108108108108109,
+            "contests": 0.16216216216216217,
+            "implements": 0.02702702702702703,
+            "no_clear_relation": 0.05405405405405406,
+            "responds_to": 0.5945945945945946,
+            "supports": 0.08108108108108109
+          },
+          "annotator_B_prevalence": {
+            "clarifies": 0.02702702702702703,
+            "contests": 0.08108108108108109,
+            "implements": 0.02702702702702703,
+            "no_clear_relation": 0.08108108108108109,
+            "responds_to": 0.7567567567567568,
+            "supports": 0.02702702702702703
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "supports -> responds_to",
+              "count": 3
+            },
+            {
+              "pair": "contests -> responds_to",
+              "count": 3
+            },
+            {
+              "pair": "clarifies -> responds_to",
+              "count": 2
+            },
+            {
+              "pair": "responds_to -> no_clear_relation",
+              "count": 2
+            },
+            {
+              "pair": "no_clear_relation -> responds_to",
+              "count": 1
+            },
+            {
+              "pair": "contests -> supports",
+              "count": 1
+            },
+            {
+              "pair": "responds_to -> contests",
+              "count": 1
+            }
+          ]
+        },
+        "confidence": {
+          "n": 37,
+          "agreement_n": 35,
+          "raw_agreement": 0.9459459459459459,
+          "cohen_kappa": 0,
+          "kappa_method": "linear_weighted_ordinal_low_medium_high",
+          "annotator_A_prevalence": {
+            "high": 1,
+            "medium": 0
+          },
+          "annotator_B_prevalence": {
+            "high": 0.9459459459459459,
+            "medium": 0.05405405405405406
+          },
+          "disagreement_pairs": [
+            {
+              "pair": "high -> medium",
+              "count": 2
+            }
+          ]
+        }
+      },
+      "exact_match_counts": {
+        "six_categorical_fields": 9,
+        "seven_fields_including_confidence": 9
+      },
+      "target_span": {
+        "both_blank": 28,
+        "both_filled": 6,
+        "both_filled_exact": 3,
+        "both_filled_different": 3,
+        "A_only": 3,
+        "B_only": 0
+      },
+      "invalid_relation_to_change_cells": 13,
+      "invalid_relation_to_change_units": 9,
+      "valid_relation_to_change_pair_subset": {
+        "n": 28,
+        "agreement_n": 20,
+        "raw_agreement": 0.7142857142857143,
+        "cohen_kappa": 0.656441717791411,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "contests": 0.2857142857142857,
+          "explains": 0.14285714285714285,
+          "introduces": 0.07142857142857142,
+          "narrows": 0.10714285714285714,
+          "records_status": 0.07142857142857142,
+          "supports": 0.17857142857142858,
+          "unrelated": 0.14285714285714285
+        },
+        "annotator_B_prevalence": {
+          "contests": 0.2857142857142857,
+          "explains": 0.32142857142857145,
+          "introduces": 0.10714285714285714,
+          "narrows": 0.03571428571428571,
+          "records_status": 0.10714285714285714,
+          "supports": 0.03571428571428571,
+          "unrelated": 0.10714285714285714
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "supports -> explains",
+            "count": 4
+          },
+          {
+            "pair": "contests -> explains",
+            "count": 1
+          },
+          {
+            "pair": "unrelated -> contests",
+            "count": 1
+          },
+          {
+            "pair": "narrows -> introduces",
+            "count": 1
+          },
+          {
+            "pair": "narrows -> records_status",
+            "count": 1
+          }
+        ]
+      }
+    }
+  },
+  "pooled": {
+    "fields": {
+      "primary_move": {
+        "n": 114,
+        "agreement_n": 94,
+        "raw_agreement": 0.8245614035087719,
+        "cohen_kappa": 0.803972143409853,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "acceptance": 0.05263157894736842,
+          "clarification": 0.12280701754385964,
+          "editorial_suggestion": 0.06140350877192982,
+          "meta_discussion": 0.06140350877192982,
+          "objection": 0.16666666666666666,
+          "other": 0,
+          "problem_statement": 0.043859649122807015,
+          "procedural_update": 0.10526315789473684,
+          "proposal": 0.09649122807017543,
+          "question": 0.12280701754385964,
+          "rationale": 0.12280701754385964,
+          "rejection_or_withdrawal": 0.008771929824561403,
+          "response": 0.03508771929824561
+        },
+        "annotator_B_prevalence": {
+          "acceptance": 0.05263157894736842,
+          "clarification": 0.13157894736842105,
+          "editorial_suggestion": 0.07017543859649122,
+          "meta_discussion": 0.02631578947368421,
+          "objection": 0.15789473684210525,
+          "other": 0.008771929824561403,
+          "problem_statement": 0.07894736842105263,
+          "procedural_update": 0.09649122807017543,
+          "proposal": 0.10526315789473684,
+          "question": 0.11403508771929824,
+          "rationale": 0.12280701754385964,
+          "rejection_or_withdrawal": 0.008771929824561403,
+          "response": 0.02631578947368421
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "rationale -> problem_statement",
+            "count": 2
+          },
+          {
+            "pair": "clarification -> problem_statement",
+            "count": 1
+          },
+          {
+            "pair": "acceptance -> clarification",
+            "count": 1
+          },
+          {
+            "pair": "meta_discussion -> acceptance",
+            "count": 1
+          },
+          {
+            "pair": "meta_discussion -> rationale",
+            "count": 1
+          },
+          {
+            "pair": "clarification -> rationale",
+            "count": 1
+          },
+          {
+            "pair": "objection -> clarification",
+            "count": 1
+          },
+          {
+            "pair": "acceptance -> editorial_suggestion",
+            "count": 1
+          },
+          {
+            "pair": "rationale -> clarification",
+            "count": 1
+          },
+          {
+            "pair": "procedural_update -> proposal",
+            "count": 1
+          },
+          {
+            "pair": "meta_discussion -> question",
+            "count": 1
+          },
+          {
+            "pair": "meta_discussion -> objection",
+            "count": 1
+          },
+          {
+            "pair": "objection -> acceptance",
+            "count": 1
+          },
+          {
+            "pair": "question -> problem_statement",
+            "count": 1
+          },
+          {
+            "pair": "question -> proposal",
+            "count": 1
+          },
+          {
+            "pair": "proposal -> rationale",
+            "count": 1
+          },
+          {
+            "pair": "objection -> rationale",
+            "count": 1
+          },
+          {
+            "pair": "response -> other",
+            "count": 1
+          },
+          {
+            "pair": "rationale -> objection",
+            "count": 1
+          }
+        ]
+      },
+      "secondary_move": {
+        "n": 114,
+        "agreement_n": 74,
+        "raw_agreement": 0.6491228070175439,
+        "cohen_kappa": 0.5129245887630849,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "": 0.5175438596491229,
+          "acceptance": 0,
+          "clarification": 0.02631578947368421,
+          "editorial_suggestion": 0.05263157894736842,
+          "meta_discussion": 0.008771929824561403,
+          "objection": 0.06140350877192982,
+          "procedural_update": 0.02631578947368421,
+          "proposal": 0.10526315789473684,
+          "question": 0.06140350877192982,
+          "rationale": 0.14035087719298245
+        },
+        "annotator_B_prevalence": {
+          "": 0.45614035087719296,
+          "acceptance": 0.008771929824561403,
+          "clarification": 0.02631578947368421,
+          "editorial_suggestion": 0.07017543859649122,
+          "meta_discussion": 0.02631578947368421,
+          "objection": 0.08771929824561403,
+          "procedural_update": 0.017543859649122806,
+          "proposal": 0.08771929824561403,
+          "question": 0.08771929824561403,
+          "rationale": 0.13157894736842105
+        },
+        "disagreement_pairs": [
+          {
+            "pair": " -> question",
+            "count": 5
+          },
+          {
+            "pair": "proposal -> editorial_suggestion",
+            "count": 3
+          },
+          {
+            "pair": " -> rationale",
+            "count": 3
+          },
+          {
+            "pair": " -> objection",
+            "count": 3
+          },
+          {
+            "pair": "rationale -> objection",
+            "count": 2
+          },
+          {
+            "pair": "procedural_update -> ",
+            "count": 2
+          },
+          {
+            "pair": "rationale -> proposal",
+            "count": 2
+          },
+          {
+            "pair": "question -> ",
+            "count": 1
+          },
+          {
+            "pair": "rationale -> ",
+            "count": 1
+          },
+          {
+            "pair": "editorial_suggestion -> clarification",
+            "count": 1
+          },
+          {
+            "pair": " -> clarification",
+            "count": 1
+          },
+          {
+            "pair": "objection -> proposal",
+            "count": 1
+          },
+          {
+            "pair": "clarification -> ",
+            "count": 1
+          },
+          {
+            "pair": "clarification -> objection",
+            "count": 1
+          },
+          {
+            "pair": "rationale -> clarification",
+            "count": 1
+          },
+          {
+            "pair": "proposal -> objection",
+            "count": 1
+          },
+          {
+            "pair": "proposal -> procedural_update",
+            "count": 1
+          },
+          {
+            "pair": "question -> meta_discussion",
+            "count": 1
+          },
+          {
+            "pair": "objection -> meta_discussion",
+            "count": 1
+          },
+          {
+            "pair": " -> proposal",
+            "count": 1
+          },
+          {
+            "pair": "editorial_suggestion -> ",
+            "count": 1
+          },
+          {
+            "pair": "objection -> ",
+            "count": 1
+          },
+          {
+            "pair": " -> editorial_suggestion",
+            "count": 1
+          },
+          {
+            "pair": "clarification -> question",
+            "count": 1
+          },
+          {
+            "pair": "question -> rationale",
+            "count": 1
+          },
+          {
+            "pair": "objection -> rationale",
+            "count": 1
+          },
+          {
+            "pair": "proposal -> acceptance",
+            "count": 1
+          }
+        ]
+      },
+      "normative_stance": {
+        "n": 114,
+        "agreement_n": 81,
+        "raw_agreement": 0.7105263157894737,
+        "cohen_kappa": 0.6353944562899787,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "neutral_or_descriptive": 0.13157894736842105,
+          "not_applicable": 0.23684210526315788,
+          "opposes": 0.14912280701754385,
+          "qualifies_or_modifies": 0.23684210526315788,
+          "supports": 0.24561403508771928
+        },
+        "annotator_B_prevalence": {
+          "neutral_or_descriptive": 0.19298245614035087,
+          "not_applicable": 0.21929824561403508,
+          "opposes": 0.14912280701754385,
+          "qualifies_or_modifies": 0.14035087719298245,
+          "supports": 0.2982456140350877
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "not_applicable -> supports",
+            "count": 7
+          },
+          {
+            "pair": "qualifies_or_modifies -> supports",
+            "count": 6
+          },
+          {
+            "pair": "qualifies_or_modifies -> not_applicable",
+            "count": 6
+          },
+          {
+            "pair": "supports -> qualifies_or_modifies",
+            "count": 3
+          },
+          {
+            "pair": "qualifies_or_modifies -> neutral_or_descriptive",
+            "count": 3
+          },
+          {
+            "pair": "not_applicable -> neutral_or_descriptive",
+            "count": 2
+          },
+          {
+            "pair": "supports -> not_applicable",
+            "count": 2
+          },
+          {
+            "pair": "supports -> neutral_or_descriptive",
+            "count": 1
+          },
+          {
+            "pair": "not_applicable -> qualifies_or_modifies",
+            "count": 1
+          },
+          {
+            "pair": "opposes -> neutral_or_descriptive",
+            "count": 1
+          },
+          {
+            "pair": "supports -> opposes",
+            "count": 1
+          }
+        ]
+      },
+      "relation_to_change": {
+        "n": 114,
+        "agreement_n": 76,
+        "raw_agreement": 0.6666666666666666,
+        "cohen_kappa": 0.6123143010560229,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "broadens": 0.02631578947368421,
+          "clarifies": 0.07894736842105263,
+          "contests": 0.14035087719298245,
+          "explains": 0.18421052631578946,
+          "introduces": 0.043859649122807015,
+          "narrows": 0.06140350877192982,
+          "records_status": 0.14035087719298245,
+          "revises_wording": 0.21929824561403508,
+          "supports": 0.05263157894736842,
+          "unrelated": 0.05263157894736842
+        },
+        "annotator_B_prevalence": {
+          "broadens": 0.017543859649122806,
+          "clarifies": 0.11403508771929824,
+          "contests": 0.09649122807017543,
+          "explains": 0.20175438596491227,
+          "introduces": 0.08771929824561403,
+          "narrows": 0.05263157894736842,
+          "records_status": 0.14035087719298245,
+          "revises_wording": 0.22807017543859648,
+          "supports": 0.02631578947368421,
+          "unrelated": 0.03508771929824561
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "explains -> clarifies",
+            "count": 5
+          },
+          {
+            "pair": "supports -> explains",
+            "count": 4
+          },
+          {
+            "pair": "broadens -> introduces",
+            "count": 2
+          },
+          {
+            "pair": "narrows -> introduces",
+            "count": 2
+          },
+          {
+            "pair": "revises_wording -> clarifies",
+            "count": 2
+          },
+          {
+            "pair": "records_status -> revises_wording",
+            "count": 2
+          },
+          {
+            "pair": "revises_wording -> narrows",
+            "count": 2
+          },
+          {
+            "pair": "narrows -> explains",
+            "count": 1
+          },
+          {
+            "pair": "clarifies -> explains",
+            "count": 1
+          },
+          {
+            "pair": "unrelated -> supports",
+            "count": 1
+          },
+          {
+            "pair": "records_status -> explains",
+            "count": 1
+          },
+          {
+            "pair": "clarifies -> revises_wording",
+            "count": 1
+          },
+          {
+            "pair": "contests -> revises_wording",
+            "count": 1
+          },
+          {
+            "pair": "unrelated -> revises_wording",
+            "count": 1
+          },
+          {
+            "pair": "clarifies -> broadens",
+            "count": 1
+          },
+          {
+            "pair": "contests -> narrows",
+            "count": 1
+          },
+          {
+            "pair": "narrows -> revises_wording",
+            "count": 1
+          },
+          {
+            "pair": "contests -> records_status",
+            "count": 1
+          },
+          {
+            "pair": "explains -> records_status",
+            "count": 1
+          },
+          {
+            "pair": "clarifies -> narrows",
+            "count": 1
+          },
+          {
+            "pair": "revises_wording -> introduces",
+            "count": 1
+          },
+          {
+            "pair": "contests -> unrelated",
+            "count": 1
+          },
+          {
+            "pair": "contests -> clarifies",
+            "count": 1
+          },
+          {
+            "pair": "contests -> explains",
+            "count": 1
+          },
+          {
+            "pair": "unrelated -> contests",
+            "count": 1
+          },
+          {
+            "pair": "narrows -> records_status",
+            "count": 1
+          }
+        ]
+      },
+      "decision_signal": {
+        "n": 114,
+        "agreement_n": 96,
+        "raw_agreement": 0.8421052631578947,
+        "cohen_kappa": 0.6208425720620842,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "accept": 0.043859649122807015,
+          "defer_or_open": 0.16666666666666666,
+          "no_signal": 0.7017543859649122,
+          "reject": 0.08771929824561403
+        },
+        "annotator_B_prevalence": {
+          "accept": 0.043859649122807015,
+          "defer_or_open": 0.09649122807017543,
+          "no_signal": 0.7982456140350878,
+          "reject": 0.06140350877192982
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "defer_or_open -> no_signal",
+            "count": 8
+          },
+          {
+            "pair": "reject -> no_signal",
+            "count": 4
+          },
+          {
+            "pair": "accept -> no_signal",
+            "count": 2
+          },
+          {
+            "pair": "no_signal -> accept",
+            "count": 2
+          },
+          {
+            "pair": "defer_or_open -> reject",
+            "count": 1
+          },
+          {
+            "pair": "no_signal -> defer_or_open",
+            "count": 1
+          }
+        ]
+      },
+      "reply_relation": {
+        "n": 114,
+        "agreement_n": 70,
+        "raw_agreement": 0.6140350877192983,
+        "cohen_kappa": 0.37323503686117704,
+        "kappa_method": "nominal",
+        "annotator_A_prevalence": {
+          "clarifies": 0.08771929824561403,
+          "contests": 0.14912280701754385,
+          "implements": 0.07017543859649122,
+          "no_clear_relation": 0.10526315789473684,
+          "responds_to": 0.5175438596491229,
+          "supports": 0.07017543859649122
+        },
+        "annotator_B_prevalence": {
+          "clarifies": 0.017543859649122806,
+          "contests": 0.14912280701754385,
+          "implements": 0.05263157894736842,
+          "no_clear_relation": 0.10526315789473684,
+          "responds_to": 0.6666666666666666,
+          "supports": 0.008771929824561403
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "clarifies -> responds_to",
+            "count": 8
+          },
+          {
+            "pair": "supports -> responds_to",
+            "count": 7
+          },
+          {
+            "pair": "contests -> responds_to",
+            "count": 7
+          },
+          {
+            "pair": "responds_to -> contests",
+            "count": 7
+          },
+          {
+            "pair": "no_clear_relation -> responds_to",
+            "count": 5
+          },
+          {
+            "pair": "responds_to -> no_clear_relation",
+            "count": 4
+          },
+          {
+            "pair": "implements -> responds_to",
+            "count": 2
+          },
+          {
+            "pair": "clarifies -> no_clear_relation",
+            "count": 1
+          },
+          {
+            "pair": "responds_to -> clarifies",
+            "count": 1
+          },
+          {
+            "pair": "supports -> contests",
+            "count": 1
+          },
+          {
+            "pair": "contests -> supports",
+            "count": 1
+          }
+        ]
+      },
+      "confidence": {
+        "n": 114,
+        "agreement_n": 102,
+        "raw_agreement": 0.8947368421052632,
+        "cohen_kappa": 0.20186697782963825,
+        "kappa_method": "linear_weighted_ordinal_low_medium_high",
+        "annotator_A_prevalence": {
+          "high": 0.956140350877193,
+          "medium": 0.043859649122807015
+        },
+        "annotator_B_prevalence": {
+          "high": 0.9035087719298246,
+          "medium": 0.09649122807017543
+        },
+        "disagreement_pairs": [
+          {
+            "pair": "high -> medium",
+            "count": 9
+          },
+          {
+            "pair": "medium -> high",
+            "count": 3
+          }
+        ]
+      }
+    },
+    "exact_match_counts": {
+      "six_categorical_fields": 20,
+      "seven_fields_including_confidence": 18
+    },
+    "target_span": {
+      "both_blank": 79,
+      "both_filled": 18,
+      "both_filled_exact": 11,
+      "both_filled_different": 7,
+      "A_only": 17,
+      "B_only": 0
+    },
+    "valid_relation_to_change_pair_subset": {
+      "n": 97,
+      "agreement_n": 71,
+      "raw_agreement": 0.7319587628865979,
+      "cohen_kappa": 0.6820073130752742,
+      "kappa_method": "nominal",
+      "annotator_A_prevalence": {
+        "broadens": 0.030927835051546393,
+        "contests": 0.15463917525773196,
+        "explains": 0.16494845360824742,
+        "introduces": 0.05154639175257732,
+        "narrows": 0.07216494845360824,
+        "records_status": 0.16494845360824742,
+        "revises_wording": 0.23711340206185566,
+        "supports": 0.061855670103092786,
+        "unrelated": 0.061855670103092786
+      },
+      "annotator_B_prevalence": {
+        "broadens": 0.010309278350515464,
+        "contests": 0.1134020618556701,
+        "explains": 0.2268041237113402,
+        "introduces": 0.10309278350515463,
+        "narrows": 0.05154639175257732,
+        "records_status": 0.16494845360824742,
+        "revises_wording": 0.25773195876288657,
+        "supports": 0.030927835051546393,
+        "unrelated": 0.041237113402061855
+      },
+      "disagreement_pairs": [
+        {
+          "pair": "supports -> explains",
+          "count": 4
+        },
+        {
+          "pair": "broadens -> introduces",
+          "count": 2
+        },
+        {
+          "pair": "narrows -> introduces",
+          "count": 2
+        },
+        {
+          "pair": "records_status -> revises_wording",
+          "count": 2
+        },
+        {
+          "pair": "revises_wording -> narrows",
+          "count": 2
+        },
+        {
+          "pair": "narrows -> explains",
+          "count": 1
+        },
+        {
+          "pair": "unrelated -> supports",
+          "count": 1
+        },
+        {
+          "pair": "records_status -> explains",
+          "count": 1
+        },
+        {
+          "pair": "contests -> revises_wording",
+          "count": 1
+        },
+        {
+          "pair": "unrelated -> revises_wording",
+          "count": 1
+        },
+        {
+          "pair": "contests -> narrows",
+          "count": 1
+        },
+        {
+          "pair": "narrows -> revises_wording",
+          "count": 1
+        },
+        {
+          "pair": "contests -> records_status",
+          "count": 1
+        },
+        {
+          "pair": "explains -> records_status",
+          "count": 1
+        },
+        {
+          "pair": "revises_wording -> introduces",
+          "count": 1
+        },
+        {
+          "pair": "contests -> unrelated",
+          "count": 1
+        },
+        {
+          "pair": "contests -> explains",
+          "count": 1
+        },
+        {
+          "pair": "unrelated -> contests",
+          "count": 1
+        },
+        {
+          "pair": "narrows -> records_status",
+          "count": 1
+        }
+      ]
+    },
+    "invalid_relation_to_change": {
+      "allowed_values_from_schema": [
+        "broadens",
+        "contests",
+        "explains",
+        "introduces",
+        "narrows",
+        "records_status",
+        "revises_wording",
+        "supports",
+        "unclear",
+        "unrelated"
+      ],
+      "invalid_cells_total": 22,
+      "invalid_units_total": 17,
+      "by_case": {
+        "HTTP-007": {
+          "cells": 6,
+          "units": 5
+        },
+        "HTTP-006": {
+          "cells": 0,
+          "units": 0
+        },
+        "HTTP-004": {
+          "cells": 3,
+          "units": 3
+        },
+        "HTTP-010": {
+          "cells": 13,
+          "units": 9
+        }
+      }
+    }
+  },
+  "macro_episode_mean": {
+    "primary_move": {
+      "mean_episode_raw_agreement": 0.8231789716545814,
+      "mean_episode_cohen_kappa": 0.7967830605916669
+    },
+    "secondary_move": {
+      "mean_episode_raw_agreement": 0.6601577949901121,
+      "mean_episode_cohen_kappa": 0.5178474205506369
+    },
+    "normative_stance": {
+      "mean_episode_raw_agreement": 0.7215783618984839,
+      "mean_episode_cohen_kappa": 0.6107724022721399
+    },
+    "relation_to_change": {
+      "mean_episode_raw_agreement": 0.6736713085036256,
+      "mean_episode_cohen_kappa": 0.5999479444391671
+    },
+    "decision_signal": {
+      "mean_episode_raw_agreement": 0.8754614370468029,
+      "mean_episode_cohen_kappa": 0.6994548698852818
+    },
+    "reply_relation": {
+      "mean_episode_raw_agreement": 0.6210036255767963,
+      "mean_episode_cohen_kappa": 0.37502928748499836
+    },
+    "confidence": {
+      "mean_episode_raw_agreement": 0.8872486816084377,
+      "mean_episode_cohen_kappa": 0.1672020453651501
+    }
+  },
+  "adjudicated_reference_label_counts": {
+    "primary_move": {
+      "problem_statement": 7,
+      "rationale": 12,
+      "clarification": 15,
+      "proposal": 14,
+      "objection": 17,
+      "procedural_update": 11,
+      "question": 13,
+      "acceptance": 5,
+      "meta_discussion": 5,
+      "editorial_suggestion": 9,
+      "rejection_or_withdrawal": 1,
+      "response": 4,
+      "other": 1
+    },
+    "secondary_move": {
+      "question": 9,
+      "proposal": 6,
+      "rationale": 21,
+      "<blank>": 54,
+      "procedural_update": 3,
+      "editorial_suggestion": 7,
+      "objection": 9,
+      "acceptance": 1,
+      "clarification": 1,
+      "meta_discussion": 3
+    },
+    "normative_stance": {
+      "neutral_or_descriptive": 25,
+      "qualifies_or_modifies": 17,
+      "supports": 23,
+      "opposes": 11,
+      "not_applicable": 38
+    },
+    "relation_to_change": {
+      "introduces": 10,
+      "explains": 29,
+      "contests": 12,
+      "records_status": 15,
+      "revises_wording": 27,
+      "unrelated": 8,
+      "unclear": 1,
+      "broadens": 4,
+      "narrows": 3,
+      "supports": 5
+    },
+    "decision_signal": {
+      "no_signal": 92,
+      "defer_or_open": 9,
+      "accept": 5,
+      "reject": 8
+    },
+    "reply_relation": {
+      "no_clear_relation": 16,
+      "responds_to": 55,
+      "clarifies": 10,
+      "supports": 3,
+      "implements": 7,
+      "contests": 23
+    },
+    "confidence": {
+      "medium": 38,
+      "high": 76
+    }
+  },
+  "adjudicated_reference_nonempty_target_spans": 22,
+  "disagreement_inventory_units": 98,
+  "method": {
+    "join_key": "annotation_id",
+    "categorical_kappa": "Cohen nominal kappa",
+    "confidence_kappa": "linear-weighted Cohen kappa; low < medium < high",
+    "secondary_move": "blank values retained as an explicit shared category",
+    "invalid_relation_to_change": "raw submitted values retained in the primary statistic; schema-valid paired subset reported separately",
+    "target_spans": "compared separately after trimming leading/trailing whitespace; not part of the seven-field exact-match statistic",
+    "adjudication": "researcher-led, AI-assisted reference layer; not an independent third annotator and not described as an independent gold standard"
+  },
+  "limitations": [
+    "The four cases are purposive and come from one IETF working group.",
+    "Pooled results are descriptive and must be accompanied by case-specific results.",
+    "The cases differ in size and discourse structure; pooled kappa can mask heterogeneity.",
+    "Adjudicated references were researcher-approved with AI assistance, not produced by an independent third annotator.",
+    "The annotation set is not a random sample and does not establish population-level reliability."
+  ]
+}
