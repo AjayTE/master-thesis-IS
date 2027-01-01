@@ -1,6 +1,6 @@
 # HTTP-006 intermediate-version proposition-span audit — proposal v1
 
-**Status:** Source audit complete; batch 1 (20 of 36 candidate spans across five decision bundles) was researcher-ratified on 2027-01-01. Batch 2 (16 core candidate spans across VERSION-007 through VERSION-010) remains pending. The frozen v4 gold remains at 46 records (13 for HTTP-006); the new cumulative v5 gold contains 66 records (33 for HTTP-006).
+**Status:** All nine decisions and all 36 candidate spans are researcher-ratified. The frozen v4 gold remains at 46 records; v5 (66 records) is preserved as an intermediate snapshot; the current cumulative v6 gold contains 82 records (49 for HTTP-006).
 
 ## Purpose
 
@@ -80,3 +80,14 @@ The cumulative v5 reference set now contains 66 records (HTTP-006: 33), while fr
 ## Checksum correction and adjudicated provenance
 
 During the ratification read-back, the SHA-256 routine used when producing the original proposal sidecar was found to generate incorrect digest values. The exact source spans, Git blob SHAs, section excerpts and code-point offsets were independently rechecked against the raw pinned XML and remain exact. The adjudicated proposition and provenance layers therefore recompute all surface, paragraph, context and full-document SHA-256 fields for the ratified five source checkpoints using a standard SHA-256 implementation cross-checked against the previously accepted VERSION-002 full-document digest. The original v1 proposal files remain unchanged as review history; their hash fields are superseded by `http006_intermediate_span_audit_manifest_v2.json` and the adjudicated provenance sidecar. Hashes for pending contexts will be rechecked before promotion.
+
+
+## Final ratification — batch 2 complete
+
+On 2027-01-01, the researcher ratified HTTP-006-INTSPAN-DEC-06 through HTTP-006-INTSPAN-DEC-09, accepting 16 further core spans across VERSION-007–VERSION-010. All nine decisions now cover all 36 candidates (32 core requirement spans and four anomaly-only occurrences). The PR-base VERSION-009 and upstream-sync VERSION-010 remain separate source contexts; neither decision asserts a chronological edge. VERSION-007's anomaly was already accepted under DEC-03; VERSION-008 records its removal.
+
+The cumulative v6 reference snapshot contains 82 records (49 HTTP-006). The original v4 and v5 snapshots and original v1 proposal files remain unchanged. The complete intermediate provenance sidecar is `http006_intermediate_span_provenance_v2_adjudicated.jsonl`, covering all 36 spans. The final audit manifest is `http006_intermediate_span_audit_manifest_v3.json`.
+
+## Final integrity recheck
+
+The SHA-256 implementation passed the standard `abc` and 56-byte multi-block test vectors. For every one of the eight pinned source contexts, the Git blob SHA-1 matched the content returned for the immutable commit; the stored section excerpt occurred in the raw document; all 36 proposition spans and paragraph contexts matched their recorded code-point offsets exactly; and the full-document, section, paragraph and proposition SHA-256 values matched the recomputed values. All 20 previously ratified provenance rows also passed the same checks. No claim-to-proposition links or temporal/causal relations were inferred by this span ratification. Tests were authored but not executed; no CI was run.
