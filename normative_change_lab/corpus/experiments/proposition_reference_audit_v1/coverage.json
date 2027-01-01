@@ -1,0 +1,173 @@
+{
+  "schema_version": "1.0.0",
+  "analysis_id": "CROSS-CASE-PROPOSITION-REFERENCE-AUDIT-V1",
+  "portfolio": {
+    "episodes": 5,
+    "claims": 37,
+    "evidence_records": 49,
+    "exact_version_context_rows": 34,
+    "discourse_rich_contributions": 114,
+    "discourse_rich_episodes": 4
+  },
+  "current_proposition_reference": {
+    "adjudicated_proposition_records": 16,
+    "episodes_with_adjudicated_propositions": [
+      "HTTP-003",
+      "HTTP-004"
+    ],
+    "episodes_without_adjudicated_propositions": [
+      "HTTP-006",
+      "HTTP-007",
+      "HTTP-010"
+    ],
+    "provisional_focal_records": 11,
+    "provisional_adjacent_or_contextual_records": 5,
+    "focality_classification_status": "analyst_scope_classification_pending_researcher_confirmation",
+    "exact_pinned_source_span_alignments": 16,
+    "records_with_evidence_and_source_record_ids": 11,
+    "records_without_evidence_and_source_record_ids": 5,
+    "passage_decisions": 17,
+    "passage_positive": 11,
+    "passage_negative": 6,
+    "provenance_rows": 16,
+    "proposition_level_gold_is_not_a_complete_five_case_benchmark": true
+  },
+  "seed_extraction_fixture": {
+    "machine_candidate_records": 7,
+    "episodes": [
+      "HTTP-003",
+      "HTTP-004"
+    ],
+    "human_gold_status": false,
+    "has_negative_controls": false,
+    "purpose": "development fixture / extraction input source only"
+  },
+  "existing_rule_baseline_diagnostic": {
+    "gold_propositions": 16,
+    "system_candidates": 12,
+    "true_positive": 11,
+    "false_positive": 1,
+    "false_negative": 5,
+    "exact_span_precision": 0.9167,
+    "exact_span_recall": 0.6875,
+    "exact_span_f1": 0.7857,
+    "normative_force_accuracy_on_matches": 0.3636,
+    "status": "small purposive development diagnostic; not cross-case generalisation"
+  },
+  "cases": [
+    {
+      "episode_id": "HTTP-003",
+      "role": "non-monotonic version-history stress case",
+      "claims": 7,
+      "evidence": 12,
+      "changes": 1,
+      "version_contexts": 9,
+      "discourse_text_contributions": 4,
+      "adjudicated_discourse_units": 0,
+      "adjudicated_propositions": 9,
+      "provisional_focal_propositions": 8,
+      "provisional_adjacent_or_contextual": 1,
+      "normative_delta_status": "surface-form trajectory and option expansion source-verified; normative force of lowercase can unresolved",
+      "reference_gap": "No rich discourse reconstruction; five of nine version-context checkpoints do not have proposition records in the current gold set."
+    },
+    {
+      "episode_id": "HTTP-004",
+      "role": "same-modal scope-generalisation positive case",
+      "claims": 8,
+      "evidence": 9,
+      "changes": 1,
+      "version_contexts": 8,
+      "discourse_text_contributions": 20,
+      "adjudicated_discourse_units": 20,
+      "adjudicated_propositions": 7,
+      "provisional_focal_propositions": 3,
+      "provisional_adjacent_or_contextual": 4,
+      "normative_delta_status": "source-verified scope generalisation with RECOMMENDED retained; treated as normative scope change in the case analysis",
+      "reference_gap": "Four adjudicated propositions are ancillary/contextual to the selected URI-length change and lack evidence_ids/source_record_ids in the proposition records."
+    },
+    {
+      "episode_id": "HTTP-006",
+      "role": "conditional applicability change",
+      "claims": 9,
+      "evidence": 13,
+      "changes": 1,
+      "version_contexts": 11,
+      "discourse_text_contributions": 16,
+      "adjudicated_discourse_units": 16,
+      "adjudicated_propositions": 0,
+      "provisional_focal_propositions": 0,
+      "provisional_adjacent_or_contextual": 0,
+      "normative_delta_status": "source-verified conditional applicability pathway; final RFC explicitly states MUST-ignore when no modification date is available",
+      "reference_gap": "No proposition-level gold yet; three exact-text candidates prepared, including pre-change, PR merge and published-standard formulations."
+    },
+    {
+      "episode_id": "HTTP-007",
+      "role": "explicit normative scope-narrowing positive anchor",
+      "claims": 8,
+      "evidence": 8,
+      "changes": 1,
+      "version_contexts": 3,
+      "discourse_text_contributions": 41,
+      "adjudicated_discourse_units": 41,
+      "adjudicated_propositions": 0,
+      "provisional_focal_propositions": 0,
+      "provisional_adjacent_or_contextual": 0,
+      "normative_delta_status": "direct PR base/head/merge scope narrowing source-verified; final standard confirms condition",
+      "reference_gap": "No proposition-level gold yet; two contextual-force candidates prepared for PR base and PR head/merge."
+    },
+    {
+      "episode_id": "HTTP-010",
+      "role": "informative-only negative control",
+      "claims": 5,
+      "evidence": 7,
+      "changes": 0,
+      "version_contexts": 3,
+      "discourse_text_contributions": 37,
+      "adjudicated_discourse_units": 37,
+      "adjudicated_propositions": 0,
+      "provisional_focal_propositions": 0,
+      "provisional_adjacent_or_contextual": 0,
+      "normative_delta_status": "no focal grammar or BCP 14 obligation delta; informative interoperability warning added",
+      "reference_gap": "No proposition-level gold yet; the negative control needs an explicit unchanged-requirement comparison reference."
+    }
+  ],
+  "next_research_actions": [
+    "Researcher-review the five source-exact candidate propositions in candidate_review_queue_v1.jsonl; do not import them into adjudicated_propositions until ratified.",
+    "Prepare the HTTP-010 unchanged normative-requirement comparison set and informative-only delta reference.",
+    "Resolve focal versus ancillary scope labels for the existing 16 adjudicated proposition records.",
+    "Complete proposition/evidence crosswalks for all five cases before calculating end-to-end reconstruction metrics."
+  ],
+  "source_files": {
+    "adjudicated_propositions": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v1.jsonl",
+      "blob_sha": "13b1a863ac49cb6645b2e5ca834d30b38299379a"
+    },
+    "adjudicated_span_provenance": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_proposition_span_provenance_v1.jsonl",
+      "blob_sha": "c48a2290574d2fc87ef3ac2059ad47bccf333050"
+    },
+    "adjudicated_passage_decisions": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_passage_decisions_v1.jsonl",
+      "blob_sha": "1377817512ebc2e0576ea765872563e9a4b6eb62"
+    },
+    "machine_candidate_seed": {
+      "path": "normative_change_lab/corpus/propositions/normative_propositions.jsonl",
+      "blob_sha": "3326c55db2938b7e517cef9cfb3f75ce24c03874"
+    },
+    "http006_version_contexts": {
+      "path": "normative_change_lab/corpus/episodes/HTTP-006/versioned_requirement_contexts_v1_1.jsonl",
+      "blob_sha": "6505db16cb4921e4446cddef3f4303c0ef293e6f"
+    },
+    "http007_version_contexts": {
+      "path": "normative_change_lab/corpus/episodes/HTTP-007/versioned_requirement_contexts_v1.jsonl",
+      "blob_sha": "c43fb7094908d0be08280d6a6eceedc03d84c515"
+    }
+  },
+  "caveats": [
+    "Focality assignments for the 16 existing proposition records are provisional audit classifications, not new gold labels.",
+    "Researcher-led AI-assisted adjudication is not an independent third annotator.",
+    "No population-level or cross-standards-body reliability claim is supported.",
+    "The 16-proposition pilot contains adjacent/context-inherited propositions and must be stratified when interpreting target-case extraction scores.",
+    "All five queued candidates remain unratified and must not be used as gold."
+  ]
+}
