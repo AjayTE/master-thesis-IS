@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http004-proposition-lineage-amendment1-decision.schema.json",
+  "title": "HTTP-004 draft-19 lineage amendment decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "relation_id",
+    "episode_id",
+    "review_batch",
+    "decision",
+    "status",
+    "decision_date",
+    "ratification_basis",
+    "researcher_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "decision_id": {
+      "enum": [
+        "HTTP-004-LREL-DEC-010",
+        "HTTP-004-LREL-DEC-011"
+      ]
+    },
+    "relation_id": {
+      "enum": [
+        "HTTP-004-LREL-010",
+        "HTTP-004-LREL-011"
+      ]
+    },
+    "episode_id": {
+      "const": "HTTP-004"
+    },
+    "review_batch": {
+      "const": "amendment_1"
+    },
+    "decision": {
+      "const": "accept_as_proposed"
+    },
+    "status": {
+      "const": "researcher_ratified"
+    },
+    "decision_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "ratification_basis": {
+      "type": "string"
+    },
+    "researcher_note": {
+      "type": "string"
+    }
+  }
+}
