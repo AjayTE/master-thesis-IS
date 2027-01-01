@@ -1,7 +1,7 @@
 # Cross-case proposition and evidence-link reference audit v1
 
 **Analysis ID:** `CROSS-CASE-PROPOSITION-REFERENCE-AUDIT-V1`  
-**Status:** source/reference inventory completed; all three HTTP-006 candidates are researcher-ratified and included in reference set v2; the two HTTP-007 candidates remain pending.  
+**Status:** source/reference inventory completed; all three HTTP-006 candidates are researcher-ratified and included in reference set v2; four HTTP-007 contextual-force candidates remain pending.  
 **Portfolio:** five HTTP Core cases, 37 claims, 49 evidence records, 34 exact version contexts.
 
 ## 1. Why this audit comes before the next experiment
@@ -58,12 +58,14 @@ The review queue contains five source-grounded candidates:
 | HTTP-006-REF-CAND-001 | HTTP-006 | Pre-change prohibition | **Ratified:** `HTTP-006-PROP-PROHIBITION-V000` |
 | HTTP-006-REF-CAND-002 | HTTP-006 | PR merge prohibition | **Ratified:** `HTTP-006-PROP-PROHIBITION-V010` |
 | HTTP-006-REF-CAND-003 | HTTP-006 | Published-standard outcome | **Ratified:** `HTTP-006-PROP-NODATE-RFC9110` |
-| HTTP-007-REF-CAND-001 | HTTP-007 | PR-base list item | Status-code-understanding item under an enclosing MUST-NOT list |
-| HTTP-007-REF-CAND-002 | HTTP-007 | PR-head/merge list item | Conditional must-understand / 206 / 304 formulation under the same enclosing prohibition |
+| HTTP-007-REF-CAND-001 | HTTP-007 | PR base | General status-understanding condition under inherited MUST-NOT |
+| HTTP-007-REF-CAND-002 | HTTP-007 | PR head | Conditional must-understand / 206 / 304 condition |
+| HTTP-007-REF-CAND-003 | HTTP-007 | Merge result | Separate version checkpoint; same focal section blob as PR head |
+| HTTP-007-REF-CAND-004 | HTTP-007 | RFC 9111 §3 | Published focal condition; disjunct order reversed, other list terms refined |
 
-Each queue record preserves the exact source span, commit/version locator, blob SHA where available, evidence IDs, proposed semantic structure, and specific adjudication questions. The two HTTP-007 items deliberately preserve the enclosing `MUST-NOT` context: the bullet itself has no standalone modal token, but inherits its force from the list-opening prohibition.
+Each queue record preserves the exact source span, commit/version locator, blob SHA where available, evidence IDs, proposed semantic structure, and specific adjudication questions. The four HTTP-007 items retain the exact list-item span separately from the enclosing `MUST-NOT` paragraph and the complete seven-item list. The local bullet has no standalone modal token: it inherits prohibition force from the list-opening paragraph. The top-level `unless` conditions are modelled as a conjunction, while the final freshness/cacheability item contains a nested disjunction.
 
-The three HTTP-006 candidates have now been researcher-ratified and incorporated into the cumulative v2 proposition file. The two HTTP-007 candidates remain `pending_researcher_review_not_gold`; their list-item force is inherited from the enclosing MUST-NOT unless-list and requires contextual representation.
+The three HTTP-006 candidates have now been researcher-ratified and incorporated into the cumulative v2 proposition file. All four HTTP-007 candidates remain `pending_researcher_review_not_gold`; they cover the PR base, PR head, merge result and published RFC 9111 §3, and deliberately remain outside adjudicated gold.
 
 ## 6. HTTP-006 proposition adjudication and lineage
 
@@ -84,7 +86,29 @@ The intermediate sentence that literally says **If-Modified-Since** inside the I
 The baseline-to-merge focal relationship is researcher-approved as `condition_explicitation_and_applicability_specification`, not unqualified scope narrowing. The PR merge and RFC sentence are separate proposition records linked as `substantively_aligned_non_verbatim_explicit_outcome`.
 
 The new provenance sidecar records exact proposition and paragraph spans, Unicode code-point offsets, line ranges, immutable Git blob SHA-1 and full-source SHA-256 for the draft versions. The published RFC sentence is linked to the RFC Editor's published HTML section; it is not misrepresented as commit-pinned RFCXML. These proposition references were adjudicated by researcher-led, AI-assisted source review; no independent second span annotation or inter-annotator agreement is claimed.
-## 7. Negative-control reference: HTTP-010
+## 7. HTTP-007 inherited-force logical representation (candidate, not gold)
+
+HTTP-007 tests a different inference problem from HTTP-006. The target status-understanding bullet has no local `MUST`/`MUST NOT` token. Its deontic force is inherited from the preceding paragraph, which says that a cache `MUST-NOT` store a response unless the listed conditions are satisfied.
+
+The reference representation therefore separates three spans: (1) the exact focal list item; (2) the enclosing paragraph that supplies prohibition force; and (3) the complete seven-item list needed to interpret the rule. The draft candidate records retain all three, along with exact raw-RFCXML offsets, line ranges, Git blob SHA-1 and full-source SHA-256 for the three commit-pinned versions.
+
+The list logic is represented as:
+
+`MUST-NOT store(response) UNLESS C1 AND C2 AND C3 AND C4 AND C5 AND C6 AND C7`
+
+Here, C1–C6 are the other storage conditions plus the focal C3, and C7 is itself an OR over alternative freshness/cacheability grounds. The focal C3 trajectory is:
+
+| Version | C3 status-understanding condition |
+|---|---|
+| PR base | Cache understands the response status code (general precondition) |
+| PR head | `(must-understand present OR status = 206 OR status = 304) IMPLIES understands` |
+| Merge result | Same focal expression as PR head; separate version checkpoint |
+| RFC 9111 §3 | `(status = 206 OR status = 304 OR must-understand present) IMPLIES understands` |
+
+The published RFC reverses the order of the disjuncts but preserves the focal trigger logic. Other terms in the complete storage list are refined between the PR draft and RFC 9111 (including the shared-cache private-directive condition and the freshness alternatives), so we do **not** claim the entire storage rule is verbatim identical. RFC 9111 also notes that a cache extension can override any listed requirement; this is stored as a separate contextual qualifier.
+
+All four records remain pending researcher review and are not gold. The source-grounded candidate package is [`http007_contextual_force_reference_v1.jsonl`](../corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl), with its [schema](../schemas/http007_contextual_force_reference_candidate.schema.json), [integrity tests](../tests/test_http007_contextual_force_reference_v1.py) and [method note](http007_contextual_force_reference_note_v1.md).
+## 8. Negative-control reference: HTTP-010
 
 HTTP-010 now has an explicit machine-readable reference specification:
 
@@ -95,29 +119,31 @@ HTTP-010 now has an explicit machine-readable reference specification:
 
 This is a necessary false-positive test. A framework must not classify every new sentence or Changes-section entry as a new normative requirement.
 
-## 8. Repository consistency repair
+## 9. Repository consistency repair
 
 The HTTP-006 `episode.json` still described its 16-unit annotation batch as pending even though the A/B submissions, first-pass agreement report and researcher-adjudicated exports had been completed. That stale status is corrected in this audit commit. The change record itself remains labelled as a candidate lineage because the mapping from the issue author's 412 proposal to the final published wording should not be overclaimed.
 
-## 9. What is required before end-to-end scoring
+## 10. What is required before end-to-end scoring
 
-1. Review the two remaining HTTP-007 context-inherited candidates, preserving the enclosing MUST-NOT context and list conjunction.
+1. Researcher-review the four HTTP-007 contextual-force candidates (PR base, PR head, merge result and RFC 9111), preserving inherited MUST-NOT force, the seven-condition conjunction and nested freshness disjunction.
 2. Build the HTTP-010 unchanged normative-rule comparison set (base/head/merge) and retain the informative warning as a separate documentary delta.
 3. Confirm the provisional focality classification and evidence-link gaps for the original 16 HTTP-003/HTTP-004 references.
 4. Create claim-to-proposition-to-version-to-source crosswalks for all five cases, representing unsupported and unresolved links rather than guessing.
 
 Only then should we calculate a full end-to-end evidence-chain score. This audit is the reference-set map and queue, not yet that score.
 
-## 10. HTTP-006 calibration and machine-readable references
+## 11. HTTP-006 calibration and machine-readable references
 
 The analysis is preserved in [the HTTP-006 proposition memo](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_adjudication_analysis_v1.md) and [machine-readable graph](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_graph_draft_v1.json). The cumulative [v2 proposition references](../corpus/annotations/adjudicated_propositions_v2.jsonl), [source provenance](../corpus/annotations/http006_adjudicated_source_provenance_v1.jsonl), [relation edges](../corpus/annotations/http006_proposition_relations_v1.jsonl), and [decision ledger](../corpus/annotations/http006_researcher_decisions_v1.jsonl) now contain the ratified record. The original 16-row v1 baseline diagnostic remains tied to v1 only.
 
-## 11. Reproducibility files
+## 12. Reproducibility files
 
 - [Machine-readable coverage audit](../corpus/experiments/proposition_reference_audit_v1/coverage.json)
 - [Provisional proposition focality crosswalk](../corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v1.jsonl)
-- [Five-record researcher review queue](../corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl)
+- [Seven-record candidate review queue](../corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl)
+- [HTTP-007 contextual-force candidate package](../corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl)
+- [HTTP-007 inherited-force method note](http007_contextual_force_reference_note_v1.md)
 - [HTTP-010 negative-control reference](../corpus/experiments/proposition_reference_audit_v1/negative_control_reference_v1.json)
 - [Experiment README](../corpus/experiments/proposition_reference_audit_v1/README.md)
 
-Input blob SHAs and exact version-context references are recorded in `coverage.json`. The two HTTP-007 candidates and the provisional focality labels for the original v1 records remain pending researcher review.
+Input blob SHAs and exact version-context references are recorded in `coverage.json`. The four HTTP-007 candidates and the provisional focality labels for the original v1 records remain pending researcher review.
