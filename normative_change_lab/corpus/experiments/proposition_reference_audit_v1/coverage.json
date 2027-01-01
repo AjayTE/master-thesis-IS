@@ -451,16 +451,16 @@
       "tests": "normative_change_lab/tests/test_http004_discussion_claim_crosswalk_v1_proposed.py"
     },
     "note": "E09 is retained as an aggregate discussion bundle; membership in its source list is not treated as individual claim support.",
-    "ratified_rows": 10,
-    "pending_rows": 10,
+    "ratified_rows": 15,
+    "pending_rows": 5,
     "adjudicated_crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/HTTP-004_discussion_claim_crosswalk_v1_adjudicated.jsonl",
     "decision_ledger": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/HTTP-004_discussion_claim_decisions_v1.jsonl",
     "next_review_batch": [
-      "DM-011",
-      "DM-012",
-      "DM-013",
-      "DM-014",
-      "DM-015"
+      "DM-016",
+      "DM-017",
+      "DM-018",
+      "DM-019",
+      "DM-020"
     ],
     "ratification_summary": {
       "DM_001": "accept C01",
@@ -475,6 +475,13 @@
       "DM_008": "accept C08",
       "DM_009": "accept C08",
       "DM_010": "accept C08"
+    },
+    "batch_3_ratification_summary": {
+      "DM_011": "accept C08",
+      "DM_012": "accept C01 and C08",
+      "DM_013": "accept C08",
+      "DM_014": "accept C02 (procedural association only)",
+      "DM_015": "accept C08"
     }
   }
 }
