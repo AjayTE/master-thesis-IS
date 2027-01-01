@@ -217,3 +217,10 @@ DM-006–DM-010 have been researcher-ratified as C08 deliberation links. DM-006 
 ## HTTP-004 proposition lineage proposal
 
 A separate [HTTP-004 proposition-lineage review](http004_proposition_lineage_review_v1.md) proposes six additional source-grounded version snapshots and nine temporal relations linking the RFC 7230 predecessor, the existing initial and generalized draft propositions, later unchanged PR checkpoints and RFC 9110 §2.3. All proposed relations remain pending researcher ratification. The note distinguishes the PR base comparison snapshot from chronological predecessor states and documents that the predecessor already uses uppercase RECOMMENDED. Existing v4 proposition gold remains unchanged.
+
+## 10. HTTP-004 proposition lineage: first review batch ratified
+
+The first five proposed temporal lineage edges (LREL-001 through LREL-005) have now been explicitly researcher-ratified. They capture the predecessor-to-scheme-specific reframing, the consolidation of the HTTP and HTTPS scheme recommendations into one general URI recommendation, and retention at the upstream merge checkpoint. The adjudicated edge layer and decision ledger are separate from the unchanged proposal file.
+
+Four further links (LREL-006 through LREL-009), following the generalized recommendation through the change-note commit, final PR head, PR merge and RFC 9110 publication, remain pending researcher review. The underlying 46-record v4 proposition set, proposition spans, and HTTP-004 discussion-to-claim adjudication are unchanged. See the [batch 1 ratification record](http004_proposition_lineage_ratification_v1.md), [adjudicated relations](../corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_relations_v1_adjudicated.jsonl), [decision ledger](../corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_decisions_v1.jsonl), and [proposed relation set](../corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_relations_v1_proposed.jsonl). Integrity tests are authored but not executed.
+
