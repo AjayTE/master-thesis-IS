@@ -123,7 +123,7 @@ Do not present a five-case end-to-end score until equivalent discussion-to-claim
 
 ## 5. Human reference reliability gate
 
-Before any headline proposition extraction/semantic score, run a blind independent proposition-span annotation pass. Two annotators should identify all normative proposition spans and their force/semantic fields from the 39 hash-identified source-context excerpts, without seeing the 82 proposition IDs, researcher decisions, crosswalks or candidate review queue. Where a known proposition is outside a curated excerpt, materialize a reproducible paragraph/context window from the immutable source document before the annotators see it.
+Before any headline proposition extraction/semantic score, run a blind independent proposition-span annotation pass. Two annotators should identify all normative proposition spans and their force/semantic fields from the 42-unit blind package: 39 embedded hash-identified windows and three official RFC locator-only tasks, without seeing the 82 proposition IDs, researcher decisions, crosswalks or candidate review queue. Where a known proposition is outside a curated excerpt, materialize a reproducible paragraph/context window from the immutable source document before the annotators see it. The current package adds three supplementary section windows from already-pinned commits to cover five previously unmapped proposition spans.
 
 Freeze the two raw annotation layers and compute agreement before adjudication: exact span-boundary precision/recall/F1, a token/character-overlap sensitivity measure, categorical force/field agreement and Cohen's κ, and weighted κ for ordinal confidence. Report prevalence and confusion matrices. If the second pass identifies additional propositions or source gaps, record them as discrepancies and adjudicate only after first-pass metrics are frozen.
 
@@ -185,3 +185,6 @@ Report error examples with the original source/version locator and the stage at 
 - [Version-aware proposition evaluator](../src/normtrace/proposition_evaluation.py)
 
 Tests for the plan have been authored but not executed. No new extraction run, model inference, evaluation score or CI job was run as part of this design deliverable.
+## Proposition-span annotation package status (2027-01-01)
+
+The independent proposition annotation package is now assembled: 42 units (39 inline text windows, 3 official RFC locator-only tasks). The 39 embedded windows comprise 37 commit-pinned text windows and two published-standard excerpts. All 82 existing reference rows map to an annotation unit: 80 exact embedded-span matches and two locator-only matches. The package and protocol are documented in [independent_proposition_annotation_protocol_v1.md](independent_proposition_annotation_protocol_v1.md). This is source coverage of the current reference layer, not proof that the 82-row reference is exhaustive. Independent first-pass annotations are still pending.
