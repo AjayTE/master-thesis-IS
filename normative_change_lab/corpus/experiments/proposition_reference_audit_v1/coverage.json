@@ -196,12 +196,11 @@
     }
   ],
   "next_research_actions": [
-    "Researcher-review HTTP-004 claim crosswalk Batch 2 (C06–C08); Batch 1 (C01–C05) is ratified.",
-    "Update the HTTP-006 claim-to-proposition/source crosswalk only where newly ratified spans provide an exact source-specific pointer; do not infer shared evidence support or adoption from version proximity alone.",
-    "Update the HTTP-006 claim-to-proposition/source crosswalk only where newly ratified spans provide an exact source-specific pointer; do not infer shared evidence support from version proximity alone.",
-    "For HTTP-003, decide whether to retain a deliberately sparse discussion layer (four non-empty contributions) and assess the five of nine version checkpoints without proposition spans.",
-    "Researcher-review the all-case evaluation strata: positive normative changes (HTTP-004/006/007), non-monotonic modal trajectory (HTTP-003), and unchanged/informative-only negative control (HTTP-010).",
-    "Consolidate executable structural/integrity tests and a reproducible end-to-end evaluation protocol; tests are authored but have not yet been executed."
+    "Complete the HTTP-003 claim-to-proposition/source crosswalk while preserving its sparse-discussion and non-monotonic modal-trajectory caveats.",
+    "Complete the HTTP-010 claim-to-proposition/source crosswalk while preserving its informative-only negative-control role and unchanged normative requirements.",
+    "Design and execute the cross-case evaluation across HTTP-004/006/007 positive changes, HTTP-003's modal-trajectory stress case, and HTTP-010's unchanged-rule negative control.",
+    "Establish independent proposition-span annotation reliability and run the consolidated structural/integrity tests in a reproducible environment.",
+    "Complete error analysis, uncertainty and calibration review, and freeze the benchmark/reference manifests before drafting."
   ],
   "source_files": {
     "adjudicated_propositions": {
@@ -1102,7 +1101,7 @@
     }
   },
   "http004_claim_proposition_source_crosswalk": {
-    "status": "partially_ratified_batch_1_batch_2_pending",
+    "status": "researcher_ratified_all_eight_claim_rows",
     "claims": 8,
     "evidence_records": 9,
     "adjudicated_focal_span_nodes_reused": 3,
@@ -1110,8 +1109,8 @@
     "contextual_predecessor_candidate_nodes": 1,
     "proposed_direct_shared_evidence_pointer_links": 16,
     "proposed_contextual_only_links": 2,
-    "pending_claim_rows": 3,
-    "ratified_claim_rows": 5,
+    "pending_claim_rows": 0,
+    "ratified_claim_rows": 8,
     "direct_link_distribution": {
       "HTTP-004-C01": 2,
       "HTTP-004-C02": 0,
@@ -1156,10 +1155,11 @@
           "HTTP-004-C04",
           "HTTP-004-C05"
         ],
-        "status": "pending_researcher_ratification",
+        "status": "researcher_ratified",
         "direct_links": 11,
         "contextual_links": 2,
-        "decisions": 5
+        "decisions": 5,
+        "ratification_date": "2027-01-01"
       },
       "batch_2": {
         "claims": [
@@ -1167,10 +1167,11 @@
           "HTTP-004-C07",
           "HTTP-004-C08"
         ],
-        "status": "pending_researcher_ratification",
+        "status": "researcher_ratified",
         "direct_links": 5,
         "contextual_links": 0,
-        "decisions": 3
+        "decisions": 3,
+        "ratification_date": "2027-01-01"
       }
     },
     "source_node_status_note": "Crosswalk-level ratification will not promote source_verified_candidate_not_span_gold nodes to proposition-span gold. The five direct candidate nodes are the upstream merge, change-note, final PR head, PR merge and RFC 9110 §2.3. The RFC 7230 predecessor is contextual-only.",
@@ -1191,30 +1192,45 @@
     "tests": "normative_change_lab/tests/test_http004_claim_proposition_source_crosswalk_v1.py",
     "adjudicated_direct_pointer_links": 11,
     "adjudicated_contextual_only_links": 2,
-    "pending_direct_pointer_links": 5,
+    "pending_direct_pointer_links": 0,
     "pending_contextual_only_links": 0,
     "ratification": {
       "date": "2027-01-01",
+      "researcher_ratified_claim_rows": [
+        "HTTP-004-C01",
+        "HTTP-004-C02",
+        "HTTP-004-C03",
+        "HTTP-004-C04",
+        "HTTP-004-C05",
+        "HTTP-004-C06",
+        "HTTP-004-C07",
+        "HTTP-004-C08"
+      ],
+      "decision": "accept_as_proposed",
+      "direct_shared_evidence_pointer_links": 16,
+      "contextual_only_links": 2,
+      "pending_claim_rows": 0,
       "batch_1": {
-        "claim_ids": [
+        "claims": [
           "HTTP-004-C01",
           "HTTP-004-C02",
           "HTTP-004-C03",
           "HTTP-004-C04",
           "HTTP-004-C05"
         ],
-        "status": "researcher_ratified",
         "direct_links": 11,
         "contextual_links": 2,
         "ratification_text": "Yess Agree"
       },
       "batch_2": {
-        "claim_ids": [
+        "claims": [
           "HTTP-004-C06",
           "HTTP-004-C07",
           "HTTP-004-C08"
         ],
-        "status": "pending_researcher_ratification"
+        "direct_links": 5,
+        "contextual_links": 0,
+        "ratification_text": "Yasss lets goo! yes agree with you! lets cook further! :D"
       }
     },
     "adjudicated_batch_1": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl",
@@ -1222,6 +1238,15 @@
     "decision_status_ledger_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_decisions_v2_status.jsonl",
     "manifest_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_crosswalk_manifest_v2.json",
     "adjudicated_schema": "normative_change_lab/schemas/http004_claim_proposition_source_crosswalk_adjudicated.schema.json",
-    "ratification_tests": "normative_change_lab/tests/test_http004_claim_proposition_source_crosswalk_ratification_v1.py"
+    "ratification_tests": "normative_change_lab/tests/test_http004_claim_proposition_source_crosswalk_ratification_v1.py",
+    "adjudicated_direct_shared_evidence_pointer_links": 16,
+    "effective_crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_crosswalk_v2_adjudicated.jsonl",
+    "adjudicated_batch_2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_crosswalk_batch2_adjudicated.jsonl",
+    "adjudicated_decisions_batch_2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_decisions_batch2_adjudicated.jsonl",
+    "decision_ledger_v3": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_decisions_v3_adjudicated.jsonl",
+    "manifest_v3": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_crosswalk_manifest_v3.json",
+    "adjudicated_schema_v2": "normative_change_lab/schemas/http004_claim_proposition_source_crosswalk_v2_adjudicated.schema.json",
+    "completion_tests": "normative_change_lab/tests/test_http004_claim_proposition_source_crosswalk_completion_v2.py",
+    "note": "All eight HTTP-004 claim rows are researcher-ratified: sixteen direct shared-evidence-pointer links and two contextual-only RFC 7230 predecessor references, with zero pending decisions. C08 remains deliberately proposition-unlinked as a deliberation claim; C02 remains workflow-only. The five later direct-linked source checkpoints remain source-verified candidates rather than proposition-span gold. The original proposal and pending ledger are preserved, and no proposition gold, source provenance, temporal edges or causal claims are changed."
   }
 }
