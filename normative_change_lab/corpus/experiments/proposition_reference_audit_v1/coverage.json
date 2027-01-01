@@ -196,9 +196,9 @@
     }
   ],
   "next_research_actions": [
+    "Researcher-review the pending HTTP-004 claim-to-proposition/source crosswalk (eight rows in two batches); preserve candidate source nodes as not span gold unless separately adjudicated.",
     "Update the HTTP-006 claim-to-proposition/source crosswalk only where newly ratified spans provide an exact source-specific pointer; do not infer shared evidence support or adoption from version proximity alone.",
     "Update the HTTP-006 claim-to-proposition/source crosswalk only where newly ratified spans provide an exact source-specific pointer; do not infer shared evidence support from version proximity alone.",
-    "Researcher-review the pending HTTP-007 claim-to-proposition/source crosswalk (eight rows); then proceed to the remaining HTTP-003 and HTTP-010 evidence-chain crosswalk work.",
     "For HTTP-003, decide whether to retain a deliberately sparse discussion layer (four non-empty contributions) and assess the five of nine version checkpoints without proposition spans.",
     "Researcher-review the all-case evaluation strata: positive normative changes (HTTP-004/006/007), non-monotonic modal trajectory (HTTP-003), and unchanged/informative-only negative control (HTTP-010).",
     "Consolidate executable structural/integrity tests and a reproducible end-to-end evaluation protocol; tests are authored but have not yet been executed."
@@ -1100,5 +1100,94 @@
       "contextual_only_links": 2,
       "pending_claim_rows": 0
     }
+  },
+  "http004_claim_proposition_source_crosswalk": {
+    "status": "proposed_pending_researcher_ratification",
+    "claims": 8,
+    "evidence_records": 9,
+    "adjudicated_focal_span_nodes_reused": 3,
+    "source_verified_candidate_nodes_used_directly": 5,
+    "contextual_predecessor_candidate_nodes": 1,
+    "proposed_direct_shared_evidence_pointer_links": 16,
+    "proposed_contextual_only_links": 2,
+    "pending_claim_rows": 8,
+    "ratified_claim_rows": 0,
+    "direct_link_distribution": {
+      "HTTP-004-C01": 2,
+      "HTTP-004-C02": 0,
+      "HTTP-004-C03": 1,
+      "HTTP-004-C04": 6,
+      "HTTP-004-C05": 2,
+      "HTTP-004-C06": 2,
+      "HTTP-004-C07": 3,
+      "HTTP-004-C08": 0
+    },
+    "contextual_link_distribution": {
+      "HTTP-004-C01": 1,
+      "HTTP-004-C02": 0,
+      "HTTP-004-C03": 0,
+      "HTTP-004-C04": 1,
+      "HTTP-004-C05": 0,
+      "HTTP-004-C06": 0,
+      "HTTP-004-C07": 0,
+      "HTTP-004-C08": 0
+    },
+    "explicit_unmapped_direct_pointer_evidence": {
+      "C01": [
+        "HTTP-004-E01"
+      ],
+      "C02": [
+        "HTTP-004-E02"
+      ],
+      "C04": [
+        "HTTP-004-E01"
+      ],
+      "C08": [
+        "HTTP-004-E01",
+        "HTTP-004-E09"
+      ]
+    },
+    "batches": {
+      "batch_1": {
+        "claims": [
+          "HTTP-004-C01",
+          "HTTP-004-C02",
+          "HTTP-004-C03",
+          "HTTP-004-C04",
+          "HTTP-004-C05"
+        ],
+        "status": "pending_researcher_ratification",
+        "direct_links": 11,
+        "contextual_links": 2,
+        "decisions": 5
+      },
+      "batch_2": {
+        "claims": [
+          "HTTP-004-C06",
+          "HTTP-004-C07",
+          "HTTP-004-C08"
+        ],
+        "status": "pending_researcher_ratification",
+        "direct_links": 5,
+        "contextual_links": 0,
+        "decisions": 3
+      }
+    },
+    "source_node_status_note": "Crosswalk-level ratification will not promote source_verified_candidate_not_span_gold nodes to proposition-span gold. The five direct candidate nodes are the upstream merge, change-note, final PR head, PR merge and RFC 9110 §2.3. The RFC 7230 predecessor is contextual-only.",
+    "important_caveats": [
+      "PR-base VERSION-001 is a comparison baseline dated after the initial feature and relocation commits, not the chronological predecessor.",
+      "Initial HTTP and HTTPS passages are separate spans in one commit.",
+      "C08 remains deliberation-only; C02 remains workflow-only.",
+      "RFC 7230 predecessor context is contextual-only because no episode evidence ID overlaps the external source node.",
+      "RFC 9110 and later PR checkpoints are source-verified candidates, not proposition-span gold.",
+      "Episode claims/evidence supports_claim_ids discrepancies are documented; no source rows were modified."
+    ],
+    "proposal": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_crosswalk_v1_proposed.jsonl",
+    "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_decisions_v1_proposed.jsonl",
+    "manifest": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_crosswalk_manifest_v1.json",
+    "review": "normative_change_lab/docs/http004_claim_proposition_source_crosswalk_review_v1.md",
+    "schema": "normative_change_lab/schemas/http004_claim_proposition_source_crosswalk.schema.json",
+    "decision_schema": "normative_change_lab/schemas/http004_claim_proposition_source_decision.schema.json",
+    "tests": "normative_change_lab/tests/test_http004_claim_proposition_source_crosswalk_v1.py"
   }
 }
