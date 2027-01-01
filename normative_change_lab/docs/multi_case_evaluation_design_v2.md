@@ -31,13 +31,13 @@ This protocol freezes the intended evaluation contracts before new method runs. 
 | Contextual-only claim/source links | 8 | Kept separate from direct links |
 | Discussion-to-claim units with adjudicated mapping | 36 | HTTP-004 and HTTP-006 only |
 | Discussion-to-claim links | 39 | 22 in HTTP-004; 17 in HTTP-006 |
-| Ratified proposition-lineage edges | 32 | HTTP-004, HTTP-006, HTTP-007 and HTTP-010 |
+| Adjudicated proposition-lineage edges | 32 | HTTP-004, HTTP-006, HTTP-007 and HTTP-010 (31 researcher-ratified; one researcher-approved) |
 
 The v6 proposition manifest explicitly labels the five-case reference set partial. Its 82 rows are not a complete census of every normative sentence across all source contexts. Five of the original sixteen HTTP-003/HTTP-004 rows have no episode-level evidence IDs or source-record IDs; exact spans are still anchored by immutable document hashes and provenance. Those five records may support carefully scoped span/provenance checks, but they must not be presented as complete episode-level evidence links.
 
 Claim-to-proposition/source mapping is now complete for all 37 claim rows. That does **not** make the entire discourse-to-source path complete: the discussion-to-claim alignment layer currently covers HTTP-004 and HTTP-006 only. HTTP-003 is intentionally sparse and not part of discourse reliability. HTTP-007 and HTTP-010 have discourse annotations but no adjudicated case-level discussion-to-claim crosswalk yet.
 
-The 32 proposition lineage edges are drawn from four separate adjudicated relation layers: HTTP-004 (10), HTTP-006 (9), HTTP-007 (4) and HTTP-010 (9). HTTP-003 has no ratified proposition-edge set and must not be assigned synthetic edge gold from its narrative timeline.
+The 32 adjudicated proposition-lineage edges are drawn from four separate relation layers: HTTP-004 (10), HTTP-006 (9), HTTP-007 (4) and HTTP-010 (9). HTTP-003 has no ratified proposition-edge set and must not be assigned synthetic edge gold from its narrative timeline.
 
 ## 3. Contrastive case roles
 
@@ -93,7 +93,7 @@ Context-inherited force requires an antecedent-aware subtask: identify the targe
 
 ### T5 — proposition lineage and temporal alignment
 
-**Unit:** directed source-proposition → target-proposition relation edge. Ratified edge references currently exist for HTTP-004 (10), HTTP-006 (9), HTTP-007 (4) and HTTP-010 (9): 32 edges total. First align proposition states to versioned gold spans, then score directed-edge precision/recall/F1 and relation-class accuracy on matched edges. Also report version-order accuracy, chronology validity, branch/merge state separation and edge coverage per case.
+**Unit:** directed source-proposition → target-proposition relation edge. Adjudicated edge references currently exist for HTTP-004 (10), HTTP-006 (9), HTTP-007 (4) and HTTP-010 (9): 32 edges total. The HTTP-006 relation file marks eight edges researcher_ratified and one researcher_approved; preserve that distinction in the reference metadata. First align proposition states to versioned gold spans, then score directed-edge precision/recall/F1 and relation-class accuracy on matched edges. Also report version-order accuracy, chronology validity, branch/merge state separation and edge coverage per case.
 
 Do not collapse PR head and merge merely because their text blobs match. Do not infer consensus from closure, approval or merge. HTTP-003 has no adjudicated edge set: its trajectory is a qualitative stress case until a separate edge reference is built and reviewed.
 
