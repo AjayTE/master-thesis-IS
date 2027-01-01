@@ -31,3 +31,12 @@ The PR-merge and published RFC propositions are separate version-specific record
 The original v1 files remain unchanged. The earlier 16-proposition rule-baseline diagnostic still refers only to the frozen v1 set and is not recalculated against v2. HTTP-007 and HTTP-010 do not yet have researcher-ratified proposition references; therefore the 29-row cumulative set is not a complete five-case benchmark. The seven machine-candidate extraction seeds remain separate and are not gold.
 
 The published-standard sentence is verified against the RFC Editor HTML rendering (RFC 9110 §13.1.4). It has a stable section URL and exact surface hash, but it does not have commit-pinned source offsets or a local raw-HTML SHA-256. Do not describe it as commit-pinned RFCXML.
+
+
+## Latest cumulative reference snapshot — v6
+
+- `adjudicated_propositions_v6.jsonl`: 82 researcher-ratified proposition references across HTTP-003, HTTP-004, HTTP-006, HTTP-007 and HTTP-010. It preserves v5 as an immutable predecessor and adds the 16 newly ratified HTTP-006 intermediate spans.
+- `adjudicated_proposition_reference_set_v6_manifest.json`: cumulative case counts and provenance inventory.
+- `http006_intermediate_span_provenance_v2_adjudicated.jsonl`: 36 exact source-provenance rows for all ratified intermediate spans across VERSION-003–VERSION-010. All eight pinned sources have matching Git blob SHA-1 checks and exact source, paragraph and section alignments.
+
+All nine HTTP-006 intermediate-span decisions are researcher-ratified. The four literal If-Modified-Since anomaly occurrences remain outside the five established requirement families; span acceptance does not create temporal lineage or causal adoption. The v1 proposal files and v5 cumulative snapshot remain unchanged. The reference set is still a partial purposive reference set, not a complete five-case benchmark.
