@@ -564,6 +564,12 @@
         "The 82-row source reference set is not exhaustive gold.",
         "Three locator-only official RFC tasks have no embedded text hash; validate quotations/line locators separately.",
         "No independent proposition-span agreement statistics exist yet."
+      ],
+      "test_status": "authored_not_executed",
+      "packet_builder": "normative_change_lab/scripts/build_independent_proposition_annotation_batch.py",
+      "annotator_packets": [
+        "normative_change_lab/corpus/experiments/proposition_annotation_v1/annotator_a_blind_v1.jsonl",
+        "normative_change_lab/corpus/experiments/proposition_annotation_v1/annotator_b_blind_v1.jsonl"
       ]
     }
   },
@@ -752,6 +758,51 @@
       "path": "normative_change_lab/corpus/episodes/HTTP-010/http010_versioned_requirement_contexts_v1.jsonl",
       "sha": "bc6ffde6e2fd966ef65944318b9812456faed5a1",
       "role": "HTTP-010 full four-state proposition source-context inventory"
+    },
+    {
+      "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/source_windows_master_v1.jsonl",
+      "sha": "3ac80b1f6cf7541ac35ec760581f8fd9b4c9fa90",
+      "role": "39 inline windows plus three locator tasks; researcher source master"
+    },
+    {
+      "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/researcher_gold_alignment_key_v1.jsonl",
+      "sha": "4c65de62586f4dacf3ba68ca820abd57889c119b",
+      "role": "82-row researcher-only alignment key; 80 exact and two locator matches"
+    },
+    {
+      "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/annotator_a_blind_v1.jsonl",
+      "sha": "d8221c3c5ff4572129ab981d993d685bdb110907",
+      "role": "Blind annotator A packet"
+    },
+    {
+      "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/annotator_b_blind_v1.jsonl",
+      "sha": "d051ec2d432779ac1f1b2b9dd6ff9403efea5b6d",
+      "role": "Blind annotator B packet"
+    },
+    {
+      "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/annotation_response_schema.json",
+      "sha": "cc56e457454d3a33207e729128ecd6c878efb3be",
+      "role": "Annotation response schema"
+    },
+    {
+      "path": "normative_change_lab/schemas/independent_proposition_annotation.schema.json",
+      "sha": "43ad4b74102d113d92074ff79f4a8f49648bfcf4",
+      "role": "Published reusable response schema"
+    },
+    {
+      "path": "normative_change_lab/docs/independent_proposition_annotation_protocol_v1.md",
+      "sha": "15daaddd8ae8b154256f80bddc4cbc7cc402093f",
+      "role": "Blind proposition annotation protocol"
+    },
+    {
+      "path": "normative_change_lab/scripts/build_independent_proposition_annotation_batch.py",
+      "sha": "3ea15b870035a3995b1c6790491e7348478f86d5",
+      "role": "Offline deterministic packet builder"
+    },
+    {
+      "path": "normative_change_lab/tests/test_independent_proposition_annotation_package_v1.py",
+      "sha": "92684c3b76aaf270be03acd4e02368b0f944e211",
+      "role": "Package integrity tests; authored not executed"
     }
   ],
   "output_contract": {
