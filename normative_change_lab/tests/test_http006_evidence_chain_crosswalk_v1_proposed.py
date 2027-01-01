@@ -1,0 +1,38 @@
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+AUDIT = ROOT / "corpus" / "experiments" / "proposition_reference_audit_v1"
+
+
+def read_jsonl(path):
+    return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
+
+
+def test_http006_discussion_proposal_joins_all_sixteen_units_and_claim_ids():
+    rows = read_jsonl(AUDIT / "http006_discussion_claim_crosswalk_v1_proposed.jsonl")
+    assert len(rows) == 16
+    assert {row["annotation_id"] for row in rows} == {f"DM-{i:03d}" for i in range(1, 17)}
+    assert all(row["proposal_status"] == "pending_researcher_ratification" for row in rows)
+    valid_claims = {f"HTTP-006-C{i:02d}" for i in range(1, 10)}
+    assert all(link["claim_id"] in valid_claims for row in rows for link in row["proposed_claim_links"])
+
+
+def test_no_claim_rows_are_explicitly_explained_and_no_direct_evidence_is_invented():
+    rows = read_jsonl(AUDIT / "http006_discussion_claim_crosswalk_v1_proposed.jsonl")
+    for row in rows:
+        if not row["proposed_claim_links"]:
+            assert row.get("no_claim_alignment_reason")
+    no_link = [row for row in rows if row["episode_evidence_trace"]["status"] == "no_exact_individual_episode_evidence_link"]
+    assert len(no_link) == 12
+    assert all(not row["episode_evidence_trace"]["links"] for row in no_link)
+
+
+def test_claim_proposition_crosswalk_uses_only_exact_evidence_intersections_for_direct_links():
+    rows = read_jsonl(AUDIT / "http006_claim_proposition_source_crosswalk_v1_proposed.jsonl")
+    for row in rows:
+        claim_evidence = set(row["episode_evidence_ids"])
+        for link in row["proposed_proposition_links"]:
+            assert link["evidence_id_overlap"]
+            assert set(link["evidence_id_overlap"]).issubset(claim_evidence)
+            assert link["relation_semantics"] == "shared_episode_evidence_pointer_not_independent_evidence_claim"
