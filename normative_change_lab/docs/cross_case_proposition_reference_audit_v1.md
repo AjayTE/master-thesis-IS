@@ -197,3 +197,8 @@ The machine-readable [v2 scope crosswalk proposal](../corpus/experiments/proposi
 The original 16 proposition-scope decisions are now researcher-ratified. The accepted classification is recorded in [the adjudicated scope crosswalk](../corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_adjudicated.jsonl) and [ratified decision ledger](../corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v2_ratified.jsonl): seven focal requirement-lineage propositions and nine contextual/control propositions. The earlier proposal and pending decision ledger remain preserved as review history.
 
 The ratification does not modify the 46 proposition-span records in v4 and does not fill the five proposition-level gaps in episode evidence/source-record IDs. Full discussion-contribution-to-claim-to-proposition-to-version-to-source crosswalks remain the next prerequisite for end-to-end evaluation. See the [ratification note](original_16_proposition_scope_ratification_v1.md).
+
+
+### HTTP-004 discussion-to-claim crosswalk proposal (2027-01-01)
+
+A 20-row HTTP-004 discussion-to-claim crosswalk proposal (HTTP-004_discussion_claim_crosswalk_v1_proposed.jsonl) now joins each contribution to its exact source-map row and adjudicated discourse labels, with candidate claim alignments marked pending ratification. The evidence audit identifies one issue-opening source match, fifteen contribution IDs listed inside aggregate discussion evidence E09 (membership only, not unit-level support), and four contributions without an exact episode evidence-catalog link. The review note (http004_discussion_claim_crosswalk_review_v1.md) begins review in five-unit batches. No existing evidence or proposition gold is modified.

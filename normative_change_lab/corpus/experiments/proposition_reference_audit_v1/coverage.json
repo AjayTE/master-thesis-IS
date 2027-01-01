@@ -425,5 +425,31 @@
       "integrity_tests": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_adjudicated.py"
     },
     "note": "The five scope decisions have been researcher-ratified. Scope is a separate evaluation layer and does not rewrite proposition spans or invent missing evidence/source records."
+  },
+  "http004_discussion_claim_crosswalk": {
+    "status": "proposed_pending_researcher_ratification",
+    "rows": 20,
+    "source_mapped_units": 20,
+    "adjudication_rows": 20,
+    "claims": 8,
+    "evidence_records": 9,
+    "proposed_claim_link_count": 22,
+    "exact_issue_opening_matches": 1,
+    "aggregate_bundle_membership_only": 15,
+    "without_exact_individual_evidence_link": 4,
+    "first_review_batch": [
+      "DM-001",
+      "DM-002",
+      "DM-003",
+      "DM-004",
+      "DM-005"
+    ],
+    "files": {
+      "crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/HTTP-004_discussion_claim_crosswalk_v1_proposed.jsonl",
+      "review_note": "normative_change_lab/docs/http004_discussion_claim_crosswalk_review_v1.md",
+      "schema": "normative_change_lab/schemas/discussion_claim_crosswalk_candidate.schema.json",
+      "tests": "normative_change_lab/tests/test_http004_discussion_claim_crosswalk_v1_proposed.py"
+    },
+    "note": "E09 is retained as an aggregate discussion bundle; membership in its source list is not treated as individual claim support."
   }
 }
