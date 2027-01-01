@@ -1,6 +1,6 @@
 # HTTP-007 claim-to-proposition/source crosswalk — review v1
 
-**Status:** Batch 1 (C01–C05) is researcher-ratified; Batch 2 (C06–C08) remains pending. The initial eight-row proposal is preserved unchanged. The five proposition references in the cumulative v6 reference set and their source-provenance/lineage records are unchanged.
+**Status:** Both batches are researcher-ratified. All eight claims are adjudicated in the effective v2 crosswalk; the initial eight-row proposal and initial pending decision ledger remain unchanged. The five proposition references in the cumulative v6 reference set and their source-provenance/lineage records are unchanged.
 
 ## Scope and inputs
 
@@ -69,7 +69,7 @@ E07 is the exact merge-result specification source and directly points to V003. 
 
 ## Decisions requested
 
-Two batches were proposed: batch 1 covers C01–C05; batch 2 covers C06–C08. Batch 1 is now ratified exactly as proposed: four direct pointers and one contextual-only link. Batch 2 retains three direct-pointer proposals and one contextual-only proposal; all three decisions remain pending. The direct pointers preserve exact shared evidence IDs, pinned version roles, source locators, Git blob SHA-1 and source-document SHA-256 where available. Published RFC records retain null blob/full-document digest fields rather than invented values.
+Two batches were proposed: batch 1 covers C01–C05; batch 2 covers C06–C08. Batch 1 is now ratified exactly as proposed: four direct pointers and one contextual-only link. Batch 2 has now also been ratified exactly as proposed: three direct shared-evidence pointers (C06 ×2, C08 ×1) and one contextual-only relation (C07). The direct pointers preserve exact shared evidence IDs, pinned version roles, source locators, Git blob SHA-1 and source-document SHA-256 where available. Published RFC records retain null blob/full-document digest fields rather than invented values.
 
 No proposition, evidence or provenance records are changed by these crosswalk decisions. No causal edges, temporal edges or normative-adoption relations are added. The original proposal JSONL and original pending decision ledger remain unchanged as the review record.
 
@@ -77,4 +77,13 @@ No proposition, evidence or provenance records are changed by these crosswalk de
 
 The researcher explicitly accepted C01–C05 exactly as proposed. The resulting adjudicated batch contains five rows, four direct shared-evidence pointers (C02, C03 and C05) and one contextual-only relation (C01). C04 remains an explicit no-link workflow record. E01 and E04 remain unmatched as direct proposition-source evidence.
 
-C06–C08 remain pending and are not represented as adjudicated. The current status ledger is `http007_claim_proposition_source_decisions_v2_status.jsonl`; the ratified batch layer is `http007_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl` and the batch decision ledger is `http007_claim_proposition_source_decisions_batch1_adjudicated.jsonl`.
+C06–C08 were ratified on 2027-01-01. The effective eight-row v2 crosswalk is `http007_claim_proposition_source_crosswalk_v2_adjudicated.jsonl`; the two batch layers and ledgers remain separately available as ratification records. The consolidated eight-decision ledger is `http007_claim_proposition_source_decisions_v3_adjudicated.jsonl`.
+
+
+## Batch 2 ratification — 2027-01-01
+
+The researcher explicitly accepted C06–C08 exactly as proposed. C06 receives two direct pointers (E05 to PR base V001; E06 to PR head V002). C07 receives the proposed low-strength contextual-only relation to V002; E08 remains unmapped as a direct pointer. C08 receives the exact E07 pointer to merge proposition V003. The PR base, head and merge remain separate immutable version states.
+
+## Final status
+
+All eight claims are researcher-ratified. The effective v2 crosswalk contains **seven direct shared-evidence-pointer relations and two contextual-only relations**. E01, E04 and E08 remain without direct proposition-source pointers for the documented reasons. The original proposal and initial pending-decision ledger remain unchanged; no temporal or causal edges are inferred.
