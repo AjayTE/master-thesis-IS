@@ -106,3 +106,10 @@ Five of the nine proposed decisions (20 of 36 candidate spans) are now researche
 ## HTTP-006 claim-to-proposition/source amendment proposal
 
 A new proposed amendment reviews newly ratified intermediate proposition spans against the existing claim-to-proposition/source layer. It proposes 46 additional exact shared-evidence-pointer links across C05, C06, C07 and C09. The four amendments are pending researcher ratification; the original v1 adjudicated crosswalk and decision ledger remain unchanged. See [the amendment review](../../docs/http006_claim_proposition_source_amendment_review_v1.md), [proposed claim-row additions](http006_claim_proposition_source_amendment_v1_proposed.jsonl), [proposed decisions](http006_claim_proposition_source_amendment_decisions_v1_proposed.jsonl), and [amendment manifest](http006_claim_proposition_source_amendment_manifest_v1.json). E08 remains unlinked because it is aggregate discussion evidence without a commit-specific version trace.
+
+
+## HTTP-006 claim-to-proposition/source amendment — ratified
+
+The four amendment decisions are researcher-ratified. The [adjudicated amendment overlay](http006_claim_proposition_source_amendment_v1_adjudicated.jsonl) adds 46 direct shared-evidence-pointer relations across C05, C06, C07 and C09. The [adjudicated decision ledger](http006_claim_proposition_source_amendment_decisions_v1_adjudicated.jsonl) records the four ratifications. The [v2 effective crosswalk](http006_claim_proposition_source_crosswalk_v2_adjudicated.jsonl) merges those additions into the original nine claim rows and contains 68 direct links and three contextual links.
+
+The original v1 adjudicated crosswalk and decision ledger are preserved unchanged. The pending proposal/decision JSONLs remain immutable review history. C06/C07 retain E08 as unmapped aggregate discussion evidence; C09 retains E01 as an issue proposal without a versioned proposition span. All eight intermediate source contexts have proposition spans in v6, but these remaining discourse-to-source gaps are not inferred away.
