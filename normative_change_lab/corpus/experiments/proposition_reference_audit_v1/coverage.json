@@ -167,11 +167,11 @@
       "provisional_focal_propositions": 0,
       "provisional_adjacent_or_contextual": 0,
       "normative_delta_status": "direct PR base/head/merge scope narrowing source-verified; final standard confirms condition",
-      "reference_gap": "Five researcher-ratified focal proposition references cover RFC 7234, PR base, PR head, merge result and RFC 9111. An eight-row claim-to-proposition/source proposal now contains seven exact shared-evidence pointers and two contextual-only relations; all eight decisions await researcher ratification. E01 is contextual-only to the predecessor requirement, E08 contextual-only to the PR-head rule, and E04 remains unlinked. The proposition set is not exhaustive and has no independent span-annotator agreement.",
+      "reference_gap": "Five claim rows (C01–C05) have been researcher-ratified with four exact direct pointers and one contextual-only relation; three rows (C06–C08) remain pending. The original five proposition records remain unchanged.",
       "pending_reference_candidates": 0,
       "reference_draft_status": "five_version_specific_context_inherited_propositions_researcher_ratified",
       "published_standard_context_excerpts": 2,
-      "claim_to_proposition_source_crosswalk_status": "proposal_pending_researcher_ratification"
+      "claim_to_proposition_source_crosswalk_status": "partially_ratified_batch_1_batch_2_pending"
     },
     {
       "episode_id": "HTTP-010",
@@ -447,6 +447,30 @@
     },
     "http007_claim_proposition_source_tests": {
       "path": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_v1.py",
+      "count": 1
+    },
+    "http007_claim_proposition_source_batch1_adjudicated": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl",
+      "count": 5
+    },
+    "http007_claim_proposition_source_decisions_batch1_adjudicated": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_batch1_adjudicated.jsonl",
+      "count": 5
+    },
+    "http007_claim_proposition_source_decision_status_v2": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_v2_status.jsonl",
+      "count": 8
+    },
+    "http007_claim_proposition_source_manifest_v2": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v2.json",
+      "count": 1
+    },
+    "http007_claim_proposition_source_adjudicated_schema": {
+      "path": "normative_change_lab/schemas/http007_claim_proposition_source_crosswalk_adjudicated.schema.json",
+      "count": 1
+    },
+    "http007_claim_proposition_source_ratification_tests": {
+      "path": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_ratification_v1.py",
       "count": 1
     }
   },
@@ -934,13 +958,13 @@
     }
   },
   "http007_claim_proposition_source_crosswalk": {
-    "status": "proposed_pending_researcher_ratification",
+    "status": "partially_ratified_batch_1_batch_2_pending",
     "claims": 8,
     "evidence_records": 8,
     "proposition_references": 5,
     "proposed_direct_shared_evidence_pointer_links": 7,
     "proposed_contextual_only_links": 2,
-    "pending_claim_rows": 8,
+    "pending_claim_rows": 3,
     "batches": {
       "batch_1": {
         "claims": [
@@ -1000,6 +1024,38 @@
     "tests": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_v1.py",
     "manifest": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v1.json",
     "semantics": "Direct links are exact shared-evidence pointers, not independent evidence votes. Contextual-only links have no evidence overlap and do not establish adoption or consensus.",
-    "note": "Candidate pointers are limited to the five researcher-ratified focal propositions. They do not exhaust all normative propositions in HTTP-007."
+    "note": "Batch 1 accepts C01–C05 exactly as proposed. C01's E01 contextual reference is not promoted to a direct pointer; C04's E04 remains unlinked. C06–C08 are not adjudicated until Batch 2 review.",
+    "ratified_claim_rows": 5,
+    "adjudicated_direct_shared_evidence_pointer_links": 4,
+    "adjudicated_contextual_only_links": 1,
+    "batch_1": {
+      "claims": [
+        "HTTP-007-C01",
+        "HTTP-007-C02",
+        "HTTP-007-C03",
+        "HTTP-007-C04",
+        "HTTP-007-C05"
+      ],
+      "status": "researcher_ratified",
+      "direct_links": 4,
+      "contextual_links": 1,
+      "decisions": 5,
+      "ratification_date": "2027-01-01"
+    },
+    "batch_2": {
+      "claims": [
+        "HTTP-007-C06",
+        "HTTP-007-C07",
+        "HTTP-007-C08"
+      ],
+      "status": "pending_researcher_ratification",
+      "direct_links_pending": 3,
+      "contextual_links_pending": 1,
+      "decisions_pending": 3
+    },
+    "adjudicated_batch_1": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl",
+    "adjudicated_decisions_batch_1": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_batch1_adjudicated.jsonl",
+    "decision_status_ledger_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_v2_status.jsonl",
+    "manifest_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v2.json"
   }
 }
