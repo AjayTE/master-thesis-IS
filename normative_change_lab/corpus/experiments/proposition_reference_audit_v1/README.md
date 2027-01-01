@@ -42,3 +42,8 @@ See the complete [review and adjudication note](../../docs/http004_discussion_cl
 ## HTTP-004 proposition lineage proposal
 
 A source-grounded HTTP-004 proposition-lineage proposal is now available in [the review note](../../docs/http004_proposition_lineage_review_v1.md). It adds six pending snapshots (the RFC 7230 predecessor, four later commit checkpoints and the RFC 9110 published outcome) and proposes nine temporal relations while reusing the three existing focal v4 proposition records. The RFC 7230 predecessor already uses uppercase RECOMMENDED; the principal change is the shift from request-line lengths to scheme-specific URI recommendations and then to a scheme-independent URI recommendation for protocol elements. The PR base commit is retained as a comparison state, not misrepresented as the earliest chronological state. All proposed relations remain pending researcher ratification; no proposition gold or episode evidence has been changed. Tests are authored but not executed.
+
+### HTTP-004 proposition-lineage batch 1 ratification
+
+The first five lineage edges are now researcher-ratified in a distinct adjudicated layer: [five accepted temporal relations](http004_proposition_lineage_relations_v1_adjudicated.jsonl), [five-decision ledger](http004_proposition_lineage_decisions_v1.jsonl), and [ratification note](../../docs/http004_proposition_lineage_ratification_v1.md). The [original nine-edge proposal](http004_proposition_lineage_relations_v1_proposed.jsonl) remains unchanged as review history. LREL-006 through LREL-009 remain pending. This adjudication does not modify the 46-record v4 proposition set or proposition spans. Integrity tests are authored but not executed.
+
