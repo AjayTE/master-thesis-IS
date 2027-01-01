@@ -351,20 +351,6 @@
       "treatment_status": "researcher_ratified",
       "adjudicated_anomaly_id": "HTTP-006-ANOM-01",
       "decision_id": "HTTP-006-DEC-05"
-    },
-    {
-      "anomaly_id": "HTTP-006-ANOM-02",
-      "version_order": 7,
-      "version_id": "b6088a8b3be54133d6055bf339e99db8be07564b",
-      "evidence_ids": [
-        "HTTP-006-E10"
-      ],
-      "observed_text": "The separate no-date paragraph is removed while the date-availability gate remains.",
-      "classification": "explicit_sentence_removed_as_redundant",
-      "treatment": "Record a documentary deletion, not proof by itself of a formal decision or consensus.",
-      "treatment_status": "researcher_ratified",
-      "adjudicated_anomaly_id": "HTTP-006-ANOM-01",
-      "decision_id": "HTTP-006-DEC-05"
     }
   ],
   "formalisation": {
@@ -544,5 +530,20 @@
     "discourse_proposal_nodes_path": "normative_change_lab/corpus/annotations/http006_discourse_proposal_nodes_v1.jsonl",
     "source_anomalies_path": "normative_change_lab/corpus/annotations/http006_source_anomalies_v1.jsonl",
     "manifest_path": "normative_change_lab/corpus/annotations/adjudicated_proposition_reference_set_v2_manifest.json"
-  }
+  },
+  "version_history_events": [
+    {
+      "event_id": "HTTP-006-EVENT-REMOVE-NODATE",
+      "episode_id": "HTTP-006",
+      "version_id": "b6088a8b3be54133d6055bf339e99db8be07564b",
+      "version_order": 7,
+      "evidence_ids": [
+        "HTTP-006-E10"
+      ],
+      "classification": "source_verified_document_revision",
+      "event": "The separate no-date paragraph (which used the erroneous If-Modified-Since field name) is deleted while the explicit modification-date condition on the focal If-Unmodified-Since prohibition remains.",
+      "treatment": "A normal revision event, not an additional source anomaly. The preceding commit's typo remains separately recorded as HTTP-006-ANOM-01.",
+      "researcher_decision_id": "HTTP-006-DEC-05"
+    }
+  ]
 }
