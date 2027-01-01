@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http004-proposition-lineage-adjudicated-relation-v2.schema.json",
+  "title": "HTTP-004 researcher-ratified proposition-lineage relation v2",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "relation_id",
+    "episode_id",
+    "source_proposition_id",
+    "target_proposition_id",
+    "relation",
+    "changed_dimensions",
+    "retained_dimensions",
+    "supporting_episode_evidence_ids",
+    "rationale",
+    "status",
+    "review_batch",
+    "relation_semantics"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "relation_id": {
+      "type": "string"
+    },
+    "episode_id": {
+      "const": "HTTP-004"
+    },
+    "source_proposition_id": {
+      "type": "string"
+    },
+    "target_proposition_id": {
+      "type": "string"
+    },
+    "relation": {
+      "type": "string"
+    },
+    "changed_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "retained_dimensions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "supporting_episode_evidence_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "rationale": {
+      "type": "string"
+    },
+    "status": {
+      "const": "researcher_ratified"
+    },
+    "review_batch": {
+      "const": "batch_1",
+      "enum": [
+        "batch_1",
+        "batch_2"
+      ]
+    },
+    "relation_semantics": {
+      "const": "researcher_ratified_temporal_lineage_not_proposition_span_gold"
+    }
+  }
+}
