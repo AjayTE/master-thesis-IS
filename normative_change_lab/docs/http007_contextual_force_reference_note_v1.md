@@ -12,7 +12,7 @@ The proposition therefore has two linked textual spans:
 - the target list item (the local surface span for the status-code-understanding condition);
 - the enclosing paragraph that supplies the prohibition.
 
-A third span—the complete seven-item list—is retained as the normative context needed to interpret the rule. The proposed force is **prohibition**, the actor is **cache**, the action is **store**, and the object is **response**. The item is not annotated as a standalone obligation to understand every status code.
+The third layer—the complete seven-item list—is retained as a hash-and-offset reference into the immutable version-context row, rather than copied again into each candidate. The target item and force-bearing paragraph remain available as exact surfaces, and each has a separately verifiable source location. The proposed force is **prohibition**, the actor is **cache**, the action is **store**, and the object is **response**. The item is not annotated as a standalone obligation to understand every status code.
 
 ## 2. Logical representation
 
