@@ -10,7 +10,7 @@
     "discourse_rich_episodes": 4
   },
   "current_proposition_reference": {
-    "adjudicated_proposition_records": 16,
+    "adjudicated_proposition_records": 29,
     "episodes_with_adjudicated_propositions": [
       "HTTP-003",
       "HTTP-004",
@@ -23,13 +23,13 @@
     "provisional_focal_records": 11,
     "provisional_adjacent_or_contextual_records": 5,
     "focality_classification_status": "HTTP-006 reference families and relations researcher-ratified; focality split for original 16 v1 records remains analyst classification pending researcher confirmation",
-    "exact_pinned_source_span_alignments": 16,
-    "records_with_evidence_and_source_record_ids": 11,
+    "exact_pinned_source_span_alignments": 28,
+    "records_with_evidence_and_source_record_ids": 24,
     "records_without_evidence_and_source_record_ids": 5,
     "passage_decisions": 17,
     "passage_positive": 11,
     "passage_negative": 6,
-    "provenance_rows": 16,
+    "provenance_rows": 29,
     "proposition_level_gold_is_not_a_complete_five_case_benchmark": true,
     "adjudicated_proposition_records_v1": 16,
     "adjudicated_proposition_records_v2_cumulative": 29,
@@ -38,7 +38,8 @@
     "http006_companion_versioned_propositions": 9,
     "http006_requirement_families": 5,
     "http006_proposition_relations": 9,
-    "http006_researcher_decisions": 6
+    "http006_researcher_decisions": 6,
+    "published_rfc_editor_exact_text_references": 1
   },
   "seed_extraction_fixture": {
     "machine_candidate_records": 7,
@@ -103,8 +104,6 @@
       "discourse_text_contributions": 16,
       "adjudicated_discourse_units": 16,
       "adjudicated_propositions": 13,
-      "provisional_focal_propositions": 4,
-      "provisional_adjacent_or_contextual": 9,
       "normative_delta_status": "source-verified conditional applicability pathway; 13 proposition references now ratified across five families, including explicit RFC MUST-ignore outcome",
       "reference_gap": "Proposition reference is created for the selected lineage; still requires broader claim-to-proposition-to-version-to-source crosswalk and independent-annotation distinction.",
       "focal_propositions": 4,
