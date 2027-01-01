@@ -536,7 +536,7 @@
   "human_reference_gate": {
     "required_before_headline_proposition_scores": true,
     "protocol": "Two annotators independently identify all normative proposition spans and annotate force/semantic fields from frozen, hash-identified source windows, without seeing the 82-row gold IDs or researcher decisions. Freeze both first-pass layers and compute agreement before adjudication.",
-    "source_coverage": "Audit all 39 manifested source-context excerpts for exact target span inclusion and sufficient surrounding context. Where a gold span is outside the curated excerpt, materialize a reproducible paragraph/context window from the immutable source document before annotation.",
+    "source_coverage": "The blind package contains 42 annotation units: 39 embedded exact-text windows (37 commit-pinned, two published-standard excerpts) and three official RFC locator-only tasks. All 82 current proposition references map to a source window (80 exact embedded-span matches; two locator-only matches). Score embedded text and locator-only items separately; first-pass annotations remain pending.",
     "agreement_metrics": [
       "exact_span_boundary_precision_recall_f1",
       "token_overlap_or_character_overlap_for_sensitivity",
@@ -545,7 +545,27 @@
       "weighted_kappa_for_ordinal_confidence"
     ],
     "adjudication": "Researcher adjudication occurs only after first-pass agreement is frozen and must not be described as a third independent annotator.",
-    "existing_discourse_pair": "The 114 discourse A/B pairs are already available and remain a separate reliability study; they do not substitute for proposition-span reliability."
+    "existing_discourse_pair": "The 114 discourse A/B pairs are already available and remain a separate reliability study; they do not substitute for proposition-span reliability.",
+    "annotation_package": {
+      "status": "built_pending_independent_annotator_passes",
+      "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/",
+      "annotation_units": 42,
+      "inline_text_windows": 39,
+      "commit_pinned_windows": 37,
+      "published_text_excerpts": 2,
+      "official_locator_only_tasks": 3,
+      "existing_gold_alignment": {
+        "rows": 82,
+        "exact_substring": 80,
+        "official_locator_only": 2,
+        "unmapped": 0
+      },
+      "limitations": [
+        "The 82-row source reference set is not exhaustive gold.",
+        "Three locator-only official RFC tasks have no embedded text hash; validate quotations/line locators separately.",
+        "No independent proposition-span agreement statistics exist yet."
+      ]
+    }
   },
   "statistical_reporting": {
     "primary_reporting": "Per-case and per-task denominators, precision, recall, F1, exact accuracy, confusion matrices and error examples.",
@@ -579,7 +599,7 @@
     },
     {
       "gate": "G2_independent_proposition_span_reliability",
-      "requirement": "Complete two-annotator blind span/field pass over frozen context windows; publish first-pass agreement before adjudication."
+      "requirement": "The 42-unit blind package is built. Two annotators must independently annotate all units; freeze first-pass agreement before adjudication, and report 39 embedded-text windows separately from three locator-only RFC tasks."
     },
     {
       "gate": "G3_input_and_model_freeze",
