@@ -86,7 +86,7 @@ All rows remain pending review; this file does not revise claims, evidence, prop
 
 On 2027-01-01, the researcher explicitly ratified the five proposed discussion-to-claim mappings in batch 1 as presented. The adjudicated layer is stored separately from the immutable proposal file. The accepted mappings are DM-001 → C01; DM-002 → C06 and C09; DM-003 → C02; DM-004 → C06; and DM-005 → C06 (six accepted links across five contributions).
 
-The decision preserves the distinction between discussion-to-claim alignment and evidence support. DM-001 has the exact issue-source identity match to E01; DM-002–DM-005 have no exact individual evidence-catalog link. The ratification does not endorse the candidate proposition-context links as adjudicated relations, does not ratify any claim-to-proposition link, and does not create proposition spans or evidence records. The remaining contribution DM-016 remains pending.
+The decision preserves the distinction between discussion-to-claim alignment and evidence support. DM-001 has the exact issue-source identity match to E01; DM-002–DM-005 have no exact individual evidence-catalog link. The ratification does not endorse the candidate proposition-context links as adjudicated relations, does not ratify any claim-to-proposition link, and does not create proposition spans or evidence records. At the close of batch 1, the other eleven discussion units (DM-006–DM-016) remained pending; the subsequent batch decisions are recorded below.
 
 Files: `http006_discussion_claim_crosswalk_v1_adjudicated.jsonl` (five accepted rows) and `http006_discussion_claim_decisions_v1.jsonl` (five ratified, eleven pending).
 
