@@ -1,6 +1,6 @@
 # HTTP-006 evidence-chain crosswalk — proposal and review v1
 
-**Status:** Batches 1–3 (DM-001–DM-015) discussion-to-claim mappings researcher-ratified on 2027-01-01; batch 4 (DM-016) and all claim-to-proposition links remain pending.  
+**Status:** All four batches (DM-001–DM-016) of the discussion-to-claim crosswalk were researcher-ratified on 2027-01-01. The separate claim-to-proposition/source crosswalk remains proposed and unratified.  
 **Portfolio slice:** 16 discourse units, 9 claims, 13 researcher-ratified proposition references, 11 version-context rows, 13 episode evidence records.
 
 ## Why HTTP-006 is the next case
@@ -130,6 +130,17 @@ Files: `http006_discussion_claim_crosswalk_v1_adjudicated.jsonl` (fifteen accept
 
 The contribution has no exact individual episode evidence-catalog link. Its proposed low-strength link to the published RFC no-date proposition is contextual orientation only and is not included in this discussion-to-claim ratification.
 
-**Recommendation:** accept DM-016 → C07 as proposed. The unit is a rationale for including a small but implementation-relevant change in the Changes section, not direct evidence for the RFC's normative sentence.
+**Decision:** DM-016 → C07 was explicitly researcher-ratified on 2027-01-01. The contribution is an implementer-facing rationale for including a small but implementation-relevant change in the Changes section, not direct evidence for the RFC's normative sentence.
 
-**Do you ratify the proposed DM-016 → C07 mapping as shown?**
+The adjudicated row retains the no-exact-individual-evidence status. Its candidate link to the published no-date proposition remains contextual orientation only and is not ratified as proposition support.
+
+
+## Final ratification — complete HTTP-006 discussion-to-claim crosswalk
+
+On 2027-01-01, the researcher explicitly ratified DM-016 → C07. This completes the four review batches: all 16 discussion contributions are now represented in the separate adjudicated crosswalk, with 17 accepted discussion-to-claim links. DM-009 and DM-010 remain explicitly unlinked because they do not align with claims about the selected HTTP-006 change.
+
+The complete discussion-to-claim layer does **not** close the full evidence chain. The separate nine-claim-to-proposition/source crosswalk remains a proposal and has not been ratified. No candidate proposition-context link is promoted; the thirteen proposition records, thirteen evidence records, nine claims, eleven pinned version contexts, source-provenance sidecar and underlying episode data remain unchanged. Eight intermediate version contexts (VERSION-003 through VERSION-010) still lack adjudicated proposition-span records in the current thirteen-row HTTP-006 proposition set.
+
+The source-evidence trace remains: one issue-root source match (DM-001/E01), three members of aggregate review evidence E08 (DM-011–DM-013; membership only), and twelve contributions without an exact individual episode evidence-catalog link. This does not turn discussion-to-claim alignment into direct evidence support.
+
+Final files: `http006_discussion_claim_crosswalk_v1_adjudicated.jsonl` (16 rows), `http006_discussion_claim_decisions_v1.jsonl` (16 ratified decisions), immutable proposal `http006_discussion_claim_crosswalk_v1_proposed.jsonl` (16 original candidate rows), and updated `coverage.json`. Integrity tests are authored but not executed.
