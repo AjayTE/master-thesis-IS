@@ -1,6 +1,6 @@
 # HTTP-006 evidence-chain crosswalk — proposal and review v1
 
-**Status:** All 16 discussion-to-claim mappings were researcher-ratified on 2027-01-01. Claim-to-proposition/source batch 1 (C01–C05) is also ratified; batch 2 (C06–C09) remains pending.  
+**Status:** All 16 discussion-to-claim mappings were researcher-ratified on 2027-01-01. All nine HTTP-006 claim-to-proposition/source decisions (C01–C09) are researcher-ratified across two batches. The intermediate-version proposition-span gaps remain open.  
 **Portfolio slice:** 16 discourse units, 9 claims, 13 researcher-ratified proposition references, 11 version-context rows, 13 episode evidence records.
 
 ## Why HTTP-006 is the next case
@@ -171,7 +171,7 @@ The current proposal contains 22 direct shared-pointer links and three contextua
 
 **Do you ratify the C01–C05 claim-to-proposition/source mappings as described, including the contextual-only status for C03/C04 and the source-pointer-only caveat for C05 → VALIDATOR-V000?**
 
-A separate nine-row [decision ledger](../corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_decisions_v1.jsonl) now records all claim rows as pending until explicit review. The original proposed crosswalk remains unchanged. No adjudicated claim-to-proposition crosswalk is created until decisions are ratified.
+A separate nine-row [decision ledger](../corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_decisions_v1.jsonl) records the claim-level decisions. At the initial proposal stage all nine rows were pending; subsequent ratifications are recorded in the adjudicated crosswalk. The original proposed crosswalk remains unchanged.
 
 
 ## Claim-to-proposition/source batch 1 ratification — C01–C05
@@ -199,3 +199,16 @@ Files: `http006_claim_proposition_source_crosswalk_v1_adjudicated.jsonl` (five r
 **Recommendation:** accept C06–C09 as proposed with the stated relation semantics and coverage caveats. Keep all four rows' `evidence_ids_without_shared_proposition_pointer` intact. C06 and C09 must not be presented as complete source-history reconstructions until missing intermediate proposition spans are explicitly reviewed.
 
 **Do you ratify the C06–C09 mappings exactly as shown, treating every proposed direct edge as a shared-evidence-pointer trace (not independent evidence support) and retaining all intermediate-version gaps?**
+
+
+## Claim-to-proposition/source batch 2 ratification — C06–C09
+
+On 2027-01-01, the researcher ratified all four remaining claim rows. C06 retains eight direct shared-pointer links: the four initial-change V001 proposition records via E05 and the four PR-merge V010 records via E12. C07 retains four direct shared-E12 links to V010 plus one low-strength contextual-only link to the published RFC no-date proposition. C08 retains the exact direct E13 pointer to the RFC 9110 §13.1.4 no-date proposition. C09 retains four V010/E12 pointers and the E13 pointer to the published RFC no-date proposition.
+
+These are documentary source-trace relations, not independent evidence votes or automatic semantic-entailment judgements. In particular, four propositions from a single version checkpoint may share one evidence record and therefore do not constitute four independent observations. C07's RFC relation remains contextual only because a later published outcome does not directly evidence the earlier deliberation. C09's links locate the two documentary states discussed by the analyst but do not by themselves establish the causal path from the 412 proposal.
+
+The intermediate source gap remains explicit: VERSION-003 through VERSION-010 are pinned source contexts, but the current 13-row proposition reference set does not include source-specific proposition spans for those eight contexts. C06 and C09 are therefore not complete source-history reconstructions at intermediate checkpoints. Evidence IDs E06, E07, E08, E09, E10 and E11 remain in the relevant claim/source trace without invented proposition links.
+
+The adjudicated claim-to-proposition/source layer now contains all nine claim rows: 22 direct shared-evidence-pointer links and three contextual links. The original nine-row candidate proposal remains immutable. No proposition spans, episode evidence records, source-provenance rows or temporal relations were modified.
+
+Files: `http006_claim_proposition_source_crosswalk_v1_adjudicated.jsonl` (nine ratified rows), `http006_claim_proposition_source_decisions_v1.jsonl` (nine ratified decisions), and the unchanged `http006_claim_proposition_source_crosswalk_v1_proposed.jsonl`.
