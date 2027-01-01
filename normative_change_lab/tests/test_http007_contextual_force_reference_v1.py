@@ -61,6 +61,11 @@ def test_force_is_inherited_and_focal_condition_logic_is_versioned():
     assert head["source_document_sha256"] == merge["source_document_sha256"]
     assert head["git_blob_sha1"] == merge["git_blob_sha1"]
     assert "reversed the order" in rfc["logic_model"]["focal_condition_explanation"]
+    assert len(rfc["list_items"][6]["nested_items"]) == 7
+    assert "override any" in rfc["logic_model"]["additional_qualifier"]["surface_text"]
+    for row in (base, head, merge):
+        assert len(row["source_document_sha256"]) == 64
+        assert len(row["git_blob_sha1"]) == 40
 
 
 def test_published_standard_is_not_claimed_to_be_commit_pinned():
