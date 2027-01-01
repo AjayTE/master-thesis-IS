@@ -65,7 +65,8 @@
     "Informative interoperability note can have practical significance without modifying the normative grammar or BCP 14 obligations.",
     "Thirteen first-pass relation_to_change cells used clarifies, which is not an allowed v1 enum; raw labels are preserved and schema-valid pair agreement is reported separately.",
     "First-pass quantitative exports preserve labels, target spans, confidence, and source text/context, but not the full narrative rationale and annotator_notes prose supplied with submissions in chat.",
-    "Twelve version-specific proposition references for the three unchanged BCP 14 clauses are prepared but remain pending researcher review; HTTP-010 proposition-level gold remains zero."
+    "The twelve proposition spans are researcher-led, AI-assisted source adjudications rather than independently dual-annotated proposition spans; independent proposition-span annotation reliability remains outstanding.",
+    "The five-row claim-to-proposition/source crosswalk is proposed and awaits researcher ratification."
   ],
   "adjudication_method": "Researcher-led, AI-assisted adjudication. The researcher explicitly approved each proposed decision in conversation; not a third independent annotator pass.",
   "first_pass_agreement": {
@@ -114,7 +115,7 @@
       "annotator_B_only": 0
     }
   },
-  "proposition_reference_status": "twelve_version_specific_unchanged_rule_candidates_prepared_pending_researcher_review",
+  "proposition_reference_status": "twelve_version_specific_unchanged_rule_propositions_researcher_ratified_across_three_families_and_four_version_states; claim_to_proposition_source_crosswalk_pending_researcher_ratification",
   "proposition_reference_candidate_count": 12,
   "proposition_reference_candidate_families": [
     "HTTP-010-FAM-SERVER-401-MUST-CHALLENGE",
