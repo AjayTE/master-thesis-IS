@@ -1,0 +1,394 @@
+{
+  "schema_version": "5.0.0",
+  "manifest_id": "CROSS-CASE-ADJUDICATED-REFERENCE-SET-V5",
+  "created_on": "2027-01-01",
+  "status": "researcher_ratified_partial_five_case_reference_set_v5",
+  "counts": {
+    "cumulative_propositions": 66,
+    "pre_existing_v2_propositions": 29,
+    "new_http007_propositions": 5,
+    "http007_requirement_families": 1,
+    "http007_version_specific_propositions": 5,
+    "http007_inherited_force_propositions": 5,
+    "http007_relation_edges": 4,
+    "http007_researcher_decisions": 5,
+    "researcher_decisions_cumulative": 21,
+    "relation_edges_cumulative": 22,
+    "provenance_rows_cumulative": 66,
+    "pre_existing_v3_propositions": 34,
+    "new_http010_propositions": 12,
+    "http010_requirement_families": 3,
+    "http010_version_specific_propositions": 12,
+    "http010_relation_edges": 9,
+    "http010_researcher_decisions": 5,
+    "pre_existing_v4_propositions": 46,
+    "new_http006_intermediate_propositions": 20,
+    "http006_intermediate_source_provenance_rows": 20,
+    "http006_intermediate_researcher_decisions": 5,
+    "http006_intermediate_candidate_spans_pending": 16
+  },
+  "case_coverage": {
+    "HTTP_003": 9,
+    "HTTP_004": 7,
+    "HTTP_006": 33,
+    "HTTP_007": 5,
+    "HTTP_010": 12
+  },
+  "versioned_proposition_families": {
+    "HTTP_006": {
+      "propositions": 33,
+      "families": 5,
+      "relations": 9,
+      "decisions": 11,
+      "intermediate_span_propositions_ratified": 20,
+      "core_requirement_contexts_with_spans_ratified": 4,
+      "contexts_with_any_span_ratified": 5,
+      "contexts_pending_core_spans": 4,
+      "anomaly_only_propositions_ratified": 4,
+      "pending_context_ids": [
+        "HTTP-006-VERSION-007",
+        "HTTP-006-VERSION-008",
+        "HTTP-006-VERSION-009",
+        "HTTP-006-VERSION-010"
+      ]
+    },
+    "HTTP_007": {
+      "propositions": 5,
+      "families": 1,
+      "relations": 4,
+      "decisions": 5,
+      "versions": [
+        {
+          "version_id": "RFC7234-2014-06",
+          "version_order": 0,
+          "role": "published_predecessor_standard"
+        },
+        {
+          "version_id": "ddc769a6954324e481a49bf6a04692eb8c4763c4",
+          "version_order": 1,
+          "role": "pr_base"
+        },
+        {
+          "version_id": "93f0cace285ab9496d09ca4ec9e6a89a69268055",
+          "version_order": 2,
+          "role": "pr_head"
+        },
+        {
+          "version_id": "cd4b9f59c7642bf3aacc2abb418ee9462ec9c750",
+          "version_order": 3,
+          "role": "merge_result"
+        },
+        {
+          "version_id": "RFC9111-2022-06",
+          "version_order": 4,
+          "role": "published_standard"
+        }
+      ]
+    },
+    "HTTP_010": {
+      "propositions": 12,
+      "families": 3,
+      "relations": 9,
+      "decisions": 5,
+      "versions": [
+        {
+          "version_id": "298e0ce67e793dddea0fb4a29419a7f3660b4b2",
+          "version_order": 0,
+          "role": "pr_base"
+        },
+        {
+          "version_id": "4abe5262608b5b1e75cc25af854eec40a72367ac",
+          "version_order": 1,
+          "role": "pr_head"
+        },
+        {
+          "version_id": "c9b6682853e04071695e9d9d314520c41e60297e",
+          "version_order": 2,
+          "role": "merge_result"
+        },
+        {
+          "version_id": "RFC9110-2022-06",
+          "version_order": 3,
+          "role": "published_standard"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "existing_v1_span_provenance": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_proposition_span_provenance_v1.jsonl",
+      "count": 16
+    },
+    "http006_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http006_adjudicated_source_provenance_v1.jsonl",
+      "count": 13
+    },
+    "http007_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http007_adjudicated_source_provenance_v1.jsonl",
+      "count": 5
+    },
+    "http010_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http010_adjudicated_source_provenance_v1.jsonl",
+      "count": 12
+    },
+    "http006_intermediate_span_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http006_intermediate_span_provenance_v1_adjudicated.jsonl",
+      "count": 20
+    },
+    "provenance_rows_cumulative": 66
+  },
+  "outputs": {
+    "cumulative_gold": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v5.jsonl",
+      "count": 66
+    },
+    "http007_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http007_adjudicated_source_provenance_v1.jsonl",
+      "count": 5
+    },
+    "http007_relations": {
+      "path": "normative_change_lab/corpus/annotations/http007_proposition_relations_v1.jsonl",
+      "count": 4
+    },
+    "http007_researcher_decisions": {
+      "path": "normative_change_lab/corpus/annotations/http007_researcher_decisions_v1.jsonl",
+      "count": 5
+    },
+    "http007_provenance_schema": {
+      "path": "normative_change_lab/schemas/http007_adjudicated_source_provenance.schema.json"
+    },
+    "http010_propositions": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v4.jsonl",
+      "count": 12,
+      "filter": "episode_id == HTTP-010"
+    },
+    "http010_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http010_adjudicated_source_provenance_v1.jsonl",
+      "count": 12
+    },
+    "http010_relations": {
+      "path": "normative_change_lab/corpus/annotations/http010_proposition_relations_v1.jsonl",
+      "count": 9
+    },
+    "http010_researcher_decisions": {
+      "path": "normative_change_lab/corpus/annotations/http010_researcher_decisions_v1.jsonl",
+      "count": 5
+    },
+    "proposed_scope_crosswalk": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_proposed.jsonl",
+      "count": 16,
+      "status": "proposed_pending_researcher_ratification_not_gold"
+    },
+    "scope_review_decisions": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v1.jsonl",
+      "count": 5,
+      "status": "proposed_pending_researcher_ratification"
+    },
+    "scope_review_note": {
+      "path": "normative_change_lab/docs/original_16_proposition_scope_audit_v1.md"
+    },
+    "scope_review_integrity_tests": {
+      "path": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_proposed.py"
+    },
+    "adjudicated_scope_crosswalk": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_adjudicated.jsonl",
+      "count": 16,
+      "status": "researcher_ratified"
+    },
+    "ratified_scope_decisions": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v2_ratified.jsonl",
+      "count": 5,
+      "status": "researcher_ratified"
+    },
+    "scope_ratification_note": {
+      "path": "normative_change_lab/docs/original_16_proposition_scope_ratification_v1.md"
+    },
+    "scope_adjudication_integrity_tests": {
+      "path": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_adjudicated.py",
+      "status": "authored_not_executed"
+    },
+    "previous_v4_gold": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v4.jsonl",
+      "count": 46
+    },
+    "http006_intermediate_span_candidates_adjudicated": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_intermediate_proposition_span_candidates_v1_adjudicated.jsonl",
+      "count": 20
+    },
+    "http006_intermediate_span_provenance_adjudicated": {
+      "path": "normative_change_lab/corpus/annotations/http006_intermediate_span_provenance_v1_adjudicated.jsonl",
+      "count": 20
+    },
+    "http006_intermediate_span_decisions_adjudicated": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_intermediate_span_decisions_v1_adjudicated.jsonl",
+      "count": 5
+    }
+  },
+  "inputs": {
+    "frozen_v2_gold": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v2.jsonl",
+      "count": 29
+    },
+    "http007_contextual_force_candidates": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl",
+      "count": 5,
+      "blob_sha": "0ba576345575365d83d9c506216d58022ceb39c4"
+    },
+    "http007_version_contexts": {
+      "path": "normative_change_lab/corpus/episodes/HTTP-007/versioned_requirement_contexts_v1.jsonl",
+      "count": 3,
+      "blob_sha": "c43fb7094908d0be08280d6a6eceedc03d84c515"
+    },
+    "http007_published_predecessor_context": {
+      "path": "normative_change_lab/corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl",
+      "count": 1,
+      "blob_sha": "a5ded246a3d0e8213ff56b47d928df0db5569ee1"
+    },
+    "candidate_review_queue": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
+      "blob_sha": "3cba1932f702549f7bbf46cc17ad982089f4383f",
+      "count": 8,
+      "status": "all researcher_ratified_adjudicated"
+    },
+    "http010_version_contexts": {
+      "path": "normative_change_lab/corpus/episodes/HTTP-010/http010_versioned_requirement_contexts_v1.jsonl",
+      "count": 4
+    },
+    "http010_unchanged_rule_candidates": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_unchanged_rule_candidates_v1.jsonl",
+      "blob_sha": "6989628091ab71a21b892fb547e6f2cf11d651b3",
+      "count": 12,
+      "status": "researcher_ratified_adjudicated"
+    },
+    "http010_document_comparison": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_document_comparison_v1.jsonl",
+      "count": 4
+    },
+    "http010_documentary_change": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_documentary_change_v1.jsonl",
+      "count": 4
+    },
+    "frozen_v3_gold": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v3.jsonl",
+      "count": 34
+    },
+    "frozen_v4_gold": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v4.jsonl",
+      "count": 46
+    },
+    "http006_intermediate_span_candidates_proposed": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_intermediate_proposition_span_candidates_v1.jsonl",
+      "count": 36
+    },
+    "http006_intermediate_span_decisions_proposed": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_intermediate_span_decisions_v1_proposed.jsonl",
+      "count": 9
+    }
+  },
+  "decisions": [
+    "HTTP-007-DEC-01",
+    "HTTP-007-DEC-02",
+    "HTTP-007-DEC-03",
+    "HTTP-007-DEC-04",
+    "HTTP-007-DEC-05",
+    "HTTP-010-DEC-01",
+    "HTTP-010-DEC-02",
+    "HTTP-010-DEC-03",
+    "HTTP-010-DEC-04",
+    "HTTP-010-DEC-05",
+    "HTTP-006-INTSPAN-DEC-01",
+    "HTTP-006-INTSPAN-DEC-02",
+    "HTTP-006-INTSPAN-DEC-03",
+    "HTTP-006-INTSPAN-DEC-04",
+    "HTTP-006-INTSPAN-DEC-05"
+  ],
+  "evaluation_caution": "The 66-record v5 reference set contains researcher-ratified proposition-level references across all five selected episodes. HTTP-006 now has 33 proposition records, including 20 newly ratified intermediate-version spans (16 core requirement spans and four literal field-name anomaly instances). Sixteen core spans across VERSION-007 through VERSION-010 remain pending. The set remains partial rather than a complete five-case benchmark because complete claim-to-discussion-to-proposition-to-version-to-source crosswalks remain outstanding.",
+  "source_context_coverage": {
+    "commit_pinned_version_context_rows": 37,
+    "newly_added_published_predecessor_context_excerpts": 2,
+    "total_context_excerpts": 39,
+    "note": "Includes one RFC 7234 predecessor text excerpt for HTTP-007 and one RFC 9110 HTML-extraction context for HTTP-010; RFC 9111 outcome context is represented in the HTTP-007 contextual-force candidate record."
+  },
+  "candidate_review_queue": {
+    "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
+    "blob_sha": "dd1cea1c59d622390d6bde69a1fe9d8efdc72ae6",
+    "count": 20,
+    "status": "all 20 HTTP-006/HTTP-007/HTTP-010 candidates researcher-ratified and linked to adjudicated proposition IDs"
+  },
+  "pending_candidate_work": {
+    "HTTP_010": {
+      "candidate_propositions": 12,
+      "adjudicated_propositions": 12,
+      "pending_propositions": 0,
+      "requirement_families": 3,
+      "versions": 4,
+      "relation_edges": 9,
+      "researcher_decisions": 5,
+      "review_status": "researcher_ratified_adjudicated"
+    },
+    "HTTP_006_INTERMEDIATE_SPANS": {
+      "proposed_candidate_spans": 36,
+      "ratified_candidate_spans": 20,
+      "pending_candidate_spans": 16,
+      "pending_core_context_ids": [
+        "HTTP-006-VERSION-007",
+        "HTTP-006-VERSION-008",
+        "HTTP-006-VERSION-009",
+        "HTTP-006-VERSION-010"
+      ],
+      "status": "batch_1_ratified_batch_2_pending"
+    }
+  },
+  "scope_audit_proposal": {
+    "status": "ratified_in_separate_adjudicated_scope_crosswalk",
+    "source_episodes": [
+      "HTTP-003",
+      "HTTP-004"
+    ],
+    "proposition_rows_reviewed": 16,
+    "proposed_focal": 7,
+    "proposed_contextual_or_control": 9,
+    "claim_and_evidence_links_added_to_gold": 0,
+    "full_document_blob_anchors": 16,
+    "curated_context_excerpt_contains_span": 11,
+    "curated_context_excerpt_does_not_contain_span": 5,
+    "source_record_ids_invented": 0,
+    "paths": {
+      "crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_proposed.jsonl",
+      "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v1.jsonl",
+      "note": "normative_change_lab/docs/original_16_proposition_scope_audit_v1.md",
+      "tests": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_proposed.py"
+    },
+    "note": "The proposal file is preserved as review history; accepted labels are in outputs.adjudicated_scope_crosswalk."
+  },
+  "caveats": [
+    "Five of the 16 original proposition rows still have no episode-level evidence_ids or source_record_ids. Their exact spans are anchored by immutable full-document provenance and Git blob hashes; no claim-specific evidence or patch-record IDs have been invented.",
+    "Four HTTP-003 5xx-context propositions retain evidence pointers inherited from the focal passage, but the proposed crosswalk does not count those as direct evidence for the unchanged context sentence.",
+    "The 36 HTTP-006 intermediate proposition-span candidates are separated into 20 researcher-ratified spans (four core contexts plus four literal anomaly occurrences) and 16 pending core spans across VERSION-007–010.",
+    "The original v1 intermediate-span proposal provenance sidecar contains superseded SHA-256 values from an incorrect checksum routine. The adjudicated provenance sidecar contains corrected digests cross-checked against the accepted VERSION-002 source hash. The proposal files are preserved as review history."
+  ],
+  "scope_adjudication": {
+    "status": "researcher_ratified_scope_adjudication",
+    "date": "2027-01-01",
+    "source_episodes": [
+      "HTTP-003",
+      "HTTP-004"
+    ],
+    "proposition_rows": 16,
+    "focal_propositions": 7,
+    "contextual_or_control_propositions": 9,
+    "exact_span_provenance_rows": 16,
+    "immutable_full_document_git_blob_anchors": 16,
+    "curated_context_excerpt_coverage": 11,
+    "proposition_rows_without_episode_evidence_ids_or_source_record_ids": 5,
+    "fabricated_claim_evidence_or_source_record_links": 0,
+    "gold_proposition_count_unchanged": 46,
+    "files": {
+      "crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_adjudicated.jsonl",
+      "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v2_ratified.jsonl",
+      "ratification_note": "normative_change_lab/docs/original_16_proposition_scope_ratification_v1.md",
+      "integrity_tests": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_adjudicated.py"
+    },
+    "note": "The five scope decisions have been researcher-ratified. Scope is a separate evaluation layer and does not rewrite proposition spans or invent missing evidence/source records."
+  }
+}

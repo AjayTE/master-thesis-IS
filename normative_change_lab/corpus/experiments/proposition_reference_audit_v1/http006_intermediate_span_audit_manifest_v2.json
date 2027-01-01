@@ -1,0 +1,168 @@
+{
+  "schema_version": "2.0.0",
+  "episode_id": "HTTP-006",
+  "audit_id": "HTTP-006-INTERMEDIATE-PROPOSITION-SPAN-AUDIT-V1-CORRECTED",
+  "status": "batch_1_researcher_ratified_batch_2_pending_with_corrected_checksums",
+  "created_on": "2027-01-01",
+  "supersedes": "v1 proposal audit checksum metadata only; the original v1 proposal files remain preserved unchanged",
+  "source_repository": "httpwg/http-core",
+  "source_document": "draft-ietf-httpbis-semantics-latest.xml",
+  "counts": {
+    "contexts_audited": 8,
+    "core_requirement_families_per_context": 4,
+    "core_candidate_spans": 32,
+    "literal_anomaly_spans": 4,
+    "total_candidate_spans": 36,
+    "source_provenance_rows": 36,
+    "decision_bundles": 9,
+    "decision_batches": 2,
+    "ratified_candidate_spans": 20,
+    "pending_candidate_spans": 16,
+    "ratified_decision_bundles": 5,
+    "pending_decision_bundles": 4,
+    "new_gold_records": 20
+  },
+  "gold": {
+    "v4_frozen_records": 46,
+    "v5_records": 66,
+    "http006_v4_records": 13,
+    "http006_v5_records": 33,
+    "v4_file_modified": false
+  },
+  "checksum_correction": {
+    "issue": "The original proposal-time SHA-256 constant generation was incorrect. Exact proposition text, Git blob SHAs, source offsets and line ranges were revalidated; corrected digests were recomputed for the 20 ratified records and their five source checkpoints.",
+    "cross_check": {
+      "known_good_version": "HTTP-006-VERSION-002",
+      "expected_sha256": "851d8a8a3e696a770a9be688f947ee8a2e69db70ec03773c2663c66344c32447",
+      "computed_sha256": "851d8a8a3e696a770a9be688f947ee8a2e69db70ec03773c2663c66344c32447",
+      "match": true
+    },
+    "original_v1_proposal_hashes": "superseded for adjudicated use; v1 files retained unchanged"
+  },
+  "source_integrity": {
+    "git_blob_shas_match_manifest_for_all_ratified_contexts": true,
+    "stored_section_excerpts_match_raw_for_all_ratified_contexts": true,
+    "all_20_ratified_candidate_spans_exact_in_pinned_rfcxml": true,
+    "correct_sha256_recorded_for_all_20_ratified_spans": true,
+    "offset_unit": "python_unicode_codepoint",
+    "checks": [
+      {
+        "version_context_id": "HTTP-006-VERSION-003",
+        "version_id": "2bf4caa79cb8a58e9826525b618a9a604919e20a",
+        "version_order": 2,
+        "version_role": "review_revision_commit",
+        "git_blob_sha1": "b60c9408838ab4a733a8dd8f46e8d7468f01e198",
+        "manifest_blob_sha1": "b60c9408838ab4a733a8dd8f46e8d7468f01e198",
+        "git_blob_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "context_excerpt_matches_raw_section": true,
+        "source_document_sha256": "c4c869f14895108b0259567072310d85ee81bc8ce908ab62ad42f7b7d1a6b71f",
+        "ratified_source_spans": 4,
+        "source_span_alignment": "all ratified spans exact within the anchored If-Unmodified-Since section"
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-004",
+        "version_id": "285b227304a069d5efd3bf2ef1b41d2dfe9d3768",
+        "version_order": 3,
+        "version_role": "review_revision_commit",
+        "git_blob_sha1": "b915b98e55a4153b9b2c2a00662b5d1bbc8ee3e8",
+        "manifest_blob_sha1": "b915b98e55a4153b9b2c2a00662b5d1bbc8ee3e8",
+        "git_blob_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "context_excerpt_matches_raw_section": true,
+        "source_document_sha256": "1888afa431613606fb8e9f252a392473c1c6757283ec8ca9b8f39097ccc8ee00",
+        "ratified_source_spans": 5,
+        "source_span_alignment": "all ratified spans exact within the anchored If-Unmodified-Since section"
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-005",
+        "version_id": "86d03ca61631c88c89d3a05dfa95381d83a55d96",
+        "version_order": 4,
+        "version_role": "upstream_merge_result",
+        "git_blob_sha1": "4ddf3232515fb8191148005507fc9049eac765d9",
+        "manifest_blob_sha1": "4ddf3232515fb8191148005507fc9049eac765d9",
+        "git_blob_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "context_excerpt_matches_raw_section": true,
+        "source_document_sha256": "0948f15588ed68a3cf14bd18eb66c9556ccc93a8efd9f84616e51e2fef014e3f",
+        "ratified_source_spans": 5,
+        "source_span_alignment": "all ratified spans exact within the anchored If-Unmodified-Since section"
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-006",
+        "version_id": "2c61c08e3e3385a8daf513542122111d7d672b54",
+        "version_order": 5,
+        "version_role": "review_revision_commit",
+        "git_blob_sha1": "0a77e928b78e069fd4bfbbf13e62db85e729d131",
+        "manifest_blob_sha1": "0a77e928b78e069fd4bfbbf13e62db85e729d131",
+        "git_blob_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "context_excerpt_matches_raw_section": true,
+        "source_document_sha256": "6a79d0df82b5fb22e67a2d63f35fa698d3682b89650cefda4cc3b39948985359",
+        "ratified_source_spans": 5,
+        "source_span_alignment": "all ratified spans exact within the anchored If-Unmodified-Since section"
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-007",
+        "version_id": "7c6e10bf2aa0ea345c09ec619641de5b99b3e356",
+        "version_order": 6,
+        "version_role": "change_note_commit",
+        "git_blob_sha1": "06b34ae79d7b3bb1c32a9825408c80df688cfd5f",
+        "manifest_blob_sha1": "06b34ae79d7b3bb1c32a9825408c80df688cfd5f",
+        "git_blob_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "context_excerpt_matches_raw_section": true,
+        "source_document_sha256": "84ee9fcb3f947e4acb810560a3026efb69280688a0a56a30808d8f7e2cb7722d",
+        "ratified_source_spans": 1,
+        "source_span_alignment": "all ratified spans exact within the anchored If-Unmodified-Since section"
+      }
+    ]
+  },
+  "branch_and_anomaly_guardrails": [
+    "VERSION-009 is the PR-base comparison snapshot, not a chronological successor to VERSION-008.",
+    "VERSION-010 is a separate upstream-sync snapshot with two parents.",
+    "The VERSION-004–007 anomaly sentence literally names If-Modified-Since in the If-Unmodified-Since section. It is preserved verbatim as anomaly-only records.",
+    "The literal If-Modified-Since anomaly is not treated as an exact textual ancestor of the later RFC 9110 If-Unmodified-Since MUST-ignore proposition.",
+    "Ratifying spans does not establish temporal edges, causal adoption or shared claim/evidence support."
+  ],
+  "batch_1": {
+    "date": "2027-01-01",
+    "ratified_decisions": [
+      "HTTP-006-INTSPAN-DEC-01",
+      "HTTP-006-INTSPAN-DEC-02",
+      "HTTP-006-INTSPAN-DEC-03",
+      "HTTP-006-INTSPAN-DEC-04",
+      "HTTP-006-INTSPAN-DEC-05"
+    ],
+    "ratified_ids": [
+      "HTTP-006-PROP-EVALUATE-V002",
+      "HTTP-006-PROP-PROHIBITION-V002",
+      "HTTP-006-PROP-RESPONSE-V002",
+      "HTTP-006-PROP-VALIDATOR-V002",
+      "HTTP-006-PROP-ANOMALY-IFMS-V003",
+      "HTTP-006-PROP-EVALUATE-V003",
+      "HTTP-006-PROP-PROHIBITION-V003",
+      "HTTP-006-PROP-RESPONSE-V003",
+      "HTTP-006-PROP-VALIDATOR-V003",
+      "HTTP-006-PROP-ANOMALY-IFMS-V004",
+      "HTTP-006-PROP-EVALUATE-V004",
+      "HTTP-006-PROP-PROHIBITION-V004",
+      "HTTP-006-PROP-RESPONSE-V004",
+      "HTTP-006-PROP-VALIDATOR-V004",
+      "HTTP-006-PROP-ANOMALY-IFMS-V005",
+      "HTTP-006-PROP-EVALUATE-V005",
+      "HTTP-006-PROP-PROHIBITION-V005",
+      "HTTP-006-PROP-RESPONSE-V005",
+      "HTTP-006-PROP-VALIDATOR-V005",
+      "HTTP-006-PROP-ANOMALY-IFMS-V006"
+    ],
+    "ratified_count": 20,
+    "pending_core_count": 16,
+    "pending_core_contexts": [
+      "HTTP-006-VERSION-007",
+      "HTTP-006-VERSION-008",
+      "HTTP-006-VERSION-009",
+      "HTTP-006-VERSION-010"
+    ]
+  }
+}
