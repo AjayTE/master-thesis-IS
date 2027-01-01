@@ -197,7 +197,7 @@
     },
     "http007_contextual_force_candidates": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl",
-      "blob_sha": "a48cd4bbfe4ea01d2c6bcf77da75d5e59242b04a",
+      "blob_sha": "4803d88ed562623cd1c0832f7d05083cdd397a2a",
       "count": 4,
       "status": "pending_researcher_review_not_gold"
     },
@@ -207,11 +207,11 @@
     },
     "http007_contextual_force_note": {
       "path": "normative_change_lab/docs/http007_contextual_force_reference_note_v1.md",
-      "blob_sha": "4c596ea13458a338a694589ceea3071bdc2c293c"
+      "blob_sha": "06ba2e310e9b0e5dbf69ff1fc3e7922e30f75392"
     },
     "http007_contextual_force_tests": {
       "path": "normative_change_lab/tests/test_http007_contextual_force_reference_v1.py",
-      "blob_sha": "b9cfae2d4548772bc68768544ae3efec6436c91a"
+      "blob_sha": "894cf9cef281ed0efd2be76322367762edbd1c0a"
     },
     "candidate_review_queue": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
