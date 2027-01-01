@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "analysis_id": "HTTP-006-NORMATIVE-PROPOSITION-GRAPH-DRAFT-V1",
   "episode_id": "HTTP-006",
-  "status": "analytical_draft_pending_researcher_ratification",
+  "status": "researcher_ratified_HTTP006_reference_set_created",
   "principle": "Separate exact proposition span, normative context, semantic structure, and temporal/evidential relation. Do not equate source-text change with a settled semantic equivalence claim.",
   "source_version_states": [
     {
@@ -122,7 +122,11 @@
       "proposed_outcome": "Return 412 when the modification date cannot be determined.",
       "status": "not_the_published_outcome",
       "kind": "issue_author_intuition",
-      "note": "This is a discussion proposal, not a versioned normative requirement."
+      "note": "This is a discussion proposal, not a versioned normative requirement.",
+      "reference_layer": "discourse_proposal",
+      "is_normative_document_proposition": false,
+      "review_status": "researcher_approved_discourse_only",
+      "decision_id": "HTTP-006-DEC-06"
     },
     {
       "proposal_id": "HTTP-006-DISC-PROP-02",
@@ -131,7 +135,11 @@
       "proposed_outcome": "An origin server can ignore the header if the resource has no concept of modification time.",
       "status": "discussion_proposal_not_verbatim_final_text",
       "kind": "alternative_proposal",
-      "note": "The modal 'can' is not equivalent to the later RFC's 'MUST ignore'."
+      "note": "The modal 'can' is not equivalent to the later RFC's 'MUST ignore'.",
+      "reference_layer": "discourse_proposal",
+      "is_normative_document_proposition": false,
+      "review_status": "researcher_approved_discourse_only",
+      "decision_id": "HTTP-006-DEC-06"
     },
     {
       "proposal_id": "HTTP-006-DISC-PROP-03",
@@ -140,7 +148,11 @@
       "proposed_outcome": "Evaluate If-Unmodified-Since only before unsafe methods.",
       "status": "temporarily_implemented_then_withdrawn",
       "kind": "method_scope_proposal",
-      "note": "Reviewer challenged this limitation; the proposer explicitly backed it out."
+      "note": "Reviewer challenged this limitation; the proposer explicitly backed it out.",
+      "reference_layer": "discourse_proposal",
+      "is_normative_document_proposition": false,
+      "review_status": "researcher_approved_discourse_only",
+      "decision_id": "HTTP-006-DEC-06"
     },
     {
       "proposal_id": "HTTP-006-DISC-PROP-04",
@@ -149,7 +161,11 @@
       "proposed_outcome": "Treat the condition as false if there is no selected representation or no available modification date.",
       "status": "review_interpretation_not_final_text",
       "kind": "semantic_interpretation_proposal",
-      "note": "This is important discussion evidence for the date-availability interpretation, not a standalone final requirement."
+      "note": "This is important discussion evidence for the date-availability interpretation, not a standalone final requirement.",
+      "reference_layer": "discourse_proposal",
+      "is_normative_document_proposition": false,
+      "review_status": "researcher_approved_discourse_only",
+      "decision_id": "HTTP-006-DEC-06"
     }
   ],
   "proposition_families": [
@@ -331,7 +347,10 @@
       ],
       "observed_text": "If the origin server does not have a last modification date available for the selected representation, the If-Modified-Since header field MUST be ignored.",
       "classification": "field_name_mismatch_in_If-Unmodified-Since_section",
-      "treatment": "Preserve exact historical wording; do not label it as a valid If-Unmodified-Since requirement."
+      "treatment": "Preserve exact historical wording; do not label it as a valid If-Unmodified-Since requirement.",
+      "treatment_status": "researcher_ratified",
+      "adjudicated_anomaly_id": "HTTP-006-ANOM-01",
+      "decision_id": "HTTP-006-DEC-05"
     },
     {
       "anomaly_id": "HTTP-006-ANOM-02",
@@ -342,7 +361,10 @@
       ],
       "observed_text": "The separate no-date paragraph is removed while the date-availability gate remains.",
       "classification": "explicit_sentence_removed_as_redundant",
-      "treatment": "Record a documentary deletion, not proof by itself of a formal decision or consensus."
+      "treatment": "Record a documentary deletion, not proof by itself of a formal decision or consensus.",
+      "treatment_status": "researcher_ratified",
+      "adjudicated_anomaly_id": "HTTP-006-ANOM-01",
+      "decision_id": "HTTP-006-DEC-05"
     }
   ],
   "formalisation": {
@@ -373,47 +395,76 @@
   "candidate_review_recommendations": [
     {
       "candidate_id": "HTTP-006-REF-CAND-001",
-      "recommendation": "accept_span_with_companion_context",
-      "reason": "The exact baseline MUST-NOT clause is a suitable focal span, but the adjacent MUST-evaluate and MUST-respond clauses should be separately represented as companion propositions. The full source paragraph must remain available as context."
+      "recommendation": "researcher_ratified_adjudicated",
+      "reason": "The exact baseline MUST-NOT clause is a suitable focal span, but the adjacent MUST-evaluate and MUST-respond clauses should be separately represented as companion propositions. The full source paragraph must remain available as context.",
+      "adjudicated_proposition_id": "HTTP-006-PROP-PROHIBITION-V000",
+      "decision_ids": [
+        "HTTP-006-DEC-01",
+        "HTTP-006-DEC-02"
+      ]
     },
     {
       "candidate_id": "HTTP-006-REF-CAND-002",
-      "recommendation": "accept_span_with_relation_refinement",
-      "reason": "The exact PR merge clause correctly encodes the date-availability condition. Relate it to the baseline through condition_explicitation/applicability_specification, not a categorical unqualified scope-narrowing label."
+      "recommendation": "researcher_ratified_adjudicated",
+      "reason": "The exact PR merge clause correctly encodes the date-availability condition. Relate it to the baseline through condition_explicitation/applicability_specification, not a categorical unqualified scope-narrowing label.",
+      "adjudicated_proposition_id": "HTTP-006-PROP-PROHIBITION-V010",
+      "decision_ids": [
+        "HTTP-006-DEC-01",
+        "HTTP-006-DEC-02"
+      ]
     },
     {
       "candidate_id": "HTTP-006-REF-CAND-003",
-      "recommendation": "accept_as_separate_published_standard_proposition",
-      "reason": "The RFC sentence is a valid explicit MUST-ignore proposition with actor recipient. Link it to the PR formulation as substantively aligned, non-verbatim, and preserve the fact that the final PR section lacks this separate sentence."
+      "recommendation": "researcher_ratified_adjudicated",
+      "reason": "The RFC sentence is a valid explicit MUST-ignore proposition with actor recipient. Link it to the PR formulation as substantively aligned, non-verbatim, and preserve the fact that the final PR section lacks this separate sentence.",
+      "adjudicated_proposition_id": "HTTP-006-PROP-NODATE-RFC9110",
+      "decision_ids": [
+        "HTTP-006-DEC-04"
+      ]
     }
   ],
   "additional_reference_requirements": [
     {
       "requirement_id": "HTTP-006-REF-EXTRA-001",
       "label": "MUST evaluate the condition before performing the method",
-      "status": "candidate_for_companion_reference",
-      "why": "It is unchanged in the final PR result but has a temporary unsafe-method-only variant that must be recognized as withdrawn."
+      "status": "researcher_ratified_adjudicated",
+      "why": "It is unchanged in the final PR result but has a temporary unsafe-method-only variant that must be recognized as withdrawn.",
+      "requirement_family_id": "HTTP-006-FAM-EVALUATE",
+      "proposition_ids": [
+        "HTTP-006-PROP-EVALUATE-V000",
+        "HTTP-006-PROP-EVALUATE-V001",
+        "HTTP-006-PROP-EVALUATE-V010"
+      ],
+      "decision_id": "HTTP-006-DEC-03"
     },
     {
       "requirement_id": "HTTP-006-REF-EXTRA-002",
       "label": "MUST respond with 412 or qualifying 2xx",
-      "status": "candidate_for_companion_reference",
-      "why": "It is a separate normative outcome nested under the focal precondition."
+      "status": "researcher_ratified_adjudicated",
+      "why": "It is a separate normative outcome nested under the focal precondition.",
+      "requirement_family_id": "HTTP-006-FAM-RESPONSE",
+      "proposition_ids": [
+        "HTTP-006-PROP-RESPONSE-V000",
+        "HTTP-006-PROP-RESPONSE-V001",
+        "HTTP-006-PROP-RESPONSE-V010"
+      ],
+      "decision_id": "HTTP-006-DEC-03"
     },
     {
       "requirement_id": "HTTP-006-REF-EXTRA-003",
       "label": "MUST NOT send a validator in the qualifying 2xx case unless duplicate",
-      "status": "candidate_for_companion_reference",
-      "why": "It is a nested conditional requirement retained in the source versions."
+      "status": "researcher_ratified_adjudicated",
+      "why": "It is a nested conditional requirement retained in the source versions.",
+      "requirement_family_id": "HTTP-006-FAM-VALIDATOR",
+      "proposition_ids": [
+        "HTTP-006-PROP-VALIDATOR-V000",
+        "HTTP-006-PROP-VALIDATOR-V001",
+        "HTTP-006-PROP-VALIDATOR-V010"
+      ],
+      "decision_id": "HTTP-006-DEC-03"
     }
   ],
-  "unresolved_decisions": [
-    "Confirm whether the 412/2xx response obligation and validator prohibition should be separately represented as sibling/child propositions.",
-    "Confirm the relation between the PR merge formulation and the later RFC MUST-ignore proposition; recommendation is substantively_aligned_non_verbatim_explicit_outcome.",
-    "Confirm that the erroneous intermediate If-Modified-Since sentence is stored as a source anomaly and excluded from focal If-Unmodified-Since proposition gold.",
-    "Confirm whether the issue author's 412 proposal and the March 20 'can ignore' response should be included as discourse proposal nodes only, not as normative document propositions.",
-    "Remaining proposition-boundary and companion-clause decisions remain pending researcher review."
-  ],
+  "unresolved_decisions": [],
   "provenance": {
     "episode": "HTTP-006",
     "source_snapshot_path": "data/processed/http_core/episode_006/complete_collection/source_snapshot.json",
@@ -439,6 +490,66 @@
         "Final candidate acceptance or gold status",
         "The treatment of discussion proposals beyond their current discourse-only classification"
       ]
+    },
+    {
+      "decision_id": "HTTP-006-DEC-01",
+      "date": "2027-01-01",
+      "decision": "Approve condition_explicitation_and_applicability_specification for baseline-to-PR-merge focal prohibition relation.",
+      "scope": "Focal prohibition family.",
+      "rationale": "The revised formulation explicitly adds date availability as a condition; the baseline comparison presupposes a date and the no-date case was under-specified/contested."
+    },
+    {
+      "decision_id": "HTTP-006-DEC-02",
+      "date": "2027-01-01",
+      "decision": "Baseline and PR-merge focal MUST-NOT clauses belong to the same requirement family.",
+      "scope": "HTTP-006-FAM-PROHIBITION.",
+      "rationale": "Core actor, deontic force and requested-method prohibition are continuous; version-specific conditions are retained as distinct propositions."
+    },
+    {
+      "decision_id": "HTTP-006-DEC-03",
+      "date": "2027-01-01",
+      "decision": "Represent the MUST-evaluate, MUST-respond, and MUST-NOT-send-validator requirements as separate companion proposition families.",
+      "scope": "HTTP-006-FAM-EVALUATE, HTTP-006-FAM-RESPONSE, HTTP-006-FAM-VALIDATOR.",
+      "rationale": "Each has its own actor/action/object and condition; link them to the focal requirement and preserve common paragraph context. Include the temporary unsafe-method-only evaluate variant."
+    },
+    {
+      "decision_id": "HTTP-006-DEC-04",
+      "date": "2027-01-01",
+      "decision": "Link the PR-merge focal formulation to the RFC 9110 no-date MUST-ignore proposition as substantively_aligned_non_verbatim_explicit_outcome.",
+      "scope": "HTTP-006-FAM-PROHIBITION to HTTP-006-FAM-NO-DATE.",
+      "rationale": "The final RFC explicitly states the no-date outcome but changes the surface formulation and grammatical actor."
+    },
+    {
+      "decision_id": "HTTP-006-DEC-05",
+      "date": "2027-01-01",
+      "decision": "Preserve the intermediate If-Modified-Since field-name sentence as a source anomaly and exclude it from the focal If-Unmodified-Since gold set.",
+      "scope": "HTTP-006-ANOM-01.",
+      "rationale": "The literal historical field-name mismatch must not be silently corrected or treated as a valid IUS requirement."
+    },
+    {
+      "decision_id": "HTTP-006-DEC-06",
+      "date": "2027-01-01",
+      "decision": "Retain the issue-author 412 proposal and the March 20 can-ignore proposal as discourse-proposal nodes only, not normative document proposition records.",
+      "scope": "HTTP-006-DISC-PROP-01 through HTTP-006-DISC-PROP-04.",
+      "rationale": "Discussion positions and versioned normative text are separate reference layers; the method-scope proposal is tracked as a temporary implemented-and-withdrawn document state."
     }
-  ]
+  ],
+  "remaining_epistemic_uncertainties": [
+    "The source record and discussion do not establish that the baseline text prescribed a single specific response when no modification date existed; the no-date semantics remain under-specified in the captured baseline.",
+    "The RFC Editor published standard is represented as exact sentence text and stable section URL, not as commit-pinned RFCXML with source character offsets.",
+    "The source-anomaly decision preserves the exact If-Modified-Since typo but does not infer participant intent about it.",
+    "The new HTTP-006 propositions were researcher-led, AI-assisted source adjudications; there was no independent second span annotation for these propositions.",
+    "The v2 cumulative reference set covers HTTP-003, HTTP-004 and HTTP-006 only; HTTP-007 and HTTP-010 proposition references remain incomplete."
+  ],
+  "reference_set_v2": {
+    "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v2.jsonl",
+    "proposition_count": 29,
+    "http006_proposition_count": 13,
+    "provenance_path": "normative_change_lab/corpus/annotations/http006_adjudicated_source_provenance_v1.jsonl",
+    "relation_path": "normative_change_lab/corpus/annotations/http006_proposition_relations_v1.jsonl",
+    "researcher_decisions_path": "normative_change_lab/corpus/annotations/http006_researcher_decisions_v1.jsonl",
+    "discourse_proposal_nodes_path": "normative_change_lab/corpus/annotations/http006_discourse_proposal_nodes_v1.jsonl",
+    "source_anomalies_path": "normative_change_lab/corpus/annotations/http006_source_anomalies_v1.jsonl",
+    "manifest_path": "normative_change_lab/corpus/annotations/adjudicated_proposition_reference_set_v2_manifest.json"
+  }
 }
