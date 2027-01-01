@@ -30,12 +30,10 @@ The five decisions have been researcher-ratified. The accepted [16-row scope cro
 The scope ratification and its integrity tests are documented in [the ratification note](../../docs/original_16_proposition_scope_ratification_v1.md). Tests are authored but not executed.
 
 
-## HTTP-004 discussion-to-claim proposal
+## HTTP-004 discussion-to-claim crosswalk
 
-The 20-row HTTP-004 discussion-to-claim crosswalk proposal (HTTP-004_discussion_claim_crosswalk_v1_proposed.jsonl) joins all discourse units to their source-map and researcher-adjudication rows and proposes claim links. It remains pending researcher ratification. Its evidence trace separates the one issue-opening match (E01), fifteen records named inside aggregate discussion evidence E09 (bundle membership only), and four units with no exact episode evidence-catalog link. The review note (http004_discussion_claim_crosswalk_review_v1.md) explains the first five candidate links. Membership in E09 is not redistributed as individual claim support. Tests are authored but not executed.
+The 20-row candidate proposal (`HTTP-004_discussion_claim_crosswalk_v1_proposed.jsonl`) and separate adjudicated crosswalk (`HTTP-004_discussion_claim_crosswalk_v1_adjudicated.jsonl`) preserve proposal history and researcher-ratified decisions respectively. All 20 discussion contributions have now been reviewed and ratified in four batches. The accepted crosswalk contains 22 claim links; DM-002 was revised to C08 only. The decision ledger contains 20 researcher-ratified decision records.
 
+The evidence trace remains conservative: DM-001 matches issue-opening evidence E01; fifteen contributions are listed as members of aggregate discussion evidence E09 (membership only, not unit-level direct support); DM-002, DM-003, DM-006 and DM-014 have no exact episode evidence-catalog link. No missing evidence IDs are manufactured. Discussion-to-claim alignment is not treated as direct evidential support, and C08 deliberation links do not create proposition lineage. Existing proposition gold remains seven HTTP-004 records and 46 cumulative records across the five cases.
 
-The crosswalk now has a separate adjudicated version. The first review batch DM-001–DM-005 has been researcher-ratified (DM-002 revised to C08 only); the original proposal remains immutable history. The DM-006–DM-010 proposals are presented in the review note and remain pending. The aggregate evidence-bundle distinction is preserved.
-
-
-The second review batch DM-006–DM-010 has now been researcher-ratified as C08 deliberation links. DM-006 retains its no-exact-evidence-catalog-link status; DM-007–DM-010 remain identified only as members of aggregate discussion evidence E09. Ten discussion-to-claim mappings are ratified and ten remain pending. The next batch is DM-011–DM-015.
+See the complete [review and adjudication note](../../docs/http004_discussion_claim_crosswalk_review_v1.md). Integrity tests for the adjudicated crosswalk are authored but not executed.
