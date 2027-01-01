@@ -51,7 +51,7 @@ The seven-row `normative_propositions.jsonl` file is a separate machine-candidat
 
 ## 5. New exact-text review queue
 
-Five candidate propositions are now prepared from source-verified contexts:
+The review queue contains five source-grounded candidates:
 
 | Candidate | Episode | Comparison role | Why it matters |
 |---|---|---|---|
@@ -108,11 +108,11 @@ The HTTP-006 `episode.json` still described its 16-unit annotation batch as pend
 
 Only then should we calculate a full end-to-end evidence-chain score. This audit is the reference-set map and queue, not yet that score.
 
-## 9. HTTP-006 calibration and machine-readable references
+## 10. HTTP-006 calibration and machine-readable references
 
 The analysis is preserved in [the HTTP-006 proposition memo](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_adjudication_analysis_v1.md) and [machine-readable graph](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_graph_draft_v1.json). The cumulative [v2 proposition references](../corpus/annotations/adjudicated_propositions_v2.jsonl), [source provenance](../corpus/annotations/http006_adjudicated_source_provenance_v1.jsonl), [relation edges](../corpus/annotations/http006_proposition_relations_v1.jsonl), and [decision ledger](../corpus/annotations/http006_researcher_decisions_v1.jsonl) now contain the ratified record. The original 16-row v1 baseline diagnostic remains tied to v1 only.
 
-## 10. Reproducibility files
+## 11. Reproducibility files
 
 - [Machine-readable coverage audit](../corpus/experiments/proposition_reference_audit_v1/coverage.json)
 - [Provisional proposition focality crosswalk](../corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v1.jsonl)
@@ -120,4 +120,4 @@ The analysis is preserved in [the HTTP-006 proposition memo](../corpus/experimen
 - [HTTP-010 negative-control reference](../corpus/experiments/proposition_reference_audit_v1/negative_control_reference_v1.json)
 - [Experiment README](../corpus/experiments/proposition_reference_audit_v1/README.md)
 
-Input blob SHAs and exact version-context references are recorded in `coverage.json`. The candidates and focality labels remain provisional until researcher review.
+Input blob SHAs and exact version-context references are recorded in `coverage.json`. The two HTTP-007 candidates and the provisional focality labels for the original v1 records remain pending researcher review.
