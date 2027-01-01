@@ -1,0 +1,84 @@
+# HTTP-006 evidence-chain crosswalk — proposal and review v1
+
+**Status:** Source-grounded proposal; all discussion-to-claim mappings and claim-to-proposition links remain pending researcher ratification.  
+**Portfolio slice:** 16 discourse units, 9 claims, 13 researcher-ratified proposition references, 11 version-context rows, 13 episode evidence records.
+
+## Why HTTP-006 is the next case
+
+HTTP-006 has a useful combination of source density and interpretive complexity: an issue author's proposed 412 default, an alternative "can ignore" discussion proposal, a temporary unsafe-method limitation that is implemented and withdrawn, a no-date applicability clarification, and an RFC 9110 MUST-ignore formulation. It can test whether the framework distinguishes discussion proposals, versioned draft text, contextual conditions and published outcomes.
+
+## Evidence-chain design
+
+The proposal keeps three distinct link types separate:
+
+1. **Discussion unit → claim:** an alignment between the content/function of a particular contribution and a case-level claim. This is not a new evidence assertion.
+2. **Claim → proposition:** a candidate connection to a version-specific proposition. A shared episode evidence ID is reported explicitly where one exists. Shared pointers are not counted as independent evidence votes.
+3. **Proposition → version → source:** the canonical proposition record and its existing source-provenance record provide exact commit/version locator, blob hash and span provenance where available. Published RFC text uses the RFC Editor extraction locator and does not invent raw offsets or Git hashes.
+
+Discussion-only proposals (the issue author's 412 intuition, the server-can-ignore proposal, the temporary unsafe-method restriction and the later alternative logical formulation) remain in the separate `HTTP-006-DISC-PROP-*` discourse-proposal layer. They are not inserted into proposition gold. Contextual links to later proposition records identify what the discussion concerns or contrasts with; they do not imply textual identity, causal adoption or independent documentary support.
+
+## Candidate claim-to-proposition coverage
+
+The deterministic shared-evidence intersection yields the following direct candidate links:
+
+| Claim | Direct shared-evidence proposition references | Interpretation |
+|---|---|---|
+| C01 | None | Issue-author 412 proposal is discussion-only, not a versioned normative sentence. |
+| C02 | None | Workflow association only. |
+| C03 | None | Published-rule summary is grounded in E03; the exact proposition-span record uses E13. A separate contextual same-clause link is proposed. |
+| C04 | None | Analyst interpretation of the difference between the 412 proposal and final outcome; contextual link only. |
+| C05 | Evaluate V000; Prohibition V000; Response V000 | Baseline source evidence E04 overlaps these three proposition records. |
+| C06 | Evaluate/Prohibition/Response/Validator V001 and V010 | Initial-patch E05 and PR-merge E12 overlap eight proposition records. |
+| C07 | Prohibition V010 | Merge evidence E12 is shared; discussion bundle E08 and change-note/revision evidence E09/E10 remain separate. |
+| C08 | No direct E13 overlap is absent? | C08 uses E13, so its exact published no-date proposition link is direct. |
+| C09 | Prohibition V010; No-date RFC 9110 | E12/E13 respectively overlap the two outcome states. |
+
+The full machine-readable candidate table is authoritative for the exact link records. Where the source IDs and proposition records do not share an evidence ID, the proposal uses a distinct contextual-link type rather than forcing a direct match.
+
+## Critical version-coverage gap
+
+The 11 exact source contexts cover the pre-change parent, initial patch, several later review/merge commits, PR base/head states and PR merge. However, the 13 proposition-span records are concentrated in only three draft checkpoints (VERSION-001 pre-change parent, VERSION-002 initial change commit, and VERSION-011 PR merge) plus the published RFC outcome. In particular, claim C06 refers to source history across VERSION-003 through VERSION-010, but the current proposition references do not provide separately adjudicated proposition spans for those eight intermediate contexts.
+
+This is not a source gap: the contexts are pinned and provenance records exist for the 13 selected proposition rows. It is a proposition-span coverage gap and must be retained as such until any missing states are explicitly selected, sourced and reviewed.
+
+## Discussion-to-claim proposal: first review batch
+
+| Unit | Proposed link(s) | Reason |
+|---|---|---|
+| DM-001 | C01 | Originating issue statement proposes a 412 default for a resource without a modification date. |
+| DM-002 | C06, C09 | Contains two proposals: temporary unsafe-method limitation and alternative no-date "can ignore" outcome. The accepted target span is the no-date proposal, but both sub-proposals are preserved. |
+| DM-003 | C02 | PR body says "Fixes #326"; procedural association only. |
+| DM-004 | C06 | Reviewer challenges whether evaluation should be restricted to unsafe methods. |
+| DM-005 | C06 | Author explains the feasibility rationale for the temporary unsafe-method restriction. |
+
+The proposal links discussion units to claims, not to evidential support. DM-001 has an issue-source match to E01. DM-011–DM-013 are named members of the aggregate review-thread record E08; membership is not individual direct support. The remaining units have no exact episode evidence-catalog row. No evidence ID is manufactured.
+
+## Remaining batches
+
+- Batch 2: DM-006–DM-010
+- Batch 3: DM-011–DM-015
+- Batch 4: DM-016
+
+Each candidate row stores the exact source-map URL, original speaker code, source-record ID where available and researcher-adjudicated discourse labels. The pending decision ledger has one row per contribution.
+
+## Integrity / limitations
+
+- 16 of 16 source-map rows and adjudicated discourse rows join on annotation ID.
+- All proposed claim IDs resolve to the nine HTTP-006 claims.
+- All contextual proposition IDs resolve to the existing 13 HTTP-006 proposition records.
+- Direct claim-to-proposition links use only exact shared evidence IDs.
+- The candidate mapping does not change claims.json, evidence.jsonl, proposition v2/v4, source provenance, proposition relations or discourse annotations.
+- Researcher adjudication of discourse labels is not an independent third-annotator pass.
+- The 13 proposition spans are researcher-led AI-assisted adjudications; do not report independent proposition-span agreement.
+- Integrity tests are authored but not executed.
+
+
+# HTTP-006 claim-to-proposition and source crosswalk — proposal
+
+This file is a source-grounded proposed crosswalk for the nine episode claims. Direct links are generated only where the claim's existing episode evidence IDs overlap the source-specific proposition record's evidence IDs. This records a shared trace pointer, not an additional independent evidence judgement.
+
+The crosswalk deliberately distinguishes contextual links from direct shared-pointer links. C03 and C04 describe or interpret the same published RFC 9110 §13.1.4 no-date outcome, but use E03 while the exact proposition span is anchored through E13; this is retained as a separate contextual relation. C07 describes deliberation and documentation debate, not the normative proposition itself. C01 and C02 have no document-proposition counterpart in this selected reference set because one is a discussion proposal and the other is workflow metadata.
+
+A significant coverage gap is visible for C06: the claim describes the evolution across HTTP-006-VERSION-003 through VERSION-010, while the 13 adjudicated proposition rows currently supply exact spans only for the pre-change parent, initial patch, PR merge and published RFC. The source contexts exist for the intervening versions, but there are no proposition-span references for those eight intermediate version contexts in the current 13-row HTTP-006 set. This is a span-coverage gap, not missing raw source history.
+
+All rows remain pending review; this file does not revise claims, evidence, propositions or provenance.
