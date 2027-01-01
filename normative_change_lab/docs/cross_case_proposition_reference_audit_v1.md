@@ -63,9 +63,9 @@ The review queue contains five source-grounded candidates:
 | HTTP-007-REF-CAND-003 | HTTP-007 | Merge result | Separate version checkpoint; same focal section blob as PR head |
 | HTTP-007-REF-CAND-004 | HTTP-007 | RFC 9111 §3 | Published focal condition; disjunct order reversed, other list terms refined |
 
-Each queue record preserves the exact source span, commit/version locator, blob SHA where available, evidence IDs, proposed semantic structure, and specific adjudication questions. The four HTTP-007 items retain the exact list-item span separately from the enclosing `MUST-NOT` paragraph and the complete seven-item list. The local bullet has no standalone modal token: it inherits prohibition force from the list-opening paragraph. The top-level `unless` conditions are modelled as a conjunction, while the final freshness/cacheability item contains a nested disjunction.
+Each queue record preserves the exact source span, commit/version locator, blob SHA where available, evidence IDs, proposed semantic structure, and specific adjudication questions. The five HTTP-007 items retain the exact list-item span separately from the enclosing `MUST-NOT` paragraph and the complete seven-item list. The local bullet has no standalone modal token: it inherits prohibition force from the list-opening paragraph. The top-level `unless` conditions are modelled as a conjunction, while the final freshness/cacheability item contains a nested disjunction.
 
-The three HTTP-006 candidates have now been researcher-ratified and incorporated into the cumulative v2 proposition file. All four HTTP-007 candidates remain `pending_researcher_review_not_gold`; they cover the PR base, PR head, merge result and published RFC 9111 §3, and deliberately remain outside adjudicated gold.
+The three HTTP-006 candidates have now been researcher-ratified and incorporated into the cumulative v2 proposition file. All five HTTP-007 candidates remain `pending_researcher_review_not_gold`; they cover the PR base, PR head, merge result and published RFC 9111 §3, and deliberately remain outside adjudicated gold.
 
 ## 6. HTTP-006 proposition adjudication and lineage
 
@@ -107,7 +107,7 @@ Here, C1–C6 are the other storage conditions plus the focal C3, and C7 is itse
 
 The published RFC reverses the order of the disjuncts but preserves the focal trigger logic. Other terms in the complete storage list are refined between the PR draft and RFC 9111 (including the shared-cache private-directive condition and the freshness alternatives), so we do **not** claim the entire storage rule is verbatim identical. RFC 9111 also notes that a cache extension can override any listed requirement; this is stored as a separate contextual qualifier.
 
-All four records remain pending researcher review and are not gold. The source-grounded candidate package is [`http007_contextual_force_reference_v1.jsonl`](../corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl), with its [schema](../schemas/http007_contextual_force_reference_candidate.schema.json), [integrity tests](../tests/test_http007_contextual_force_reference_v1.py) and [method note](http007_contextual_force_reference_note_v1.md).
+All five HTTP-007 records have been ratified; see the adjudicated proposition records, source-provenance sidecar, decision ledger and relation edges. The source-grounded candidate package is [`http007_contextual_force_reference_v1.jsonl`](../corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl), with its [schema](../schemas/http007_contextual_force_reference_candidate.schema.json), [integrity tests](../tests/test_http007_contextual_force_reference_v1.py) and [method note](http007_contextual_force_reference_note_v1.md).
 ## 8. Negative-control reference: HTTP-010
 
 HTTP-010 now has an explicit machine-readable reference specification:
@@ -140,15 +140,26 @@ The analysis is preserved in [the HTTP-006 proposition memo](../corpus/experimen
 
 - [Machine-readable coverage audit](../corpus/experiments/proposition_reference_audit_v1/coverage.json)
 - [Provisional proposition focality crosswalk](../corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v1.jsonl)
-- [Seven-record candidate review queue](../corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl)
+- [Eight-record candidate review queue](../corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl)
 - [HTTP-007 contextual-force candidate package](../corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl)
 - [HTTP-007 inherited-force method note](http007_contextual_force_reference_note_v1.md)
 - [HTTP-010 negative-control reference](../corpus/experiments/proposition_reference_audit_v1/negative_control_reference_v1.json)
 - [Experiment README](../corpus/experiments/proposition_reference_audit_v1/README.md)
 
-Input blob SHAs and exact version-context references are recorded in `coverage.json`. The four HTTP-007 candidates and the provisional focality labels for the original v1 records remain pending researcher review.
+Input blob SHAs and exact version-context references are recorded in `coverage.json`. The five HTTP-007 candidates and the provisional focality labels for the original v1 records remain pending researcher review.
 
 
 ### HTTP-007 predecessor-standard coverage update (2027-01-01)
 
-The contextual-force reference package now includes RFC 7234 §3, the published predecessor of RFC 9111, in addition to the PR base, PR head, merge result and RFC 9111 outcome. The RFC 7234 list is not forced into the later structure: it has six top-level conjunctive conditions, with a two-part request-method condition and six disjunctive freshness/cacheability alternatives nested under the final condition. Its focal status-understanding condition is C2. The RFC Editor plain-text excerpt, exact focal/force spans and hashes are preserved in `corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl`. All five HTTP-007 candidate records remain pending researcher review and are not gold.
+The contextual-force reference package now includes RFC 7234 §3, the published predecessor of RFC 9111, in addition to the PR base, PR head, merge result and RFC 9111 outcome. The RFC 7234 list is not forced into the later structure: it has six top-level conjunctive conditions, with a two-part request-method condition and six disjunctive freshness/cacheability alternatives nested under the final condition. Its focal status-understanding condition is C2. The RFC Editor plain-text excerpt, exact focal/force spans and hashes are preserved in `corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl`. All five HTTP-007 candidate records were researcher-ratified on 2027-01-01. The adjudicated reference records and source-provenance sidecar are separate from the original candidate snapshots.
+
+
+### HTTP-007 researcher adjudication and cumulative v3 (2027-01-01)
+
+The researcher ratified all five HTTP-007 contextual-force candidates. The cumulative [34-record adjudicated proposition set v3](../corpus/annotations/adjudicated_propositions_v3.jsonl) now retains the original 29 v2 records unchanged and adds five version-specific propositions for one HTTP-007 requirement family: RFC 7234 predecessor, PR base, PR head, merge result and RFC 9111 published outcome.
+
+The five new records all classify the local list item as a prohibition whose force is inherited from the enclosing MUST NOT store unless paragraph. Their complete version-specific list structures are retained in the contextual-force records: RFC 7234 has six top-level conjunctions, an internally conjunctive method condition and six freshness alternatives; later draft/RFC forms have seven top-level conjunctions, with six or seven freshness alternatives. The model records these as necessary preconditions, not as a positive grant of permission to store.
+
+The researcher decision ledger contains five decisions, the relation file contains four ratified lineage edges, and the HTTP-007 source-provenance sidecar contains five source-specific span/context records. The PR-base/head/merge source spans are pinned to immutable RFCXML; the published RFC references are explicitly limited to RFC Editor text-extraction locators and retained excerpt hashes where available. These five proposition references are researcher-led, AI-assisted source adjudications, not independently dual-annotated spans.
+
+The next proposition-reference task is now the HTTP-010 unchanged-rule negative control. The original 16-record HTTP-003/HTTP-004 focality classifications and provenance gaps also remain to be resolved before end-to-end scoring.

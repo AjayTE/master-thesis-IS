@@ -40,7 +40,7 @@ See `analysis/case_study_analysis_v1.md` for the detailed reconstruction, agreem
 - The exact before/head/merge text lineage is verified. Intermediate commit-level rule transitions and broader mailing-list or meeting context are not fully reconstructed here.
 - The 41-unit annotation is one case, not a representative sample of IETF activity; cross-episode generalisation has not been tested.
 - The A/B first-pass agreement statistics remain separate from the researcher-led, AI-assisted adjudication.
-- Proposition-level labels for this episode have not yet been independently annotated or adjudicated; discourse labels should not be confused with proposition-level gold data.
+- Five focal proposition-level records for the status-understanding condition have now been researcher-ratified with AI assistance across RFC 7234, PR base, PR head, merge result and RFC 9111. They are not independent dual-annotated proposition spans, do not exhaust all normative propositions in the episode, and remain distinct from the 41-unit discourse annotation track.
 
 ## Sources
 
@@ -49,3 +49,18 @@ See `analysis/case_study_analysis_v1.md` for the detailed reconstruction, agreem
 - PR base RFCXML: https://github.com/httpwg/http-core/blob/ddc769a6954324e481a49bf6a04692eb8c4763c4/draft-ietf-httpbis-cache-latest.xml#L331-L369
 - PR head RFCXML: https://github.com/httpwg/http-core/blob/93f0cace285ab9496d09ca4ec9e6a89a69268055/draft-ietf-httpbis-cache-latest.xml#L331-L370
 - Merged RFCXML: https://github.com/httpwg/http-core/blob/cd4b9f59c7642bf3aacc2abb418ee9462ec9c750/draft-ietf-httpbis-cache-latest.xml#L331-L370
+
+
+## Proposition-level contextual-force reference set
+
+On 2027-01-01, five version-specific propositions for the status-code-understanding condition were researcher-ratified. The shared requirement family is `HTTP-007-FAM-CACHE-STATUS-UNDERSTANDING-GATE`. The version sequence is RFC 7234 §3 (predecessor), PR #241 base, PR #241 head, PR merge result and RFC 9111 §3.
+
+Each focal item is represented as a local target span with prohibitive force inherited from the enclosing “A cache MUST NOT store ... unless” paragraph. The full list is retained as context rather than copied into each proposition. Its top-level conditions are conjunctive, while the nested freshness/cacheability alternatives are disjunctive. The earlier RFC 7234 structure is preserved as six top-level conditions, not normalised to the later seven-condition list. The set also makes explicit that satisfying the unless-conditions does not independently create a positive permission to store.
+
+The adjudicated records and lineage are available in:
+- `corpus/annotations/adjudicated_propositions_v3.jsonl` (five HTTP-007 records among 34 cumulative propositions);
+- `corpus/annotations/http007_adjudicated_source_provenance_v1.jsonl` (five source-provenance records);
+- `corpus/annotations/http007_proposition_relations_v1.jsonl` (four version-relation edges);
+- `corpus/annotations/http007_researcher_decisions_v1.jsonl` (five approved decisions).
+
+The PR base/head/merge records are pinned to immutable RFCXML sources. The RFC 7234 and RFC 9111 records use RFC Editor text-extraction references and do not claim Git blob hashes or full-document byte offsets. This focused five-record set covers one focal requirement family; it is not an exhaustive proposition inventory for HTTP-007. The adjudication is researcher-led and AI-assisted, not independent span-annotator agreement.

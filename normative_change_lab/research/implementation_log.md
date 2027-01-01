@@ -452,3 +452,13 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Updated the candidate review queue (eight entries total: three HTTP-006 ratified, five HTTP-007 pending), coverage inventory, contextual-force note, cross-case audit and evaluation design. The existing 29 adjudicated propositions remain unchanged; HTTP-007 gold is still zero.
 - Directly re-fetched all three immutable draft files and confirmed their Git blob SHAs match the stored candidate records; exact focal item and enclosing MUST-NOT paragraph substrings resolve for PR base, head and merge. PR head and merge have the same section blob and focal text but remain separate version states.
 - Verified RFC 7234 §3 and RFC 9111 §3 against the RFC Editor's official text. No local pytest execution, CI run, model inference or paid API usage was performed.
+
+
+## 2027-01-01 — HTTP-007 inherited-force proposition adjudication and cumulative v3
+
+- Researcher explicitly ratified all five HTTP-007 contextual-force candidates: published predecessor RFC 7234 §3, PR #241 base, PR head, merge result and published RFC 9111 §3.
+- Added five version-specific proposition records in the shared family `HTTP-007-FAM-CACHE-STATUS-UNDERSTANDING-GATE`. They preserve the local list item as the target surface, classify its prohibitive force as inherited from the enclosing MUST NOT store unless paragraph, and retain the complete list context separately.
+- Preserved version-specific list logic: RFC 7234 has six top-level conjunctive conditions, with an internally conjunctive method condition and six nested freshness/cacheability alternatives; the PR-base/head/merge versions have seven top-level conditions with six alternatives in the nested freshness disjunction; RFC 9111 has seven and seven. The model treats the listed conditions as necessary preconditions only, not as a positive MAY to store.
+- Added five source-provenance records: the three draft states are pinned to immutable RFCXML and their Git blob/source SHA values; the published RFC records use RFC Editor line locators and make no full-document or Git-blob hash claim. Added four ratified version-relation edges and five researcher decisions.
+- Created cumulative adjudicated proposition reference set v3 (34 records), preserving the existing 29-record v2 set without modification and adding five HTTP-007 records. Updated candidate review statuses, coverage, audit/design docs, HTTP-007 case study and episode metadata.
+- Verification to follow by GitHub read-back: exact ID counts, provenance/decision/relation endpoints, status consistency and v2-prefix preservation. Tests are authored but not executed; no CI run, live model inference or paid API usage was performed.

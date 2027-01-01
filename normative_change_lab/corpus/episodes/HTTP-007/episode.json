@@ -11,10 +11,10 @@
   ],
   "candidate_stratum": "scope narrowing; semantic requirement change",
   "screening_status": "verified_positive_normative_scope_change_candidate",
-  "evidence_coverage": "issue_and_PR_discussion_plus_exact_PR_base_head_and_merge_RFCXML_versions",
+  "evidence_coverage": "issue_and_PR_discussion_plus_exact_PR_base_head_merge_RFCXML_and_published_RFC7234_RFC9111_contexts",
   "provenance": "public_primary_sources_viewed",
   "version": "1.0-working",
-  "normative_change_status": "direct_PR_textual_scope_narrowing_verified",
+  "normative_change_status": "source_verified_status_understanding_applicability_narrowing_with_inherited_prohibitive_force",
   "source_verification": {
     "pull_request": 241,
     "base_sha": "ddc769a6954324e481a49bf6a04692eb8c4763c4",
@@ -23,7 +23,10 @@
     "base_line": 339,
     "head_line": 341,
     "merge_line": 341,
-    "verified_at": "2026-12-31"
+    "verified_at": "2026-12-31",
+    "published_predecessor_rfc": "RFC 7234 §3",
+    "published_predecessor_url": "https://www.rfc-editor.org/rfc/rfc7234.txt#section-3",
+    "published_outcome_rfc": "RFC 9111 §3"
   },
   "discourse_annotation_status": "completed_researcher_led_ai_assisted_adjudication_41_units",
   "case_study_analysis": {
@@ -39,9 +42,9 @@
     "completed_on": "2026-12-31"
   },
   "remaining_limitations": [
-    "No classifier or LLM model-performance evaluation has been conducted on the 41-unit adjudicated set.",
+    "No classifier or LLM model-performance evaluation has been conducted on the 41-unit discourse set or the five proposition references.",
     "Intermediate commit-level normative requirement transitions have not yet been exhaustively reconstructed.",
-    "Proposition-level labels for HTTP-007 have not yet been independently annotated or adjudicated.",
+    "The five focal proposition references were researcher-led, AI-assisted source adjudications, not independent dual-annotated proposition spans; they do not exhaust all normative propositions in HTTP-007.",
     "Cross-episode generalisation has not been established."
   ],
   "final_standard_confirmation": {
@@ -51,5 +54,20 @@
     "url": "https://www.rfc-editor.org/rfc/rfc9111.html#section-3",
     "logical_condition_matches_pr_head": true,
     "note": "The published RFC lists 206/304 before must-understand; the disjunction is logically equivalent."
-  }
+  },
+  "proposition_reference_status": "five_version_specific_researcher_ratified_context_inherited_propositions",
+  "proposition_reference_set_id": "HTTP-007-FAM-CACHE-STATUS-UNDERSTANDING-GATE",
+  "adjudicated_proposition_ids": [
+    "HTTP-007-PROP-STATUS-UNDERSTANDING-V000",
+    "HTTP-007-PROP-STATUS-UNDERSTANDING-V001",
+    "HTTP-007-PROP-STATUS-UNDERSTANDING-V002",
+    "HTTP-007-PROP-STATUS-UNDERSTANDING-V003",
+    "HTTP-007-PROP-STATUS-UNDERSTANDING-V004"
+  ],
+  "proposition_reference_artifacts": [
+    "normative_change_lab/corpus/annotations/adjudicated_propositions_v3.jsonl",
+    "normative_change_lab/corpus/annotations/http007_adjudicated_source_provenance_v1.jsonl",
+    "normative_change_lab/corpus/annotations/http007_proposition_relations_v1.jsonl",
+    "normative_change_lab/corpus/annotations/http007_researcher_decisions_v1.jsonl"
+  ]
 }
