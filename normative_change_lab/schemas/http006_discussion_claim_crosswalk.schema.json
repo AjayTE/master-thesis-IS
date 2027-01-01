@@ -1,0 +1,173 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http006-discussion-claim-crosswalk-candidate.schema.json",
+  "title": "HTTP-006 proposed discussion-to-claim crosswalk row",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "crosswalk_id",
+    "episode_id",
+    "annotation_id",
+    "unit_order",
+    "proposal_status",
+    "review_batch",
+    "source_unit",
+    "discourse_annotation",
+    "proposed_claim_links",
+    "related_discourse_proposal_ids",
+    "related_proposition_context_links",
+    "episode_evidence_trace",
+    "adjudication_status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "crosswalk_id": {
+      "const": "HTTP-006-DISCUSSION-CLAIM-CROSSWALK-V1"
+    },
+    "episode_id": {
+      "const": "HTTP-006"
+    },
+    "annotation_id": {
+      "type": "string",
+      "pattern": "^DM-[0-9]{3}$"
+    },
+    "unit_order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 16
+    },
+    "proposal_status": {
+      "const": "pending_researcher_ratification"
+    },
+    "review_batch": {
+      "enum": [
+        "batch_1",
+        "batch_2",
+        "batch_3",
+        "batch_4"
+      ]
+    },
+    "source_unit": {
+      "type": "object",
+      "required": [
+        "observed_at",
+        "speaker_code",
+        "source_form",
+        "source_thread",
+        "source_type",
+        "source_key",
+        "source_url",
+        "utterance_text"
+      ],
+      "properties": {
+        "source_record_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "in_reply_to_id": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "utterance_text": {
+          "type": "string"
+        }
+      }
+    },
+    "discourse_annotation": {
+      "type": "object"
+    },
+    "proposed_claim_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "link_kind",
+          "proposed_strength",
+          "relation_semantics",
+          "rationale"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^HTTP-006-C[0-9]{2}$"
+          },
+          "proposed_strength": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          },
+          "relation_semantics": {
+            "const": "candidate_discussion_to_claim_alignment_not_adjudicated_evidence"
+          }
+        }
+      }
+    },
+    "related_discourse_proposal_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HTTP-006-DISC-PROP-[0-9]{2}$"
+      }
+    },
+    "related_proposition_context_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "proposition_id",
+          "relation_semantics",
+          "proposed_strength",
+          "rationale"
+        ],
+        "properties": {
+          "proposition_id": {
+            "type": "string",
+            "pattern": "^HTTP-006-PROP-"
+          },
+          "relation_semantics_note": {
+            "const": "Contextual link only; not proposition-span identity, documentary support, or proof of causal adoption."
+          }
+        }
+      }
+    },
+    "episode_evidence_trace": {
+      "type": "object",
+      "required": [
+        "status",
+        "links",
+        "caution"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "same_issue_source_match",
+            "named_member_of_aggregate_review_evidence",
+            "no_exact_individual_episode_evidence_link"
+          ]
+        },
+        "links": {
+          "type": "array"
+        },
+        "caution": {
+          "type": "string"
+        }
+      }
+    },
+    "no_claim_alignment_reason": {
+      "type": "string"
+    },
+    "adjudication_status": {
+      "const": "pending_researcher_ratification"
+    }
+  }
+}
