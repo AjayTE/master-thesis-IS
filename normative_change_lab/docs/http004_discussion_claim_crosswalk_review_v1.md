@@ -42,7 +42,23 @@ DM-006 has no exact episode evidence-catalog link. DM-007–DM-010 are named in 
 
 The ten decisions now recorded in the ledger cover DM-001–DM-010. The proposal snapshot remains unchanged, and the adjudicated crosswalk holds accepted links separately.
 
-## Batch 3 review: DM-011–DM-015
+## Batch 3 adjudication: DM-011–DM-015
+
+The researcher ratified all five proposed links as presented:
+
+| Unit | Ratified link | Rationale |
+|---|---|---|
+| DM-011 | C08 | Short acceptance of the preceding technical explanation; part of deliberation, not independent normative text evidence. |
+| DM-012 | C01 and C08 | Modified HTTP/HTTPS-specific proposal wording and explanatory rationale. |
+| DM-013 | C08 | Records the broadening discussion toward all URI schemes, not proof of the later relocation commit. |
+| DM-014 | C02 | “Fixes #169” is procedural issue/PR association only; it does not establish consensus or normative content. |
+| DM-015 | C08 | Suggests a common location for the HTTP/HTTPS recommendation to avoid duplication. |
+
+DM-014 retains its no-exact-episode-evidence-catalog-link status. The other four are listed in aggregate E09 as bundle members only. No aggregate membership is promoted to individual direct evidence.
+
+The five decisions are recorded in the decision ledger and accepted links in the separate adjudicated crosswalk. The original proposal remains unchanged.
+
+## Coverage and limits
 
 | Unit | Proposed link(s) | Review rationale |
 |---|---|---|
@@ -58,10 +74,10 @@ The five candidate mappings are source-grounded and remain pending researcher ra
 
 - 20 discussion units, 20 source-map rows and 20 adjudicated discourse rows.
 - 22 proposed discussion-to-claim links across the complete case.
-- Ten of twenty unit-level alignments have been researcher-ratified; ten remain pending.
+- Fifteen of twenty unit-level alignments have been researcher-ratified; five remain pending.
 - One ratified C01 contribution in batch 1 (DM-003 also has a C08 link) supplies the existing focal proposition candidates. Batch 2's C08-only contributions do not create proposition lineage.
 - No proposition span, evidence row or claim has been edited.
 - The HTTP-004 proposition gold remains seven records; cumulative v4 remains 46 records.
 - Integrity tests for the adjudicated crosswalk are authored but not executed.
 
-Next review batch: DM-011–DM-015.
+Next review batch: DM-016–DM-020.
