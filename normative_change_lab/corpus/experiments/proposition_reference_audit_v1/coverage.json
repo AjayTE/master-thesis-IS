@@ -125,7 +125,9 @@
       "provisional_focal_propositions": 0,
       "provisional_adjacent_or_contextual": 0,
       "normative_delta_status": "direct PR base/head/merge scope narrowing source-verified; final standard confirms condition",
-      "reference_gap": "No proposition-level gold yet; two contextual-force candidates prepared for PR base and PR head/merge."
+      "reference_gap": "Four source-grounded candidates prepared for PR base, PR head, merge result and published RFC 9111. Target spans are local list items; force is inherited from enclosing MUST-NOT; full list conjunction and nested freshness disjunction are represented separately. None is gold.",
+      "pending_reference_candidates": 4,
+      "reference_draft_status": "source_grounded_contextual_force_candidate_package_ready_for_researcher_review"
     },
     {
       "episode_id": "HTTP-010",
@@ -144,7 +146,7 @@
     }
   ],
   "next_research_actions": [
-    "Researcher-review the two remaining HTTP-007 context-inherited proposition candidates, preserving inherited MUST-NOT force and conjunctive list semantics.",
+    "Researcher-review the four HTTP-007 contextual-force candidates, preserving inherited MUST-NOT force, seven-condition conjunction and nested freshness disjunction.",
     "Prepare the HTTP-010 unchanged normative-requirement comparison set (grammar plus three BCP 14 rules) and separately represent the informative interoperability addition.",
     "Resolve focal versus ancillary scope labels and provenance gaps for the original 16 HTTP-003/HTTP-004 adjudicated propositions.",
     "Complete claim-to-proposition-to-version-to-source crosswalks for all five cases before calculating end-to-end reconstruction metrics."
@@ -197,6 +199,24 @@
     },
     "http006_manifest": {
       "path": "normative_change_lab/corpus/annotations/adjudicated_proposition_reference_set_v2_manifest.json"
+    },
+    "http007_contextual_force_candidates": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl",
+      "blob_sha": "8075325f864e9a76947092f2050cb32865994144",
+      "count": 4,
+      "status": "pending_researcher_review_not_gold"
+    },
+    "http007_contextual_force_candidate_schema": {
+      "path": "normative_change_lab/schemas/http007_contextual_force_reference_candidate.schema.json",
+      "blob_sha": "8045d65021cfd20cb39f9afc4fbc8b08611f431f"
+    },
+    "http007_contextual_force_note": {
+      "path": "normative_change_lab/docs/http007_contextual_force_reference_note_v1.md",
+      "blob_sha": "9b8993bcfa4e46f1d666eb1379dd1f932ed405c1"
+    },
+    "http007_contextual_force_tests": {
+      "path": "normative_change_lab/tests/test_http007_contextual_force_reference_v1.py",
+      "blob_sha": "c6fb0f3055d46c644548c2b909cb8bd72fe1768d"
     }
   },
   "caveats": [
