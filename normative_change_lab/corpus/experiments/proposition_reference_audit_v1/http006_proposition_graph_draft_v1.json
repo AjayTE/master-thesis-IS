@@ -231,8 +231,10 @@
         "modal_surface": "&MUST-NOT;"
       },
       "proposed_version_relation": "condition_explicitation_and_applicability_specification",
-      "interpretation_status": "requires_researcher_confirmation",
-      "caution": "Do not call this an unambiguous scope narrowing without qualification. In the baseline, the comparison presupposes a date; the source history shows that the no-date case was contested/under-specified. The changed formulation makes availability explicit."
+      "interpretation_status": "researcher_approved_2027-01-01",
+      "caution": "Do not call this an unambiguous scope narrowing without qualification. In the baseline, the comparison presupposes a date; the source history shows that the no-date case was contested/under-specified. The changed formulation makes availability explicit.",
+      "researcher_approved_version_relation": "condition_explicitation_and_applicability_specification",
+      "researcher_approval_note": "Researcher agrees this is preferable to an unqualified scope_narrowing label. This approves the classification of the baseline-to-PR formulation relation only; it does not adjudicate every semantic consequence of the formerly under-specified no-date case."
     },
     {
       "family_id": "HTTP-006-FAM-RESPONSE",
@@ -406,11 +408,11 @@
     }
   ],
   "unresolved_decisions": [
-    "Confirm whether the baseline and conditional MUST-NOT clauses belong to one requirement family with a changed applicability condition.",
     "Confirm whether the 412/2xx response obligation and validator prohibition should be separately represented as sibling/child propositions.",
     "Confirm the relation between the PR merge formulation and the later RFC MUST-ignore proposition; recommendation is substantively_aligned_non_verbatim_explicit_outcome.",
     "Confirm that the erroneous intermediate If-Modified-Since sentence is stored as a source anomaly and excluded from focal If-Unmodified-Since proposition gold.",
-    "Confirm whether the issue author's 412 proposal and the March 20 'can ignore' response should be included as discourse proposal nodes only, not as normative document propositions."
+    "Confirm whether the issue author's 412 proposal and the March 20 'can ignore' response should be included as discourse proposal nodes only, not as normative document propositions.",
+    "Remaining proposition-boundary and companion-clause decisions remain pending researcher review."
   ],
   "provenance": {
     "episode": "HTTP-006",
@@ -422,5 +424,21 @@
     "claims_blob_sha": "e854dd499f8a77fcfcd369a2ef02ce0ee3da54a1",
     "evidence_path": "normative_change_lab/corpus/episodes/HTTP-006/evidence.jsonl",
     "evidence_blob_sha": "dd24162c39ddf673a1de55354016c8f6b910d045"
-  }
+  },
+  "researcher_decisions": [
+    {
+      "decision_id": "HTTP-006-DEC-01",
+      "date": "2027-01-01",
+      "decision": "Approve condition_explicitation_and_applicability_specification as the version relation between the baseline MUST-NOT proposition and the PR-merge conditional formulation.",
+      "rationale": "The new wording explicitly makes modification-date availability part of the condition. The baseline presupposes a date comparison; the no-date case was under-specified/contested in the captured discussion. Therefore unqualified scope narrowing overstates what the baseline established.",
+      "scope": "Focal proposition family HTTP-006-FAM-PROHIBITION only.",
+      "does_not_approve": [
+        "The remaining proposition boundaries or family structure",
+        "Whether companion response/validator clauses are separate records or structured subclauses",
+        "The PR-to-RFC relation label",
+        "Final candidate acceptance or gold status",
+        "The treatment of discussion proposals beyond their current discourse-only classification"
+      ]
+    }
+  ]
 }
