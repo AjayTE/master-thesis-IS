@@ -37,3 +37,8 @@ The 20-row candidate proposal (`HTTP-004_discussion_claim_crosswalk_v1_proposed.
 The evidence trace remains conservative: DM-001 matches issue-opening evidence E01; fifteen contributions are listed as members of aggregate discussion evidence E09 (membership only, not unit-level direct support); DM-002, DM-003, DM-006 and DM-014 have no exact episode evidence-catalog link. No missing evidence IDs are manufactured. Discussion-to-claim alignment is not treated as direct evidential support, and C08 deliberation links do not create proposition lineage. Existing proposition gold remains seven HTTP-004 records and 46 cumulative records across the five cases.
 
 See the complete [review and adjudication note](../../docs/http004_discussion_claim_crosswalk_review_v1.md). Integrity tests for the adjudicated crosswalk are authored but not executed.
+
+
+## HTTP-004 proposition lineage proposal
+
+A source-grounded HTTP-004 proposition-lineage proposal is now available in [the review note](../../docs/http004_proposition_lineage_review_v1.md). It adds six pending snapshots (the RFC 7230 predecessor, four later commit checkpoints and the RFC 9110 published outcome) and proposes nine temporal relations while reusing the three existing focal v4 proposition records. The RFC 7230 predecessor already uses uppercase RECOMMENDED; the principal change is the shift from request-line lengths to scheme-specific URI recommendations and then to a scheme-independent URI recommendation for protocol elements. The PR base commit is retained as a comparison state, not misrepresented as the earliest chronological state. All proposed relations remain pending researcher ratification; no proposition gold or episode evidence has been changed. Tests are authored but not executed.
