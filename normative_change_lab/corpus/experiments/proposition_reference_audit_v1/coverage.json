@@ -1002,7 +1002,7 @@
           "HTTP-007-C04",
           "HTTP-007-C05"
         ],
-        "status": "pending_researcher_ratification"
+        "status": "researcher_ratified"
       },
       "batch_2": {
         "claims": [
@@ -1010,7 +1010,7 @@
           "HTTP-007-C07",
           "HTTP-007-C08"
         ],
-        "status": "pending_researcher_ratification"
+        "status": "researcher_ratified"
       }
     },
     "explicit_unmapped_direct_pointer_evidence": {
