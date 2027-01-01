@@ -61,25 +61,73 @@
     "annotation_batch": "normative_change_lab/corpus/episodes/HTTP-006/annotation_batches/HTTP-006-discourse-v1/",
     "note": "Sixteen non-empty text-bearing source records; timeline-event duplicates and empty review submissions are not counted. Two issue comments and seven inline review comments are retained as distinct contributions."
   },
-  "discourse_annotation_status": "prepared_for_first_pass_annotation_16_units",
+  "discourse_annotation_status": "dual_annotated_researcher_led_ai_assisted_adjudication_complete_16_units",
   "case_study_analysis": {
-    "status": "completed_source_verified_version_lineage_with_annotation_pending",
+    "status": "completed_source_verified_version_lineage_and_16_unit_discourse_adjudication",
     "analysis_id": "HTTP-006-VERSION-AND-DISCUSSION-RECONSTRUCTION-V1",
     "annotation_batch": "HTTP-006-discourse-v1",
-    "annotation_status": "prepared_16_units_first_pass_pending",
+    "annotation_status": "completed_16_units_first_pass_and_researcher_led_ai_assisted_adjudication",
     "artifact_paths": [
       "normative_change_lab/corpus/episodes/HTTP-006/analysis/case_study_analysis_v1.md",
       "normative_change_lab/corpus/episodes/HTTP-006/analysis/lineage_reconstruction_v1.json",
       "normative_change_lab/corpus/episodes/HTTP-006/analysis/commit_lineage.mmd",
       "normative_change_lab/corpus/episodes/HTTP-006/analysis/reconstruction_timeline_v1.jsonl"
     ],
-    "completed_on": "2026-12-31"
+    "completed_on": "2026-12-31",
+    "first_pass_agreement": {
+      "n": 16,
+      "metrics": {
+        "primary_move": {
+          "raw_agreement": 0.75,
+          "cohen_kappa": 0.713
+        },
+        "secondary_move": {
+          "raw_agreement": 0.6875,
+          "cohen_kappa": 0.628,
+          "blank_treated_as_category": true
+        },
+        "normative_stance": {
+          "raw_agreement": 0.6875,
+          "cohen_kappa": 0.548
+        },
+        "relation_to_change": {
+          "raw_agreement": 0.6875,
+          "cohen_kappa": 0.608
+        },
+        "decision_signal": {
+          "raw_agreement": 1,
+          "cohen_kappa": 1
+        },
+        "reply_relation": {
+          "raw_agreement": 0.75,
+          "cohen_kappa": 0.6
+        },
+        "confidence": {
+          "raw_agreement": 0.875,
+          "weighted_kappa": 0.4483,
+          "kappa_type": "linear_weighted"
+        }
+      },
+      "exact_all_seven": {
+        "agreement": 4,
+        "total": 16
+      },
+      "target_span_agreement": {
+        "both_blank": 10,
+        "both_filled": 4,
+        "both_filled_exact": 3,
+        "both_filled_different": 1,
+        "annotator_A_only": 2,
+        "annotator_B_only": 0
+      },
+      "adjudication_method": "researcher-led, AI-assisted; not an independent third-annotator pass"
+    }
   },
   "remaining_limitations": [
-    "The 16-unit HTTP-006 first-pass annotation packets are prepared but not completed.",
-    "No HTTP-006 inter-annotator agreement or adjudicated discourse-label metrics are reported.",
+    "The no-date MUST-ignore outcome in RFC 9110 §13.1.4 is not verbatim identical to the final PR merge clause; the mapping is an explicit researcher interpretation supported by the versioned context and discussion.",
     "The PR review's request for mailing-list discussion is not evidence that such a discussion took place.",
-    "The final RFC's explicit MUST-ignore sentence is not verbatim identical to the final PR merge clause.",
+    "First-pass agreement describes this purposive 16-unit case and is not a population reliability estimate.",
+    "Researcher-led, AI-assisted adjudication is not an independent third-annotator pass.",
     "Cross-episode generalisation has not been established."
   ]
 }
