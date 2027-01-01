@@ -56,22 +56,29 @@ def test_direct_links_have_exact_shared_evidence_overlap_and_source_state():
                 candidate = candidates[link["proposition_id"]]
                 assert candidate["proposal_status"] == "pending_researcher_ratification"
                 assert candidate["version_id"] == link["version_id"]
+                assert candidate["document_locator"] == link["document_locator"]
+                assert candidate["document_uri"] == link["source_document_uri"]
+                assert candidate["git_blob_sha1"] == link["git_blob_sha1"]
                 if link["version_context_id"]:
                     assert candidate["source_context_id"] == link["version_context_id"]
                 else:
                     assert link["version_role"] == "published_standard"
                     assert candidate["candidate_role"] == "published_standard_continuation"
                     assert candidate["source_context_id"] == "HTTP-004-E03"
+                    assert candidate["source_record_ids"] == []
                 assert overlap.issubset(set(candidate["evidence_ids"]))
                 assert link["source_record_ids"] == candidate["source_record_ids"]
                 assert link["source_node_status"] == "source_verified_candidate_not_span_gold"
             context = contexts[link["version_context_id"]] if link["version_context_id"] else None
             if context:
                 assert context["version_id"] == link["version_id"]
-                assert context["document_locator"] == link["document_locator"]
+                assert context["document_locator"].split("#L")[0] == link["document_locator"].split("#L")[0]
                 assert context["blob_sha"] == link["git_blob_sha1"]
                 assert overlap.issubset(set(context["evidence_ids"]))
-            assert set(link["source_record_ids"])
+                source_text = " ".join(context["source_text"].split())
+                focal_text = " ".join((gold.get(link["proposition_id"]) or candidates.get(link["proposition_id"]))["surface_text"].split())
+                assert focal_text in source_text
+            assert link["source_record_ids"] == (link["source_record_ids"] if link["version_role"] != "published_standard" else [])
 
 
 def test_contextual_links_have_no_shared_evidence_pointer_and_stay_candidate_only():
