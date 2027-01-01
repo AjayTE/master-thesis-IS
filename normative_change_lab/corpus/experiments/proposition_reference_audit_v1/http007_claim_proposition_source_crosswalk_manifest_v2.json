@@ -1,0 +1,140 @@
+{
+  "schema_version": "1.0.0",
+  "crosswalk_id": "HTTP-007-CLAIM-PROPOSITION-SOURCE-CROSSWALK-V1",
+  "episode_id": "HTTP-007",
+  "status": "partially_ratified_batch_1_batch_2_pending",
+  "counts": {
+    "claim_rows": 8,
+    "evidence_records": 8,
+    "ratified_proposition_references": 5,
+    "direct_pointer_proposals": 7,
+    "contextual_link_proposals": 2,
+    "claims_with_direct_pointers": 5,
+    "claims_with_contextual_only_links": 2,
+    "claims_without_any_proposition_link": 1,
+    "pending_decisions": 3,
+    "ratified_claim_rows": 5,
+    "pending_claim_rows": 3,
+    "adjudicated_direct_pointer_links": 4,
+    "adjudicated_contextual_links": 1,
+    "pending_direct_pointer_proposals": 3,
+    "pending_contextual_link_proposals": 1
+  },
+  "claim_link_counts": {
+    "HTTP-007-C01": {
+      "direct": 0,
+      "contextual": 1,
+      "unmapped_direct_pointer_evidence": [
+        "HTTP-007-E01"
+      ]
+    },
+    "HTTP-007-C02": {
+      "direct": 1,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": []
+    },
+    "HTTP-007-C03": {
+      "direct": 1,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": []
+    },
+    "HTTP-007-C04": {
+      "direct": 0,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": [
+        "HTTP-007-E04"
+      ]
+    },
+    "HTTP-007-C05": {
+      "direct": 2,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": []
+    },
+    "HTTP-007-C06": {
+      "direct": 2,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": []
+    },
+    "HTTP-007-C07": {
+      "direct": 0,
+      "contextual": 1,
+      "unmapped_direct_pointer_evidence": [
+        "HTTP-007-E08"
+      ]
+    },
+    "HTTP-007-C08": {
+      "direct": 1,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": []
+    }
+  },
+  "version_states": [
+    "published_predecessor_standard",
+    "pr_base",
+    "pr_head",
+    "merge_result",
+    "published_standard"
+  ],
+  "deliberate_non_additions": [
+    "No direct source pointer is inferred from issue or aggregate discussion evidence.",
+    "E01 is linked contextually to V000 only because Issue #120 explicitly references RFC 7234 §3; it is not a shared evidence pointer.",
+    "E08 is linked contextually to V002 only; the bundled discussion is not treated as exact source evidence, adoption, or consensus.",
+    "E04 workflow metadata has no proposition link.",
+    "C06 remains a base/head comparison; merge evidence E07 is not added to that claim.",
+    "PR base, PR head, merge and published-standard version records remain distinct.",
+    "No causal or temporal edges are created.",
+    "Published RFC provenance does not receive invented Git blob hashes, full-document digests, or version-context IDs."
+  ],
+  "files": {
+    "proposal": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_v1_proposed.jsonl",
+    "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_v1_proposed.jsonl",
+    "schema": "normative_change_lab/schemas/http007_claim_proposition_source_crosswalk.schema.json",
+    "decision_schema": "normative_change_lab/schemas/http007_claim_proposition_source_decision.schema.json",
+    "review": "normative_change_lab/docs/http007_claim_proposition_source_crosswalk_review_v1.md",
+    "tests": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_v1.py",
+    "manifest": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v1.json",
+    "adjudicated_batch_1": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl",
+    "adjudicated_decisions_batch_1": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_batch1_adjudicated.jsonl",
+    "decision_status_ledger_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_v2_status.jsonl",
+    "manifest_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v2.json",
+    "adjudicated_schema": "normative_change_lab/schemas/http007_claim_proposition_source_crosswalk_adjudicated.schema.json",
+    "ratification_tests": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_ratification_v1.py"
+  },
+  "ratification": {
+    "date": "2027-01-01",
+    "batch": "batch_1",
+    "ratified_claim_ids": [
+      "HTTP-007-C01",
+      "HTTP-007-C02",
+      "HTTP-007-C03",
+      "HTTP-007-C04",
+      "HTTP-007-C05"
+    ],
+    "ratification_text": "yess ssounds great",
+    "decision": "accept_as_proposed"
+  },
+  "batches": {
+    "batch_1": {
+      "claim_ids": [
+        "HTTP-007-C01",
+        "HTTP-007-C02",
+        "HTTP-007-C03",
+        "HTTP-007-C04",
+        "HTTP-007-C05"
+      ],
+      "status": "researcher_ratified",
+      "direct_links_ratified": 4,
+      "contextual_links_ratified": 1
+    },
+    "batch_2": {
+      "claim_ids": [
+        "HTTP-007-C06",
+        "HTTP-007-C07",
+        "HTTP-007-C08"
+      ],
+      "status": "pending_researcher_ratification",
+      "direct_links_pending": 3,
+      "contextual_links_pending": 1
+    }
+  }
+}
