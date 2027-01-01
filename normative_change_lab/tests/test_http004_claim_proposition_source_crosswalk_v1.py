@@ -56,8 +56,14 @@ def test_direct_links_have_exact_shared_evidence_overlap_and_source_state():
                 candidate = candidates[link["proposition_id"]]
                 assert candidate["proposal_status"] == "pending_researcher_ratification"
                 assert candidate["version_id"] == link["version_id"]
-                assert candidate["source_context_id"] == link["version_context_id"]
+                if link["version_context_id"]:
+                    assert candidate["source_context_id"] == link["version_context_id"]
+                else:
+                    assert link["version_role"] == "published_standard"
+                    assert candidate["candidate_role"] == "published_standard_continuation"
+                    assert candidate["source_context_id"] == "HTTP-004-E03"
                 assert overlap.issubset(set(candidate["evidence_ids"]))
+                assert link["source_record_ids"] == candidate["source_record_ids"]
                 assert link["source_node_status"] == "source_verified_candidate_not_span_gold"
             context = contexts[link["version_context_id"]] if link["version_context_id"] else None
             if context:
@@ -124,3 +130,5 @@ def test_known_episode_evidence_claim_metadata_mismatches_are_not_rewritten_here
     assert "HTTP-004-C06" not in evidence["HTTP-004-E05"]["supports_claim_ids"]
     assert "HTTP-004-E08" in claims["HTTP-004-C04"]["evidence_ids"]
     assert "HTTP-004-C04" not in evidence["HTTP-004-E08"]["supports_claim_ids"]
+    assert "HTTP-004-E01" in claims["HTTP-004-C08"]["evidence_ids"]
+    assert "HTTP-004-C08" not in evidence["HTTP-004-E01"]["supports_claim_ids"]
