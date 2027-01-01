@@ -39,7 +39,9 @@
     "http006_requirement_families": 5,
     "http006_proposition_relations": 9,
     "http006_researcher_decisions": 6,
-    "published_rfc_editor_exact_text_references": 1
+    "published_rfc_editor_exact_text_references": 1,
+    "http006_source_anomalies": 1,
+    "http006_version_history_events": 1
   },
   "seed_extraction_fixture": {
     "machine_candidate_records": 7,
@@ -186,11 +188,12 @@
     },
     "http006_decisions": {
       "path": "normative_change_lab/corpus/annotations/http006_researcher_decisions_v1.jsonl",
-      "blob_sha": "27b71349d72bd91031e02ddaf95b24267dd08308"
+      "blob_sha": "40fb758fd5e594494b7ed94e2a6b8bf1bfe3bace"
     },
     "http006_candidate_review_queue": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
-      "status": "three HTTP-006 records researcher-ratified; two HTTP-007 candidates pending"
+      "status": "three HTTP-006 records researcher-ratified; two HTTP-007 candidates pending",
+      "blob_sha": "9aac944de09441069a9faceb0a03209f1859f28b"
     },
     "http006_manifest": {
       "path": "normative_change_lab/corpus/annotations/adjudicated_proposition_reference_set_v2_manifest.json"
