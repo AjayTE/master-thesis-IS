@@ -1,0 +1,87 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http006-discussion-claim-crosswalk-adjudicated.schema.json",
+  "title": "HTTP-006 adjudicated discussion-to-claim crosswalk row",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "crosswalk_id",
+    "episode_id",
+    "annotation_id",
+    "unit_order",
+    "proposal_status",
+    "review_batch",
+    "source_unit",
+    "discourse_annotation",
+    "proposed_claim_links",
+    "related_discourse_proposal_ids",
+    "related_proposition_context_links",
+    "episode_evidence_trace",
+    "adjudication_status",
+    "adjudicated_claim_links",
+    "adjudicated_proposition_context_ids",
+    "adjudicated_proposition_note",
+    "decision_id",
+    "adjudication_rationale",
+    "ratification_text",
+    "ratified_on"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "crosswalk_id": {
+      "const": "HTTP-006-DISCUSSION-CLAIM-CROSSWALK-V1"
+    },
+    "episode_id": {
+      "const": "HTTP-006"
+    },
+    "annotation_id": {
+      "type": "string",
+      "pattern": "^DM-00[1-5]$"
+    },
+    "proposal_status": {
+      "const": "researcher_ratified"
+    },
+    "adjudication_status": {
+      "const": "researcher_ratified"
+    },
+    "adjudicated_claim_links": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "link_kind",
+          "relation_semantics",
+          "rationale",
+          "adjudication_status"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^HTTP-006-C[0-9]{2}$"
+          },
+          "relation_semantics": {
+            "const": "researcher_ratified_discussion_to_claim_alignment_not_adjudicated_evidence"
+          },
+          "adjudication_status": {
+            "const": "researcher_ratified"
+          }
+        }
+      }
+    },
+    "adjudicated_proposition_context_ids": {
+      "const": []
+    },
+    "ratified_on": {
+      "const": "2027-01-01"
+    },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^HTTP-006-DM-00[1-5]-DEC-01$"
+    }
+  },
+  "additionalProperties": true
+}
