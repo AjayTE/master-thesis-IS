@@ -133,5 +133,11 @@
     "HTTP-007-DEC-04",
     "HTTP-007-DEC-05"
   ],
-  "evaluation_caution": "The original 16-row rule-baseline diagnostic remains tied to v1 only. The 34-row v3 reference set contains HTTP-003, HTTP-004, HTTP-006 and the focal HTTP-007 status-understanding family; HTTP-010 still has no proposition-level gold. This is not a complete five-case benchmark, and no new system performance score is claimed."
+  "evaluation_caution": "The original 16-row rule-baseline diagnostic remains tied to v1 only. The 34-row v3 reference set contains HTTP-003, HTTP-004, HTTP-006 and the focal HTTP-007 status-understanding family; HTTP-010 still has no proposition-level gold. This is not a complete five-case benchmark, and no new system performance score is claimed.",
+  "source_context_coverage": {
+    "commit_pinned_version_context_rows": 34,
+    "newly_added_published_predecessor_context_excerpts": 1,
+    "total_context_excerpts": 35,
+    "note": "RFC 9111 §3 outcome list context is represented in the contextual-force candidate record with RFC Editor HTML line references and is not a separate JSONL context row."
+  }
 }

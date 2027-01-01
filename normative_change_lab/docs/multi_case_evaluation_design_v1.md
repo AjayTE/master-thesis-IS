@@ -25,7 +25,7 @@ The current set is a purposive contrastive sample from the HTTP Core repository.
 
 The four discourse-rich cases contain 114 contributions, and all 114 now have completed independent A/B annotation and researcher-led, AI-assisted adjudication: HTTP-007 (41), HTTP-006 (16), HTTP-004 (20) and HTTP-010 (37). HTTP-003 adds a further four text-bearing records but is intentionally not counted as a discourse-reliability case because its captured discussion is too sparse.
 
-Across the five cases, 34 exact version-context rows have been assembled. These preserve immutable commit-pinned source excerpts and locators, not just issue/PR summaries.
+Across the five cases, 35 source-context excerpts are now represented: 34 immutable version-context rows plus one published RFC 7234 predecessor excerpt for HTTP-007. The RFC 9111 outcome is represented in the contextual-force candidate record using RFC Editor HTML line references; it is not counted as a separate version-context JSONL row.
 
 ## 3. What each case tests
 

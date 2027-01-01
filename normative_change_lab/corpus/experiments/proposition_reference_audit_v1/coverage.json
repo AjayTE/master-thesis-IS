@@ -5,9 +5,11 @@
     "episodes": 5,
     "claims": 37,
     "evidence_records": 49,
-    "exact_version_context_rows": 34,
+    "exact_version_context_rows": 35,
     "discourse_rich_contributions": 114,
-    "discourse_rich_episodes": 4
+    "discourse_rich_episodes": 4,
+    "commit_pinned_version_context_rows": 34,
+    "published_standard_context_excerpts_added": 1
   },
   "current_proposition_reference": {
     "adjudicated_proposition_records": 34,
@@ -138,7 +140,8 @@
       "normative_delta_status": "direct PR base/head/merge scope narrowing source-verified; final standard confirms condition",
       "reference_gap": "Five researcher-ratified proposition references cover the focal status-understanding trajectory across RFC 7234, PR base, PR head, merge result and RFC 9111. The full episode's claim-to-proposition crosswalk and other possible requirements remain to be built; no independent span-annotator agreement is claimed for these five.",
       "pending_reference_candidates": 0,
-      "reference_draft_status": "five_version_specific_context_inherited_propositions_researcher_ratified"
+      "reference_draft_status": "five_version_specific_context_inherited_propositions_researcher_ratified",
+      "published_standard_context_excerpts": 2
     },
     {
       "episode_id": "HTTP-010",
@@ -232,7 +235,9 @@
     },
     "http007_published_standard_contexts": {
       "path": "normative_change_lab/corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl",
-      "description": "RFC Editor plain-text extraction of RFC 7234 §3 predecessor; exact excerpt and context offsets"
+      "blob_sha": "a5ded246a3d0e8213ff56b47d928df0db5569ee1",
+      "count": 1,
+      "description": "RFC Editor plain-text extraction of RFC 7234 §3 predecessor; RFC 9111 outcome context remains in the contextual-force candidate record"
     },
     "adjudicated_propositions_v3": {
       "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v3.jsonl",

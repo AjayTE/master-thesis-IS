@@ -20,7 +20,7 @@ def digest(text):
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
 
-def test_all_five_http007_reference_candidates_remain_pending_not_gold():
+def test_all_five_http007_reference_candidates_are_researcher_ratified_and_linked():
     rows = read_jsonl(CANDIDATES)
     assert len(rows) == 5
     assert {row["candidate_id"] for row in rows} == {
@@ -30,7 +30,9 @@ def test_all_five_http007_reference_candidates_remain_pending_not_gold():
         "HTTP-007-REF-CAND-004",
         "HTTP-007-REF-CAND-005",
     }
-    assert all(row["review_status"] == "pending_researcher_review_not_gold" for row in rows)
+    assert all(row["review_status"] == "researcher_ratified_adjudicated" for row in rows)
+    assert all(row["adjudicated_proposition_id"].startswith("HTTP-007-PROP-STATUS-UNDERSTANDING-") for row in rows)
+    assert all(row["researcher_decision_ids"] for row in rows)
 
 
 def test_commit_pinned_surface_and_context_offsets_resolve_without_copying_full_list():
