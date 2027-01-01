@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -14,6 +15,10 @@ def codepoint_slice(text, start, end):
     return "".join(list(text)[start:end])
 
 
+def digest(text):
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
 def test_all_four_http007_reference_candidates_remain_pending_not_gold():
     rows = read_jsonl(CANDIDATES)
     assert len(rows) == 4
@@ -26,18 +31,26 @@ def test_all_four_http007_reference_candidates_remain_pending_not_gold():
     assert all(row["review_status"] == "pending_researcher_review_not_gold" for row in rows)
 
 
-def test_commit_pinned_surface_and_full_context_offsets_are_exact():
+def test_commit_pinned_surface_and_context_offsets_resolve_without_copying_full_list():
     rows = read_jsonl(CANDIDATES)
     contexts = {row["input_id"]: row for row in read_jsonl(CONTEXTS)}
     for row in rows:
         if row["source_type"] != "commit_pinned_rfcxml":
             continue
-        ctx = contexts[row["version_context_id"]]["source_text"]
-        offsets = row["source_spans"]["version_context_offsets"]
-        assert codepoint_slice(ctx, offsets["target_item_start"], offsets["target_item_end"]) == row["proposed_proposition"]["surface_text"]
-        assert codepoint_slice(ctx, offsets["list_context_start"], offsets["list_context_end"]) == row["source_spans"]["full_list_context"]["surface_text"]
+        ctx = contexts[row["version_context_id"]]
+        source_text = ctx["source_text"]
+        ref = row["source_spans"]["context_reference"]
+        assert ref["exact_context_not_duplicated"] is True
+        assert digest(source_text) == ref["full_context_sha256"]
+        list_text = codepoint_slice(source_text, ref["full_list_start"], ref["full_list_end"])
+        assert digest(list_text) == ref["full_list_sha256"]
+        start, end = ref["target_item_start"], ref["target_item_end"]
+        assert codepoint_slice(source_text, start, end) == row["proposed_proposition"]["surface_text"]
+        assert digest(row["proposed_proposition"]["surface_text"]) == row["source_spans"]["target_item"]["surface_sha256"]
+        assert row["source_spans"]["full_list_context"]["exact_context_not_duplicated"] is True
         assert len(row["list_items"]) == 7
         assert all(item["logical_relation"] == "conjunct" for item in row["list_items"])
+        assert row["list_items"][6]["nested_operator"] == "OR"
         assert len(row["list_items"][6]["nested_items"]) == 6
         assert all(item["logical_relation"] == "disjunct" for item in row["list_items"][6]["nested_items"])
 
@@ -54,6 +67,9 @@ def test_force_is_inherited_and_focal_condition_logic_is_versioned():
         assert row["proposed_proposition"]["modal_surface"] is None
         assert row["logic_model"]["operator"] == "MUST_NOT_STORE_UNLESS"
         assert row["logic_model"]["unless_condition_operator"] == "AND"
+        assert len(row["list_items"]) == 7
+        assert row["list_items"][0]["logical_relation"] == "conjunct"
+        assert row["list_items"][6]["nested_operator"] == "OR"
     assert base["logic_model"]["conditions"][2]["operator"] == "predicate"
     assert head["logic_model"]["conditions"][2]["operator"] == "implies"
     assert merge["logic_model"]["conditions"][2]["operator"] == "implies"
@@ -63,9 +79,6 @@ def test_force_is_inherited_and_focal_condition_logic_is_versioned():
     assert "reversed the order" in rfc["logic_model"]["focal_condition_explanation"]
     assert len(rfc["list_items"][6]["nested_items"]) == 7
     assert "override any" in rfc["logic_model"]["additional_qualifier"]["surface_text"]
-    for row in (base, head, merge):
-        assert len(row["source_document_sha256"]) == 64
-        assert len(row["git_blob_sha1"]) == 40
 
 
 def test_published_standard_is_not_claimed_to_be_commit_pinned():
@@ -74,4 +87,4 @@ def test_published_standard_is_not_claimed_to_be_commit_pinned():
     assert rfc["git_blob_sha1"] is None
     assert rfc["source_document_sha256"] is None
     assert rfc["source_spans"]["target_item"]["line_start"] == 247
-    assert "override any" in rfc["logic_model"]["additional_qualifier"]["surface_text"]
+    assert rfc["source_spans"]["context_reference"]["exact_context_not_duplicated"] is True
