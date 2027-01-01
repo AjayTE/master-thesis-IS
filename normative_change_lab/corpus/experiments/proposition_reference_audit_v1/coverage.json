@@ -718,7 +718,7 @@
       "adjudicated_schema": "normative_change_lab/schemas/http006_claim_proposition_source_adjudicated.schema.json",
       "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_decisions_v1.jsonl",
       "note": "All nine claim rows remain researcher-ratified. The v2 effective crosswalk contains 68 direct shared-evidence-pointer links and three contextual-only links. The 46 added links across C05/C06/C07/C09 are exact pointers to researcher-ratified v6 spans. These are source-trace relations, not independent evidence votes. E08 remains unlinked for C06/C07 because it is aggregate review discussion without a commit-specific proposition source; E01 remains unlinked for C09 because the 412 issue proposal has no versioned proposition span. No temporal edges, adoption relations or causal conclusions are inferred.",
-      "final_status": "complete_claim_row_adjudication_with_eight_intermediate_proposition_span_gaps",
+      "final_status": "complete_nine_claim_adjudication_with_46_intermediate_span_pointer_amendments_ratified",
       "ratification": {
         "date": "2027-01-01",
         "original_claim_rows": 9,
