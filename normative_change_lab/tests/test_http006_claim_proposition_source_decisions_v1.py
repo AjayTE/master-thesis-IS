@@ -16,8 +16,8 @@ def test_http006_claim_proposition_proposal_and_decision_ledger_cover_nine_claim
     assert len(decisions) == 9
     assert {row["claim_id"] for row in proposal} == {f"HTTP-006-C{i:02d}" for i in range(1, 10)}
     assert {row["claim_id"] for row in decisions} == {f"HTTP-006-C{i:02d}" for i in range(1, 10)}
-    assert all(row["status"] == "pending_researcher_ratification" for row in decisions)
-    assert all(row["decision"] == "pending" for row in decisions)
+    assert all(row["status"] == "researcher_ratified" for row in decisions)
+    assert all(row["decision"] == "accept_as_proposed" for row in decisions)
 
 
 def test_claim_proposition_direct_links_use_only_exact_shared_episode_evidence_ids():
