@@ -10,26 +10,26 @@
     "discourse_rich_episodes": 4
   },
   "current_proposition_reference": {
-    "adjudicated_proposition_records": 29,
+    "adjudicated_proposition_records": 34,
     "episodes_with_adjudicated_propositions": [
       "HTTP-003",
       "HTTP-004",
-      "HTTP-006"
+      "HTTP-006",
+      "HTTP-007"
     ],
     "episodes_without_adjudicated_propositions": [
-      "HTTP-007",
       "HTTP-010"
     ],
     "provisional_focal_records": 11,
     "provisional_adjacent_or_contextual_records": 5,
-    "focality_classification_status": "HTTP-006 reference families and relations researcher-ratified; focality split for original 16 v1 records remains analyst classification pending researcher confirmation",
-    "exact_pinned_source_span_alignments": 28,
-    "records_with_evidence_and_source_record_ids": 24,
+    "focality_classification_status": "HTTP-006 and HTTP-007 reference families and relations researcher-ratified; focality split for original 16 v1 records remains analyst classification pending researcher confirmation",
+    "exact_pinned_source_span_alignments": 31,
+    "records_with_evidence_and_source_record_ids": 29,
     "records_without_evidence_and_source_record_ids": 5,
     "passage_decisions": 17,
     "passage_positive": 11,
     "passage_negative": 6,
-    "provenance_rows": 29,
+    "provenance_rows": 34,
     "proposition_level_gold_is_not_a_complete_five_case_benchmark": true,
     "adjudicated_proposition_records_v1": 16,
     "adjudicated_proposition_records_v2_cumulative": 29,
@@ -43,9 +43,16 @@
     "http006_source_anomalies": 1,
     "http006_version_history_events": 1,
     "http007_contextual_force_candidates": 5,
-    "http007_contextual_force_candidates_status": "five version-specific contextual-force candidates pending researcher review; not gold",
+    "http007_contextual_force_candidates_status": "five version-specific contextual-force candidates researcher-ratified and included in cumulative v3",
     "candidate_review_queue_records": 8,
-    "candidate_review_queue_status": "three HTTP-006 candidates researcher-ratified; five HTTP-007 candidates pending"
+    "candidate_review_queue_status": "all three HTTP-006 and all five HTTP-007 candidates researcher-ratified and linked to adjudicated proposition IDs",
+    "http007_adjudicated_propositions": 5,
+    "http007_requirement_families": 1,
+    "http007_proposition_relations": 4,
+    "http007_researcher_decisions": 5,
+    "adjudicated_proposition_records_v3_cumulative": 34,
+    "reference_set_status": "34 researcher-ratified proposition references across HTTP-003, HTTP-004, HTTP-006 and HTTP-007; HTTP-010 proposition-level unchanged-rule comparison remains outstanding",
+    "cumulative_reference_is_complete_five_case_benchmark": false
   },
   "seed_extraction_fixture": {
     "machine_candidate_records": 7,
@@ -125,13 +132,13 @@
       "version_contexts": 3,
       "discourse_text_contributions": 41,
       "adjudicated_discourse_units": 41,
-      "adjudicated_propositions": 0,
+      "adjudicated_propositions": 5,
       "provisional_focal_propositions": 0,
       "provisional_adjacent_or_contextual": 0,
       "normative_delta_status": "direct PR base/head/merge scope narrowing source-verified; final standard confirms condition",
-      "reference_gap": "Four source-grounded candidates prepared for PR base, PR head, merge result and published RFC 9111. Target spans are local list items; force is inherited from enclosing MUST-NOT; full list conjunction and nested freshness disjunction are represented separately. None is gold.",
-      "pending_reference_candidates": 4,
-      "reference_draft_status": "source_grounded_contextual_force_candidate_package_ready_for_researcher_review"
+      "reference_gap": "Five researcher-ratified proposition references cover the focal status-understanding trajectory across RFC 7234, PR base, PR head, merge result and RFC 9111. The full episode's claim-to-proposition crosswalk and other possible requirements remain to be built; no independent span-annotator agreement is claimed for these five.",
+      "pending_reference_candidates": 0,
+      "reference_draft_status": "five_version_specific_context_inherited_propositions_researcher_ratified"
     },
     {
       "episode_id": "HTTP-010",
@@ -150,10 +157,10 @@
     }
   ],
   "next_research_actions": [
-    "Researcher-review the four HTTP-007 contextual-force candidates, preserving inherited MUST-NOT force, seven-condition conjunction and nested freshness disjunction.",
     "Prepare the HTTP-010 unchanged normative-requirement comparison set (grammar plus three BCP 14 rules) and separately represent the informative interoperability addition.",
     "Resolve focal versus ancillary scope labels and provenance gaps for the original 16 HTTP-003/HTTP-004 adjudicated propositions.",
-    "Complete claim-to-proposition-to-version-to-source crosswalks for all five cases before calculating end-to-end reconstruction metrics."
+    "Complete claim-to-proposition-to-version-to-source crosswalks for all five cases before calculating end-to-end reconstruction metrics.",
+    "Assess whether additional version checkpoints are needed for HTTP-003 and whether the HTTP-007 requirement family is sufficiently covered for the selected focal change."
   ],
   "source_files": {
     "adjudicated_propositions": {
@@ -201,9 +208,9 @@
     },
     "http007_contextual_force_candidates": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl",
-      "blob_sha": "4803d88ed562623cd1c0832f7d05083cdd397a2a",
+      "blob_sha": "5394b1e3ae1e12700ce186d01503f01335ac4e6f",
       "count": 5,
-      "status": "pending_researcher_review_not_gold"
+      "status": "researcher_ratified_adjudicated"
     },
     "http007_contextual_force_candidate_schema": {
       "path": "normative_change_lab/schemas/http007_contextual_force_reference_candidate.schema.json",
@@ -221,11 +228,27 @@
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
       "blob_sha": "e3f7eef1f39be48155ee8a9eeaf0837b3b543dad",
       "record_count": 8,
-      "status_summary": "three HTTP-006 candidates researcher-ratified; five HTTP-007 candidates pending"
+      "status_summary": "all three HTTP-006 and all five HTTP-007 candidates researcher-ratified and linked to adjudicated propositions"
     },
     "http007_published_standard_contexts": {
       "path": "normative_change_lab/corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl",
       "description": "RFC Editor plain-text extraction of RFC 7234 §3 predecessor; exact excerpt and context offsets"
+    },
+    "adjudicated_propositions_v3": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v3.jsonl",
+      "count": 34
+    },
+    "http007_adjudicated_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http007_adjudicated_source_provenance_v1.jsonl",
+      "count": 5
+    },
+    "http007_relations": {
+      "path": "normative_change_lab/corpus/annotations/http007_proposition_relations_v1.jsonl",
+      "count": 4
+    },
+    "http007_decisions": {
+      "path": "normative_change_lab/corpus/annotations/http007_researcher_decisions_v1.jsonl",
+      "count": 5
     }
   },
   "caveats": [
@@ -234,8 +257,8 @@
     "No population-level or cross-standards-body reliability claim is supported.",
     "The 16-proposition pilot contains adjacent/context-inherited propositions and must be stratified when interpreting target-case extraction scores.",
     "The three HTTP-006 candidates have been researcher-ratified and are included in cumulative v2; the two HTTP-007 contextual-force candidates remain pending.",
-    "The cumulative 29 proposition records are not a complete five-case benchmark: HTTP-007 and HTTP-010 proposition references remain incomplete.",
     "The 13 new HTTP-006 proposition references use researcher-led, AI-assisted source adjudication and exact source provenance; no independent span-annotator agreement is claimed for them.",
-    "The five HTTP-007 contextual-force candidates include RFC 7234 §3 as the published predecessor. Its six top-level conditions, internally conjunctive method requirement and six nested freshness alternatives differ from the later seven-condition list; list structure is version-specific."
+    "The five HTTP-007 proposition references are researcher-led, AI-assisted source adjudications, not independently dual-annotated proposition spans. The 41-unit discourse A/B reliability dataset is a separate annotation track.",
+    "The 34-record cumulative v3 reference set still does not include an adjudicated proposition-level reference for HTTP-010's unchanged normative rules; it is not a complete five-case benchmark."
   ]
 }

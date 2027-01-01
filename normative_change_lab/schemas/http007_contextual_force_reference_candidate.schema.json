@@ -42,7 +42,10 @@
       "const": "HTTP-007"
     },
     "review_status": {
-      "const": "pending_researcher_review_not_gold"
+      "enum": [
+        "pending_researcher_review_not_gold",
+        "researcher_ratified_adjudicated"
+      ]
     },
     "comparison_group_id": {
       "type": "string"
@@ -253,6 +256,31 @@
     },
     "notes": {
       "type": "string"
+    },
+    "adjudicated_proposition_id": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "researcher_decision_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "adjudicated_on": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "adjudication_method": {
+      "type": [
+        "string",
+        "null"
+      ]
     }
   }
 }
