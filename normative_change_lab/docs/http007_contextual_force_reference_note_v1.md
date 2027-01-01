@@ -43,7 +43,7 @@ The package contains four version-specific candidates:
 - merge result `cd4b9f59c7642bf3aacc2abb418ee9462ec9c750`;
 - published RFC 9111 §3 (June 2022).
 
-For each draft version, the candidate JSONL preserves the exact RFCXML list item, enclosing MUST-NOT paragraph, full seven-item list, direct item inventory, Git blob SHA-1, full-source SHA-256, source line ranges, and Unicode code-point offsets into the version-context excerpt. The head and merge point to the same section blob and the same focal section text, but are retained as distinct version states.
+For each draft version, the candidate JSONL preserves the exact RFCXML focal list item and enclosing MUST-NOT paragraph, a non-duplicating hash-and-offset reference to the full seven-item list, a paraphrased condition inventory, Git blob SHA-1, full-source SHA-256, source line ranges, and Unicode code-point offsets into the version-context excerpt. The head and merge point to the same section blob and the same focal section text, but are retained as distinct version states.
 
 The published RFC candidate uses the RFC Editor's rendered HTML source. It records exact source text and extracted line ranges (focal bullet line 247; list lines 241–260; override note line 261), but it does not claim a Git blob SHA, raw-HTML digest, or commit-pinned RFCXML offsets.
 
