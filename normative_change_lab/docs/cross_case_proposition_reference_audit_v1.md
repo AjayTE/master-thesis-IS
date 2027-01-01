@@ -90,6 +90,10 @@ The HTTP-006 `episode.json` still described its 16-unit annotation batch as pend
 
 Only then should we calculate a full end-to-end evidence-chain score. This audit is the reference-set map and queue, not yet that score.
 
+## HTTP-006 calibration draft
+
+The HTTP-006 proposition representation has been analysed in a separate researcher-review draft: [proposition graph analysis](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_adjudication_analysis_v1.md) and [machine-readable proposition graph](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_graph_draft_v1.json). The draft distinguishes the focal applicability condition from companion obligations, a temporarily implemented then withdrawn unsafe-method limitation, the intermediate field-name mismatch, and the later RFC MUST-ignore formulation. It does not promote any candidate to gold.
+
 ## 9. Reproducibility files
 
 - [Machine-readable coverage audit](../corpus/experiments/proposition_reference_audit_v1/coverage.json)
