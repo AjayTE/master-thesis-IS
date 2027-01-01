@@ -410,3 +410,10 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Preserved the intermediate paragraph's literal If-Modified-Since field-name mismatch as a source anomaly, not a valid focal If-Unmodified-Since proposition. The RFC's published MUST-ignore formulation is treated as substantively aligned but non-verbatim with the PR merge.
 - Prepared an analytical Markdown memo and machine-readable graph draft. The three HTTP-006 candidate records remain pending researcher ratification; no candidates were promoted to gold.
 - Read-back verification confirmed 12 source-version states (11 draft checkpoints plus published RFC), five family IDs, four discourse-proposal nodes, two source anomalies, candidate statuses and explicit formalisation caveats. No local test-suite execution or CI run is claimed.
+
+
+## 2027-01-01 — Researcher approval of HTTP-006 version-relation classification
+
+- Researcher explicitly approved `condition_explicitation_and_applicability_specification` as the relation between the baseline MUST-NOT proposition and the PR-merge conditional formulation, preferring it to unqualified `scope_narrowing`.
+- Rationale recorded: the revised wording explicitly conditions the focal prohibition on modification-date availability, while the baseline presupposes the date comparison and the no-date case is under-specified/contested in the captured discussion.
+- Scope is deliberately narrow: this approval ratifies the version-relation label only. Proposition decomposition, companion response and validator clauses, PR-to-RFC alignment, source anomaly treatment and candidate gold acceptance remain open.
