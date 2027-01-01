@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 
@@ -33,6 +34,7 @@ def test_direct_links_have_exact_shared_evidence_overlap_and_source_state():
     gold = {r["proposition_id"]: r for r in read_jsonl(ANNOTATIONS / "adjudicated_propositions_v6.jsonl") if r["episode_id"] == "HTTP-004"}
     gold_prov = {r["proposition_id"]: r for r in read_jsonl(ANNOTATIONS / "adjudicated_proposition_span_provenance_v1.jsonl") if r["proposition_id"].startswith("HTTP-004-")}
     candidates = {r["proposition_id"]: r for r in read_jsonl(AUDIT / "http004_proposition_lineage_candidates_v2_proposed.jsonl")}
+    published_sources = {r["proposition_id"]: r for r in read_jsonl(AUDIT / "http004_proposition_lineage_source_provenance_v1.jsonl")}
     assert sum(len(r["proposed_proposition_links"]) for r in rows) == 16
 
     for row in rows:
@@ -51,6 +53,7 @@ def test_direct_links_have_exact_shared_evidence_overlap_and_source_state():
                 assert link["version_id"] == prop["version_id"] == prov["commit_sha"]
                 assert link["document_locator"] == prov["document_locator"]
                 assert link["source_document_sha256"] == prov["source_document_sha256"]
+                assert hashlib.sha256(prop["surface_text"].encode("utf-8")).hexdigest() == link["source_surface_sha256"]
                 assert link["git_blob_sha1"] == contexts[link["version_context_id"]]["blob_sha"]
             else:
                 candidate = candidates[link["proposition_id"]]
@@ -68,6 +71,11 @@ def test_direct_links_have_exact_shared_evidence_overlap_and_source_state():
                     assert candidate["source_record_ids"] == []
                 assert overlap.issubset(set(candidate["evidence_ids"]))
                 assert link["source_record_ids"] == candidate["source_record_ids"]
+                assert hashlib.sha256(candidate["surface_text"].encode("utf-8")).hexdigest() == link["source_surface_sha256"]
+                if link["version_role"] == "published_standard":
+                    published_source = published_sources[link["proposition_id"]]
+                    assert published_source["exact_surface"] == candidate["surface_text"]
+                    assert hashlib.sha256(published_source["exact_surface"].encode("utf-8")).hexdigest() == link["source_surface_sha256"]
                 assert link["source_node_status"] == "source_verified_candidate_not_span_gold"
             context = contexts[link["version_context_id"]] if link["version_context_id"] else None
             if context:
@@ -78,7 +86,10 @@ def test_direct_links_have_exact_shared_evidence_overlap_and_source_state():
                 source_text = " ".join(context["source_text"].split())
                 focal_text = " ".join((gold.get(link["proposition_id"]) or candidates.get(link["proposition_id"]))["surface_text"].split())
                 assert focal_text in source_text
-            assert link["source_record_ids"] == (link["source_record_ids"] if link["version_role"] != "published_standard" else [])
+            if link["version_role"] == "published_standard":
+                assert link["source_record_ids"] == []
+            else:
+                assert link["source_record_ids"]
 
 
 def test_contextual_links_have_no_shared_evidence_pointer_and_stay_candidate_only():
