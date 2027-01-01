@@ -43,3 +43,17 @@ def test_http006_claim_proposition_batch_assignment_is_five_plus_four():
     batch2 = [row for row in decisions if row["review_batch"] == "batch_2"]
     assert {row["claim_id"] for row in batch1} == {f"HTTP-006-C{i:02d}" for i in range(1, 6)}
     assert {row["claim_id"] for row in batch2} == {f"HTTP-006-C{i:02d}" for i in range(6, 10)}
+
+
+
+def test_final_claim_decision_ledger_has_two_ratified_batches_and_no_pending_claims():
+    decisions = read_jsonl(AUDIT / "http006_claim_proposition_source_decisions_v1.jsonl")
+    assert len(decisions) == 9
+    assert all(row["status"] == "researcher_ratified" for row in decisions)
+    assert all(row["decision"] == "accept_as_proposed" for row in decisions)
+    assert {row["claim_id"] for row in decisions if row["review_batch"] == "batch_1"} == {
+        f"HTTP-006-C{i:02d}" for i in range(1, 6)
+    }
+    assert {row["claim_id"] for row in decisions if row["review_batch"] == "batch_2"} == {
+        f"HTTP-006-C{i:02d}" for i in range(6, 10)
+    }
