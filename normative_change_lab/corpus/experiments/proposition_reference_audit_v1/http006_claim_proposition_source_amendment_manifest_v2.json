@@ -24,7 +24,8 @@
     "effective_contextual_links_after": 3,
     "affected_claim_rows": 4,
     "adjudicated_claim_rows": 4,
-    "pending_amendment_decisions": 0
+    "pending_amendment_decisions": 0,
+    "adjudicated_amendment_decisions": 4
   },
   "evidence_id_disposition": {
     "C05": {
@@ -85,5 +86,6 @@
   },
   "ratified_on": "2027-01-01",
   "ratification_text": "lets gooo okay yes i do agree",
-  "ratification_basis": "The researcher explicitly ratified the four proposed claim-row additions exactly as documented on 2027-01-01."
+  "ratification_basis": "The researcher explicitly ratified the four proposed claim-row additions exactly as documented on 2027-01-01.",
+  "final_status": "four_amendment_decisions_ratified_effective_crosswalk_v2_verified"
 }
