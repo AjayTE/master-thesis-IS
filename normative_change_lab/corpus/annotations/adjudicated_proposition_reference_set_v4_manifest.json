@@ -152,6 +152,22 @@
     "http010_researcher_decisions": {
       "path": "normative_change_lab/corpus/annotations/http010_researcher_decisions_v1.jsonl",
       "count": 5
+    },
+    "proposed_scope_crosswalk": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_proposed.jsonl",
+      "count": 16,
+      "status": "proposed_pending_researcher_ratification_not_gold"
+    },
+    "scope_review_decisions": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v1.jsonl",
+      "count": 5,
+      "status": "proposed_pending_researcher_ratification"
+    },
+    "scope_review_note": {
+      "path": "normative_change_lab/docs/original_16_proposition_scope_audit_v1.md"
+    },
+    "scope_review_integrity_tests": {
+      "path": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_proposed.py"
     }
   },
   "inputs": {
@@ -239,5 +255,32 @@
       "researcher_decisions": 5,
       "review_status": "researcher_ratified_adjudicated"
     }
-  }
+  },
+  "scope_audit_proposal": {
+    "status": "proposed_pending_researcher_ratification_not_gold",
+    "source_episodes": [
+      "HTTP-003",
+      "HTTP-004"
+    ],
+    "proposition_rows_reviewed": 16,
+    "proposed_focal": 7,
+    "proposed_contextual_or_control": 9,
+    "claim_and_evidence_links_added_to_gold": 0,
+    "full_document_blob_anchors": 16,
+    "curated_context_excerpt_contains_span": 11,
+    "curated_context_excerpt_does_not_contain_span": 5,
+    "source_record_ids_invented": 0,
+    "paths": {
+      "crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_proposed.jsonl",
+      "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v1.jsonl",
+      "note": "normative_change_lab/docs/original_16_proposition_scope_audit_v1.md",
+      "tests": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_proposed.py"
+    },
+    "note": "The v2 crosswalk is an evaluation-scope proposal only. The 16 proposition spans and cumulative v4 gold remain unchanged; approval is pending."
+  },
+  "caveats": [
+    "The original 16 HTTP-003/HTTP-004 proposition focality labels in scope crosswalk v2 are a proposal (7 focal, 9 contextual/control) pending explicit researcher ratification; they do not alter the adjudicated proposition spans or cumulative v4 gold.",
+    "Five of the 16 original proposition rows still have no episode-level evidence_ids or source_record_ids. Their exact spans are anchored by immutable full-document provenance and Git blob hashes; no claim-specific evidence or patch-record IDs have been invented.",
+    "Four HTTP-003 5xx-context propositions retain evidence pointers inherited from the focal passage, but the proposed crosswalk does not count those as direct evidence for the unchanged context sentence."
+  ]
 }

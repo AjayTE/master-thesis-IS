@@ -105,3 +105,6 @@ The provider-neutral LLM runner and exact-span safeguards are documented in docs
 
 
 The [HTTP-010 negative-control review brief](docs/http010_proposition_reference_review_v1.md) documents the three unchanged BCP 14 requirement families, the unchanged grammar production, and the separately recorded informative warning. Its twelve version-specific propositions are researcher-ratified in cumulative v4 (46 records total); full five-case evidence-chain crosswalks remain in progress.
+
+
+The original 16 HTTP-003/HTTP-004 proposition records now have a separate [source-anchored scope audit proposal](docs/original_16_proposition_scope_audit_v1.md) and [machine-readable v2 scope crosswalk](corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_proposed.jsonl). It proposes seven focal and nine contextual/control records; five explicit decisions remain pending researcher ratification, and cumulative v4 gold is unchanged.

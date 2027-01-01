@@ -18,3 +18,10 @@ The [HTTP-010 proposition-reference review brief](../../docs/http010_proposition
 
 
 HTTP-010 adjudication outputs: [12 proposition records](../../annotations/adjudicated_propositions_v4.jsonl), [source provenance](../../annotations/http010_adjudicated_source_provenance_v1.jsonl), [nine temporal edges](../../annotations/http010_proposition_relations_v1.jsonl), [five researcher decisions](../../annotations/http010_researcher_decisions_v1.jsonl), and the [v4 manifest](../../annotations/adjudicated_proposition_reference_set_v4_manifest.json).
+
+
+## Original HTTP-003 / HTTP-004 scope review proposal
+
+A source-anchored [v2 proposition scope crosswalk proposal](proposition_scope_crosswalk_v2_proposed.jsonl) now separates seven proposed focal propositions from nine contextual/control propositions. The main refinement is in HTTP-003: four stored-response/retry sentence versions are focal; their four unchanged 5xx-handling antecedent sentences are necessary context; the separate cacheability permission is unrelated same-document context. HTTP-004 retains three focal URI-length lineage propositions and four unrelated context/control propositions.
+
+The [five scope decisions](proposition_scope_review_decisions_v1.jsonl) remain pending researcher ratification. The [scope audit note](../../docs/original_16_proposition_scope_audit_v1.md) explains the claim/evidence mapping, immutable source anchors, the five unsupported episode-level evidence/source-record links, and the distinction between curated excerpt coverage and full-document source provenance. The cumulative v4 proposition gold and original v1 crosswalk are unchanged. The new [integrity tests](../../tests/test_proposition_scope_crosswalk_v2_proposed.py) are authored but not executed.

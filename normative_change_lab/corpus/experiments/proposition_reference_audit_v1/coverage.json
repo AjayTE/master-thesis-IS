@@ -177,9 +177,9 @@
     }
   ],
   "next_research_actions": [
-    "Complete claim-to-discussion-to-proposition-to-version-to-source crosswalks for all five selected episodes before calculating end-to-end reconstruction metrics.",
-    "Resolve focal versus ancillary scope labels and provenance gaps for the original 16 HTTP-003/HTTP-004 proposition records.",
-    "Assess whether additional version checkpoints are needed for HTTP-003 and whether the HTTP-007/HTTP-010 families cover the selected focal and negative-control questions adequately.",
+    "Researcher-review and ratify or revise the proposed 7-focal/9-context scope crosswalk for the original HTTP-003/HTTP-004 proposition records.",
+    "Complete claim-to-discussion-unit-to-proposition-to-version-to-source crosswalks for all five selected episodes before calculating end-to-end reconstruction metrics.",
+    "Assess whether additional version checkpoints are needed for HTTP-003 and whether the HTTP-007/HTTP-010 families adequately cover the selected focal and negative-control questions.",
     "Build comparable system-evaluation strata for positive normative changes, unchanged normative requirements, and informative/documentary-only changes."
   ],
   "source_files": {
@@ -325,6 +325,24 @@
     "adjudicated_propositions_v4_manifest": {
       "path": "normative_change_lab/corpus/annotations/adjudicated_proposition_reference_set_v4_manifest.json",
       "blob_sha": "a751ac7e4b880d87fa1f08586a4ba16df749a9b6"
+    },
+    "proposed_proposition_scope_crosswalk_v2": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_proposed.jsonl",
+      "blob_sha": "71b1554ee772f44fb982d1227cfa5af51490c819",
+      "record_count": 16,
+      "status_summary": "7 focal and 9 contextual/control proposed classifications; pending researcher ratification"
+    },
+    "proposition_scope_review_decisions_v1": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v1.jsonl",
+      "blob_sha": "82e6fdc2b1cba6d9efbace615314504e972d61d0",
+      "record_count": 5,
+      "status_summary": "five explicit scope proposals pending researcher ratification"
+    },
+    "proposition_scope_review_note": {
+      "path": "normative_change_lab/docs/original_16_proposition_scope_audit_v1.md"
+    },
+    "proposition_scope_integrity_tests": {
+      "path": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_proposed.py"
     }
   },
   "caveats": [
@@ -338,5 +356,50 @@
     "The twelve HTTP-010 proposition spans were researcher-led, AI-assisted source adjudications, not independently dual-annotated spans; the separate 37-unit discourse A/B reliability dataset does not establish proposition-span inter-annotator agreement.",
     "The three published-standard HTTP-010 proposition spans are retained with RFC Editor text-extraction line locators; no raw HTML offsets, full-document digest or Git blob SHA-1 is claimed.",
     "The 46-record v4 set contains proposition-level gold in each of the five selected episodes, but it is not a complete five-case benchmark because full evidence-chain crosswalks and original HTTP-003/HTTP-004 focality adjudication remain outstanding."
-  ]
+  ],
+  "proposed_scope_audit": {
+    "status": "proposed_pending_researcher_ratification_not_gold",
+    "source_episodes": [
+      "HTTP-003",
+      "HTTP-004"
+    ],
+    "propositions_reviewed": 16,
+    "proposed_focal_propositions": 7,
+    "proposed_contextual_or_control_propositions": 9,
+    "source_provenance": {
+      "exact_span_provenance_rows": 16,
+      "immutable_full_document_git_blob_anchors": 16,
+      "target_spans_inside_curated_context_excerpts": 11,
+      "target_spans_outside_curated_context_excerpts": 5,
+      "note": "All 16 exact spans are anchored by the adjudicated full-document provenance sidecar and immutable commit URLs. Five lie outside the curated section excerpts, but retain full-document SHA-256 and Git blob SHA-1 anchors."
+    },
+    "link_audit": {
+      "proposition_rows_with_existing_episode_source_record_ids": 11,
+      "proposition_rows_without_episode_source_record_ids": 5,
+      "proposition_rows_with_existing_evidence_ids": 11,
+      "proposition_rows_without_evidence_ids": 5,
+      "focal_rows_with_direct_claim_and_evidence_links": 7,
+      "unchanged_HTTP003_context_rows_with_inherited_non_direct_evidence_pointers": 4,
+      "fabricated_claim_evidence_or_source_record_links": 0
+    },
+    "files": {
+      "crosswalk": {
+        "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_proposed.jsonl",
+        "blob_sha": "71b1554ee772f44fb982d1227cfa5af51490c819",
+        "records": 16
+      },
+      "decision_ledger": {
+        "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v1.jsonl",
+        "blob_sha": "82e6fdc2b1cba6d9efbace615314504e972d61d0",
+        "records": 5
+      },
+      "review_note": {
+        "path": "normative_change_lab/docs/original_16_proposition_scope_audit_v1.md"
+      },
+      "integrity_tests": {
+        "path": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_proposed.py"
+      }
+    },
+    "note": "This proposed 7/9 evaluation split does not change the 16 existing adjudicated proposition spans or the cumulative v4 gold set. The earlier v1 scope crosswalk remains preserved."
+  }
 }
