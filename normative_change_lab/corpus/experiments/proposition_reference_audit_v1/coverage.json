@@ -178,6 +178,7 @@
   ],
   "next_research_actions": [
     "Review the two amended HTTP-004 lineage edges (LREL-010 and LREL-011) linking the PR merge through draft-ietf-httpbis-semantics-19 to RFC 9110; they remain pending.",
+    "Review the two amended HTTP-004 lineage edges (LREL-010 and LREL-011) linking the PR merge through draft-ietf-httpbis-semantics-19 to RFC 9110; they remain pending.",
     "Review HTTP-004 proposition-lineage batch 2 (LREL-006 through LREL-009); these four proposed relations remain pending researcher ratification.",
     "Researcher-review and ratify or revise the proposed 7-focal/9-context scope crosswalk for the original HTTP-003/HTTP-004 proposition records.",
     "Complete claim-to-discussion-unit-to-proposition-to-version-to-source crosswalks for all five selected episodes before calculating end-to-end reconstruction metrics.",
@@ -359,6 +360,7 @@
     "The three published-standard HTTP-010 proposition spans are retained with RFC Editor text-extraction line locators; no raw HTML offsets, full-document digest or Git blob SHA-1 is claimed.",
     "The 46-record v4 set contains proposition-level gold in each of the five selected episodes, but it is not a complete five-case benchmark because full evidence-chain crosswalks and original HTTP-003/HTTP-004 focality adjudication remain outstanding.",
     "HTTP-004 lineage batch 1 (LREL-001 through LREL-005) is researcher-ratified in a separate temporal-lineage adjudication layer; batch 2 (LREL-006 through LREL-009) remains pending. Proposition spans and the 46-record v4 set are unchanged.",
+    "The direct HTTP-004 PR-merge-to-RFC-9110 edge LREL-009 was superseded after review to include the verified 10 September 2021 draft-ietf-httpbis-semantics-19 §4.1 checkpoint. LREL-010 and LREL-011 are proposed replacement edges and remain pending researcher ratification.",
     "The direct HTTP-004 PR-merge-to-RFC-9110 edge LREL-009 was superseded after review to include the verified 10 September 2021 draft-ietf-httpbis-semantics-19 §4.1 checkpoint. LREL-010 and LREL-011 are proposed replacement edges and remain pending researcher ratification."
   ],
   "proposed_scope_audit": {
