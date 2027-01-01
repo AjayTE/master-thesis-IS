@@ -1,6 +1,6 @@
 # HTTP-006 claim-to-proposition/source crosswalk — intermediate-span amendment review v1
 
-**Status:** Research proposal pending researcher ratification. The already-ratified v1 crosswalk (nine rows, 22 direct links, three contextual links) and its nine-decision ledger are not modified.
+**Status:** All four amendment decisions are researcher-ratified. The v1 crosswalk (nine rows, 22 direct links, three contextual links) and its nine-decision ledger remain unchanged; the v2 effective crosswalk has 68 direct links and three contextual links.
 
 ## Why this amendment is now possible
 
@@ -16,9 +16,9 @@ This amendment uses only exact shared evidence IDs plus the pinned version/sourc
 | C06 — intermediate-to-final version history | 8 | 26 | 34 |
 | C07 — normative characterization / change-note discussion | 4 | 8 | 12 |
 | C09 — analyst interpretation of the documentary path | 5 | 8 | 13 |
-| **Total** | **21** | **46** | **67** |
+| **Affected-row subtotal** | **21** | **46** | **67** |
 
-*Correction to the aggregate comparison:* the v1 source-crosswalk layer has 22 direct links across all nine claims. The table above covers the four affected rows only, whose existing subtotal is 21; if all additions are accepted, the portfolio total becomes **68 direct links**. The three contextual links remain unchanged.
+The v1 crosswalk had 22 direct links across all nine claims. The four affected rows had 21 of those links; all 46 proposed additions are now ratified, yielding **68 direct links** portfolio-wide. The three contextual links remain unchanged.
 
 ### C05 — four PR-base pointers via E11
 
@@ -54,8 +54,14 @@ Propose four core spans at VERSION-009 (PR base) and four at VERSION-010 (upstre
 
 ## Decisions requested
 
-Four amendment decisions are pending: C05, C06, C07 and C09. Each decision proposal lists exact proposition IDs, shared evidence IDs, pinned version IDs, source locators, Git blob SHA-1, full-source SHA-256 and source-record IDs.
+Four amendment decisions for C05, C06, C07 and C09 have been ratified. Each accepted addition preserves exact proposition IDs, shared evidence IDs, pinned version IDs, source locators, Git blob SHA-1, full-source SHA-256 and source-record IDs.
 
-The v1 adjudicated crosswalk and v1 decision ledger remain frozen. If these amendments are accepted, a new adjudicated amendment layer will be produced; the original adjudicated files will remain as the historical ratification record.
+The v1 adjudicated crosswalk and v1 decision ledger remain frozen as the historical ratification record. The v2 effective crosswalk is the merged nine-row view, and the adjudicated amendment overlay records the four new decisions. The original proposed amendment and pending-decision files remain unchanged as proposal history.
 
-**Researcher review:** please ratify or modify the four claim-row additions.
+## Final ratification — 2027-01-01
+
+The researcher explicitly accepted all four amendment decisions exactly as proposed. The resulting overlay adds 46 direct source-pointer relations: C05 +4, C06 +26, C07 +8 and C09 +8. The v2 effective crosswalk contains 68 direct links and three contextual-only links across nine claims.
+
+The evidence disposition remains conservative. C06 and C07 retain E08 as unmapped because the review-thread evidence is aggregate and lacks an exact commit-specific proposition pointer. C09 retains E01 as unmapped because the issue author's 412 proposal is discussion-only and has no corresponding versioned proposition. C07's RFC relation remains contextual-only. The PR-base and upstream-sync contexts remain distinct. No temporal edges, normative adoption claims or causal relations were inferred.
+
+Files: `http006_claim_proposition_source_amendment_v1_adjudicated.jsonl`, `http006_claim_proposition_source_amendment_decisions_v1_adjudicated.jsonl`, and `http006_claim_proposition_source_crosswalk_v2_adjudicated.jsonl`. The v1 crosswalk, v1 decision ledger, proposal JSONL and pending-decision JSONL remain untouched.
