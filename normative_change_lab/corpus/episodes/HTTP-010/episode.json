@@ -44,7 +44,7 @@
   },
   "annotation_status": "dual_annotated_researcher_led_ai_assisted_adjudication_complete_37_units",
   "annotation_batch": "normative_change_lab/corpus/episodes/HTTP-010/annotation_batches/HTTP-010-discourse-v1/",
-  "version_context_path": "normative_change_lab/corpus/episodes/HTTP-010/versioned_requirement_contexts_v1_1.jsonl",
+  "version_context_path": "normative_change_lab/corpus/episodes/HTTP-010/http010_versioned_requirement_contexts_v1.jsonl",
   "analysis_status": "source_verified_negative_normative_control",
   "case_study_analysis": {
     "status": "completed_source_verified_negative_control",
@@ -64,7 +64,8 @@
     "One purposively selected case in one repository; no external standards-body replication.",
     "Informative interoperability note can have practical significance without modifying the normative grammar or BCP 14 obligations.",
     "Thirteen first-pass relation_to_change cells used clarifies, which is not an allowed v1 enum; raw labels are preserved and schema-valid pair agreement is reported separately.",
-    "First-pass quantitative exports preserve labels, target spans, confidence, and source text/context, but not the full narrative rationale and annotator_notes prose supplied with submissions in chat."
+    "First-pass quantitative exports preserve labels, target spans, confidence, and source text/context, but not the full narrative rationale and annotator_notes prose supplied with submissions in chat.",
+    "Twelve version-specific proposition references for the three unchanged BCP 14 clauses are prepared but remain pending researcher review; HTTP-010 proposition-level gold remains zero."
   ],
   "adjudication_method": "Researcher-led, AI-assisted adjudication. The researcher explicitly approved each proposed decision in conversation; not a third independent annotator pass.",
   "first_pass_agreement": {
@@ -112,5 +113,19 @@
       "annotator_A_only": 3,
       "annotator_B_only": 0
     }
-  }
+  },
+  "proposition_reference_status": "twelve_version_specific_unchanged_rule_candidates_prepared_pending_researcher_review",
+  "proposition_reference_candidate_count": 12,
+  "proposition_reference_candidate_families": [
+    "HTTP-010-FAM-SERVER-401-MUST-CHALLENGE",
+    "HTTP-010-FAM-SERVER-MAY-OTHER-RESPONSES",
+    "HTTP-010-FAM-PROXY-MUST-NOT-MODIFY"
+  ],
+  "proposition_reference_candidate_artifacts": [
+    "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_unchanged_rule_candidates_v1.jsonl",
+    "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_document_comparison_v1.jsonl",
+    "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_documentary_change_v1.jsonl",
+    "normative_change_lab/docs/http010_proposition_reference_review_v1.md"
+  ],
+  "negative_control_reference_status": "source_verified_zero_normative_rule_delta_informative_warning_added"
 }

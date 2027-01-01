@@ -97,3 +97,12 @@ The issue comments are a public, single-thread discussion. This negative-control
 - [PR #438](https://github.com/httpwg/http-core/pull/438)
 - [PR diff](https://github.com/httpwg/http-core/pull/438/files)
 - [RFC 9110 §11.6.1](https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.1)
+
+
+## Version-specific unchanged-rule reference candidates (2027-01-01)
+
+A source-grounded reference package has been prepared for the negative-control target. It contains twelve version-specific proposition candidates: three unchanged BCP 14 requirements (server MUST send a challenge in a 401 response, server MAY generate the field in other responses, and proxy MUST NOT modify the field when forwarding a response) across four versions (PR base, PR head, merge result, RFC 9110 §11.6.1).
+
+The WWW-Authenticate grammar production `WWW-Authenticate = #challenge` is represented separately as a syntax comparison, not as a deontic proposition. The interoperability warning is also represented separately as an informative/documentary change: absent from the PR base, added in the head, retained in the merge, and retained in RFC 9110. The draft spells “recognise”; the published RFC spells “recognize”. The RFC 9110 proxy prohibition uses “header fields” where the draft RFCXML has “fields”; this is retained as a lexical refinement rather than silently treated as a verbatim match.
+
+The twelve proposition candidates are **pending researcher review and are not gold**. No HTTP-010 records have been added to the cumulative adjudicated proposition set. See `corpus/experiments/proposition_reference_audit_v1/http010_unchanged_rule_candidates_v1.jsonl`, `http010_document_comparison_v1.jsonl`, `http010_documentary_change_v1.jsonl`, and `docs/http010_proposition_reference_review_v1.md`. The integrity checks are in `tests/test_http010_negative_control_reference_v1.py`; they have been authored but not executed.

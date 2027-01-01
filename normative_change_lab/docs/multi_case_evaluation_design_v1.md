@@ -25,7 +25,7 @@ The current set is a purposive contrastive sample from the HTTP Core repository.
 
 The four discourse-rich cases contain 114 contributions, and all 114 now have completed independent A/B annotation and researcher-led, AI-assisted adjudication: HTTP-007 (41), HTTP-006 (16), HTTP-004 (20) and HTTP-010 (37). HTTP-003 adds a further four text-bearing records but is intentionally not counted as a discourse-reliability case because its captured discussion is too sparse.
 
-Across the five cases, 35 source-context excerpts are now represented: 34 immutable version-context rows plus one published RFC 7234 predecessor excerpt for HTTP-007. The RFC 9111 outcome is represented in the contextual-force candidate record using RFC Editor HTML line references; it is not counted as a separate version-context JSONL row.
+Across the five cases, 39 source-context excerpts are now represented: 37 immutable commit-pinned version-context rows plus two published-standard text excerpts (the RFC 7234 predecessor for HTTP-007 and the RFC 9110 outcome for HTTP-010). The RFC 9111 outcome is represented in the contextual-force candidate record using RFC Editor HTML line references; it is not counted as a separate version-context JSONL row.
 
 ## 3. What each case tests
 
@@ -112,3 +112,6 @@ The machine-readable case selection matrix is `normative_change_lab/corpus/case_
 
 
 **Reference-set status (2027-01-01):** cumulative v3 contains 34 researcher-ratified proposition records across HTTP-003, HTTP-004, HTTP-006 and HTTP-007. The five HTTP-007 inherited-force references cover one focal requirement family over RFC 7234, PR base, PR head, merge result and RFC 9111. HTTP-010 proposition-level unchanged-rule references remain the principal missing case for the five-case evaluation.
+
+
+**HTTP-010 negative-control reference status (2027-01-01):** twelve version-specific unchanged-rule candidates have been assembled for three BCP 14 requirement families across the PR base, PR head, merge result and RFC 9110 §11.6.1. All twelve are pending researcher review, not gold. The grammar production is a separate syntactic comparison and the informative interoperability warning is a separate documentary-change record. The 34-record cumulative proposition gold v3 remains unchanged; HTTP-010 still has zero adjudicated proposition records. See [the HTTP-010 review brief](http010_proposition_reference_review_v1.md) and its candidate, grammar-comparison and documentary-change files.
