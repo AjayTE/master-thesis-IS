@@ -28,7 +28,6 @@
     "contextual_only_claim_source_links": 8,
     "discussion_to_claim_rows_with_adjudicated_links": 36,
     "discussion_to_claim_links": 39,
-    "ratified_proposition_lineage_edges": 32,
     "lineage_coverage": [
       "HTTP-004",
       "HTTP-006",
@@ -45,7 +44,11 @@
       "Five of the original sixteen HTTP-003/HTTP-004 proposition rows have no episode-level evidence_ids or source_record_ids; immutable full-document/source hashes anchor their spans, but this is not equivalent to episode-level evidence linkage.",
       "Claim-to-proposition/source crosswalks are ratified for all 37 claims, but discussion-to-claim crosswalks are currently ratified for HTTP-004 and HTTP-006 only.",
       "The claim-source pointer links are documentary trace relations, not independent evidence votes, evidence entailment, consensus or causal adoption."
-    ]
+    ],
+    "adjudicated_proposition_lineage_edges": 32,
+    "researcher_ratified_proposition_lineage_edges": 31,
+    "researcher_approved_proposition_lineage_edges": 1,
+    "lineage_edge_status_note": "The 32 edges comprise 10 HTTP-004 researcher-ratified edges, nine HTTP-006 edges (eight researcher_ratified and one researcher_approved), four HTTP-007 researcher-ratified edges and nine HTTP-010 researcher-ratified edges."
   },
   "case_matrix": [
     {
@@ -344,13 +347,16 @@
           "HTTP-007",
           "HTTP-010"
         ],
-        "ratified_edges": 32,
+        "adjudicated_edges": 32,
+        "researcher_ratified": 31,
+        "researcher_approved": 1,
         "edge_counts": {
           "HTTP_004": 10,
           "HTTP_006": 9,
           "HTTP_007": 4,
           "HTTP_010": 9
-        }
+        },
+        "status_note": "HTTP-006 relation file includes eight researcher_ratified and one researcher_approved edge; both are included as reviewed reference edges, with status preserved."
       },
       "primary_metrics": [
         "directed_edge_precision_recall_f1",
