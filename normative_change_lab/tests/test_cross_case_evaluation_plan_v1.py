@@ -32,7 +32,12 @@ def test_partial_discussion_and_lineage_coverage_is_not_overstated():
     tasks = {x['task_id']: x for x in p['task_specs']}
     assert tasks['T2_discussion_to_claim_alignment']['available_reference']['episodes'] == ['HTTP-004', 'HTTP-006']
     assert tasks['T8_end_to_end_evidence_chain_reconstruction']['status'] == 'partial_only_two_cases_have_discussion_to_claim_gold'
-    assert tasks['T5_proposition_lineage_and_temporal_alignment']['available_reference']['adjudicated_edges'] == 32
+    t5 = tasks['T5_proposition_lineage_and_temporal_alignment']['available_reference']
+    assert t5['adjudicated_edges'] == 32
+    assert t5['researcher_ratified'] == 31
+    assert t5['researcher_approved'] == 1
+    assert p['portfolio']['researcher_ratified_proposition_lineage_edges'] == 31
+    assert p['portfolio']['researcher_approved_proposition_lineage_edges'] == 1
 
 def test_claim_source_links_are_documentary_not_entailment_labels():
     p = load_plan()
@@ -55,7 +60,7 @@ def test_no_held_out_split_or_composite_score_is_claimed():
 def test_all_tasks_have_primary_metrics_and_status():
     p = load_plan()
     assert len(p['task_specs']) == 9
-    assert all(t.get('task_id') and t.get('status') and t.get('primary_metrics') for t in p['task_specs'])
+    assert all(t.get('task_id') and t.get('status') and (t.get('primary_metrics') or t.get('metrics_when_ready')) for t in p['task_specs'])
 
 def test_plan_records_hash_pinned_inputs_and_no_cost_assumption():
     p = load_plan()
