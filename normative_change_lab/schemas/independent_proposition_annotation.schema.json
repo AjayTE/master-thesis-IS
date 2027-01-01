@@ -1,0 +1,284 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/independent-proposition-annotation-v1.schema.json",
+  "title": "Independent proposition annotation response v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "annotation_id",
+    "source_mode",
+    "passage_label",
+    "propositions",
+    "overall_confidence",
+    "notes"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "annotation_id": {
+      "type": "string",
+      "pattern": "^ANN-[A-F0-9]{12}$"
+    },
+    "source_mode": {
+      "enum": [
+        "inline_text",
+        "official_locator_only"
+      ]
+    },
+    "passage_label": {
+      "enum": [
+        "yes",
+        "no",
+        "uncertain"
+      ]
+    },
+    "propositions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "surface_text",
+          "span_start",
+          "span_end",
+          "offset_unit",
+          "source_line_locator",
+          "force",
+          "modal_surface",
+          "modal_encoding",
+          "actor",
+          "action",
+          "object",
+          "scope",
+          "condition",
+          "polarity",
+          "exception",
+          "context_dependency",
+          "force_context_text",
+          "force_context_start",
+          "force_context_end",
+          "confidence"
+        ],
+        "properties": {
+          "surface_text": {
+            "type": "string",
+            "minLength": 1
+          },
+          "span_start": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "span_end": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "offset_unit": {
+            "enum": [
+              "python_unicode_codepoint",
+              "official_source_line_locator"
+            ]
+          },
+          "source_line_locator": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "force": {
+            "enum": [
+              "obligation",
+              "prohibition",
+              "recommendation",
+              "recommendation_against",
+              "permission",
+              "permission_or_option",
+              "descriptive",
+              "unclear"
+            ]
+          },
+          "modal_surface": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "modal_encoding": {
+            "enum": [
+              "rfcxml_entity",
+              "plain_text",
+              "implicit",
+              "non_modal",
+              "unknown"
+            ]
+          },
+          "actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "object": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "condition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "polarity": {
+            "enum": [
+              "positive",
+              "negative",
+              "mixed",
+              "unclear"
+            ]
+          },
+          "exception": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "context_dependency": {
+            "enum": [
+              "none",
+              "inherited_force",
+              "cross_sentence",
+              "cross_paragraph",
+              "other_context",
+              "uncertain"
+            ]
+          },
+          "force_context_text": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "force_context_start": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "force_context_end": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "confidence": {
+            "enum": [
+              "high",
+              "medium",
+              "low"
+            ]
+          }
+        }
+      }
+    },
+    "overall_confidence": {
+      "enum": [
+        "high",
+        "medium",
+        "low"
+      ]
+    },
+    "uncertainty_reason": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "source_mode": {
+            "const": "inline_text"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "propositions": {
+            "items": {
+              "properties": {
+                "offset_unit": {
+                  "const": "python_unicode_codepoint"
+                },
+                "span_start": {
+                  "type": "integer"
+                },
+                "span_end": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "source_mode": {
+            "const": "official_locator_only"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "propositions": {
+            "items": {
+              "properties": {
+                "offset_unit": {
+                  "const": "official_source_line_locator"
+                },
+                "span_start": {
+                  "type": "null"
+                },
+                "span_end": {
+                  "type": "null"
+                },
+                "source_line_locator": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}
