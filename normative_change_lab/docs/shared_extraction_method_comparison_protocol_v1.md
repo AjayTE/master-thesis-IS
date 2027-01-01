@@ -2,12 +2,13 @@
 
 ## Purpose
 
-This protocol defines how deterministic rules, a conventional NLP comparator, and an LLM extractor will be compared on the same evidence-grounded normative-proposition task. It is a preregistered engineering/evaluation contract, not a report of three completed experiments.
+This protocol defines how deterministic rules, a conventional NLP comparator, and an LLM extractor will be compared on the same evidence-grounded normative-proposition task. It is a pre-specified engineering/evaluation contract, not a formal preregistration or a report of three completed experiments.
 
 ## Current pilot inventory
 
 - 17 model-facing passages: seven versioned development inputs and ten separately sampled controls.
 - 16 adjudicated propositions across two episodes and six document versions.
+- The frozen v1 proposition pilot remains 16 records for the original baseline diagnostic. A cumulative v2 reference file now preserves those 16 records and adds 13 source-grounded HTTP-006 propositions (29 cumulative records); the new HTTP-006 references have not been included in, or scored by, the original baseline diagnostic.
 - 13 direct proposition spans plus three context-inherited propositions.
 - Four HTTP-003 inputs are successive checkpoints of one evolving paragraph, not four independent examples.
 - The three inherited propositions point to an antecedent paragraph not included in the corresponding single-paragraph control input.
