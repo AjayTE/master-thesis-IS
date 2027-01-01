@@ -131,5 +131,28 @@
     "official_locator_only": 2,
     "unmapped": 0,
     "note": "All 82 current proposition references align to an inline exact source span or a locator-only official RFC task. This checks coverage of the existing reference layer, not exhaustiveness of the reference set."
+  },
+  "annotator_packets": [
+    {
+      "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/annotator_a_blind_v1.jsonl",
+      "git_blob_sha": "d8221c3c5ff4572129ab981d993d685bdb110907",
+      "rows": 42
+    },
+    {
+      "path": "normative_change_lab/corpus/experiments/proposition_annotation_v1/annotator_b_blind_v1.jsonl",
+      "git_blob_sha": "d051ec2d432779ac1f1b2b9dd6ff9403efea5b6d",
+      "rows": 42
+    }
+  ],
+  "packet_builder": {
+    "path": "normative_change_lab/scripts/build_independent_proposition_annotation_batch.py",
+    "git_blob_sha": "3ea15b870035a3995b1c6790491e7348478f86d5",
+    "execution_status": "not_run_in_this_environment"
+  },
+  "tests": {
+    "path": "normative_change_lab/tests/test_independent_proposition_annotation_package_v1.py",
+    "git_blob_sha": "92684c3b76aaf270be03acd4e02368b0f944e211",
+    "test_functions": 7,
+    "execution_status": "authored_not_executed"
   }
 }
