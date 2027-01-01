@@ -1,3 +1,5 @@
+> **Historical snapshot notice (2027-01-01):** this v1 design is retained for research history and should not be used as the current status record. It predates the final HTTP-010 proposition ratification, the complete five-case claim-to-proposition/source crosswalks, and the 82-row v6 proposition reference. The current protocol and machine-readable evaluation plan are in [multi_case_evaluation_design_v2.md](multi_case_evaluation_design_v2.md) and [evaluation_plan_v1.json](../corpus/experiments/cross_case_evaluation_v1/evaluation_plan_v1.json).
+
 # Multi-case evaluation design v1
 
 **Status:** working research design informed by completed source inspections. This is not a preregistration: the cases were selected and analysed iteratively. The design makes the current sampling logic and its limits explicit before any pooled performance claims are made.
