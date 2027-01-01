@@ -167,10 +167,11 @@
       "provisional_focal_propositions": 0,
       "provisional_adjacent_or_contextual": 0,
       "normative_delta_status": "direct PR base/head/merge scope narrowing source-verified; final standard confirms condition",
-      "reference_gap": "Five researcher-ratified proposition references cover the focal status-understanding trajectory across RFC 7234, PR base, PR head, merge result and RFC 9111. The full episode's claim-to-proposition crosswalk and other possible requirements remain to be built; no independent span-annotator agreement is claimed for these five.",
+      "reference_gap": "Five researcher-ratified focal proposition references cover RFC 7234, PR base, PR head, merge result and RFC 9111. An eight-row claim-to-proposition/source proposal now contains seven exact shared-evidence pointers and two contextual-only relations; all eight decisions await researcher ratification. E01 is contextual-only to the predecessor requirement, E08 contextual-only to the PR-head rule, and E04 remains unlinked. The proposition set is not exhaustive and has no independent span-annotator agreement.",
       "pending_reference_candidates": 0,
       "reference_draft_status": "five_version_specific_context_inherited_propositions_researcher_ratified",
-      "published_standard_context_excerpts": 2
+      "published_standard_context_excerpts": 2,
+      "claim_to_proposition_source_crosswalk_status": "proposal_pending_researcher_ratification"
     },
     {
       "episode_id": "HTTP-010",
@@ -197,7 +198,7 @@
   "next_research_actions": [
     "Update the HTTP-006 claim-to-proposition/source crosswalk only where newly ratified spans provide an exact source-specific pointer; do not infer shared evidence support or adoption from version proximity alone.",
     "Update the HTTP-006 claim-to-proposition/source crosswalk only where newly ratified spans provide an exact source-specific pointer; do not infer shared evidence support from version proximity alone.",
-    "Build and adjudicate the claim-to-discussion-unit-to-proposition-to-version-to-source crosswalks for HTTP-003, HTTP-004, HTTP-007 and HTTP-010; HTTP-004 and HTTP-006 already have complete discussion-to-claim layers.",
+    "Researcher-review the pending HTTP-007 claim-to-proposition/source crosswalk (eight rows); then proceed to the remaining HTTP-003 and HTTP-010 evidence-chain crosswalk work.",
     "For HTTP-003, decide whether to retain a deliberately sparse discussion layer (four non-empty contributions) and assess the five of nine version checkpoints without proposition spans.",
     "Researcher-review the all-case evaluation strata: positive normative changes (HTTP-004/006/007), non-monotonic modal trajectory (HTTP-003), and unchanged/informative-only negative control (HTTP-010).",
     "Consolidate executable structural/integrity tests and a reproducible end-to-end evaluation protocol; tests are authored but have not yet been executed."
@@ -423,6 +424,30 @@
     "http006_claim_proposition_source_crosswalk_v2": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_crosswalk_v2_adjudicated.jsonl",
       "count": 9
+    },
+    "http007_claim_proposition_source_crosswalk_proposal": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_v1_proposed.jsonl",
+      "count": 8
+    },
+    "http007_claim_proposition_source_decisions_proposed": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_v1_proposed.jsonl",
+      "count": 8
+    },
+    "http007_claim_proposition_source_manifest": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v1.json",
+      "count": 1
+    },
+    "http007_claim_proposition_source_schema": {
+      "path": "normative_change_lab/schemas/http007_claim_proposition_source_crosswalk.schema.json",
+      "count": 1
+    },
+    "http007_claim_proposition_source_decision_schema": {
+      "path": "normative_change_lab/schemas/http007_claim_proposition_source_decision.schema.json",
+      "count": 1
+    },
+    "http007_claim_proposition_source_tests": {
+      "path": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_v1.py",
+      "count": 1
     }
   },
   "caveats": [
@@ -907,5 +932,74 @@
         "DM_016": "accept C07 (implementer-facing change-history rationale)"
       }
     }
+  },
+  "http007_claim_proposition_source_crosswalk": {
+    "status": "proposed_pending_researcher_ratification",
+    "claims": 8,
+    "evidence_records": 8,
+    "proposition_references": 5,
+    "proposed_direct_shared_evidence_pointer_links": 7,
+    "proposed_contextual_only_links": 2,
+    "pending_claim_rows": 8,
+    "batches": {
+      "batch_1": {
+        "claims": [
+          "HTTP-007-C01",
+          "HTTP-007-C02",
+          "HTTP-007-C03",
+          "HTTP-007-C04",
+          "HTTP-007-C05"
+        ],
+        "status": "pending_researcher_ratification"
+      },
+      "batch_2": {
+        "claims": [
+          "HTTP-007-C06",
+          "HTTP-007-C07",
+          "HTTP-007-C08"
+        ],
+        "status": "pending_researcher_ratification"
+      }
+    },
+    "explicit_unmapped_direct_pointer_evidence": {
+      "C01": [
+        "HTTP-007-E01"
+      ],
+      "C04": [
+        "HTTP-007-E04"
+      ],
+      "C07": [
+        "HTTP-007-E08"
+      ]
+    },
+    "direct_link_distribution": {
+      "HTTP-007-C01": 0,
+      "HTTP-007-C02": 1,
+      "HTTP-007-C03": 1,
+      "HTTP-007-C04": 0,
+      "HTTP-007-C05": 2,
+      "HTTP-007-C06": 2,
+      "HTTP-007-C07": 0,
+      "HTTP-007-C08": 1
+    },
+    "contextual_link_distribution": {
+      "HTTP-007-C01": 1,
+      "HTTP-007-C02": 0,
+      "HTTP-007-C03": 0,
+      "HTTP-007-C04": 0,
+      "HTTP-007-C05": 0,
+      "HTTP-007-C06": 0,
+      "HTTP-007-C07": 1,
+      "HTTP-007-C08": 0
+    },
+    "proposal": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_v1_proposed.jsonl",
+    "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_v1_proposed.jsonl",
+    "schema": "normative_change_lab/schemas/http007_claim_proposition_source_crosswalk.schema.json",
+    "decision_schema": "normative_change_lab/schemas/http007_claim_proposition_source_decision.schema.json",
+    "review": "normative_change_lab/docs/http007_claim_proposition_source_crosswalk_review_v1.md",
+    "tests": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_v1.py",
+    "manifest": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v1.json",
+    "semantics": "Direct links are exact shared-evidence pointers, not independent evidence votes. Contextual-only links have no evidence overlap and do not establish adoption or consensus.",
+    "note": "Candidate pointers are limited to the five researcher-ratified focal propositions. They do not exhaust all normative propositions in HTTP-007."
   }
 }
