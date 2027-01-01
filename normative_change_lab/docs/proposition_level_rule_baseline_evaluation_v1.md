@@ -2,6 +2,7 @@
 
 **Status:** diagnostic pilot evaluation, not a benchmark or population estimate.  
 **Gold:** 16 adjudicated versioned propositions across HTTP-003 and HTTP-004.  
+**Reference version:** frozen v1 proposition set only. The cumulative v2 set now contains 29 records (16 v1 + 13 researcher-ratified HTTP-006); this diagnostic has **not** been rerun on v2, and all reported metrics below apply only to the 16-record v1 set.  
 **System:** 12 rule-based candidates from the combined pilot fixture.  
 **Matching:** one-to-one exact surface matching within the same source input and immutable document version, after stripping XML wrapper tags and normalizing whitespace. RFCXML entity tokens are preserved. Semantic-field scores are conditional on a correct span match.
 
