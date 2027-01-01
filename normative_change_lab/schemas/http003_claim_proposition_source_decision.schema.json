@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http003-claim-proposition-source-decision.schema.json",
+  "title": "HTTP-003 claim-to-proposition/source review decision",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "crosswalk_id",
+    "episode_id",
+    "claim_id",
+    "review_batch",
+    "proposed_direct_proposition_ids",
+    "proposed_contextual_proposition_ids",
+    "evidence_ids_without_shared_proposition_pointer",
+    "decision",
+    "status"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "crosswalk_id": {
+      "const": "HTTP-003-CLAIM-PROPOSITION-SOURCE-CROSSWALK-V1"
+    },
+    "episode_id": {
+      "const": "HTTP-003"
+    },
+    "claim_id": {
+      "enum": [
+        "HTTP-003-C01",
+        "HTTP-003-C02",
+        "HTTP-003-C03",
+        "HTTP-003-C04",
+        "HTTP-003-C05",
+        "HTTP-003-C06",
+        "HTTP-003-C07"
+      ]
+    },
+    "review_batch": {
+      "enum": [
+        "batch_1",
+        "batch_2"
+      ]
+    },
+    "decision": {
+      "const": "pending"
+    },
+    "status": {
+      "const": "pending_researcher_ratification"
+    },
+    "decision_date": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "ratification_basis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    }
+  }
+}
