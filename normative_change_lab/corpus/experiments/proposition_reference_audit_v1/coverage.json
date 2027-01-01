@@ -192,11 +192,6 @@
       "path": "normative_change_lab/corpus/annotations/http006_researcher_decisions_v1.jsonl",
       "blob_sha": "40fb758fd5e594494b7ed94e2a6b8bf1bfe3bace"
     },
-    "http006_candidate_review_queue": {
-      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
-      "status": "three HTTP-006 records researcher-ratified; four HTTP-007 candidates pending",
-      "blob_sha": "e3f7eef1f39be48155ee8a9eeaf0837b3b543dad"
-    },
     "http006_manifest": {
       "path": "normative_change_lab/corpus/annotations/adjudicated_proposition_reference_set_v2_manifest.json"
     },
@@ -217,6 +212,12 @@
     "http007_contextual_force_tests": {
       "path": "normative_change_lab/tests/test_http007_contextual_force_reference_v1.py",
       "blob_sha": "b9cfae2d4548772bc68768544ae3efec6436c91a"
+    },
+    "candidate_review_queue": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
+      "blob_sha": "e3f7eef1f39be48155ee8a9eeaf0837b3b543dad",
+      "record_count": 7,
+      "status_summary": "three HTTP-006 candidates researcher-ratified; four HTTP-007 candidates pending"
     }
   },
   "caveats": [
