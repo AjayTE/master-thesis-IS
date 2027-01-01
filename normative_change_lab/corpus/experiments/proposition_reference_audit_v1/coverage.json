@@ -587,7 +587,7 @@
     "superseded_relations": 1
   },
   "http006_evidence_chain_crosswalk": {
-    "status": "partially_researcher_ratified_batches_1_3_pending_batch_4",
+    "status": "researcher_ratified_all_16_discussion_to_claim_units",
     "discourse_units": 16,
     "source_mapped_units": 16,
     "researcher_adjudicated_discourse_units": 16,
@@ -662,7 +662,7 @@
         "units": [
           "DM-016"
         ],
-        "status": "pending_researcher_ratification"
+        "status": "researcher_ratified"
       }
     },
     "files": {
@@ -675,18 +675,17 @@
       "integrity_tests": "normative_change_lab/tests/test_http006_evidence_chain_crosswalk_v1_proposed.py",
       "adjudicated_discussion_claim_crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_discussion_claim_crosswalk_v1_adjudicated.jsonl"
     },
-    "note": "Discussion-to-claim batches 1–3 are researcher-ratified; only DM-016 remains pending. The separate claim-to-proposition/source crosswalk remains proposed and unratified. The underlying 9 claims, 13 HTTP-006 proposition records, 13 evidence rows, 11 version contexts and source-provenance sidecar are unchanged. No missing proposition span or evidence ID has been fabricated.",
-    "ratified_discussion_units": 15,
-    "pending_discussion_units": 1,
-    "ratified_discussion_claim_links": 16,
+    "note": "All 16 HTTP-006 discussion-to-claim mappings have now been researcher-ratified across four batches. The separate claim-to-proposition/source crosswalk remains proposed and unratified. The underlying 9 claims, 13 HTTP-006 proposition records, 13 evidence rows, 11 version contexts and source-provenance sidecar are unchanged. No missing proposition span or evidence ID has been fabricated.",
+    "ratified_discussion_units": 16,
+    "pending_discussion_units": 0,
+    "ratified_discussion_claim_links": 17,
     "ratified_batches": [
       "batch_1",
       "batch_2",
-      "batch_3"
-    ],
-    "pending_batches": [
+      "batch_3",
       "batch_4"
     ],
+    "pending_batches": [],
     "ratification": {
       "date": "2027-01-01",
       "researcher_ratified_units": [
@@ -704,7 +703,8 @@
         "DM-012",
         "DM-013",
         "DM-014",
-        "DM-015"
+        "DM-015",
+        "DM-016"
       ],
       "accepted_links": {
         "DM-001": [
@@ -750,10 +750,13 @@
         ],
         "DM-015": [
           "HTTP-006-C07"
+        ],
+        "DM-016": [
+          "HTTP-006-C07"
         ]
       },
-      "claim_links_ratified": 16,
-      "decision_basis": "User explicitly ratified batches 1–3. Batch 3 includes DM-012 → C09 as an interpretive alignment rather than proof of final-text adoption; DM-011–DM-013 remain E08 aggregate members only.",
+      "claim_links_ratified": 17,
+      "decision_basis": "User explicitly ratified all four review batches. Discussion-to-claim mappings are final for all 16 units; proposition-context links and the separate claim-to-proposition/source crosswalk remain unratified.",
       "proposition_context_links_ratified": 0,
       "claim_to_proposition_links_ratified": 0,
       "batch_2_ratification_summary": {
@@ -769,6 +772,9 @@
         "DM_013": "accept C06 and C07",
         "DM_014": "accept C07",
         "DM_015": "accept C07"
+      },
+      "batch_4_ratification_summary": {
+        "DM_016": "accept C07 (implementer-facing change-history rationale)"
       }
     }
   }
