@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http007-claim-proposition-source-crosswalk-adjudicated.schema.json",
+  "title": "HTTP-007 partially adjudicated claim-to-proposition/source crosswalk row",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "crosswalk_id",
+    "episode_id",
+    "claim_id",
+    "episode_evidence_ids",
+    "proposed_proposition_links",
+    "proposed_contextual_proposition_links",
+    "evidence_to_version_trace",
+    "evidence_ids_without_shared_proposition_pointer",
+    "status",
+    "adjudication_status",
+    "adjudicated_proposition_links",
+    "adjudicated_contextual_proposition_links",
+    "decision_id",
+    "ratification_text",
+    "ratification_basis",
+    "ratified_on"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "crosswalk_id": {
+      "const": "HTTP-007-CLAIM-PROPOSITION-SOURCE-CROSSWALK-V1"
+    },
+    "episode_id": {
+      "const": "HTTP-007"
+    },
+    "claim_id": {
+      "enum": [
+        "HTTP-007-C01",
+        "HTTP-007-C02",
+        "HTTP-007-C03",
+        "HTTP-007-C04",
+        "HTTP-007-C05"
+      ]
+    },
+    "status": {
+      "const": "researcher_ratified"
+    },
+    "adjudication_status": {
+      "const": "researcher_ratified"
+    },
+    "decision_id": {
+      "type": "string"
+    },
+    "proposed_proposition_links": {
+      "type": "array"
+    },
+    "proposed_contextual_proposition_links": {
+      "type": "array"
+    },
+    "adjudicated_proposition_links": {
+      "type": "array"
+    },
+    "adjudicated_contextual_proposition_links": {
+      "type": "array"
+    },
+    "evidence_ids_without_shared_proposition_pointer": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ratification_text": {
+      "type": "string"
+    },
+    "ratification_basis": {
+      "type": "string"
+    },
+    "ratified_on": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}
