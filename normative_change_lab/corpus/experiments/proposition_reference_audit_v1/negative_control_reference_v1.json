@@ -2,7 +2,7 @@
   "schema_version": "1.0.0",
   "reference_id": "HTTP-010-NEGATIVE-CONTROL-REFERENCE-V1",
   "episode_id": "HTTP-010",
-  "status": "source_verified_case_level_reference",
+  "status": "researcher_ratified_negative_control_reference",
   "comparison_versions": {
     "pr_base": "298e0ce67e793dddea0fb4a294a19e7f3660b4b2",
     "pr_head": "4abe5262608b5b1e75cc25af854eec40a72367ac",
@@ -80,7 +80,7 @@
   },
   "interpretation": "A successful system should report an informative/documentary delta while predicting no focal normative rule delta. The negative control is not a no-documentary-change case.",
   "proposition_candidate_package": {
-    "status": "source_verified_candidates_pending_researcher_review_not_gold",
+    "status": "researcher_ratified_adjudicated_in_cumulative_v4",
     "candidate_path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_unchanged_rule_candidates_v1.jsonl",
     "count": 12,
     "families": [
@@ -101,7 +101,11 @@
     "version_context_count": 4,
     "grammar_comparison_path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_document_comparison_v1.jsonl",
     "documentary_change_path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_documentary_change_v1.jsonl",
-    "note": "These are proposed references only. None is added to adjudicated_propositions_v3.jsonl until researcher review. The grammar production is modelled as a syntactic comparison record rather than a normative proposition. The informative warning is a separate documentary change."
+    "note": "All twelve version-specific propositions have been researcher-ratified and are included in cumulative v4. The grammar remains a syntax comparator and the warning remains a separate documentary change.",
+    "adjudicated_reference_path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v4.jsonl",
+    "source_provenance_path": "normative_change_lab/corpus/annotations/http010_adjudicated_source_provenance_v1.jsonl",
+    "relation_edges_path": "normative_change_lab/corpus/annotations/http010_proposition_relations_v1.jsonl",
+    "researcher_decisions_path": "normative_change_lab/corpus/annotations/http010_researcher_decisions_v1.jsonl"
   },
   "source_reference_versions": [
     {
@@ -124,5 +128,16 @@
       "role": "published_standard",
       "document_uri": "https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.1"
     }
-  ]
+  ],
+  "adjudication": {
+    "date": "2027-01-01",
+    "method": "researcher_led_ai_assisted_source_adjudication",
+    "proposition_records": 12,
+    "requirement_families": 3,
+    "version_states": 4,
+    "lineage_edges": 9,
+    "researcher_decisions": 5,
+    "independent_dual_span_annotation": false,
+    "note": "Discourse A/B annotation reliability is a separate annotation track; it is not evidence of independent dual annotation of these proposition spans."
+  }
 }

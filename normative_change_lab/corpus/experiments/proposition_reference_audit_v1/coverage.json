@@ -12,26 +12,25 @@
     "published_standard_context_excerpts_added": 2
   },
   "current_proposition_reference": {
-    "adjudicated_proposition_records": 34,
+    "adjudicated_proposition_records": 46,
     "episodes_with_adjudicated_propositions": [
       "HTTP-003",
       "HTTP-004",
       "HTTP-006",
-      "HTTP-007"
-    ],
-    "episodes_without_adjudicated_propositions": [
+      "HTTP-007",
       "HTTP-010"
     ],
+    "episodes_without_adjudicated_propositions": [],
     "provisional_focal_records": 11,
     "provisional_adjacent_or_contextual_records": 5,
     "focality_classification_status": "HTTP-006 and HTTP-007 reference families and relations researcher-ratified; focality split for original 16 v1 records remains analyst classification pending researcher confirmation",
-    "exact_pinned_source_span_alignments": 31,
-    "records_with_evidence_and_source_record_ids": 29,
+    "exact_pinned_source_span_alignments": 40,
+    "records_with_evidence_and_source_record_ids": 41,
     "records_without_evidence_and_source_record_ids": 5,
     "passage_decisions": 17,
     "passage_positive": 11,
     "passage_negative": 6,
-    "provenance_rows": 34,
+    "provenance_rows": 46,
     "proposition_level_gold_is_not_a_complete_five_case_benchmark": true,
     "adjudicated_proposition_records_v1": 16,
     "adjudicated_proposition_records_v2_cumulative": 29,
@@ -41,26 +40,32 @@
     "http006_requirement_families": 5,
     "http006_proposition_relations": 9,
     "http006_researcher_decisions": 6,
-    "published_rfc_editor_exact_text_references": 1,
+    "published_rfc_editor_exact_text_references": 4,
     "http006_source_anomalies": 1,
     "http006_version_history_events": 1,
     "http007_contextual_force_candidates": 5,
     "http007_contextual_force_candidates_status": "five version-specific contextual-force candidates researcher-ratified and included in cumulative v3",
     "candidate_review_queue_records": 20,
-    "candidate_review_queue_status": "eight HTTP-006/HTTP-007 candidates researcher-ratified; twelve HTTP-010 candidates pending researcher review",
+    "candidate_review_queue_status": "all 20 HTTP-006/HTTP-007/HTTP-010 candidates researcher-ratified and linked to adjudicated proposition IDs",
     "http007_adjudicated_propositions": 5,
     "http007_requirement_families": 1,
     "http007_proposition_relations": 4,
     "http007_researcher_decisions": 5,
     "adjudicated_proposition_records_v3_cumulative": 34,
-    "reference_set_status": "34 researcher-ratified proposition references across HTTP-003, HTTP-004, HTTP-006 and HTTP-007; twelve HTTP-010 negative-control candidates are prepared but pending researcher review; HTTP-010 proposition-level gold remains zero",
+    "reference_set_status": "46 researcher-ratified proposition references across all five selected cases, including 12 HTTP-010 unchanged-rule negative-control propositions; the set remains partial pending complete claim-to-proposition-to-version-to-source crosswalks",
     "cumulative_reference_is_complete_five_case_benchmark": false,
-    "pending_proposition_candidate_records": 12,
+    "pending_proposition_candidate_records": 0,
     "http010_unchanged_rule_candidates": 12,
     "http010_candidate_requirement_families": 3,
-    "http010_candidate_status": "12 version-specific proposition candidates pending researcher review; not gold",
+    "http010_candidate_status": "12 version-specific HTTP-010 proposition records researcher-ratified and included in cumulative v4",
     "http010_grammar_comparison_records": 4,
-    "http010_documentary_change_records": 4
+    "http010_documentary_change_records": 4,
+    "adjudicated_proposition_records_v4_cumulative": 46,
+    "http010_adjudicated_propositions": 12,
+    "http010_requirement_families": 3,
+    "http010_version_specific_propositions": 12,
+    "http010_proposition_relations": 9,
+    "http010_researcher_decisions": 5
   },
   "seed_extraction_fixture": {
     "machine_candidate_records": 7,
@@ -158,23 +163,24 @@
       "version_contexts": 4,
       "discourse_text_contributions": 37,
       "adjudicated_discourse_units": 37,
-      "adjudicated_propositions": 0,
+      "adjudicated_propositions": 12,
       "provisional_focal_propositions": 0,
       "provisional_adjacent_or_contextual": 0,
       "normative_delta_status": "no focal grammar or BCP 14 obligation delta; informative interoperability warning added",
-      "reference_gap": "Twelve version-specific proposition candidates cover three unchanged BCP 14 requirements across PR base, head, merge and RFC 9110. Four grammar/document comparisons and four documentary-change records separate unchanged normative rules from the informative addition. All 12 proposition candidates remain pending researcher review; HTTP-010 adjudicated proposition count remains zero.",
+      "reference_gap": "Twelve researcher-ratified version-specific proposition references cover three unchanged BCP 14 requirements across PR base, head, merge and RFC 9110. The grammar and informative warning remain separate comparator/documentary layers. Full claim-to-proposition-to-source crosswalk is still required; these are researcher-led AI-assisted proposition-span adjudications, not independently dual-annotated spans.",
       "published_standard_context_excerpts": 1,
       "proposition_reference_candidates": 12,
       "grammar_comparison_records": 4,
       "documentary_change_records": 4,
-      "proposition_candidate_status": "pending_researcher_review_not_gold"
+      "proposition_candidate_status": "researcher_ratified_adjudicated",
+      "reference_status": "12 researcher-ratified unchanged-rule propositions across three requirement families and four version states"
     }
   ],
   "next_research_actions": [
-    "Researcher-review the twelve HTTP-010 unchanged-rule candidates in batches, preserving three separate requirement families and four version states; then ratify or correct the proposed candidate spans and relations.",
-    "Complete claim-to-proposition-to-version-to-source crosswalks for all five cases before calculating end-to-end reconstruction metrics.",
-    "Resolve focal versus ancillary scope labels and provenance gaps for the original 16 HTTP-003/HTTP-004 adjudicated propositions.",
-    "Assess whether additional version checkpoints are needed for HTTP-003 and whether the HTTP-007 requirement family is sufficiently covered for its selected focal change."
+    "Complete claim-to-discussion-to-proposition-to-version-to-source crosswalks for all five selected episodes before calculating end-to-end reconstruction metrics.",
+    "Resolve focal versus ancillary scope labels and provenance gaps for the original 16 HTTP-003/HTTP-004 proposition records.",
+    "Assess whether additional version checkpoints are needed for HTTP-003 and whether the HTTP-007/HTTP-010 families cover the selected focal and negative-control questions adequately.",
+    "Build comparable system-evaluation strata for positive normative changes, unchanged normative requirements, and informative/documentary-only changes."
   ],
   "source_files": {
     "adjudicated_propositions": {
@@ -240,9 +246,9 @@
     },
     "candidate_review_queue": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
-      "blob_sha": "b43423c13ed3602027f9b4ec40dbd54ea5b2257f",
+      "blob_sha": "dd1cea1c59d622390d6bde69a1fe9d8efdc72ae6",
       "record_count": 20,
-      "status_summary": "eight HTTP-006/HTTP-007 candidates ratified; twelve HTTP-010 candidates pending researcher review"
+      "status_summary": "all 20 HTTP-006/HTTP-007/HTTP-010 candidates researcher-ratified"
     },
     "http007_published_standard_contexts": {
       "path": "normative_change_lab/corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl",
@@ -276,9 +282,9 @@
     },
     "http010_unchanged_rule_candidates": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_unchanged_rule_candidates_v1.jsonl",
-      "blob_sha": "808524e6a5268d4c5c1e2fe39ef04eef196a537a",
-      "count": 12,
-      "status": "pending_researcher_review_not_gold"
+      "blob_sha": "6989628091ab71a21b892fb547e6f2cf11d651b3",
+      "record_count": 12,
+      "status_summary": "all 12 candidate snapshots researcher-ratified and linked to cumulative v4"
     },
     "http010_document_comparison": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_document_comparison_v1.jsonl",
@@ -295,6 +301,30 @@
     },
     "http010_integrity_tests": {
       "path": "normative_change_lab/tests/test_http010_negative_control_reference_v1.py"
+    },
+    "adjudicated_propositions_v4": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v4.jsonl",
+      "blob_sha": "9f010adee346bf8276b7c2a743123ef2d5b291b4",
+      "record_count": 46
+    },
+    "http010_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http010_adjudicated_source_provenance_v1.jsonl",
+      "blob_sha": "2bb058bf28575abca182a636f7c7266e9bf60e46",
+      "record_count": 12
+    },
+    "http010_relations": {
+      "path": "normative_change_lab/corpus/annotations/http010_proposition_relations_v1.jsonl",
+      "blob_sha": "c813544c2e7002a6c48ab121b3192aa59a699a09",
+      "record_count": 9
+    },
+    "http010_researcher_decisions": {
+      "path": "normative_change_lab/corpus/annotations/http010_researcher_decisions_v1.jsonl",
+      "blob_sha": "bf5836eb9277abe55325bbbf2a809ade990b5793",
+      "record_count": 5
+    },
+    "adjudicated_propositions_v4_manifest": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_proposition_reference_set_v4_manifest.json",
+      "blob_sha": "a751ac7e4b880d87fa1f08586a4ba16df749a9b6"
     }
   },
   "caveats": [
@@ -305,7 +335,8 @@
     "The three HTTP-006 candidates have been researcher-ratified and are included in cumulative v2; the two HTTP-007 contextual-force candidates remain pending.",
     "The 13 new HTTP-006 proposition references use researcher-led, AI-assisted source adjudication and exact source provenance; no independent span-annotator agreement is claimed for them.",
     "The five HTTP-007 proposition references are researcher-led, AI-assisted source adjudications, not independently dual-annotated proposition spans. The 41-unit discourse A/B reliability dataset is a separate annotation track.",
-    "The 34-record cumulative v3 reference set still does not include an adjudicated proposition-level reference for HTTP-010's unchanged normative rules; it is not a complete five-case benchmark.",
-    "The twelve HTTP-010 version-specific proposition candidates, four grammar comparison rows and four documentary-change rows are source-grounded but pending researcher review; they are not adjudicated gold and do not increase the cumulative proposition count."
+    "The twelve HTTP-010 proposition spans were researcher-led, AI-assisted source adjudications, not independently dual-annotated spans; the separate 37-unit discourse A/B reliability dataset does not establish proposition-span inter-annotator agreement.",
+    "The three published-standard HTTP-010 proposition spans are retained with RFC Editor text-extraction line locators; no raw HTML offsets, full-document digest or Git blob SHA-1 is claimed.",
+    "The 46-record v4 set contains proposition-level gold in each of the five selected episodes, but it is not a complete five-case benchmark because full evidence-chain crosswalks and original HTTP-003/HTTP-004 focality adjudication remain outstanding."
   ]
 }
