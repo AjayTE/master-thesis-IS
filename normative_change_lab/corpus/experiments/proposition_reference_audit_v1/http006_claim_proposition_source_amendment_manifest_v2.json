@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "amendment_id": "HTTP-006-CLAIM-PROPOSITION-SOURCE-AMENDMENT-V1",
+  "episode_id": "HTTP-006",
+  "status": "researcher_ratified",
+  "source_crosswalk_version": "HTTP-006-CLAIM-PROPOSITION-SOURCE-CROSSWALK-V1",
+  "proposition_reference_snapshot": "adjudicated_propositions_v6.jsonl",
+  "counts": {
+    "claim_rows_reviewed": 4,
+    "new_direct_pointer_proposals": 46,
+    "new_contextual_link_proposals": 0,
+    "proposed_claims": {
+      "C05": 4,
+      "C06": 26,
+      "C07": 8,
+      "C09": 8
+    },
+    "existing_ratified_direct_links_before": 22,
+    "proposed_direct_links_after": 68,
+    "existing_ratified_contextual_links_before": 3,
+    "proposed_contextual_links_after": 3,
+    "new_direct_pointer_links_ratified": 46,
+    "effective_direct_links_after": 68,
+    "effective_contextual_links_after": 3,
+    "affected_claim_rows": 4,
+    "adjudicated_claim_rows": 4,
+    "pending_amendment_decisions": 0
+  },
+  "evidence_id_disposition": {
+    "C05": {
+      "newly_mapped": [
+        "HTTP-006-E11"
+      ],
+      "remaining_unmapped": []
+    },
+    "C06": {
+      "newly_mapped": [
+        "HTTP-006-E06",
+        "HTTP-006-E07",
+        "HTTP-006-E10",
+        "HTTP-006-E11"
+      ],
+      "remaining_unmapped": [
+        "HTTP-006-E08"
+      ]
+    },
+    "C07": {
+      "newly_mapped": [
+        "HTTP-006-E09",
+        "HTTP-006-E10"
+      ],
+      "remaining_unmapped": [
+        "HTTP-006-E08"
+      ]
+    },
+    "C09": {
+      "newly_mapped": [
+        "HTTP-006-E11"
+      ],
+      "remaining_unmapped": [
+        "HTTP-006-E01"
+      ]
+    }
+  },
+  "explicit_non_additions": [
+    "No links are proposed for C01–C04 or C08.",
+    "No proposition pointers are proposed from E08: its source is aggregate review discussion without an exact commit-specific version trace.",
+    "No links are proposed to the four anomaly records at VERSION-006 / the E08-associated review snapshot; E08 remains an aggregate discussion source.",
+    "The C07 anomaly-only proposition at VERSION-007 is omitted because C07 is about normative characterization and change-note wording, not the field-name mismatch.",
+    "No temporal edges, adoption claims, or causal claims are created.",
+    "No proposition rows, evidence records, source provenance records, v1 crosswalk rows, or v1 decision-ledger rows are modified."
+  ],
+  "files": {
+    "proposal": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_amendment_v1_proposed.jsonl",
+    "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_amendment_decisions_v1_proposed.jsonl",
+    "schema": "normative_change_lab/schemas/http006_claim_proposition_source_amendment.schema.json",
+    "review": "normative_change_lab/docs/http006_claim_proposition_source_amendment_review_v1.md",
+    "tests": "normative_change_lab/tests/test_http006_claim_proposition_source_amendment_v1.py",
+    "manifest": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_amendment_manifest_v1.json",
+    "adjudicated_amendment": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_amendment_v1_adjudicated.jsonl",
+    "adjudicated_decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_amendment_decisions_v1_adjudicated.jsonl",
+    "effective_crosswalk_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_crosswalk_v2_adjudicated.jsonl",
+    "adjudicated_schema": "normative_change_lab/schemas/http006_claim_proposition_source_amendment_adjudicated.schema.json",
+    "integrity_tests": "normative_change_lab/tests/test_http006_claim_proposition_source_amendment_ratification_v1.py"
+  },
+  "ratified_on": "2027-01-01",
+  "ratification_text": "lets gooo okay yes i do agree",
+  "ratification_basis": "The researcher explicitly ratified the four proposed claim-row additions exactly as documented on 2027-01-01."
+}
