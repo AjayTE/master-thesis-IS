@@ -167,11 +167,11 @@
       "provisional_focal_propositions": 0,
       "provisional_adjacent_or_contextual": 0,
       "normative_delta_status": "direct PR base/head/merge scope narrowing source-verified; final standard confirms condition",
-      "reference_gap": "Five claim rows (C01–C05) have been researcher-ratified with four exact direct pointers and one contextual-only relation; three rows (C06–C08) remain pending. The original five proposition records remain unchanged.",
+      "reference_gap": "All eight claims now have researcher-ratified claim-to-proposition/source dispositions: seven direct shared-evidence pointers and two contextual-only links. E01 and E08 remain contextual-only; E04 remains unlinked workflow metadata. The five focal proposition references are not an exhaustive proposition inventory and have no independent span-annotator agreement.",
       "pending_reference_candidates": 0,
       "reference_draft_status": "five_version_specific_context_inherited_propositions_researcher_ratified",
       "published_standard_context_excerpts": 2,
-      "claim_to_proposition_source_crosswalk_status": "partially_ratified_batch_1_batch_2_pending"
+      "claim_to_proposition_source_crosswalk_status": "researcher_ratified_all_eight_claim_rows"
     },
     {
       "episode_id": "HTTP-010",
@@ -471,6 +471,34 @@
     },
     "http007_claim_proposition_source_ratification_tests": {
       "path": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_ratification_v1.py",
+      "count": 1
+    },
+    "http007_claim_proposition_source_batch2_adjudicated": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_batch2_adjudicated.jsonl",
+      "count": 3
+    },
+    "http007_claim_proposition_source_decisions_batch2_adjudicated": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_batch2_adjudicated.jsonl",
+      "count": 3
+    },
+    "http007_claim_proposition_source_crosswalk_v2_adjudicated": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_v2_adjudicated.jsonl",
+      "count": 8
+    },
+    "http007_claim_proposition_source_decisions_v3_adjudicated": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_v3_adjudicated.jsonl",
+      "count": 8
+    },
+    "http007_claim_proposition_source_manifest_v3": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v3.json",
+      "count": 1
+    },
+    "http007_claim_proposition_source_completion_schema": {
+      "path": "normative_change_lab/schemas/http007_claim_proposition_source_crosswalk_v2_adjudicated.schema.json",
+      "count": 1
+    },
+    "http007_claim_proposition_source_completion_tests": {
+      "path": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_completion_v2.py",
       "count": 1
     }
   },
@@ -958,13 +986,13 @@
     }
   },
   "http007_claim_proposition_source_crosswalk": {
-    "status": "partially_ratified_batch_1_batch_2_pending",
+    "status": "researcher_ratified_all_eight_claim_rows",
     "claims": 8,
     "evidence_records": 8,
     "proposition_references": 5,
     "proposed_direct_shared_evidence_pointer_links": 7,
     "proposed_contextual_only_links": 2,
-    "pending_claim_rows": 3,
+    "pending_claim_rows": 0,
     "batches": {
       "batch_1": {
         "claims": [
@@ -1024,10 +1052,10 @@
     "tests": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_v1.py",
     "manifest": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v1.json",
     "semantics": "Direct links are exact shared-evidence pointers, not independent evidence votes. Contextual-only links have no evidence overlap and do not establish adoption or consensus.",
-    "note": "Batch 1 accepts C01–C05 exactly as proposed. C01's E01 contextual reference is not promoted to a direct pointer; C04's E04 remains unlinked. C06–C08 are not adjudicated until Batch 2 review.",
-    "ratified_claim_rows": 5,
-    "adjudicated_direct_shared_evidence_pointer_links": 4,
-    "adjudicated_contextual_only_links": 1,
+    "note": "All eight claims are researcher-ratified. Exact direct pointers: C02, C03, C05, C06 and C08. Contextual-only references: C01 to predecessor RFC proposition and C07 to PR-head conditional proposition. E04 remains unlinked workflow metadata. E01 and E08 remain unmapped as direct pointers. No causal or temporal edges are inferred.",
+    "ratified_claim_rows": 8,
+    "adjudicated_direct_shared_evidence_pointer_links": 7,
+    "adjudicated_contextual_only_links": 2,
     "batch_1": {
       "claims": [
         "HTTP-007-C01",
@@ -1048,14 +1076,29 @@
         "HTTP-007-C07",
         "HTTP-007-C08"
       ],
-      "status": "pending_researcher_ratification",
-      "direct_links_pending": 3,
-      "contextual_links_pending": 1,
-      "decisions_pending": 3
+      "status": "researcher_ratified",
+      "direct_links": 3,
+      "contextual_links": 1,
+      "decisions": 3,
+      "ratification_date": "2027-01-01"
     },
     "adjudicated_batch_1": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl",
     "adjudicated_decisions_batch_1": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_batch1_adjudicated.jsonl",
     "decision_status_ledger_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_v2_status.jsonl",
-    "manifest_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v2.json"
+    "manifest_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v2.json",
+    "adjudicated_batch_2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_batch2_adjudicated.jsonl",
+    "adjudicated_decisions_batch_2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_batch2_adjudicated.jsonl",
+    "effective_crosswalk_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_v2_adjudicated.jsonl",
+    "decision_ledger_v3": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_decisions_v3_adjudicated.jsonl",
+    "manifest_v3": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_claim_proposition_source_crosswalk_manifest_v3.json",
+    "completion_tests": "normative_change_lab/tests/test_http007_claim_proposition_source_crosswalk_completion_v2.py",
+    "complete_ratification": {
+      "date": "2027-01-01",
+      "batches_ratified": 2,
+      "claim_rows_ratified": 8,
+      "direct_shared_evidence_pointer_links": 7,
+      "contextual_only_links": 2,
+      "pending_claim_rows": 0
+    }
   }
 }
