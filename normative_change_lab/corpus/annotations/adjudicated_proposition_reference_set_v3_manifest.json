@@ -106,15 +106,24 @@
     },
     "http007_contextual_force_candidates": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl",
-      "count": 5
+      "count": 5,
+      "blob_sha": "0ba576345575365d83d9c506216d58022ceb39c4"
     },
     "http007_version_contexts": {
       "path": "normative_change_lab/corpus/episodes/HTTP-007/versioned_requirement_contexts_v1.jsonl",
-      "count": 3
+      "count": 3,
+      "blob_sha": "c43fb7094908d0be08280d6a6eceedc03d84c515"
     },
     "http007_published_predecessor_context": {
       "path": "normative_change_lab/corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl",
-      "count": 1
+      "count": 1,
+      "blob_sha": "a5ded246a3d0e8213ff56b47d928df0db5569ee1"
+    },
+    "candidate_review_queue": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
+      "blob_sha": "3cba1932f702549f7bbf46cc17ad982089f4383f",
+      "count": 8,
+      "status": "all researcher_ratified_adjudicated"
     }
   },
   "decisions": [

@@ -109,3 +109,6 @@ The machine-readable case selection matrix is `normative_change_lab/corpus/case_
 
 
 **HTTP-007 adjudication status:** all five inherited-force candidates have been researcher-ratified. See the [34-record v3 cumulative reference set](../corpus/annotations/adjudicated_propositions_v3.jsonl), [HTTP-007 source provenance](../corpus/annotations/http007_adjudicated_source_provenance_v1.jsonl), [four relation edges](../corpus/annotations/http007_proposition_relations_v1.jsonl), and [five researcher decisions](../corpus/annotations/http007_researcher_decisions_v1.jsonl). No new model performance results are claimed.
+
+
+**Reference-set status (2027-01-01):** cumulative v3 contains 34 researcher-ratified proposition records across HTTP-003, HTTP-004, HTTP-006 and HTTP-007. The five HTTP-007 inherited-force references cover one focal requirement family over RFC 7234, PR base, PR head, merge result and RFC 9111. HTTP-010 proposition-level unchanged-rule references remain the principal missing case for the five-case evaluation.
