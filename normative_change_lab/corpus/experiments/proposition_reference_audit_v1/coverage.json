@@ -23,7 +23,7 @@
     "episodes_without_adjudicated_propositions": [],
     "provisional_focal_records": 11,
     "provisional_adjacent_or_contextual_records": 5,
-    "focality_classification_status": "HTTP-006 and HTTP-007 reference families and relations researcher-ratified; focality split for original 16 v1 records remains analyst classification pending researcher confirmation",
+    "focality_classification_status": "The separate 16-record HTTP-003/HTTP-004 scope crosswalk has been researcher-ratified as seven focal and nine contextual/control propositions; HTTP-006 and HTTP-007 reference families and relations are also researcher-ratified. See scope_adjudication and its adjudicated crosswalk.",
     "exact_pinned_source_span_alignments": 40,
     "records_with_evidence_and_source_record_ids": 41,
     "records_without_evidence_and_source_record_ids": 5,
