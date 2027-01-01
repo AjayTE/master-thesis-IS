@@ -47,3 +47,10 @@ One batch contains all five claims: C01–C05. The proposed disposition is to ac
 ## Reproducibility and limitations
 
 The proposal records source hashes for claims, episode evidence, cumulative proposition gold, proposition source provenance and HTTP-010 researcher decisions. Tests have been authored but not executed. The existing twelve proposition spans were researcher-led, AI-assisted source adjudications; the separate dialogue A/B track does not establish independent proposition-span annotation reliability.
+## Ratification outcome — Batch 1 complete
+
+All five claim rows (C01–C05) were explicitly researcher-ratified exactly as proposed on 2027-01-01. The effective v2 adjudicated crosswalk contains 27 direct shared-evidence-pointer links and zero contextual-only links. The direct distribution is C01=0, C02=0, C03=9, C04=9, C05=9; C01 and C02 remain deliberately proposition-unlinked.
+
+The 27 pointer instances cover all twelve distinct researcher-ratified HTTP-010 proposition spans across three families and four version states. E05 continues to trace PR head and merge separately although they share a section blob; these are not independent observations. Remaining evidence without direct proposition pointers is preserved claim by claim: C01 E01/E02; C02 E02/E03/E07; C03 E03; C04 none; C05 E01/E02/E03.
+
+The original proposal and initial pending decision ledger remain unchanged as review history. New outputs are the Batch 1 adjudicated layer, Batch 1 decision ledger, v2 effective crosswalk, consolidated decision ledger v2 and ratification manifest v2. The twelve proposition gold records, source provenance and nine temporal relation edges are unchanged. Tests are authored but not executed.
