@@ -1,0 +1,128 @@
+{
+  "schema_version": "3.0.0",
+  "manifest_id": "CROSS-CASE-ADJUDICATED-REFERENCE-SET-V3",
+  "created_on": "2027-01-01",
+  "status": "researcher_ratified_partial_cross_case_reference_set",
+  "counts": {
+    "cumulative_propositions": 34,
+    "pre_existing_v2_propositions": 29,
+    "new_http007_propositions": 5,
+    "http007_requirement_families": 1,
+    "http007_version_specific_propositions": 5,
+    "http007_inherited_force_propositions": 5,
+    "http007_relation_edges": 4,
+    "http007_researcher_decisions": 5,
+    "researcher_decisions_cumulative": 11,
+    "relation_edges_cumulative": 13,
+    "provenance_rows_cumulative": 34
+  },
+  "case_coverage": {
+    "HTTP_003": 9,
+    "HTTP_004": 7,
+    "HTTP_006": 13,
+    "HTTP_007": 5,
+    "HTTP_010": 0
+  },
+  "versioned_proposition_families": {
+    "HTTP_006": {
+      "propositions": 13,
+      "families": 5,
+      "relations": 9,
+      "decisions": 6
+    },
+    "HTTP_007": {
+      "propositions": 5,
+      "families": 1,
+      "relations": 4,
+      "decisions": 5,
+      "versions": [
+        {
+          "version_id": "RFC7234-2014-06",
+          "version_order": 0,
+          "role": "published_predecessor_standard"
+        },
+        {
+          "version_id": "ddc769a6954324e481a49bf6a04692eb8c4763c4",
+          "version_order": 1,
+          "role": "pr_base"
+        },
+        {
+          "version_id": "93f0cace285ab9496d09ca4ec9e6a89a69268055",
+          "version_order": 2,
+          "role": "pr_head"
+        },
+        {
+          "version_id": "cd4b9f59c7642bf3aacc2abb418ee9462ec9c750",
+          "version_order": 3,
+          "role": "merge_result"
+        },
+        {
+          "version_id": "RFC9111-2022-06",
+          "version_order": 4,
+          "role": "published_standard"
+        }
+      ]
+    }
+  },
+  "provenance": {
+    "existing_v1_span_provenance": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_proposition_span_provenance_v1.jsonl",
+      "count": 16
+    },
+    "http006_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http006_adjudicated_source_provenance_v1.jsonl",
+      "count": 13
+    },
+    "http007_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http007_adjudicated_source_provenance_v1.jsonl",
+      "count": 5
+    }
+  },
+  "outputs": {
+    "cumulative_gold": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v3.jsonl",
+      "count": 34
+    },
+    "http007_source_provenance": {
+      "path": "normative_change_lab/corpus/annotations/http007_adjudicated_source_provenance_v1.jsonl",
+      "count": 5
+    },
+    "http007_relations": {
+      "path": "normative_change_lab/corpus/annotations/http007_proposition_relations_v1.jsonl",
+      "count": 4
+    },
+    "http007_researcher_decisions": {
+      "path": "normative_change_lab/corpus/annotations/http007_researcher_decisions_v1.jsonl",
+      "count": 5
+    },
+    "http007_provenance_schema": {
+      "path": "normative_change_lab/schemas/http007_adjudicated_source_provenance.schema.json"
+    }
+  },
+  "inputs": {
+    "frozen_v2_gold": {
+      "path": "normative_change_lab/corpus/annotations/adjudicated_propositions_v2.jsonl",
+      "count": 29
+    },
+    "http007_contextual_force_candidates": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl",
+      "count": 5
+    },
+    "http007_version_contexts": {
+      "path": "normative_change_lab/corpus/episodes/HTTP-007/versioned_requirement_contexts_v1.jsonl",
+      "count": 3
+    },
+    "http007_published_predecessor_context": {
+      "path": "normative_change_lab/corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl",
+      "count": 1
+    }
+  },
+  "decisions": [
+    "HTTP-007-DEC-01",
+    "HTTP-007-DEC-02",
+    "HTTP-007-DEC-03",
+    "HTTP-007-DEC-04",
+    "HTTP-007-DEC-05"
+  ],
+  "evaluation_caution": "The original 16-row rule-baseline diagnostic remains tied to v1 only. The 34-row v3 reference set contains HTTP-003, HTTP-004, HTTP-006 and the focal HTTP-007 status-understanding family; HTTP-010 still has no proposition-level gold. This is not a complete five-case benchmark, and no new system performance score is claimed."
+}
