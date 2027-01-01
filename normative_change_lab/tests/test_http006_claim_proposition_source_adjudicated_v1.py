@@ -9,15 +9,15 @@ def read_jsonl(path):
     return [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
 
 
-def test_batch1_claim_proposition_ratification_records_five_decisions():
+def test_final_claim_proposition_ratification_records_all_nine_decisions():
     adjudicated = read_jsonl(AUDIT / "http006_claim_proposition_source_crosswalk_v1_adjudicated.jsonl")
     decisions = read_jsonl(AUDIT / "http006_claim_proposition_source_decisions_v1.jsonl")
     proposed = read_jsonl(AUDIT / "http006_claim_proposition_source_crosswalk_v1_proposed.jsonl")
-    assert len(adjudicated) == 5
-    assert {row["claim_id"] for row in adjudicated} == {f"HTTP-006-C{i:02d}" for i in range(1, 6)}
+    assert len(adjudicated) == 9
+    assert {row["claim_id"] for row in adjudicated} == {f"HTTP-006-C{i:02d}" for i in range(1, 10)}
     assert len(decisions) == 9
-    assert sum(row["status"] == "researcher_ratified" for row in decisions) == 5
-    assert sum(row["status"] == "pending_researcher_ratification" for row in decisions) == 4
+    assert all(row["status"] == "researcher_ratified" for row in decisions)
+    assert all(row["decision"] == "accept_as_proposed" for row in decisions)
     assert len(proposed) == 9
     assert all(row["status"] == "pending_researcher_review" for row in proposed)
 
