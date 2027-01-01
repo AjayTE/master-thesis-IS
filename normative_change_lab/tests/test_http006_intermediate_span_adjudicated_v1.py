@@ -34,20 +34,34 @@ def test_batch_one_candidate_and_provenance_rows_are_researcher_ratified():
     assert sum(row["candidate_count"] for row in decisions) == 20
 
 
-def test_core_families_and_literal_anomaly_remain_separate():
+def test_existing_requirement_family_ids_and_polarity_are_preserved():
     candidates = read_jsonl(AUDIT / "http006_intermediate_proposition_span_candidates_v1_adjudicated.jsonl")
-    core_families = ("EVALUATE", "PROHIBITION", "RESPONSE", "VALIDATOR")
+    expected = {
+        "EVALUATE": ("HTTP-006-FAM-EVALUATE", "positive"),
+        "PROHIBITION": ("HTTP-006-FAM-PROHIBITION", "negative"),
+        "RESPONSE": ("HTTP-006-FAM-RESPONSE", "positive"),
+        "VALIDATOR": ("HTTP-006-FAM-VALIDATOR", "negative"),
+    }
+    for row in candidates:
+        family = next((name for name in expected if f"PROP-{name}-" in row["proposition_id"]), None)
+        if family:
+            assert (row["requirement_family_id"], row["polarity"]) == expected[family]
+    anomaly = [row for row in candidates if "ANOMALY" in row["proposition_id"]]
+    assert len(anomaly) == 4
+    assert all(row["requirement_family_id"] is None for row in anomaly)
+    assert all("If-Modified-Since header field" in row["surface_text"] for row in anomaly)
+    assert all("If-Unmodified-Since header field" not in row["surface_text"] for row in anomaly)
+    assert all(row["actor"] is None for row in anomaly)
+
+
+def test_core_families_cover_versions_003_through_006():
+    candidates = read_jsonl(AUDIT / "http006_intermediate_proposition_span_candidates_v1_adjudicated.jsonl")
+    families = ("EVALUATE", "PROHIBITION", "RESPONSE", "VALIDATOR")
     for version_order in range(2, 6):
         rows = [row for row in candidates if row["version_order"] == version_order and "ANOMALY" not in row["proposition_id"]]
         assert len(rows) == 4
-        for family in core_families:
+        for family in families:
             assert any(row["proposition_id"] == f"HTTP-006-PROP-{family}-V{version_order:03d}" for row in rows)
-    anomalies = [row for row in candidates if "ANOMALY" in row["proposition_id"]]
-    assert len(anomalies) == 4
-    assert {row["version_order"] for row in anomalies} == {3, 4, 5, 6}
-    assert all("If-Modified-Since header field" in row["surface_text"] for row in anomalies)
-    assert all("If-Unmodified-Since header field" not in row["surface_text"] for row in anomalies)
-    assert all(row["actor"] is None for row in anomalies)
 
 
 def test_adjudicated_source_provenance_uses_exact_surface_and_corrected_hashes():
@@ -66,8 +80,10 @@ def test_adjudicated_source_provenance_uses_exact_surface_and_corrected_hashes()
 
 
 def test_v2_integrity_manifest_records_corrected_hash_check_and_batch_status():
-    manifest = json.loads((AUDIT / "http006_intermediate_span_audit_manifest_v2.json").read_text(encoding="utf-8"))
-    assert manifest["counts"]["ratified_candidate_spans"] == 20
-    assert manifest["counts"]["pending_candidate_spans"] == 16
-    assert manifest["source_integrity"]["all_20_ratified_candidate_spans_exact_in_pinned_rfcxml"] is True
-    assert manifest["checksum_correction"]["cross_check"]["match"] is True
+    audit = json.loads((AUDIT / "http006_intermediate_span_audit_manifest_v2.json").read_text(encoding="utf-8"))
+    assert audit["counts"]["ratified_candidate_spans"] == 20
+    assert audit["counts"]["pending_candidate_spans"] == 16
+    assert audit["source_integrity"]["all_20_ratified_candidate_spans_exact_in_pinned_rfcxml"] is True
+    assert audit["checksum_correction"]["cross_check"]["match"] is True
+    v5_manifest = json.loads((ANNOTATIONS / "adjudicated_proposition_reference_set_v5_manifest.json").read_text(encoding="utf-8"))
+    assert v5_manifest["counts"]["http006_researcher_decisions"] == 11

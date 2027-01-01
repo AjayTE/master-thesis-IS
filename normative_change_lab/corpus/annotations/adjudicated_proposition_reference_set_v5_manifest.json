@@ -25,7 +25,10 @@
     "new_http006_intermediate_propositions": 20,
     "http006_intermediate_source_provenance_rows": 20,
     "http006_intermediate_researcher_decisions": 5,
-    "http006_intermediate_candidate_spans_pending": 16
+    "http006_intermediate_candidate_spans_pending": 16,
+    "http006_researcher_decisions": 11,
+    "http006_focal_versioned_propositions": 8,
+    "http006_companion_versioned_propositions": 21
   },
   "case_coverage": {
     "HTTP_003": 9,
@@ -50,7 +53,8 @@
         "HTTP-006-VERSION-008",
         "HTTP-006-VERSION-009",
         "HTTP-006-VERSION-010"
-      ]
+      ],
+      "core_requirement_families": 4
     },
     "HTTP_007": {
       "propositions": 5,
