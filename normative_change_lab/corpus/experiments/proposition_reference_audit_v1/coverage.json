@@ -607,7 +607,33 @@
       "direct_shared_evidence_pointer_links": 22,
       "contextual_proposition_links": 3,
       "status": "proposed_pending_researcher_review",
-      "direct_link_semantics": "shared_episode_evidence_pointer_not_independent_evidence_claim"
+      "direct_link_semantics": "shared_episode_evidence_pointer_not_independent_evidence_claim",
+      "review_batches": {
+        "batch_1": {
+          "claims": [
+            "HTTP-006-C01",
+            "HTTP-006-C02",
+            "HTTP-006-C03",
+            "HTTP-006-C04",
+            "HTTP-006-C05"
+          ],
+          "status": "pending_researcher_ratification"
+        },
+        "batch_2": {
+          "claims": [
+            "HTTP-006-C06",
+            "HTTP-006-C07",
+            "HTTP-006-C08",
+            "HTTP-006-C09"
+          ],
+          "status": "pending_researcher_ratification"
+        }
+      },
+      "ratified_claim_rows": 0,
+      "pending_claim_rows": 9,
+      "decisions_ledger": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_decisions_v1.jsonl",
+      "decision_schema": "normative_change_lab/schemas/http006_claim_proposition_source_decision.schema.json",
+      "integrity_tests": "normative_change_lab/tests/test_http006_claim_proposition_source_decisions_v1.py"
     },
     "version_coverage_gap": {
       "contexts_with_no_adjudicated_proposition_span": 8,
@@ -673,7 +699,10 @@
       "discussion_schema": "normative_change_lab/schemas/http006_discussion_claim_crosswalk.schema.json",
       "claim_proposition_schema": "normative_change_lab/schemas/http006_claim_proposition_source_crosswalk.schema.json",
       "integrity_tests": "normative_change_lab/tests/test_http006_evidence_chain_crosswalk_v1_proposed.py",
-      "adjudicated_discussion_claim_crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_discussion_claim_crosswalk_v1_adjudicated.jsonl"
+      "adjudicated_discussion_claim_crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_discussion_claim_crosswalk_v1_adjudicated.jsonl",
+      "claim_proposition_source_decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_decisions_v1.jsonl",
+      "claim_proposition_source_decision_schema": "normative_change_lab/schemas/http006_claim_proposition_source_decision.schema.json",
+      "claim_proposition_source_integrity_tests": "normative_change_lab/tests/test_http006_claim_proposition_source_decisions_v1.py"
     },
     "note": "All 16 HTTP-006 discussion-to-claim mappings have now been researcher-ratified across four batches. The separate claim-to-proposition/source crosswalk remains proposed and unratified. The underlying 9 claims, 13 HTTP-006 proposition records, 13 evidence rows, 11 version contexts and source-provenance sidecar are unchanged. No missing proposition span or evidence ID has been fabricated.",
     "ratified_discussion_units": 16,
