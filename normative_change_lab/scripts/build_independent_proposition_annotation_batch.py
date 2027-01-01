@@ -16,7 +16,7 @@ def read_jsonl(path: Path) -> list[dict[str, Any]]:
     return rows
 
 def write_jsonl(path: Path, rows: list[dict[str, Any]]) -> None:
-    path.write_text(''.join(json.dumps(x,ensure_ascii=False,sort_keys=True)+'\\n' for x in rows),encoding='utf-8')
+    path.write_text(''.join(json.dumps(x,ensure_ascii=False,sort_keys=True)+'\n' for x in rows),encoding='utf-8')
 
 def digest(text: str) -> str:
     return hashlib.sha256(text.encode('utf-8')).hexdigest()
@@ -83,7 +83,7 @@ def main() -> int:
     if len(alignment)!=82: raise ValueError(f'Expected 82 aligned gold references, got {len(alignment)}')
     packets={}
     for label in ('A','B'):
-        ordered=sorted(sources,key=lambda x:fnv1a32(f'annotator-{label}|{x[\"annotation_id\"]}'))
+        ordered=sorted(sources,key=lambda x:fnv1a32("annotator-{}|{}".format(label,x["annotation_id"])))
         packets[label]=[make_packet_row(x,i+1) for i,x in enumerate(ordered)]
     args.output_dir.mkdir(parents=True,exist_ok=True)
     write_jsonl(args.output_dir/'annotator_a_blind_v1.jsonl',packets['A'])
