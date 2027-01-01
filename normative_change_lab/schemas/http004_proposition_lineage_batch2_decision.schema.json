@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http004-proposition-lineage-batch2-decision.schema.json",
+  "title": "HTTP-004 proposition-lineage batch 2 researcher decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "relation_id",
+    "episode_id",
+    "review_batch",
+    "decision",
+    "status",
+    "decision_date",
+    "ratification_basis",
+    "researcher_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "decision_id": {
+      "type": "string"
+    },
+    "relation_id": {
+      "enum": [
+        "HTTP-004-LREL-006",
+        "HTTP-004-LREL-007",
+        "HTTP-004-LREL-008",
+        "HTTP-004-LREL-009"
+      ]
+    },
+    "episode_id": {
+      "const": "HTTP-004"
+    },
+    "review_batch": {
+      "const": "batch_2"
+    },
+    "decision": {
+      "enum": [
+        "accept_as_proposed",
+        "supersede_with_intermediate_checkpoint_chain"
+      ]
+    },
+    "status": {
+      "enum": [
+        "researcher_ratified",
+        "superseded_by_revised_proposal"
+      ]
+    },
+    "decision_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "ratification_basis": {
+      "type": "string"
+    },
+    "researcher_note": {
+      "type": "string"
+    }
+  }
+}
