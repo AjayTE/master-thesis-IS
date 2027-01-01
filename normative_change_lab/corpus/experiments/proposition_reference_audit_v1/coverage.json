@@ -229,8 +229,6 @@
   ],
   "next_research_actions": [
     "Complete the HTTP-010 claim-to-proposition/source crosswalk while preserving its informative-only negative-control role and unchanged normative requirements.",
-    "Complete the HTTP-003 claim-to-proposition/source crosswalk while preserving its sparse-discussion and non-monotonic modal-trajectory caveats.",
-    "Complete the HTTP-010 claim-to-proposition/source crosswalk while preserving its informative-only negative-control role and unchanged normative requirements.",
     "Design and execute the cross-case evaluation across HTTP-004/006/007 positive changes, HTTP-003's modal-trajectory stress case, and HTTP-010's unchanged-rule negative control.",
     "Establish independent proposition-span annotation reliability and run the consolidated structural/integrity tests in a reproducible environment.",
     "Complete error analysis, uncertainty and calibration review, and freeze the benchmark/reference manifests before drafting."
