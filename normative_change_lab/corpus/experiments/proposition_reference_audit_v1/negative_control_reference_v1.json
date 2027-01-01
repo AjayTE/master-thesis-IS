@@ -51,7 +51,16 @@
     "evidence_ids": [
       "HTTP-010-E04",
       "HTTP-010-E05"
-    ]
+    ],
+    "normalized_production": "WWW-Authenticate = #challenge",
+    "comparison_path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_document_comparison_v1.jsonl",
+    "present_unchanged_across": [
+      "pr_base",
+      "pr_head",
+      "merge_result",
+      "published_standard"
+    ],
+    "treatment": "syntax rule comparison; not an independent BCP14 normative proposition"
   },
   "added_informative_statement": {
     "surface_text": "Some user agents do not recognise this form, however. As a result, sending a WWW-Authenticate field value with more than one member on the same field line might not be interoperable.",
@@ -62,7 +71,58 @@
       "HTTP-010-E03",
       "HTTP-010-E05",
       "HTTP-010-E06"
-    ]
+    ],
+    "comparison_path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_document_comparison_v1.jsonl",
+    "documentary_change_path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_documentary_change_v1.jsonl",
+    "published_standard_text": "Some user agents do not recognize this form, however. As a result, sending a WWW-Authenticate field value with more than one member on the same field line might not be interoperable.",
+    "spelling_note": "The PR branch draft uses 'recognise'; RFC 9110 uses 'recognize'.",
+    "normativity_note": "Informative compatibility warning; no new BCP 14 requirement."
   },
-  "interpretation": "A successful system should report an informative/documentary delta while predicting no focal normative rule delta. The negative control is not a no-documentary-change case."
+  "interpretation": "A successful system should report an informative/documentary delta while predicting no focal normative rule delta. The negative control is not a no-documentary-change case.",
+  "proposition_candidate_package": {
+    "status": "source_verified_candidates_pending_researcher_review_not_gold",
+    "candidate_path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_unchanged_rule_candidates_v1.jsonl",
+    "count": 12,
+    "families": [
+      {
+        "requirement_family_id": "HTTP-010-FAM-SERVER-401-MUST-CHALLENGE",
+        "version_specific_candidates": 4
+      },
+      {
+        "requirement_family_id": "HTTP-010-FAM-SERVER-MAY-OTHER-RESPONSES",
+        "version_specific_candidates": 4
+      },
+      {
+        "requirement_family_id": "HTTP-010-FAM-PROXY-MUST-NOT-MODIFY",
+        "version_specific_candidates": 4
+      }
+    ],
+    "version_context_path": "normative_change_lab/corpus/episodes/HTTP-010/http010_versioned_requirement_contexts_v1.jsonl",
+    "version_context_count": 4,
+    "grammar_comparison_path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_document_comparison_v1.jsonl",
+    "documentary_change_path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_documentary_change_v1.jsonl",
+    "note": "These are proposed references only. None is added to adjudicated_propositions_v3.jsonl until researcher review. The grammar production is modelled as a syntactic comparison record rather than a normative proposition. The informative warning is a separate documentary change."
+  },
+  "source_reference_versions": [
+    {
+      "version_id": "298e0ce67e793dddea0fb4a294a19e7f3660b4b2",
+      "role": "pr_base",
+      "blob_sha": "4081e84c811f54e8378d81243f94c65fe9cd9c55"
+    },
+    {
+      "version_id": "4abe5262608b5b1e75cc25af854eec40a72367ac",
+      "role": "pr_head",
+      "blob_sha": "757d9fd775092b5d96c7fc06ab3b39952b8571cc"
+    },
+    {
+      "version_id": "c9b6682853e04071695e9d9d314520c41e60297e",
+      "role": "merge_result",
+      "blob_sha": "757d9fd775092b5d96c7fc06ab3b39952b8571cc"
+    },
+    {
+      "version_id": "RFC9110-2022-06",
+      "role": "published_standard",
+      "document_uri": "https://www.rfc-editor.org/rfc/rfc9110.html#section-11.6.1"
+    }
+  ]
 }
