@@ -64,3 +64,39 @@ def test_http006_decision_ledger_has_ten_ratified_and_six_pending_units():
     batch2 = {row["annotation_id"]: row for row in ratified if row["review_batch"] == "batch_2"}
     assert set(batch2) == {f"DM-{i:03d}" for i in range(6, 11)}
     assert all(row["decision"] == "accept_as_proposed" for row in batch2.values())
+
+
+
+def test_http006_adjudicated_crosswalk_records_three_ratified_batches_and_preserves_dm012_interpretive_caveat():
+    rows = read_jsonl(AUDIT / "http006_discussion_claim_crosswalk_v1_adjudicated.jsonl")
+    assert len(rows) == 15
+    assert {row["annotation_id"] for row in rows} == {f"DM-{i:03d}" for i in range(1, 16)}
+    assert all(row["adjudication_status"] == "researcher_ratified" for row in rows)
+    by_id = {row["annotation_id"]: row for row in rows}
+    expected = {
+        "DM-011": ["HTTP-006-C07"],
+        "DM-012": ["HTTP-006-C07", "HTTP-006-C09"],
+        "DM-013": ["HTTP-006-C06", "HTTP-006-C07"],
+        "DM-014": ["HTTP-006-C07"],
+        "DM-015": ["HTTP-006-C07"],
+    }
+    for annotation_id, claim_ids in expected.items():
+        assert [link["claim_id"] for link in by_id[annotation_id]["adjudicated_claim_links"]] == claim_ids
+    assert by_id["DM-012"]["adjudication_rationale"].find("not evidence of causal adoption") >= 0
+    assert by_id["DM-011"]["episode_evidence_trace"]["status"] == "named_member_of_aggregate_review_evidence"
+    assert by_id["DM-012"]["episode_evidence_trace"]["status"] == "named_member_of_aggregate_review_evidence"
+    assert by_id["DM-013"]["episode_evidence_trace"]["status"] == "named_member_of_aggregate_review_evidence"
+    assert all(row["adjudicated_proposition_context_ids"] == [] for row in rows)
+
+
+def test_http006_decision_ledger_has_fifteen_ratified_and_one_pending_unit():
+    rows = read_jsonl(AUDIT / "http006_discussion_claim_decisions_v1.jsonl")
+    assert len(rows) == 16
+    ratified = [row for row in rows if row["status"] == "researcher_ratified"]
+    pending = [row for row in rows if row["status"] == "pending_researcher_ratification"]
+    assert len(ratified) == 15
+    assert len(pending) == 1
+    assert pending[0]["annotation_id"] == "DM-016"
+    batch3 = {row["annotation_id"]: row for row in ratified if row["review_batch"] == "batch_3"}
+    assert set(batch3) == {f"DM-{i:03d}" for i in range(11, 16)}
+    assert all(row["decision"] == "accept_as_proposed" for row in batch3.values())
