@@ -737,7 +737,7 @@
       "claim_proposition_source_adjudicated_schema": "normative_change_lab/schemas/http006_claim_proposition_source_adjudicated.schema.json",
       "claim_proposition_source_ratification_tests": "normative_change_lab/tests/test_http006_claim_proposition_source_adjudicated_v1.py"
     },
-    "note": "All 16 HTTP-006 discussion-to-claim mappings have now been researcher-ratified across four batches. The separate claim-to-proposition/source crosswalk remains proposed and unratified. The underlying 9 claims, 13 HTTP-006 proposition records, 13 evidence rows, 11 version contexts and source-provenance sidecar are unchanged. No missing proposition span or evidence ID has been fabricated.",
+    "note": "All 16 discussion-to-claim mappings and all nine claim-to-proposition/source rows are researcher-ratified. Discussion-to-claim adjudication contains 17 links; claim-to-proposition/source adjudication contains 22 shared-evidence-pointer links and three contextual-only links. These pointer relations are not independent evidence votes. Eight intermediate pinned contexts VERSION-003 through VERSION-010 still lack source-specific proposition spans; this gap is preserved. The underlying 9 claims, 13 proposition records, 13 evidence rows, 11 version contexts and source-provenance sidecar are unchanged.",
     "ratified_discussion_units": 16,
     "pending_discussion_units": 0,
     "ratified_discussion_claim_links": 17,
