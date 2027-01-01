@@ -32,7 +32,7 @@ def test_partial_discussion_and_lineage_coverage_is_not_overstated():
     tasks = {x['task_id']: x for x in p['task_specs']}
     assert tasks['T2_discussion_to_claim_alignment']['available_reference']['episodes'] == ['HTTP-004', 'HTTP-006']
     assert tasks['T8_end_to_end_evidence_chain_reconstruction']['status'] == 'partial_only_two_cases_have_discussion_to_claim_gold'
-    assert tasks['T5_proposition_lineage_and_temporal_alignment']['available_reference']['ratified_edges'] == 32
+    assert tasks['T5_proposition_lineage_and_temporal_alignment']['available_reference']['adjudicated_edges'] == 32
 
 def test_claim_source_links_are_documentary_not_entailment_labels():
     p = load_plan()
