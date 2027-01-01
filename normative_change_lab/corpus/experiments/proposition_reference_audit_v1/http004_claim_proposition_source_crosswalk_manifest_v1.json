@@ -12,11 +12,11 @@
     "direct_pointer_proposals": 16,
     "contextual_link_proposals": 2,
     "claims_with_direct_pointers": 6,
-    "claims_with_contextual_only_or_additional_links": 2,
     "claims_without_any_proposition_link": 2,
     "pending_decisions": 8,
     "pending_claim_rows": 8,
-    "ratified_claim_rows": 0
+    "ratified_claim_rows": 0,
+    "claims_with_contextual_links": 2
   },
   "claim_link_counts": {
     "HTTP-004-C01": {
