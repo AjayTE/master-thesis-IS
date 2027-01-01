@@ -1,7 +1,7 @@
 # HTTP-004 proposition lineage — batch 2 ratification and amendment
 
 **Decision date:** 2027-01-01  
-**Status:** LREL-006–008 researcher-ratified; LREL-009 superseded; replacement edges LREL-010–011 proposed and pending.
+**Status:** LREL-006–008 and LREL-010–011 researcher-ratified; LREL-009 superseded; no active lineage relation remains pending.
 
 ## Decisions recorded
 
@@ -31,13 +31,13 @@ The draft is stored as an external source candidate with a section-level locator
 | LREL-010 | PR merge result → draft-ietf-httpbis-semantics-19 §4.1 | Recommendation retained in the intermediate Internet-Draft. |
 | LREL-011 | draft-ietf-httpbis-semantics-19 §4.1 → RFC 9110 §2.3 | Same recommendation carried into the published standard. |
 
-Both replacement relations remain `pending_researcher_ratification`. The user approved adding the checkpoint and splitting the link; this note does not treat the two new proposition-lineage edges as already adjudicated. They are presented as the next review batch.
+The user explicitly ratified both replacement relations. The decisions and adjudicated edges are now recorded in separate machine-readable files; the proposal remains unchanged as review history.
 
 ## Resulting status
 
 - LREL-001–008: eight researcher-ratified temporal lineage relations.
 - LREL-009: superseded by the refined checkpoint chain; not accepted as an edge.
-- LREL-010–011: two pending proposed relations.
+- LREL-010–011: two researcher-ratified replacement relations.
 - The original nine-edge v1 proposal remains immutable review history.
 - The active candidate sequence now has seven source snapshots, including draft-19 and RFC 9110 at the final two positions.
 - The cumulative 46-record proposition reference set, its proposition spans, and the HTTP-004 discussion-to-claim crosswalk remain unchanged.
@@ -50,6 +50,30 @@ Both replacement relations remain `pending_researcher_ratification`. The user ap
 - `http004_proposition_lineage_draft19_source_provenance_v1.jsonl`
 - `http004_proposition_lineage_relations_v1_adjudicated.jsonl` (now eight ratified relations)
 - `http004_proposition_lineage_batch2_decisions_v1.jsonl`
+- `http004_proposition_lineage_amendment1_decisions_v1.jsonl`
 - `test_http004_proposition_lineage_batch2_amendment.py`
 
 Integrity tests are authored but not executed.
+
+## Final amendment ratification — draft-19 bridge accepted
+
+**Decision:** Both replacement edges were explicitly researcher-ratified on 1 January 2027.
+
+| Relation | Accepted interpretation |
+|---|---|
+| LREL-010 | The generalized 8,000-octet URI recommendation is retained from the PR merge into draft-ietf-httpbis-semantics-19 §4.1. |
+| LREL-011 | The same recommendation in draft-19 §4.1 is carried into published RFC 9110 §2.3. |
+
+The two decisions are recorded in `http004_proposition_lineage_amendment1_decisions_v1.jsonl`. Both edges have been appended to the adjudicated relation layer. The amendment proposal file remains unchanged as the proposed version submitted for review. LREL-009 remains superseded and is not included in the adjudicated relation layer.
+
+## Final active-lineage status
+
+- LREL-001–008, LREL-010 and LREL-011: **ten researcher-ratified temporal lineage relations**.
+- LREL-009: superseded; not a current lineage edge.
+- Pending active lineage relations: **zero**.
+- The seven-node active candidate sequence includes RFC 7230 predecessor context, the draft commit checkpoints, draft-19 and RFC 9110.
+- The cumulative proposition reference set remains at 46 records. No proposition spans were altered, and draft-19 remains a lineage candidate/source checkpoint rather than a new v4 proposition-span row.
+- The broader five-case benchmark remains partial pending complete claim-to-discussion-to-proposition-to-version-to-source crosswalks.
+
+The amendment decision schema and the batch-2 integrity test were updated to cover the ratified edges. Tests remain authored but not executed.
+
