@@ -186,7 +186,7 @@ These formulae are a proposed abstraction, not a replacement for the exact RFCXM
 | HTTP-006-REF-CAND-002 | Accept the exact PR-merge focal span | Use condition explicitisation/applicability specification as the proposed relation; retain uncertainty about the baseline's no-date semantics |
 | HTTP-006-REF-CAND-003 | Accept as a separate published-standard proposition | Link as substantively aligned, non-verbatim explicit outcome, not as an identical PR successor |
 
-These are analytical recommendations only. All three remain pending researcher ratification.
+These are analytical recommendations only. All three remain pending researcher ratification. The version-relation classification for the baseline-to-PR proposition has since been researcher-approved; this does not accept or gold any of the three proposition candidates.
 
 ## 10. Proposed additions to the reference data
 
@@ -200,7 +200,7 @@ The three companion requirements should not automatically be counted as three ad
 
 ## 11. Researcher decisions still required
 
-1. Is the baseline-to-PR relationship best labelled condition explicitisation/applicability specification, rather than unqualified scope narrowing?
+1. **Approved 2027-01-01:** classify the baseline-to-PR relationship as `condition_explicitation_and_applicability_specification`, rather than unqualified scope narrowing. This decision covers the relationship label only; it does not settle every semantic consequence of the baseline's under-specified no-date case.
 2. Should the response obligation and validator prohibition be separate sibling/child proposition records, or structured subclauses of the focal proposition?
 3. Is the PR-to-RFC relation appropriately represented as substantively aligned but non-verbatim?
 4. Should the erroneous intermediate If-Modified-Since sentence be treated as an anomaly and excluded from the focal IUS proposition gold?
