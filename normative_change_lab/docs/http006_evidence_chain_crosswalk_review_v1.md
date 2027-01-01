@@ -169,7 +169,7 @@ The current proposal contains 22 direct shared-pointer links and three contextua
 
 **Recommendation:** accept C01 and C02 with no proposition links; accept C03 and C04 with their existing contextual-only relation to the published RFC proposition; accept C05's four exact shared-E04 pointers with the explicit companion-clause caveat for VALIDATOR-V000 and no fabricated spans for VERSION-009/010.
 
-**Do you ratify the C01–C05 claim-to-proposition/source mappings as described, including the contextual-only status for C03/C04 and the source-pointer-only caveat for C05 → VALIDATOR-V000?**
+**Batch 1 review question — closed:** The user ratified the C01–C05 mappings as described, including the contextual-only status for C03/C04 and the source-pointer-only caveat for C05 → VALIDATOR-V000. The decision is recorded in the adjudicated crosswalk and ledger.
 
 A separate nine-row [decision ledger](../corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_decisions_v1.jsonl) records the claim-level decisions. At the initial proposal stage all nine rows were pending; subsequent ratifications are recorded in the adjudicated crosswalk. The original proposed crosswalk remains unchanged.
 
@@ -198,7 +198,7 @@ Files: `http006_claim_proposition_source_crosswalk_v1_adjudicated.jsonl` (five r
 
 **Recommendation:** accept C06–C09 as proposed with the stated relation semantics and coverage caveats. Keep all four rows' `evidence_ids_without_shared_proposition_pointer` intact. C06 and C09 must not be presented as complete source-history reconstructions until missing intermediate proposition spans are explicitly reviewed.
 
-**Do you ratify the C06–C09 mappings exactly as shown, treating every proposed direct edge as a shared-evidence-pointer trace (not independent evidence support) and retaining all intermediate-version gaps?**
+**Batch 2 review question — closed:** The user ratified C06–C09 exactly as proposed, treating each direct edge as a shared-evidence-pointer trace (not independent evidence support) and retaining all intermediate-version gaps. The decision is recorded in the adjudicated crosswalk and ledger.
 
 
 ## Claim-to-proposition/source batch 2 ratification — C06–C09
