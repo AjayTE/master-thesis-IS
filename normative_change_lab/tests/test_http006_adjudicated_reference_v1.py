@@ -10,6 +10,7 @@ CONTEXTS = ROOT / "corpus" / "episodes" / "HTTP-006" / "versioned_requirement_co
 RELATIONS = ROOT / "corpus" / "annotations" / "http006_proposition_relations_v1.jsonl"
 DECISIONS = ROOT / "corpus" / "annotations" / "http006_researcher_decisions_v1.jsonl"
 GRAPH = ROOT / "corpus" / "experiments" / "proposition_reference_audit_v1" / "http006_proposition_graph_draft_v1.json"
+ANOMALIES = ROOT / "corpus" / "annotations" / "http006_source_anomalies_v1.jsonl"
 
 
 def read_jsonl(path):
@@ -83,3 +84,10 @@ def test_researcher_approved_edges_and_decisions_are_explicit():
     graph_decisions = [row["decision_id"] for row in graph["researcher_decisions"]]
     assert len(graph_decisions) == 6
     assert set(graph_decisions) == decisions
+    anomalies = read_jsonl(ANOMALIES)
+    assert len(anomalies) == 1
+    assert "If-Modified-Since" in anomalies[0]["observed_text"]
+    assert "If-Unmodified-Since header field" not in anomalies[0]["observed_text"]
+    graph_anomaly = graph["source_anomalies"][0]
+    assert graph_anomaly["observed_text"] == anomalies[0]["observed_text"]
+    assert graph_anomaly["observed_text_sha256"] == anomalies[0]["observed_text_sha256"]
