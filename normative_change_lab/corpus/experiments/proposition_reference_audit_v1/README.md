@@ -33,3 +33,6 @@ The scope ratification and its integrity tests are documented in [the ratificati
 ## HTTP-004 discussion-to-claim proposal
 
 The 20-row HTTP-004 discussion-to-claim crosswalk proposal (HTTP-004_discussion_claim_crosswalk_v1_proposed.jsonl) joins all discourse units to their source-map and researcher-adjudication rows and proposes claim links. It remains pending researcher ratification. Its evidence trace separates the one issue-opening match (E01), fifteen records named inside aggregate discussion evidence E09 (bundle membership only), and four units with no exact episode evidence-catalog link. The review note (http004_discussion_claim_crosswalk_review_v1.md) explains the first five candidate links. Membership in E09 is not redistributed as individual claim support. Tests are authored but not executed.
+
+
+The crosswalk now has a separate adjudicated version. The first review batch DM-001–DM-005 has been researcher-ratified (DM-002 revised to C08 only); the original proposal remains immutable history. The DM-006–DM-010 proposals are presented in the review note and remain pending. The aggregate evidence-bundle distinction is preserved.

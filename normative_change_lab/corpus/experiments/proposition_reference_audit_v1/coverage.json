@@ -427,7 +427,7 @@
     "note": "The five scope decisions have been researcher-ratified. Scope is a separate evaluation layer and does not rewrite proposition spans or invent missing evidence/source records."
   },
   "http004_discussion_claim_crosswalk": {
-    "status": "proposed_pending_researcher_ratification",
+    "status": "partially_researcher_ratified",
     "rows": 20,
     "source_mapped_units": 20,
     "adjudication_rows": 20,
@@ -450,6 +450,24 @@
       "schema": "normative_change_lab/schemas/discussion_claim_crosswalk_candidate.schema.json",
       "tests": "normative_change_lab/tests/test_http004_discussion_claim_crosswalk_v1_proposed.py"
     },
-    "note": "E09 is retained as an aggregate discussion bundle; membership in its source list is not treated as individual claim support."
+    "note": "E09 is retained as an aggregate discussion bundle; membership in its source list is not treated as individual claim support.",
+    "ratified_rows": 5,
+    "pending_rows": 15,
+    "adjudicated_crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/HTTP-004_discussion_claim_crosswalk_v1_adjudicated.jsonl",
+    "decision_ledger": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/HTTP-004_discussion_claim_decisions_v1.jsonl",
+    "next_review_batch": [
+      "DM-006",
+      "DM-007",
+      "DM-008",
+      "DM-009",
+      "DM-010"
+    ],
+    "ratification_summary": {
+      "DM_001": "accept C01",
+      "DM_002": "modify to C08 only",
+      "DM_003": "accept C01 and C08",
+      "DM_004": "accept C08",
+      "DM_005": "accept C08"
+    }
   }
 }

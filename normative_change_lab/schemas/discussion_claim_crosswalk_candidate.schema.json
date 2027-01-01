@@ -36,10 +36,18 @@
       "maximum": 20
     },
     "proposal_status": {
-      "const": "pending_researcher_ratification"
+      "enum": [
+        "pending_researcher_ratification",
+        "researcher_ratified"
+      ]
     },
     "review_batch": {
-      "type": "string"
+      "enum": [
+        "batch_1",
+        "batch_2",
+        "batch_3",
+        "batch_4"
+      ]
     },
     "source_unit": {
       "type": "object",
@@ -124,7 +132,35 @@
           "type": "string"
         }
       }
+    },
+    "adjudication_status": {
+      "enum": [
+        "pending_researcher_ratification",
+        "researcher_ratified"
+      ]
+    },
+    "adjudicated_claim_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "adjudication_status"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string"
+          },
+          "adjudication_status": {
+            "const": "researcher_ratified"
+          }
+        }
+      }
+    },
+    "decision_id": {
+      "type": "string"
     }
   },
-  "additionalProperties": true
+  "additionalProperties": true,
+  "description": "Candidate discussion-to-claim alignment with separate researcher-ratified adjudicated layer; aggregate evidence-bundle membership must not be interpreted as direct unit-level support."
 }

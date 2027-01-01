@@ -1,54 +1,53 @@
-# HTTP-004 discussion-to-claim crosswalk — review proposal v1
+# HTTP-004 discussion-to-claim crosswalk — review and adjudication v1
 
-**Status:** proposed pending researcher ratification. Prepared 2027-01-01 from the 20 source-mapped and adjudicated HTTP-004 discourse units. No existing claim, evidence, proposition, source-map, or annotation record is modified.
+**Scope:** 20 non-empty discussion contributions. The episode has eight claims and nine evidence records. The crosswalk joins each contribution to its source locator and researcher-adjudicated discourse labels. It does not modify the source discussion corpus, episode claims/evidence, or the 46-row proposition-span gold set.
 
-## Why this layer is needed
+## Evidence-model distinction
 
-HTTP-004 has 20 non-empty discussion contributions, each with a source-map row and a researcher-adjudicated discourse annotation. The episode has eight claims and nine evidence records. The existing evidence graph contains a thread-level discussion evidence record (E09), but its notes list 15 individual contribution IDs. That is traceable source membership, not proof that each listed contribution independently supports every claim supported by E09.
+The thread-level discussion evidence record E09 names fifteen source-record IDs. This gives traceable bundle membership, but it does not mean that each contribution independently supports every claim linked from E09. The crosswalk maintains this distinction:
 
-This proposal makes three distinctions explicit:
+- one issue-opening source match (DM-001 ↔ E01);
+- fifteen source IDs listed in aggregate E09 (bundle membership only);
+- four units with no exact episode evidence-catalog link (DM-002, DM-003, DM-006 and DM-014).
 
-1. a proposed semantic link from a contribution to an episode claim;
-2. the exact source record locator for that contribution;
-3. whether an episode evidence row identifies that record, and whether that is direct item-level linkage or only membership in an aggregated thread record.
+No missing evidence IDs have been invented. Every discussion contribution still has its individual source-map URL and source ID where supplied.
 
-## Coverage audit
+## Batch 1 adjudication: DM-001–DM-005
 
-| Layer | Count | Interpretation |
-|---|---:|---|
-| Discussion units | 20 | All text-bearing units in the HTTP-004 discourse set |
-| Source-map rows | 20 | Every unit has a GitHub source locator |
-| Researcher-adjudicated discourse rows | 20 | All are joined by annotation ID |
-| Proposed discussion-to-claim records | 20 | All pending ratification |
-| Unit with same-issue opening evidence match | 1 | DM-001 ↔ E01 |
-| Units named in aggregate discussion evidence E09 | 15 | Bundle membership only; not per-unit evidence support |
-| Units without an exact episode evidence-catalog link | 4 | DM-002, DM-003, DM-006 and DM-014 |
+The researcher ratified four records as proposed and modified one mapping:
 
-The aggregate E09 record names these source-record IDs: 467091728, 467222604, 467691777, 467715437, 467715984, 467717978, 467718472, 508666292, 515215149, 282435461, 283318678, 283410222, 527039902, 527041368 and 527738691. Those IDs map to DM-004, DM-005, DM-007–DM-013 and DM-015–DM-020. The issue opening DM-001 is separately represented by E01. The four remaining units have individual source URLs/source-map records but no exact matching evidence ID in the episode catalog. No missing evidence ID is manufactured.
-
-## First review batch: DM-001–DM-005
-
-| Unit | Proposed claim link | Rationale |
+| Unit | Ratified claim(s) | Decision |
 |---|---|---|
-| DM-001 | C01 | Originating issue statement proposes moving the 8,000-octet guidance from request-line wording toward URI support in Semantics. |
-| DM-002 | C01 | Clarifies whether the intended object is URI references; a scope question, not adopted text. |
-| DM-003 | C01; C08 | Supplies concrete proposed HTTP/HTTPS scheme wording and is part of the documented deliberation. |
-| DM-004 | C08 | Direct question about lower-case “recommended” versus uppercase RECOMMENDED. |
-| DM-005 | C08 | Explains why uppercase RECOMMENDED would be a normative rather than merely editorial change. |
+| DM-001 | C01 | Accept as proposed: originating issue proposal. |
+| DM-002 | C08 only | Modify: scope-clarification question in deliberation; remove C01 because it does not originate the proposal. |
+| DM-003 | C01, C08 | Accept: concrete HTTP/HTTPS scheme-specific proposal and deliberation component. |
+| DM-004 | C08 | Accept: formal-versus-informal recommendation wording question. |
+| DM-005 | C08 | Accept: explains why uppercase RECOMMENDED is normative, not merely editorial. |
 
-The full JSONL stores the exact source text, timestamps, speaker codes, source URLs/record IDs, adjudicated discourse labels, proposed link semantics, and evidence-bundle trace for every row. Claim C08 is a case-level deliberation summary; mapping a unit to it does not mean that it is standalone proof of the final document change.
+The five decisions are recorded in `HTTP-004_discussion_claim_decisions_v1.jsonl`. The accepted claim alignments are in the separate adjudicated crosswalk; the original pending proposal file is preserved unchanged. C01 remains the only ratified claim in this batch that propagates to the two already-ratified focal HTTP-004 scheme-specific proposition records. C08 is a discussion-summary claim and does not by itself establish an individual proposition lineage.
 
-## Interpretation and limits
+## Batch 2 review: DM-006–DM-010
 
-The proposed links are not gold labels. Discourse relation_to_change is retained as annotation metadata but is not used as a substitute for claim alignment. Claims C03/C04/C05/C06/C07 are outcome, analyst-interpretation, or exact-version claims; discussion alone cannot verify the actual patch or published RFC text. Where a unit is part of deliberation but not the source of the final text, the proposal labels it as a deliberation component rather than direct textual support.
+All five candidate links point to C08, the case-level deliberation claim. The claim-level edge means “this contribution forms part of the recorded debate”, not “this contribution is direct evidence of the final wording”.
 
-The two focal scheme-specific proposition records can be derived through the existing ratified C01-to-proposition links; no new proposition edge is independently asserted here. No unit-level focal proposition candidate is derived merely from C08. The later generalized URI proposition is anchored by the existing claim/evidence/version crosswalk, not by treating a reviewer comment as the final source.
+| Unit | Proposed link | Review rationale |
+|---|---|---|
+| DM-006 | C08 | Explains why an HTTP/1.1 request-line limit does not necessarily bound the full URI value when host names are long. Technical rationale, not a proposal for the final 8,000-octet text. |
+| DM-007 | C08 | Objects to adding a separate numeric URI recommendation and points to an existing MUST parse/process constraint as an alternative. This is a material counterargument, not the adopted change. |
+| DM-008 | C08 | Supports guidance for implementers but suggests an appendix of observed implementation limits as an alternative format. |
+| DM-009 | C08 | Argues that limiting a serialized HTTP/1.1 representation is not the same as limiting the abstract URI value. |
+| DM-010 | C08 | Explains the cross-layer implementation implications of protocol-element length limits, including buffers and header representations. |
 
-## Artifacts
+The episode evidence trace marks DM-006 as lacking an exact episode evidence-catalog link; DM-007–DM-010 are named in aggregate E09, as bundle members only. All five are source-mapped and already have researcher-adjudicated discourse annotations. The proposed C08 links remain pending researcher ratification.
 
-- HTTP-004_discussion_claim_crosswalk_v1_proposed.jsonl — 20 pending unit-level candidate rows.
-- discussion_claim_crosswalk_candidate.schema.json — structural schema for the candidate record.
-- test_http004_discussion_claim_crosswalk_v1_proposed.py — integrity tests authored but not executed.
-- http004_discussion_claim_crosswalk_review_v1.md — this review note.
+## Coverage and limits
 
-The review unit is a single contribution. The first approval batch is DM-001 through DM-005; later batches can be adjudicated in groups of five. Full five-case claim-to-discussion crosswalks are not complete.
+- 20 discussion units, 20 source-map rows and 20 adjudicated discourse rows.
+- 22 proposed discussion-to-claim links across the complete case.
+- Five of the twenty unit-level claim alignments have now been researcher-ratified, including the DM-002 correction.
+- The other fifteen unit-level alignments remain proposed and pending.
+- No proposition span, evidence row or claim has been edited.
+- The HTTP-004 proposition gold remains seven records; cumulative v4 remains 46 records.
+- Integrity tests for the adjudicated crosswalk are authored but not executed.
+
+Next review batch: DM-006–DM-010.
