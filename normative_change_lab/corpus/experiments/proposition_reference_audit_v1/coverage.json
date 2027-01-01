@@ -177,6 +177,7 @@
     }
   ],
   "next_research_actions": [
+    "Review HTTP-004 proposition-lineage batch 2 (LREL-006 through LREL-009); these four proposed relations remain pending researcher ratification.",
     "Researcher-review and ratify or revise the proposed 7-focal/9-context scope crosswalk for the original HTTP-003/HTTP-004 proposition records.",
     "Complete claim-to-discussion-unit-to-proposition-to-version-to-source crosswalks for all five selected episodes before calculating end-to-end reconstruction metrics.",
     "Assess whether additional version checkpoints are needed for HTTP-003 and whether the HTTP-007/HTTP-010 families adequately cover the selected focal and negative-control questions.",
@@ -355,7 +356,8 @@
     "The five HTTP-007 proposition references are researcher-led, AI-assisted source adjudications, not independently dual-annotated proposition spans. The 41-unit discourse A/B reliability dataset is a separate annotation track.",
     "The twelve HTTP-010 proposition spans were researcher-led, AI-assisted source adjudications, not independently dual-annotated spans; the separate 37-unit discourse A/B reliability dataset does not establish proposition-span inter-annotator agreement.",
     "The three published-standard HTTP-010 proposition spans are retained with RFC Editor text-extraction line locators; no raw HTML offsets, full-document digest or Git blob SHA-1 is claimed.",
-    "The 46-record v4 set contains proposition-level gold in each of the five selected episodes, but it is not a complete five-case benchmark because full evidence-chain crosswalks and original HTTP-003/HTTP-004 focality adjudication remain outstanding."
+    "The 46-record v4 set contains proposition-level gold in each of the five selected episodes, but it is not a complete five-case benchmark because full evidence-chain crosswalks and original HTTP-003/HTTP-004 focality adjudication remain outstanding.",
+    "HTTP-004 lineage batch 1 (LREL-001 through LREL-005) is researcher-ratified in a separate temporal-lineage adjudication layer; batch 2 (LREL-006 through LREL-009) remains pending. Proposition spans and the 46-record v4 set are unchanged."
   ],
   "proposed_scope_audit": {
     "status": "historical_proposal_ratified_in_separate_adjudicated_crosswalk",
@@ -487,7 +489,7 @@
     }
   },
   "http004_proposition_lineage": {
-    "status": "proposed_pending_researcher_ratification",
+    "status": "batch_1_researcher_ratified_batch_2_pending",
     "existing_gold_nodes_reused": 3,
     "new_candidate_nodes": 6,
     "proposed_relations": 9,
@@ -501,7 +503,8 @@
           "HTTP-004-LREL-004",
           "HTTP-004-LREL-005"
         ],
-        "status": "pending_researcher_ratification"
+        "status": "researcher_ratified",
+        "ratified_relation_count": 5
       },
       "batch_2": {
         "relation_ids": [
@@ -510,7 +513,8 @@
           "HTTP-004-LREL-008",
           "HTTP-004-LREL-009"
         ],
-        "status": "pending_researcher_ratification"
+        "status": "pending_researcher_ratification",
+        "pending_relation_count": 4
       }
     },
     "source_context_rows_reused": 4,
@@ -524,8 +528,24 @@
       "review_note": "normative_change_lab/docs/http004_proposition_lineage_review_v1.md",
       "candidate_schema": "normative_change_lab/schemas/http004_proposition_lineage_candidate.schema.json",
       "relation_schema": "normative_change_lab/schemas/http004_proposition_lineage_relation.schema.json",
-      "integrity_tests": "normative_change_lab/tests/test_http004_proposition_lineage_v1_proposed.py"
+      "integrity_tests": "normative_change_lab/tests/test_http004_proposition_lineage_v1_proposed.py",
+      "adjudicated_relations": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_relations_v1_adjudicated.jsonl",
+      "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_decisions_v1.jsonl",
+      "ratification_note": "normative_change_lab/docs/http004_proposition_lineage_ratification_v1.md",
+      "adjudicated_relation_schema": "normative_change_lab/schemas/http004_proposition_lineage_adjudicated_relation.schema.json",
+      "decision_schema": "normative_change_lab/schemas/http004_proposition_lineage_decision.schema.json",
+      "ratification_integrity_tests": "normative_change_lab/tests/test_http004_proposition_lineage_batch1_adjudicated.py"
     },
-    "note": "RFC 7230 already uses uppercase RECOMMENDED. The proposed lineage therefore treats BCP 14 recommendation force as retained while actor/action remain stable and object, scope and placement are reframed. These are candidate relations, not adjudicated gold. Existing proposition v4 remains unchanged."
+    "note": "RFC 7230 already uses uppercase RECOMMENDED. The proposed lineage therefore treats BCP 14 recommendation force as retained while actor/action remain stable and object, scope and placement are reframed. These are candidate relations, not adjudicated gold. Existing proposition v4 remains unchanged.",
+    "ratified_relations": 5,
+    "pending_relations": 4,
+    "ratification": {
+      "status": "researcher_ratified_partial",
+      "date": "2027-01-01",
+      "decision": "All five batch-1 relations accepted as proposed; batch 2 remains pending.",
+      "adjudicated_relations": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_relations_v1_adjudicated.jsonl",
+      "decision_ledger": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_decisions_v1.jsonl",
+      "ratification_note": "normative_change_lab/docs/http004_proposition_lineage_ratification_v1.md"
+    }
   }
 }
