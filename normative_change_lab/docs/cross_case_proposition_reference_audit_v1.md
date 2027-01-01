@@ -24,7 +24,7 @@ This audit therefore separates four things that were previously easy to conflate
 | HTTP-006 | 9 | 13 | 11 | 13 (4 focal states + 9 companion states) | Applicability condition and explicit no-modification-date outcome |
 | HTTP-007 | 8 | 8 | 3 | 0 | Status-code-understanding requirement narrowed by a conditional list item |
 | HTTP-010 | 5 | 7 | 3 | 0 | Negative control: informative warning added, focal grammar and BCP 14 rules unchanged |
-| **Total** | **37** | **49** | **34** | **16** | Five contrasting case roles |
+| **Total** | **37** | **49** | **34** | **29** | Five contrasting case roles |
 
 There are four explicit change records (HTTP-003/004/006/007). HTTP-010 has no `changes.json` record because its role is a negative control; its claims explicitly record a zero focal normative-rule delta and a positive informative-documentary delta. The negative-control reference is now made explicit in `negative_control_reference_v1.json`.
 
@@ -65,7 +65,7 @@ Each queue record preserves the exact source span, commit/version locator, blob 
 
 The three HTTP-006 candidates have now been researcher-ratified and incorporated into the cumulative v2 proposition file. The two HTTP-007 candidates remain `pending_researcher_review_not_gold`; their list-item force is inherited from the enclosing MUST-NOT unless-list and requires contextual representation.
 
-## HTTP-006 proposition adjudication and lineage
+## 6. HTTP-006 proposition adjudication and lineage
 
 The researcher ratified all five HTTP-006 methodological decisions. The new cumulative v2 reference file adds **13 source-specific proposition records** across five families:
 
@@ -108,9 +108,9 @@ The HTTP-006 `episode.json` still described its 16-unit annotation batch as pend
 
 Only then should we calculate a full end-to-end evidence-chain score. This audit is the reference-set map and queue, not yet that score.
 
-## HTTP-006 calibration draft
+## 9. HTTP-006 calibration and machine-readable references
 
-The HTTP-006 proposition representation has been analysed in a separate researcher-review draft: [proposition graph analysis](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_adjudication_analysis_v1.md) and [machine-readable proposition graph](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_graph_draft_v1.json). The draft distinguishes the focal applicability condition from companion obligations, a temporarily implemented then withdrawn unsafe-method limitation, the intermediate field-name mismatch, and the later RFC MUST-ignore formulation. It does not promote any candidate to gold.
+The analysis is preserved in [the HTTP-006 proposition memo](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_adjudication_analysis_v1.md) and [machine-readable graph](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_graph_draft_v1.json). The cumulative [v2 proposition references](../corpus/annotations/adjudicated_propositions_v2.jsonl), [source provenance](../corpus/annotations/http006_adjudicated_source_provenance_v1.jsonl), [relation edges](../corpus/annotations/http006_proposition_relations_v1.jsonl), and [decision ledger](../corpus/annotations/http006_researcher_decisions_v1.jsonl) now contain the ratified record. The original 16-row v1 baseline diagnostic remains tied to v1 only.
 
 ## 10. Reproducibility files
 
