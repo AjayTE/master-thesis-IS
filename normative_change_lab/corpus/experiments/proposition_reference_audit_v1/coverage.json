@@ -218,23 +218,25 @@
       "provisional_focal_propositions": 0,
       "provisional_adjacent_or_contextual": 0,
       "normative_delta_status": "no focal grammar or BCP 14 obligation delta; informative interoperability warning added",
-      "reference_gap": "Twelve source-verified proposition spans are already researcher-ratified across three unchanged requirement families and four version states. The five-claim source crosswalk is proposed and pending ratification; independent proposition-span annotation reliability remains outstanding.",
+      "reference_gap": "The five-row claim-to-proposition/source crosswalk is researcher-ratified. Twelve proposition spans remain researcher-led, AI-assisted source adjudications, not independently dual-annotated spans; independent proposition-span annotation reliability remains outstanding.",
       "published_standard_context_excerpts": 1,
       "proposition_reference_candidates": 12,
       "grammar_comparison_records": 4,
       "documentary_change_records": 4,
       "proposition_candidate_status": "researcher_ratified_adjudicated",
       "reference_status": "12 researcher-ratified unchanged-rule propositions across three requirement families and four version states",
-      "claim_proposition_source_crosswalk_status": "proposed_pending_researcher_ratification",
+      "claim_proposition_source_crosswalk_status": "researcher_ratified_all_five_claim_rows",
       "claim_proposition_source_crosswalk_counts": {
         "claims": 5,
-        "proposed_direct_shared_evidence_pointer_links": 27,
-        "proposed_contextual_only_links": 0,
+        "direct_shared_evidence_pointer_links": 27,
+        "contextual_only_links": 0,
         "claims_with_direct_pointers": 3,
         "claims_without_any_proposition_link": 2,
-        "pending_claim_rows": 5,
-        "batches": {
-          "batch_1": "pending_researcher_ratification"
+        "pending_claim_rows": 0,
+        "researcher_ratified_claim_rows": 5,
+        "unique_proposition_references_linked": 12,
+        "ratification_batches": {
+          "batch_1": "researcher_ratified"
         }
       },
       "claim_proposition_source_crosswalk_distribution": {
@@ -245,12 +247,12 @@
         "HTTP-010-C05": 9
       },
       "claim_proposition_source_crosswalk_proposal": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_claim_proposition_source_crosswalk_v1_proposed.jsonl",
-      "claim_proposition_source_crosswalk_decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_claim_proposition_source_decisions_v1_proposed.jsonl",
-      "claim_proposition_source_crosswalk_manifest": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_claim_proposition_source_crosswalk_manifest_v1.json"
+      "claim_proposition_source_crosswalk_decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_claim_proposition_source_decisions_v2_adjudicated.jsonl",
+      "claim_proposition_source_crosswalk_manifest": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_claim_proposition_source_crosswalk_manifest_v2.json",
+      "claim_proposition_source_crosswalk_effective": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_claim_proposition_source_crosswalk_v2_adjudicated.jsonl"
     }
   ],
   "next_research_actions": [
-    "Researcher-review the five-row HTTP-010 claim-to-proposition/source crosswalk (27 direct pointers; zero contextual links).",
     "Design and execute the cross-case evaluation across HTTP-004/006/007 positive changes, HTTP-003's modal-trajectory stress case, and HTTP-010's unchanged-rule negative control.",
     "Establish independent proposition-span annotation reliability and run the consolidated structural/integrity tests in a reproducible environment.",
     "Complete error analysis, uncertainty and calibration review, and freeze the benchmark/reference manifests before drafting."
