@@ -480,9 +480,9 @@
     {
       "decision_id": "HTTP-006-DEC-01",
       "date": "2027-01-01",
-      "decision": "Approve condition_explicitation_and_applicability_specification as the version relation between the baseline MUST-NOT proposition and the PR-merge conditional formulation.",
-      "rationale": "The new wording explicitly makes modification-date availability part of the condition. The baseline presupposes a date comparison; the no-date case was under-specified/contested in the captured discussion. Therefore unqualified scope narrowing overstates what the baseline established.",
+      "decision": "Approve condition_explicitation_and_applicability_specification for baseline-to-PR-merge focal prohibition relation.",
       "scope": "Focal proposition family HTTP-006-FAM-PROHIBITION only.",
+      "rationale": "The revised formulation explicitly adds date availability as a condition; the baseline comparison presupposes a date and the no-date case was under-specified/contested.",
       "does_not_approve": [
         "The remaining proposition boundaries or family structure",
         "Whether companion response/validator clauses are separate records or structured subclauses",
@@ -490,13 +490,6 @@
         "Final candidate acceptance or gold status",
         "The treatment of discussion proposals beyond their current discourse-only classification"
       ]
-    },
-    {
-      "decision_id": "HTTP-006-DEC-01",
-      "date": "2027-01-01",
-      "decision": "Approve condition_explicitation_and_applicability_specification for baseline-to-PR-merge focal prohibition relation.",
-      "scope": "Focal prohibition family.",
-      "rationale": "The revised formulation explicitly adds date availability as a condition; the baseline comparison presupposes a date and the no-date case was under-specified/contested."
     },
     {
       "decision_id": "HTTP-006-DEC-02",
