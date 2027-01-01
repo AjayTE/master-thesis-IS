@@ -108,3 +108,8 @@ The [HTTP-010 negative-control review brief](docs/http010_proposition_reference_
 
 
 The original 16 HTTP-003/HTTP-004 proposition records now have a separate [source-anchored scope audit proposal](docs/original_16_proposition_scope_audit_v1.md) and [machine-readable v2 scope crosswalk](corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_proposed.jsonl). It proposes seven focal and nine contextual/control records; five explicit decisions remain pending researcher ratification, and cumulative v4 gold is unchanged.
+
+
+## Researcher-ratified proposition scope
+
+The original HTTP-003/HTTP-004 proposition-scope review is now ratified. The 16-row [adjudicated scope crosswalk](corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_adjudicated.jsonl) contains seven focal and nine contextual/control propositions; the 46 proposition-span records in cumulative v4 are unchanged. See [the ratification note](docs/original_16_proposition_scope_ratification_v1.md). Full discussion-to-claim-to-proposition-to-source crosswalks remain outstanding.

@@ -358,7 +358,7 @@
     "The 46-record v4 set contains proposition-level gold in each of the five selected episodes, but it is not a complete five-case benchmark because full evidence-chain crosswalks and original HTTP-003/HTTP-004 focality adjudication remain outstanding."
   ],
   "proposed_scope_audit": {
-    "status": "proposed_pending_researcher_ratification_not_gold",
+    "status": "historical_proposal_ratified_in_separate_adjudicated_crosswalk",
     "source_episodes": [
       "HTTP-003",
       "HTTP-004"
@@ -400,6 +400,30 @@
         "path": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_proposed.py"
       }
     },
-    "note": "This proposed 7/9 evaluation split does not change the 16 existing adjudicated proposition spans or the cumulative v4 gold set. The earlier v1 scope crosswalk remains preserved."
+    "note": "The original proposal file remains immutable history; the accepted scope labels are recorded in scope_adjudication."
+  },
+  "scope_adjudication": {
+    "status": "researcher_ratified_scope_adjudication",
+    "date": "2027-01-01",
+    "source_episodes": [
+      "HTTP-003",
+      "HTTP-004"
+    ],
+    "proposition_rows": 16,
+    "focal_propositions": 7,
+    "contextual_or_control_propositions": 9,
+    "exact_span_provenance_rows": 16,
+    "immutable_full_document_git_blob_anchors": 16,
+    "curated_context_excerpt_coverage": 11,
+    "proposition_rows_without_episode_evidence_ids_or_source_record_ids": 5,
+    "fabricated_claim_evidence_or_source_record_links": 0,
+    "gold_proposition_count_unchanged": 46,
+    "files": {
+      "crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_adjudicated.jsonl",
+      "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v2_ratified.jsonl",
+      "ratification_note": "normative_change_lab/docs/original_16_proposition_scope_ratification_v1.md",
+      "integrity_tests": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_adjudicated.py"
+    },
+    "note": "The five scope decisions have been researcher-ratified. Scope is a separate evaluation layer and does not rewrite proposition spans or invent missing evidence/source records."
   }
 }

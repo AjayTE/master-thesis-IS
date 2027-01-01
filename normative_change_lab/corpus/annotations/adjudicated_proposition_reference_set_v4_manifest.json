@@ -168,6 +168,23 @@
     },
     "scope_review_integrity_tests": {
       "path": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_proposed.py"
+    },
+    "adjudicated_scope_crosswalk": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_adjudicated.jsonl",
+      "count": 16,
+      "status": "researcher_ratified"
+    },
+    "ratified_scope_decisions": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v2_ratified.jsonl",
+      "count": 5,
+      "status": "researcher_ratified"
+    },
+    "scope_ratification_note": {
+      "path": "normative_change_lab/docs/original_16_proposition_scope_ratification_v1.md"
+    },
+    "scope_adjudication_integrity_tests": {
+      "path": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_adjudicated.py",
+      "status": "authored_not_executed"
     }
   },
   "inputs": {
@@ -231,7 +248,7 @@
     "HTTP-010-DEC-04",
     "HTTP-010-DEC-05"
   ],
-  "evaluation_caution": "The 46-record v4 reference set contains proposition-level references across all five selected episodes. HTTP-010 contributes 12 unchanged-rule negative-control propositions across three families and four version states. This remains a partial, purposive reference set rather than a complete five-case benchmark: full claim-to-discussion-to-proposition-to-version-to-source crosswalks are still required, and the original 16 HTTP-003/HTTP-004 focality classifications remain provisional.",
+  "evaluation_caution": "The 46-record v4 reference set contains proposition-level references across all five selected episodes. The original HTTP-003/HTTP-004 scope classes are now researcher-ratified in a separate 16-row crosswalk (7 focal, 9 contextual/control); this does not rewrite proposition-span gold. The corpus remains a partial, purposive reference set rather than a complete five-case benchmark because complete claim-to-discussion-to-proposition-to-version-to-source crosswalks remain outstanding.",
   "source_context_coverage": {
     "commit_pinned_version_context_rows": 37,
     "newly_added_published_predecessor_context_excerpts": 2,
@@ -257,7 +274,7 @@
     }
   },
   "scope_audit_proposal": {
-    "status": "proposed_pending_researcher_ratification_not_gold",
+    "status": "ratified_in_separate_adjudicated_scope_crosswalk",
     "source_episodes": [
       "HTTP-003",
       "HTTP-004"
@@ -276,11 +293,35 @@
       "note": "normative_change_lab/docs/original_16_proposition_scope_audit_v1.md",
       "tests": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_proposed.py"
     },
-    "note": "The v2 crosswalk is an evaluation-scope proposal only. The 16 proposition spans and cumulative v4 gold remain unchanged; approval is pending."
+    "note": "The proposal file is preserved as review history; accepted labels are in outputs.adjudicated_scope_crosswalk."
   },
   "caveats": [
     "The original 16 HTTP-003/HTTP-004 proposition focality labels in scope crosswalk v2 are a proposal (7 focal, 9 contextual/control) pending explicit researcher ratification; they do not alter the adjudicated proposition spans or cumulative v4 gold.",
     "Five of the 16 original proposition rows still have no episode-level evidence_ids or source_record_ids. Their exact spans are anchored by immutable full-document provenance and Git blob hashes; no claim-specific evidence or patch-record IDs have been invented.",
     "Four HTTP-003 5xx-context propositions retain evidence pointers inherited from the focal passage, but the proposed crosswalk does not count those as direct evidence for the unchanged context sentence."
-  ]
+  ],
+  "scope_adjudication": {
+    "status": "researcher_ratified_scope_adjudication",
+    "date": "2027-01-01",
+    "source_episodes": [
+      "HTTP-003",
+      "HTTP-004"
+    ],
+    "proposition_rows": 16,
+    "focal_propositions": 7,
+    "contextual_or_control_propositions": 9,
+    "exact_span_provenance_rows": 16,
+    "immutable_full_document_git_blob_anchors": 16,
+    "curated_context_excerpt_coverage": 11,
+    "proposition_rows_without_episode_evidence_ids_or_source_record_ids": 5,
+    "fabricated_claim_evidence_or_source_record_links": 0,
+    "gold_proposition_count_unchanged": 46,
+    "files": {
+      "crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_adjudicated.jsonl",
+      "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/proposition_scope_review_decisions_v2_ratified.jsonl",
+      "ratification_note": "normative_change_lab/docs/original_16_proposition_scope_ratification_v1.md",
+      "integrity_tests": "normative_change_lab/tests/test_proposition_scope_crosswalk_v2_adjudicated.py"
+    },
+    "note": "The five scope decisions have been researcher-ratified. Scope is a separate evaluation layer and does not rewrite proposition spans or invent missing evidence/source records."
+  }
 }
