@@ -51,3 +51,43 @@ def test_c05_direct_links_are_shared_e04_pointers_and_validator_caveat_is_preser
     validator = next(x for x in row["adjudicated_proposition_links"] if x["proposition_id"] == "HTTP-006-PROP-VALIDATOR-V000")
     assert "source-trace pointer only" in validator["adjudication_caveat"]
     assert row["evidence_ids_without_shared_proposition_pointer"] == ["HTTP-006-E11"]
+
+
+
+def test_batch2_claims_are_ratified_with_all_shared_pointer_and_contextual_links():
+    rows = {row["claim_id"]: row for row in read_jsonl(AUDIT / "http006_claim_proposition_source_crosswalk_v1_adjudicated.jsonl")}
+    assert set(rows) == {f"HTTP-006-C{i:02d}" for i in range(1, 10)}
+    expected_direct = {
+        "HTTP-006-C06": 8,
+        "HTTP-006-C07": 4,
+        "HTTP-006-C08": 1,
+        "HTTP-006-C09": 5,
+    }
+    expected_contextual = {
+        "HTTP-006-C06": 0,
+        "HTTP-006-C07": 1,
+        "HTTP-006-C08": 0,
+        "HTTP-006-C09": 0,
+    }
+    for claim_id, count in expected_direct.items():
+        row = rows[claim_id]
+        assert row["adjudication_status"] == "researcher_ratified"
+        assert len(row["adjudicated_proposition_links"]) == count
+        assert len(row["adjudicated_contextual_proposition_links"]) == expected_contextual[claim_id]
+        assert all(link["relation_semantics"] == "shared_episode_evidence_pointer_not_independent_evidence_claim" for link in row["adjudicated_proposition_links"])
+    assert rows["HTTP-006-C07"]["adjudicated_contextual_proposition_links"][0]["adjudication_status"] == "researcher_ratified_contextual_only"
+
+
+def test_final_claim_proposition_crosswalk_has_nine_ratified_claims_and_preserves_version_gap():
+    rows = read_jsonl(AUDIT / "http006_claim_proposition_source_crosswalk_v1_adjudicated.jsonl")
+    decisions = read_jsonl(AUDIT / "http006_claim_proposition_source_decisions_v1.jsonl")
+    assert len(rows) == 9
+    assert len(decisions) == 9
+    assert all(row["adjudication_status"] == "researcher_ratified" for row in rows)
+    assert all(row["status"] == "researcher_ratified" for row in decisions)
+    assert sum(len(row["adjudicated_proposition_links"]) for row in rows) == 22
+    assert sum(len(row["adjudicated_contextual_proposition_links"]) for row in rows) == 3
+    c06 = next(row for row in rows if row["claim_id"] == "HTTP-006-C06")
+    assert set(c06["evidence_ids_without_shared_proposition_pointer"]) == {
+        "HTTP-006-E06", "HTTP-006-E07", "HTTP-006-E08", "HTTP-006-E10", "HTTP-006-E11"
+    }
