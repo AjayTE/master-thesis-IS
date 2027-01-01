@@ -30,7 +30,7 @@ The deterministic shared-evidence intersection yields the following direct candi
 | C05 | Evaluate V000; Prohibition V000; Response V000 | Baseline source evidence E04 overlaps these three proposition records. |
 | C06 | Evaluate/Prohibition/Response/Validator V001 and V010 | Initial-patch E05 and PR-merge E12 overlap eight proposition records. |
 | C07 | Prohibition V010 | Merge evidence E12 is shared; discussion bundle E08 and change-note/revision evidence E09/E10 remain separate. |
-| C08 | No direct E13 overlap is absent? | C08 uses E13, so its exact published no-date proposition link is direct. |
+| C08 | No-date RFC 9110 proposition (E13) | C08 and the published proposition record share E13, giving a direct evidence-pointer match. |
 | C09 | Prohibition V010; No-date RFC 9110 | E12/E13 respectively overlap the two outcome states. |
 
 The full machine-readable candidate table is authoritative for the exact link records. Where the source IDs and proposition records do not share an evidence ID, the proposal uses a distinct contextual-link type rather than forcing a direct match.
