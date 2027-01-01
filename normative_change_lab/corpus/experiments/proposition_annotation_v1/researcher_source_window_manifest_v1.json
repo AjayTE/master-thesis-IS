@@ -1,0 +1,122 @@
+{
+  "schema_version": "1.0.0",
+  "package_id": "NORMTRACE-INDEPENDENT-PROPOSITION-ANNOTATION-V1",
+  "created_on": "2027-01-01",
+  "status": "blind_annotation_package_built_pending_independent_annotation",
+  "counts": {
+    "annotation_units": 42,
+    "inline_text_windows": 39,
+    "official_locator_only_tasks": 3,
+    "commit_pinned_text_windows": 37,
+    "published_standard_text_excerpts": 2,
+    "existing_gold_propositions": 82,
+    "gold_rows_aligned_to_windows": 82,
+    "exact_embedded_text_alignments": 80,
+    "normalized_only_alignments": 0,
+    "locator_only_alignments": 2,
+    "unaligned_gold_rows": 0
+  },
+  "source_count_reconciliation": {
+    "prior_v6_manifest_total_context_excerpts": 39,
+    "prior_v6_manifest_commit_pinned_rows": 37,
+    "initial_direct_enumeration_commit_context_rows": 34,
+    "supplementary_commit_pinned_section_windows_added": 3,
+    "final_commit_pinned_text_windows": 37,
+    "published_standard_text_excerpts": 2,
+    "note": "The earlier count discrepancy is reconciled for this annotation packet by adding three exact section-level source windows from already-pinned commits. These are supplementary windows, not additional versions. Three separate official RFC locator-only tasks are additional annotation units beyond the 39 text excerpts."
+  },
+  "source_files": [
+    {
+      "path": "normative_change_lab/corpus/episodes/HTTP-003/versioned_requirement_contexts_v1_1.jsonl",
+      "git_blob_sha": "de9f0e5dc48e8cd7f81e184906aff7feb950fa05",
+      "rows": 9
+    },
+    {
+      "path": "normative_change_lab/corpus/episodes/HTTP-004/versioned_requirement_contexts_v1_1.jsonl",
+      "git_blob_sha": "c85daa40d1de3a5c77314af291286f4d06e11ba3",
+      "rows": 8
+    },
+    {
+      "path": "normative_change_lab/corpus/episodes/HTTP-006/versioned_requirement_contexts_v1_1.jsonl",
+      "git_blob_sha": "6505db16cb4921e4446cddef3f4303c0ef293e6f",
+      "rows": 11
+    },
+    {
+      "path": "normative_change_lab/corpus/episodes/HTTP-007/versioned_requirement_contexts_v1.jsonl",
+      "git_blob_sha": "c43fb7094908d0be08280d6a6eceedc03d84c515",
+      "rows": 3
+    },
+    {
+      "path": "normative_change_lab/corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl",
+      "git_blob_sha": "a5ded246a3d0e8213ff56b47d928df0db5569ee1",
+      "rows": 1
+    },
+    {
+      "path": "normative_change_lab/corpus/episodes/HTTP-010/http010_versioned_requirement_contexts_v1.jsonl",
+      "git_blob_sha": "bc6ffde6e2fd966ef65944318b9812456faed5a1",
+      "rows": 4
+    },
+    {
+      "path": "httpwg/http-core@5c377a6f720fef7e485ae59282399e0770d119ea/draft-ietf-httpbis-cache-latest.xml#L374-L393",
+      "git_blob_sha": "3c19f78ac92483ee4a36a2c264614ddc6759bca5",
+      "rows": 1
+    },
+    {
+      "path": "httpwg/http-core@efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L10177-L10185",
+      "git_blob_sha": "851360ae8f244be054a5e1147573f279c60f2a93",
+      "rows": 1
+    },
+    {
+      "path": "httpwg/http-core@efb66fc82a3fc8402eed7521d6cf0b198d989448/draft-ietf-httpbis-semantics-latest.xml#L9698-L9729",
+      "git_blob_sha": "851360ae8f244be054a5e1147573f279c60f2a93",
+      "rows": 1
+    }
+  ],
+  "source_text_hashing": {
+    "algorithm": "SHA-256 over UTF-8 encoded exact source_text field",
+    "offset_unit": "Python Unicode code point",
+    "end_offset_exclusive": true
+  },
+  "alignment_key": {
+    "path": "researcher_gold_alignment_key_v1.jsonl",
+    "git_blob_sha": "4c65de62586f4dacf3ba68ca820abd57889c119b",
+    "count": 82,
+    "counts": {
+      "exact_substring": 80,
+      "official_locator_only": 2
+    }
+  },
+  "source_master": {
+    "path": "source_windows_master_v1.jsonl",
+    "git_blob_sha": "3ac80b1f6cf7541ac35ec760581f8fd9b4c9fa90",
+    "count": 42
+  },
+  "blinding": {
+    "annotator_files": [
+      "annotator_a_blind_v1.jsonl",
+      "annotator_b_blind_v1.jsonl"
+    ],
+    "same_annotation_ids": true,
+    "different_deterministic_orders": true,
+    "hidden_fields": [
+      "episode_id",
+      "version_id",
+      "version_order",
+      "version_role",
+      "proposition_id",
+      "requirement_family_id",
+      "evidence_ids",
+      "source_record_ids",
+      "source_context_file",
+      "commit_sha",
+      "adjudication",
+      "gold",
+      "internal_key",
+      "source_input_id",
+      "version_date"
+    ],
+    "distribution_rule": "Share only one annotator packet with each annotator. Do not share source master, alignment key, manifest or repository access before both submissions are locked.",
+    "limitation": "The repository is public; this is operational blinding, not access control."
+  },
+  "integrity_status": "Packet data structurally assembled; tests authored but not executed; no first-pass annotation results yet."
+}
