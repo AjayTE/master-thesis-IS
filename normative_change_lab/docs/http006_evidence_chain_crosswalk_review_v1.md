@@ -1,6 +1,6 @@
 # HTTP-006 evidence-chain crosswalk — proposal and review v1
 
-**Status:** All four batches (DM-001–DM-016) of the discussion-to-claim crosswalk were researcher-ratified on 2027-01-01. The separate claim-to-proposition/source crosswalk remains proposed and unratified.  
+**Status:** All 16 discussion-to-claim mappings were researcher-ratified on 2027-01-01. Claim-to-proposition/source batch 1 (C01–C05) is also ratified; batch 2 (C06–C09) remains pending.  
 **Portfolio slice:** 16 discourse units, 9 claims, 13 researcher-ratified proposition references, 11 version-context rows, 13 episode evidence records.
 
 ## Why HTTP-006 is the next case
@@ -172,3 +172,14 @@ The current proposal contains 22 direct shared-pointer links and three contextua
 **Do you ratify the C01–C05 claim-to-proposition/source mappings as described, including the contextual-only status for C03/C04 and the source-pointer-only caveat for C05 → VALIDATOR-V000?**
 
 A separate nine-row [decision ledger](../corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_decisions_v1.jsonl) now records all claim rows as pending until explicit review. The original proposed crosswalk remains unchanged. No adjudicated claim-to-proposition crosswalk is created until decisions are ratified.
+
+
+## Claim-to-proposition/source batch 1 ratification — C01–C05
+
+On 2027-01-01, the researcher ratified all five batch-1 claim decisions. C01 and C02 have no proposition link: the former is a discussion-only issue proposal and the latter is procedural workflow metadata. C03 and C04 each retain one contextual-only relation to `HTTP-006-PROP-NODATE-RFC9110`, because their episode evidence differs from the E13 pointer anchoring the exact proposition span. C05 retains four direct shared-E04 source-pointer relations to the four V000 proposition records.
+
+The C05 relations are not four independent evidence observations. All four point to one baseline source-section evidence item. In particular, `HTTP-006-PROP-VALIDATOR-V000` is a companion clause in the same section and is not separately stated in the C05 claim text; the accepted relation is explicitly a source-trace pointer only, not semantic entailment. C05's E11 pointer to PR-base/upstream-sync contexts VERSION-009 and VERSION-010 remains without proposition-span coverage. No missing spans have been inferred or fabricated.
+
+The adjudicated rows are separate from the immutable proposal. Four claims (C06–C09) remain pending in batch 2. The 13 proposition-span records, 13 evidence rows and source-provenance sidecar are unchanged.
+
+Files: `http006_claim_proposition_source_crosswalk_v1_adjudicated.jsonl` (five ratified rows), `http006_claim_proposition_source_decisions_v1.jsonl` (five ratified, four pending), and `http006_claim_proposition_source_crosswalk_v1_proposed.jsonl` (immutable proposal).
