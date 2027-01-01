@@ -345,12 +345,20 @@
       "evidence_ids": [
         "HTTP-006-E07"
       ],
-      "observed_text": "If the origin server does not have a last modification date available for the selected representation, the If-Modified-Since header field MUST be ignored.",
+      "observed_text": "If the origin server does not have a last modification date available for\n   the selected representation, the If-Modified-Since header field &MUST;\n   be ignored.",
       "classification": "field_name_mismatch_in_If-Unmodified-Since_section",
       "treatment": "Preserve exact historical wording; do not label it as a valid If-Unmodified-Since requirement.",
       "treatment_status": "researcher_ratified",
       "adjudicated_anomaly_id": "HTTP-006-ANOM-01",
-      "decision_id": "HTTP-006-DEC-05"
+      "decision_id": "HTTP-006-DEC-05",
+      "observed_text_sha256": "90ab722e230082800c613c7a482f80b5ccc5d2fd0872d21b13901206c57e2714",
+      "source_document_uri": "https://github.com/httpwg/http-core/blob/285b227304a069d5efd3bf2ef1b41d2dfe9d3768/draft-ietf-httpbis-semantics-latest.xml",
+      "source_blob_sha1": "b915b98e55a4153b9b2c2a00662b5d1bbc8ee3e8",
+      "document_locator": "header.if-unmodified-since#L5924-5926",
+      "source_start": 266057,
+      "source_end": 266219,
+      "line_start": 5924,
+      "line_end": 5926
     }
   ],
   "formalisation": {
