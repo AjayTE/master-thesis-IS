@@ -116,19 +116,24 @@
       "provisional_focal_propositions": 8,
       "provisional_adjacent_or_contextual": 1,
       "normative_delta_status": "surface-form trajectory and option expansion source-verified; normative force of lowercase can unresolved",
-      "reference_gap": "Claim-to-proposition/source crosswalk proposal now prepared (17 direct shared-evidence pointers, one contextual BCP 14 notation reference); awaiting researcher ratification. Five source checkpoints remain candidates rather than proposition-span gold. Lowercase-can equivalence remains unresolved; five contextual/control propositions are kept outside the focal change links.",
-      "claim_to_proposition_source_crosswalk_status": "proposal_pending_researcher_review",
+      "reference_gap": "HTTP-003 claim-to-proposition/source crosswalk Batch 1 (C01-C05) is researcher-ratified (14 direct pointers, one contextual-only link); Batch 2 (C06-C07) remains pending (three direct pointers). Five source checkpoints remain candidates rather than proposition-span gold. Lowercase-can equivalence remains unresolved; four contextual/control proposition records remain outside the focal change links.",
+      "claim_to_proposition_source_crosswalk_status": "partially_ratified_batch_1_batch_2_pending",
       "claim_to_proposition_source_crosswalk_counts": {
         "claims": 7,
         "direct_pointer_proposals": 17,
         "contextual_only_links": 1,
         "existing_focal_gold_spans_reused": 4,
         "direct_candidate_source_nodes": 5,
-        "pending_claim_rows": 7,
-        "review_batches": [
-          "batch_1",
-          "batch_2"
-        ]
+        "ratified_claim_rows": 5,
+        "pending_claim_rows": 2,
+        "adjudicated_direct_pointer_links": 14,
+        "adjudicated_contextual_only_links": 1,
+        "pending_direct_pointer_links": 3,
+        "pending_contextual_only_links": 0,
+        "review_batches": {
+          "batch_1": "researcher_ratified",
+          "batch_2": "pending_researcher_ratification"
+        }
       }
     },
     {
@@ -209,7 +214,7 @@
     }
   ],
   "next_research_actions": [
-    "Researcher-review the seven-row HTTP-003 claim-to-proposition/source proposal (C01–C05 batch 1; C06–C07 batch 2), preserving the modal-force uncertainty and version-order discrepancy.",
+    "Researcher-review HTTP-003 claim-to-proposition/source Batch 2 (C06-C07); Batch 1 (C01-C05) is ratified. Preserve the modal-force uncertainty and version-order discrepancy.",
     "Complete the HTTP-003 claim-to-proposition/source crosswalk while preserving its sparse-discussion and non-monotonic modal-trajectory caveats.",
     "Complete the HTTP-010 claim-to-proposition/source crosswalk while preserving its informative-only negative-control role and unchanged normative requirements.",
     "Design and execute the cross-case evaluation across HTTP-004/006/007 positive changes, HTTP-003's modal-trajectory stress case, and HTTP-010's unchanged-rule negative control.",
