@@ -116,7 +116,20 @@
       "provisional_focal_propositions": 8,
       "provisional_adjacent_or_contextual": 1,
       "normative_delta_status": "surface-form trajectory and option expansion source-verified; normative force of lowercase can unresolved",
-      "reference_gap": "No rich discourse reconstruction; five of nine version-context checkpoints do not have proposition records in the current gold set."
+      "reference_gap": "Claim-to-proposition/source crosswalk proposal now prepared (17 direct shared-evidence pointers, one contextual BCP 14 notation reference); awaiting researcher ratification. Five source checkpoints remain candidates rather than proposition-span gold. Lowercase-can equivalence remains unresolved; five contextual/control propositions are kept outside the focal change links.",
+      "claim_to_proposition_source_crosswalk_status": "proposal_pending_researcher_review",
+      "claim_to_proposition_source_crosswalk_counts": {
+        "claims": 7,
+        "direct_pointer_proposals": 17,
+        "contextual_only_links": 1,
+        "existing_focal_gold_spans_reused": 4,
+        "direct_candidate_source_nodes": 5,
+        "pending_claim_rows": 7,
+        "review_batches": [
+          "batch_1",
+          "batch_2"
+        ]
+      }
     },
     {
       "episode_id": "HTTP-004",
@@ -196,6 +209,7 @@
     }
   ],
   "next_research_actions": [
+    "Researcher-review the seven-row HTTP-003 claim-to-proposition/source proposal (C01–C05 batch 1; C06–C07 batch 2), preserving the modal-force uncertainty and version-order discrepancy.",
     "Complete the HTTP-003 claim-to-proposition/source crosswalk while preserving its sparse-discussion and non-monotonic modal-trajectory caveats.",
     "Complete the HTTP-010 claim-to-proposition/source crosswalk while preserving its informative-only negative-control role and unchanged normative requirements.",
     "Design and execute the cross-case evaluation across HTTP-004/006/007 positive changes, HTTP-003's modal-trajectory stress case, and HTTP-010's unchanged-rule negative control.",
