@@ -194,29 +194,29 @@
     },
     "http006_candidate_review_queue": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
-      "status": "three HTTP-006 records researcher-ratified; two HTTP-007 candidates pending",
-      "blob_sha": "9aac944de09441069a9faceb0a03209f1859f28b"
+      "status": "three HTTP-006 records researcher-ratified; four HTTP-007 candidates pending",
+      "blob_sha": "e3f7eef1f39be48155ee8a9eeaf0837b3b543dad"
     },
     "http006_manifest": {
       "path": "normative_change_lab/corpus/annotations/adjudicated_proposition_reference_set_v2_manifest.json"
     },
     "http007_contextual_force_candidates": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl",
-      "blob_sha": "8075325f864e9a76947092f2050cb32865994144",
+      "blob_sha": "a48cd4bbfe4ea01d2c6bcf77da75d5e59242b04a",
       "count": 4,
       "status": "pending_researcher_review_not_gold"
     },
     "http007_contextual_force_candidate_schema": {
       "path": "normative_change_lab/schemas/http007_contextual_force_reference_candidate.schema.json",
-      "blob_sha": "8045d65021cfd20cb39f9afc4fbc8b08611f431f"
+      "blob_sha": "903da21f5e8e4b3a7a7d907d859130b9ade94fc5"
     },
     "http007_contextual_force_note": {
       "path": "normative_change_lab/docs/http007_contextual_force_reference_note_v1.md",
-      "blob_sha": "9b8993bcfa4e46f1d666eb1379dd1f932ed405c1"
+      "blob_sha": "4c596ea13458a338a694589ceea3071bdc2c293c"
     },
     "http007_contextual_force_tests": {
       "path": "normative_change_lab/tests/test_http007_contextual_force_reference_v1.py",
-      "blob_sha": "c6fb0f3055d46c644548c2b909cb8bd72fe1768d"
+      "blob_sha": "b9cfae2d4548772bc68768544ae3efec6436c91a"
     }
   },
   "caveats": [
