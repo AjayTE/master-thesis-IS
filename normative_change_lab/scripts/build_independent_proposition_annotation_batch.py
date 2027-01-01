@@ -30,7 +30,7 @@ def fnv1a32(text: str) -> int:
 
 def normalize_surface(text: str) -> str:
     import re
-    return re.sub(r'\\s+',' ',re.sub(r'</?[A-Za-z][^>]*>',' ',text)).strip()
+    return re.sub(r'\s+',' ',re.sub(r'</?[A-Za-z][^>]*>',' ',text)).strip()
 
 def make_packet_row(source: dict[str, Any], order: int) -> dict[str, Any]:
     base={'schema_version':'1.0.0','annotation_id':source['annotation_id'],'packet_order':order}
