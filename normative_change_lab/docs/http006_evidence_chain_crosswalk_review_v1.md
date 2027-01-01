@@ -1,6 +1,6 @@
 # HTTP-006 evidence-chain crosswalk — proposal and review v1
 
-**Status:** Source-grounded proposal; all discussion-to-claim mappings and claim-to-proposition links remain pending researcher ratification.  
+**Status:** Batch 1 (DM-001–DM-005) discussion-to-claim mappings researcher-ratified on 2027-01-01; batches 2–4 and all claim-to-proposition links remain pending.  
 **Portfolio slice:** 16 discourse units, 9 claims, 13 researcher-ratified proposition references, 11 version-context rows, 13 episode evidence records.
 
 ## Why HTTP-006 is the next case
@@ -82,3 +82,12 @@ The crosswalk deliberately distinguishes contextual links from direct shared-poi
 A significant coverage gap is visible for C06: the claim describes the evolution across HTTP-006-VERSION-003 through VERSION-010, while the 13 adjudicated proposition rows currently supply exact spans only for the pre-change parent, initial patch, PR merge and published RFC. The source contexts exist for the intervening versions, but there are no proposition-span references for those eight intermediate version contexts in the current 13-row HTTP-006 set. This is a span-coverage gap, not missing raw source history.
 
 All rows remain pending review; this file does not revise claims, evidence, propositions or provenance.
+
+
+## Batch 1 ratification — DM-001–DM-005
+
+On 2027-01-01, the researcher explicitly ratified the five proposed discussion-to-claim mappings in batch 1 as presented. The adjudicated layer is stored separately from the immutable proposal file. The accepted mappings are DM-001 → C01; DM-002 → C06 and C09; DM-003 → C02; DM-004 → C06; and DM-005 → C06 (six accepted links across five contributions).
+
+The decision preserves the distinction between discussion-to-claim alignment and evidence support. DM-001 has the exact issue-source identity match to E01; DM-002–DM-005 have no exact individual evidence-catalog link. The ratification does not endorse the candidate proposition-context links as adjudicated relations, does not ratify any claim-to-proposition link, and does not create proposition spans or evidence records. The remaining 11 discussion units (DM-006–DM-016) remain pending.
+
+Files: `http006_discussion_claim_crosswalk_v1_adjudicated.jsonl` (five accepted rows) and `http006_discussion_claim_decisions_v1.jsonl` (five ratified, eleven pending).
