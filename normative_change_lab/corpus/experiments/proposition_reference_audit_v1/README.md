@@ -36,3 +36,6 @@ The 20-row HTTP-004 discussion-to-claim crosswalk proposal (HTTP-004_discussion_
 
 
 The crosswalk now has a separate adjudicated version. The first review batch DM-001–DM-005 has been researcher-ratified (DM-002 revised to C08 only); the original proposal remains immutable history. The DM-006–DM-010 proposals are presented in the review note and remain pending. The aggregate evidence-bundle distinction is preserved.
+
+
+The second review batch DM-006–DM-010 has now been researcher-ratified as C08 deliberation links. DM-006 retains its no-exact-evidence-catalog-link status; DM-007–DM-010 remain identified only as members of aggregate discussion evidence E09. Ten discussion-to-claim mappings are ratified and ten remain pending. The next batch is DM-011–DM-015.

@@ -207,3 +207,8 @@ A 20-row HTTP-004 discussion-to-claim crosswalk proposal (HTTP-004_discussion_cl
 ### HTTP-004 discussion-to-claim crosswalk: first batch ratified (2027-01-01)
 
 The first five discussion-to-claim alignments are now researcher-ratified. DM-001 maps to C01; DM-002 maps to C08 only after a researcher-directed correction; DM-003 maps to C01 and C08; DM-004 and DM-005 map to C08. See the [adjudicated crosswalk](../corpus/experiments/proposition_reference_audit_v1/HTTP-004_discussion_claim_crosswalk_v1_adjudicated.jsonl), [decision ledger](../corpus/experiments/proposition_reference_audit_v1/HTTP-004_discussion_claim_decisions_v1.jsonl), and [review note](http004_discussion_claim_crosswalk_review_v1.md). DM-006–DM-010 are the next pending batch. The proposed and adjudicated link layers remain distinct; no aggregate bundle member is counted as direct unit-level evidence support.
+
+
+### HTTP-004 discussion-to-claim crosswalk: second batch ratified (2027-01-01)
+
+DM-006–DM-010 have been researcher-ratified as C08 deliberation links. DM-006 has no exact episode-level evidence-catalog link; DM-007–DM-010 are identified in aggregate E09 as bundle members only. Ten of twenty discussion-contribution alignments are now ratified, with DM-011–DM-015 queued for review. The separate adjudicated layer and decision ledger preserve the decisions without changing the original proposal snapshot or proposition-span gold set.

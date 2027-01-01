@@ -1,6 +1,6 @@
 # HTTP-004 discussion-to-claim crosswalk — review and adjudication v1
 
-**Scope:** 20 non-empty discussion contributions. The episode has eight claims and nine evidence records. The crosswalk joins each contribution to its source locator and researcher-adjudicated discourse labels. It does not modify the source discussion corpus, episode claims/evidence, or the 46-row proposition-span gold set.
+**Scope:** 20 non-empty discussion contributions. The episode has eight claims and nine evidence records. The crosswalk joins each contribution to its exact source locator and researcher-adjudicated discourse labels. It does not modify the source discussion corpus, episode claims/evidence, or the 46-row proposition-span gold set.
 
 ## Evidence-model distinction
 
@@ -24,30 +24,44 @@ The researcher ratified four records as proposed and modified one mapping:
 | DM-004 | C08 | Accept: formal-versus-informal recommendation wording question. |
 | DM-005 | C08 | Accept: explains why uppercase RECOMMENDED is normative, not merely editorial. |
 
-The five decisions are recorded in `HTTP-004_discussion_claim_decisions_v1.jsonl`. The accepted claim alignments are in the separate adjudicated crosswalk; the original pending proposal file is preserved unchanged. C01 remains the only ratified claim in this batch that propagates to the two already-ratified focal HTTP-004 scheme-specific proposition records. C08 is a discussion-summary claim and does not by itself establish an individual proposition lineage.
+The five decisions are recorded in `HTTP-004_discussion_claim_decisions_v1.jsonl`. The accepted claim alignments are in the separate adjudicated crosswalk; the original pending proposal file is preserved unchanged. C01 is the only ratified claim in this batch that propagates to the already-ratified focal HTTP-004 scheme-specific proposition records. C08 is a discussion-summary claim and does not by itself establish an individual proposition lineage.
 
-## Batch 2 review: DM-006–DM-010
+## Batch 2 adjudication: DM-006–DM-010
 
-All five candidate links point to C08, the case-level deliberation claim. The claim-level edge means “this contribution forms part of the recorded debate”, not “this contribution is direct evidence of the final wording”.
+The researcher ratified all five proposed links to C08, the case-level deliberation claim:
 
-| Unit | Proposed link | Review rationale |
+| Unit | Ratified link | Reason |
 |---|---|---|
-| DM-006 | C08 | Explains why an HTTP/1.1 request-line limit does not necessarily bound the full URI value when host names are long. Technical rationale, not a proposal for the final 8,000-octet text. |
-| DM-007 | C08 | Objects to adding a separate numeric URI recommendation and points to an existing MUST parse/process constraint as an alternative. This is a material counterargument, not the adopted change. |
-| DM-008 | C08 | Supports guidance for implementers but suggests an appendix of observed implementation limits as an alternative format. |
-| DM-009 | C08 | Argues that limiting a serialized HTTP/1.1 representation is not the same as limiting the abstract URI value. |
-| DM-010 | C08 | Explains the cross-layer implementation implications of protocol-element length limits, including buffers and header representations. |
+| DM-006 | C08 | Technical rationale: long host names can make a URI longer than the request-line lower limit. |
+| DM-007 | C08 | Counterargument to a separate numeric URI recommendation, proposing an existing parse/process MUST as an alternative. |
+| DM-008 | C08 | Alternative suggestion for an appendix of commonly encountered implementation limits. |
+| DM-009 | C08 | Conceptual distinction between the serialized HTTP/1.1 representation and the abstract URI value. |
+| DM-010 | C08 | Technical rationale about cross-layer implementation constraints, buffers and protocol elements. |
 
-The episode evidence trace marks DM-006 as lacking an exact episode evidence-catalog link; DM-007–DM-010 are named in aggregate E09, as bundle members only. All five are source-mapped and already have researcher-adjudicated discourse annotations. The proposed C08 links remain pending researcher ratification.
+DM-006 has no exact episode evidence-catalog link. DM-007–DM-010 are named in aggregate E09, as bundle members only. These ratified mappings say that the contributions form part of the deliberation; they do not upgrade aggregate bundle membership into individual direct claim support or direct evidence of the final wording.
+
+The ten decisions now recorded in the ledger cover DM-001–DM-010. The proposal snapshot remains unchanged, and the adjudicated crosswalk holds accepted links separately.
+
+## Batch 3 review: DM-011–DM-015
+
+| Unit | Proposed link(s) | Review rationale |
+|---|---|---|
+| DM-011 | C08 | Short acceptance of the preceding technical explanation; a discourse signal, not independent normative text evidence. |
+| DM-012 | C01 and C08 | Modified HTTP/HTTPS-specific proposal text, adding an explanation that protocol structures and on-wire representations may need to be larger. |
+| DM-013 | C08 | Records that the proposal was discussed in Montreal and should cover all URI schemes; captures broadening in discussion, not the later relocation commit. |
+| DM-014 | C02 | PR description's “Fixes #169” association; procedural linkage only, not consensus or requirement wording. This unit has no exact episode evidence-catalog link. |
+| DM-015 | C08 | Reviewer suggests avoiding duplication by moving the text or placing it in a subsection common to HTTP and HTTPS. |
+
+The five candidate mappings are source-grounded and remain pending researcher ratification.
 
 ## Coverage and limits
 
 - 20 discussion units, 20 source-map rows and 20 adjudicated discourse rows.
 - 22 proposed discussion-to-claim links across the complete case.
-- Five of the twenty unit-level claim alignments have now been researcher-ratified, including the DM-002 correction.
-- The other fifteen unit-level alignments remain proposed and pending.
+- Ten of twenty unit-level alignments have been researcher-ratified; ten remain pending.
+- One ratified C01 contribution in batch 1 (DM-003 also has a C08 link) supplies the existing focal proposition candidates. Batch 2's C08-only contributions do not create proposition lineage.
 - No proposition span, evidence row or claim has been edited.
 - The HTTP-004 proposition gold remains seven records; cumulative v4 remains 46 records.
 - Integrity tests for the adjudicated crosswalk are authored but not executed.
 
-Next review batch: DM-006–DM-010.
+Next review batch: DM-011–DM-015.
