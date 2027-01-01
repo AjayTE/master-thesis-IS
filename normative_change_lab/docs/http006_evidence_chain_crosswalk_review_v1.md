@@ -144,3 +144,31 @@ The complete discussion-to-claim layer does **not** close the full evidence chai
 The source-evidence trace remains: one issue-root source match (DM-001/E01), three members of aggregate review evidence E08 (DM-011–DM-013; membership only), and twelve contributions without an exact individual episode evidence-catalog link. This does not turn discussion-to-claim alignment into direct evidence support.
 
 Final files: `http006_discussion_claim_crosswalk_v1_adjudicated.jsonl` (16 rows), `http006_discussion_claim_decisions_v1.jsonl` (16 ratified decisions), immutable proposal `http006_discussion_claim_crosswalk_v1_proposed.jsonl` (16 original candidate rows), and updated `coverage.json`. Integrity tests are authored but not executed.
+
+
+# HTTP-006 claim-to-proposition/source crosswalk — review protocol and batch 1
+
+The separate claim-to-proposition/source layer contains nine candidate claim rows. It is not part of the already-ratified discussion-to-claim layer. The proposed links are divided into two relation families:
+
+1. **Direct shared-evidence-pointer links**: a claim and a source-specific proposition row point to the same existing episode evidence ID. This is a trace relationship only, not a second independent evidence judgement, semantic entailment, or a claim that the proposition is fully summarised by the claim text.
+2. **Contextual proposition links**: the claim is related to a proposition through the same published source or interpretive context, but the episode evidence IDs differ. These must not be recoded as direct evidence links.
+
+The current proposal contains 22 direct shared-pointer links and three contextual links. The 13 proposition rows and source-provenance sidecar remain unchanged. Eight pinned intermediate version contexts (VERSION-003 through VERSION-010) still have no corresponding adjudicated proposition-span rows.
+
+## Claim-to-proposition/source review batch 1 — C01–C05
+
+| Claim | Proposed proposition mapping | Evidence/source trace | Review assessment |
+|---|---|---|---|
+| C01 | No proposition link | E01 is the issue author's 412 proposal; no proposition-span row represents this discussion-only proposal. | Accept no link. The proposal remains in the separate discussion-proposal layer, not proposition gold. |
+| C02 | No proposition link | E02 is issue closure / PR linkage metadata. | Accept no link. Workflow status is not a normative proposition. |
+| C03 | Contextual link to `HTTP-006-PROP-NODATE-RFC9110` (medium) | Claim evidence E03 points to RFC 9110 §13.1.4; proposition evidence E13 anchors the exact no-date sentence from the same published section. The evidence IDs differ. | Accept as contextual same-published-requirement relation, not a direct shared-evidence pointer. |
+| C04 | Contextual link to `HTTP-006-PROP-NODATE-RFC9110` (medium) | E01 records the issue author's 412 proposal and E03 the published rule; the proposition row is anchored separately by E13. | Accept as contextual outcome reference for the analyst's comparison. It does not claim that the proposition itself contains the discussion history or proves causal adoption. |
+| C05 | Four direct shared-evidence pointers: `EVALUATE-V000`, `PROHIBITION-V000`, `RESPONSE-V000`, and `VALIDATOR-V000`. | E04 is the exact shared evidence pointer to VERSION-001. E11 also points to PR-base/upstream-sync contexts VERSION-009 and VERSION-010, but there are no proposition-span rows for those contexts in the current 13-row set. | Accept the four links as source-trace pointers only. The VALIDATOR proposition is a companion clause in the same source section and is not separately stated in the C05 claim text; do not treat that link as semantic entailment. Retain the E11 / VERSION-009–010 gap. |
+
+**Additional C05 caveat:** the four propositions are all anchored to one source-section evidence item (E04), so they should not be counted as four independent evidence observations. The `VALIDATOR-V000` link records same-source trace adjacency; the proposition constrains validator transmission in the qualifying 2xx case, a detail not separately expressed in C05. E11's PR-base and upstream-sync sources are present and pinned, but no exact proposition spans from VERSION-009 or VERSION-010 are currently in the reference set; do not attach the V000 propositions to those later versions.
+
+**Recommendation:** accept C01 and C02 with no proposition links; accept C03 and C04 with their existing contextual-only relation to the published RFC proposition; accept C05's four exact shared-E04 pointers with the explicit companion-clause caveat for VALIDATOR-V000 and no fabricated spans for VERSION-009/010.
+
+**Do you ratify the C01–C05 claim-to-proposition/source mappings as described, including the contextual-only status for C03/C04 and the source-pointer-only caveat for C05 → VALIDATOR-V000?**
+
+A separate nine-row [decision ledger](../corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_decisions_v1.jsonl) now records all claim rows as pending until explicit review. The original proposed crosswalk remains unchanged. No adjudicated claim-to-proposition crosswalk is created until decisions are ratified.
