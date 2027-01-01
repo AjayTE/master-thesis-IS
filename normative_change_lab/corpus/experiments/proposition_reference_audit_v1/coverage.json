@@ -196,7 +196,7 @@
     }
   ],
   "next_research_actions": [
-    "Researcher-review the pending HTTP-004 claim-to-proposition/source crosswalk (eight rows in two batches); preserve candidate source nodes as not span gold unless separately adjudicated.",
+    "Researcher-review HTTP-004 claim crosswalk Batch 2 (C06–C08); Batch 1 (C01–C05) is ratified.",
     "Update the HTTP-006 claim-to-proposition/source crosswalk only where newly ratified spans provide an exact source-specific pointer; do not infer shared evidence support or adoption from version proximity alone.",
     "Update the HTTP-006 claim-to-proposition/source crosswalk only where newly ratified spans provide an exact source-specific pointer; do not infer shared evidence support from version proximity alone.",
     "For HTTP-003, decide whether to retain a deliberately sparse discussion layer (four non-empty contributions) and assess the five of nine version checkpoints without proposition spans.",
@@ -1102,7 +1102,7 @@
     }
   },
   "http004_claim_proposition_source_crosswalk": {
-    "status": "proposed_pending_researcher_ratification",
+    "status": "partially_ratified_batch_1_batch_2_pending",
     "claims": 8,
     "evidence_records": 9,
     "adjudicated_focal_span_nodes_reused": 3,
@@ -1110,8 +1110,8 @@
     "contextual_predecessor_candidate_nodes": 1,
     "proposed_direct_shared_evidence_pointer_links": 16,
     "proposed_contextual_only_links": 2,
-    "pending_claim_rows": 8,
-    "ratified_claim_rows": 0,
+    "pending_claim_rows": 3,
+    "ratified_claim_rows": 5,
     "direct_link_distribution": {
       "HTTP-004-C01": 2,
       "HTTP-004-C02": 0,
@@ -1188,6 +1188,40 @@
     "review": "normative_change_lab/docs/http004_claim_proposition_source_crosswalk_review_v1.md",
     "schema": "normative_change_lab/schemas/http004_claim_proposition_source_crosswalk.schema.json",
     "decision_schema": "normative_change_lab/schemas/http004_claim_proposition_source_decision.schema.json",
-    "tests": "normative_change_lab/tests/test_http004_claim_proposition_source_crosswalk_v1.py"
+    "tests": "normative_change_lab/tests/test_http004_claim_proposition_source_crosswalk_v1.py",
+    "adjudicated_direct_pointer_links": 11,
+    "adjudicated_contextual_only_links": 2,
+    "pending_direct_pointer_links": 5,
+    "pending_contextual_only_links": 0,
+    "ratification": {
+      "date": "2027-01-01",
+      "batch_1": {
+        "claim_ids": [
+          "HTTP-004-C01",
+          "HTTP-004-C02",
+          "HTTP-004-C03",
+          "HTTP-004-C04",
+          "HTTP-004-C05"
+        ],
+        "status": "researcher_ratified",
+        "direct_links": 11,
+        "contextual_links": 2,
+        "ratification_text": "Yess Agree"
+      },
+      "batch_2": {
+        "claim_ids": [
+          "HTTP-004-C06",
+          "HTTP-004-C07",
+          "HTTP-004-C08"
+        ],
+        "status": "pending_researcher_ratification"
+      }
+    },
+    "adjudicated_batch_1": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl",
+    "adjudicated_decisions_batch_1": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_decisions_batch1_adjudicated.jsonl",
+    "decision_status_ledger_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_decisions_v2_status.jsonl",
+    "manifest_v2": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_claim_proposition_source_crosswalk_manifest_v2.json",
+    "adjudicated_schema": "normative_change_lab/schemas/http004_claim_proposition_source_crosswalk_adjudicated.schema.json",
+    "ratification_tests": "normative_change_lab/tests/test_http004_claim_proposition_source_crosswalk_ratification_v1.py"
   }
 }
