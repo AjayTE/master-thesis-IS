@@ -1,6 +1,6 @@
 # HTTP-007 claim-to-proposition/source crosswalk — review v1
 
-**Status:** Proposal pending researcher review. No HTTP-007 claim-to-proposition/source adjudication has been ratified yet. The five proposition references in the cumulative v6 reference set and their source-provenance/lineage records are unchanged.
+**Status:** Batch 1 (C01–C05) is researcher-ratified; Batch 2 (C06–C08) remains pending. The initial eight-row proposal is preserved unchanged. The five proposition references in the cumulative v6 reference set and their source-provenance/lineage records are unchanged.
 
 ## Scope and inputs
 
@@ -69,6 +69,12 @@ E07 is the exact merge-result specification source and directly points to V003. 
 
 ## Decisions requested
 
-Two batches are proposed: batch 1 covers C01–C05; batch 2 covers C06–C08. Each claim row has one pending decision. The direct pointers preserve exact shared evidence IDs, pinned version roles, source locators, Git blob SHA-1 and source-document SHA-256 where available. Published RFC records retain null blob/full-document digest fields rather than invented values.
+Two batches were proposed: batch 1 covers C01–C05; batch 2 covers C06–C08. Batch 1 is now ratified exactly as proposed: four direct pointers and one contextual-only link. Batch 2 retains three direct-pointer proposals and one contextual-only proposal; all three decisions remain pending. The direct pointers preserve exact shared evidence IDs, pinned version roles, source locators, Git blob SHA-1 and source-document SHA-256 where available. Published RFC records retain null blob/full-document digest fields rather than invented values.
 
-No proposition, evidence or provenance records are changed by this proposal. No causal edges, temporal edges or normative-adoption relations are added. The proposal JSONL and decision ledger remain pending until explicitly ratified.
+No proposition, evidence or provenance records are changed by these crosswalk decisions. No causal edges, temporal edges or normative-adoption relations are added. The original proposal JSONL and original pending decision ledger remain unchanged as the review record.
+
+## Batch 1 ratification — 2027-01-01
+
+The researcher explicitly accepted C01–C05 exactly as proposed. The resulting adjudicated batch contains five rows, four direct shared-evidence pointers (C02, C03 and C05) and one contextual-only relation (C01). C04 remains an explicit no-link workflow record. E01 and E04 remain unmatched as direct proposition-source evidence.
+
+C06–C08 remain pending and are not represented as adjudicated. The current status ledger is `http007_claim_proposition_source_decisions_v2_status.jsonl`; the ratified batch layer is `http007_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl` and the batch decision ledger is `http007_claim_proposition_source_decisions_batch1_adjudicated.jsonl`.
