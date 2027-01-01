@@ -440,3 +440,15 @@ The fixture is derived from the previous machine-candidate seed set and is inten
 - Verified RFC 9111 §3 preserves the same focal trigger logic with the disjuncts in the reverse order, while other full-list conditions are refined. Recorded the cache-extension override note as a separate contextual qualifier; the RFC Editor source is not misrepresented as commit-pinned XML.
 - Added contextual-force candidate JSONL, schema, integrity tests, method note and links. Expanded the researcher queue to seven total entries: three HTTP-006 candidates already ratified, plus four pending HTTP-007 candidates. Updated coverage and the multi-case research design; no proposition-level HTTP-007 gold has been created.
 - Read-back checks are still required after integration. Tests were authored but not executed; no pytest or CI pass is claimed. No LLM inference or paid API usage was performed.
+
+
+## 2027-01-01 — HTTP-007 predecessor-standard baseline and version-specific list logic
+
+- Re-inspected RFC 7234 §3 using the RFC Editor plain-text source. Added the prior published standard as a fifth version-specific checkpoint before the PR base, PR head, merge result and RFC 9111 outcome.
+- The RFC 7234 focal condition is the second item in a six-condition top-level MUST-NOT-store-unless list. Preserved that its request-method condition is internally conjunctive (understood AND defined as cacheable), and that the final freshness/cacheability condition is a six-way disjunction.
+- Added a one-row published-standard context excerpt with exact target/force spans, section excerpt SHA-256, context offsets and line locators. No full-document digest or Git blob SHA is claimed for the RFC plain-text source.
+- Added candidate HTTP-007-REF-CAND-005, linked as the predecessor-standard version of the same focal status-understanding condition. It remains pending researcher review and is not gold.
+- Generalised the contextual-force candidate schema to accept published plain text and version-specific list lengths of six or seven. Updated tests to check the RFC 7234 predecessor structure separately from the commit-pinned draft contexts and RFC 9111.
+- Updated the candidate review queue (eight entries total: three HTTP-006 ratified, five HTTP-007 pending), coverage inventory, contextual-force note, cross-case audit and evaluation design. The existing 29 adjudicated propositions remain unchanged; HTTP-007 gold is still zero.
+- Directly re-fetched all three immutable draft files and confirmed their Git blob SHAs match the stored candidate records; exact focal item and enclosing MUST-NOT paragraph substrings resolve for PR base, head and merge. PR head and merge have the same section blob and focal text but remain separate version states.
+- Verified RFC 7234 §3 and RFC 9111 §3 against the RFC Editor's official text. No local pytest execution, CI run, model inference or paid API usage was performed.

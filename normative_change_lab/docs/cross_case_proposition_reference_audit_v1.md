@@ -1,7 +1,7 @@
 # Cross-case proposition and evidence-link reference audit v1
 
 **Analysis ID:** `CROSS-CASE-PROPOSITION-REFERENCE-AUDIT-V1`  
-**Status:** source/reference inventory completed; all three HTTP-006 candidates are researcher-ratified and included in reference set v2; four HTTP-007 contextual-force candidates remain pending.  
+**Status:** source/reference inventory completed; all three HTTP-006 candidates are researcher-ratified and included in reference set v2; five HTTP-007 contextual-force candidates remain pending.  
 **Portfolio:** five HTTP Core cases, 37 claims, 49 evidence records, 34 exact version contexts.
 
 ## 1. Why this audit comes before the next experiment
@@ -125,7 +125,7 @@ The HTTP-006 `episode.json` still described its 16-unit annotation batch as pend
 
 ## 10. What is required before end-to-end scoring
 
-1. Researcher-review the four HTTP-007 contextual-force candidates (PR base, PR head, merge result and RFC 9111), preserving inherited MUST-NOT force, the seven-condition conjunction and nested freshness disjunction.
+1. Researcher-review the five HTTP-007 contextual-force candidates (published predecessor RFC 7234, PR base, PR head, merge result and RFC 9111), preserving inherited MUST-NOT force, the seven-condition conjunction and nested freshness disjunction.
 2. Build the HTTP-010 unchanged normative-rule comparison set (base/head/merge) and retain the informative warning as a separate documentary delta.
 3. Confirm the provisional focality classification and evidence-link gaps for the original 16 HTTP-003/HTTP-004 references.
 4. Create claim-to-proposition-to-version-to-source crosswalks for all five cases, representing unsupported and unresolved links rather than guessing.
@@ -147,3 +147,8 @@ The analysis is preserved in [the HTTP-006 proposition memo](../corpus/experimen
 - [Experiment README](../corpus/experiments/proposition_reference_audit_v1/README.md)
 
 Input blob SHAs and exact version-context references are recorded in `coverage.json`. The four HTTP-007 candidates and the provisional focality labels for the original v1 records remain pending researcher review.
+
+
+### HTTP-007 predecessor-standard coverage update (2027-01-01)
+
+The contextual-force reference package now includes RFC 7234 §3, the published predecessor of RFC 9111, in addition to the PR base, PR head, merge result and RFC 9111 outcome. The RFC 7234 list is not forced into the later structure: it has six top-level conjunctive conditions, with a two-part request-method condition and six disjunctive freshness/cacheability alternatives nested under the final condition. Its focal status-understanding condition is C2. The RFC Editor plain-text excerpt, exact focal/force spans and hashes are preserved in `corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl`. All five HTTP-007 candidate records remain pending researcher review and are not gold.

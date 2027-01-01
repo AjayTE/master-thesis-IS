@@ -41,7 +41,11 @@
     "http006_researcher_decisions": 6,
     "published_rfc_editor_exact_text_references": 1,
     "http006_source_anomalies": 1,
-    "http006_version_history_events": 1
+    "http006_version_history_events": 1,
+    "http007_contextual_force_candidates": 5,
+    "http007_contextual_force_candidates_status": "five version-specific contextual-force candidates pending researcher review; not gold",
+    "candidate_review_queue_records": 8,
+    "candidate_review_queue_status": "three HTTP-006 candidates researcher-ratified; five HTTP-007 candidates pending"
   },
   "seed_extraction_fixture": {
     "machine_candidate_records": 7,
@@ -198,7 +202,7 @@
     "http007_contextual_force_candidates": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl",
       "blob_sha": "4803d88ed562623cd1c0832f7d05083cdd397a2a",
-      "count": 4,
+      "count": 5,
       "status": "pending_researcher_review_not_gold"
     },
     "http007_contextual_force_candidate_schema": {
@@ -216,8 +220,12 @@
     "candidate_review_queue": {
       "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
       "blob_sha": "e3f7eef1f39be48155ee8a9eeaf0837b3b543dad",
-      "record_count": 7,
-      "status_summary": "three HTTP-006 candidates researcher-ratified; four HTTP-007 candidates pending"
+      "record_count": 8,
+      "status_summary": "three HTTP-006 candidates researcher-ratified; five HTTP-007 candidates pending"
+    },
+    "http007_published_standard_contexts": {
+      "path": "normative_change_lab/corpus/episodes/HTTP-007/published_standard_contexts_v1.jsonl",
+      "description": "RFC Editor plain-text extraction of RFC 7234 §3 predecessor; exact excerpt and context offsets"
     }
   },
   "caveats": [
@@ -227,6 +235,7 @@
     "The 16-proposition pilot contains adjacent/context-inherited propositions and must be stratified when interpreting target-case extraction scores.",
     "The three HTTP-006 candidates have been researcher-ratified and are included in cumulative v2; the two HTTP-007 contextual-force candidates remain pending.",
     "The cumulative 29 proposition records are not a complete five-case benchmark: HTTP-007 and HTTP-010 proposition references remain incomplete.",
-    "The 13 new HTTP-006 proposition references use researcher-led, AI-assisted source adjudication and exact source provenance; no independent span-annotator agreement is claimed for them."
+    "The 13 new HTTP-006 proposition references use researcher-led, AI-assisted source adjudication and exact source provenance; no independent span-annotator agreement is claimed for them.",
+    "The five HTTP-007 contextual-force candidates include RFC 7234 §3 as the published predecessor. Its six top-level conditions, internally conjunctive method requirement and six nested freshness alternatives differ from the later seven-condition list; list structure is version-specific."
   ]
 }
