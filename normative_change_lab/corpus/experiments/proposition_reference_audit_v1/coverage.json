@@ -587,7 +587,7 @@
     "superseded_relations": 1
   },
   "http006_evidence_chain_crosswalk": {
-    "status": "proposed_pending_researcher_review",
+    "status": "partially_researcher_ratified_batch_1_pending_batches_2_4",
     "discourse_units": 16,
     "source_mapped_units": 16,
     "researcher_adjudicated_discourse_units": 16,
@@ -636,7 +636,7 @@
           "DM-004",
           "DM-005"
         ],
-        "status": "pending_researcher_ratification"
+        "status": "researcher_ratified"
       },
       "batch_2": {
         "units": [
@@ -672,8 +672,52 @@
       "review_note": "normative_change_lab/docs/http006_evidence_chain_crosswalk_review_v1.md",
       "discussion_schema": "normative_change_lab/schemas/http006_discussion_claim_crosswalk.schema.json",
       "claim_proposition_schema": "normative_change_lab/schemas/http006_claim_proposition_source_crosswalk.schema.json",
-      "integrity_tests": "normative_change_lab/tests/test_http006_evidence_chain_crosswalk_v1_proposed.py"
+      "integrity_tests": "normative_change_lab/tests/test_http006_evidence_chain_crosswalk_v1_proposed.py",
+      "adjudicated_discussion_claim_crosswalk": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_discussion_claim_crosswalk_v1_adjudicated.jsonl"
     },
-    "note": "This is a proposal layer only. Discussion-to-claim matches and claim-to-proposition relations remain pending user review. The underlying 9 claims, 13 HTTP-006 proposition records, 13 evidence rows, 11 version contexts and source-provenance sidecar are unchanged. No missing proposition span or evidence ID has been fabricated."
+    "note": "This is a proposal layer only. Discussion-to-claim matches and claim-to-proposition relations remain pending user review. The underlying 9 claims, 13 HTTP-006 proposition records, 13 evidence rows, 11 version contexts and source-provenance sidecar are unchanged. No missing proposition span or evidence ID has been fabricated.",
+    "ratified_discussion_units": 5,
+    "pending_discussion_units": 11,
+    "ratified_discussion_claim_links": 6,
+    "ratified_batches": [
+      "batch_1"
+    ],
+    "pending_batches": [
+      "batch_2",
+      "batch_3",
+      "batch_4"
+    ],
+    "ratification": {
+      "date": "2027-01-01",
+      "researcher_ratified_units": [
+        "DM-001",
+        "DM-002",
+        "DM-003",
+        "DM-004",
+        "DM-005"
+      ],
+      "accepted_links": {
+        "DM-001": [
+          "HTTP-006-C01"
+        ],
+        "DM-002": [
+          "HTTP-006-C06",
+          "HTTP-006-C09"
+        ],
+        "DM-003": [
+          "HTTP-006-C02"
+        ],
+        "DM-004": [
+          "HTTP-006-C06"
+        ],
+        "DM-005": [
+          "HTTP-006-C06"
+        ]
+      },
+      "claim_links_ratified": 6,
+      "decision_basis": "User explicitly ratified the five proposed mappings as presented.",
+      "proposition_context_links_ratified": 0,
+      "claim_to_proposition_links_ratified": 0
+    }
   }
 }
