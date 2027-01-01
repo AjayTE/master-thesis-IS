@@ -183,3 +183,19 @@ The C05 relations are not four independent evidence observations. All four point
 The adjudicated rows are separate from the immutable proposal. Four claims (C06–C09) remain pending in batch 2. The 13 proposition-span records, 13 evidence rows and source-provenance sidecar are unchanged.
 
 Files: `http006_claim_proposition_source_crosswalk_v1_adjudicated.jsonl` (five ratified rows), `http006_claim_proposition_source_decisions_v1.jsonl` (five ratified, four pending), and `http006_claim_proposition_source_crosswalk_v1_proposed.jsonl` (immutable proposal).
+
+
+## Claim-to-proposition/source review batch 2 — C06–C09
+
+| Claim | Proposed proposition mapping | Evidence/source trace | Review assessment |
+|---|---|---|---|
+| C06 | Eight direct shared-pointer links: EVALUATE / PROHIBITION at V001 and V010, plus RESPONSE / VALIDATOR at V001 and V010. | E05 anchors VERSION-002; E12 anchors VERSION-011. E06, E07, E08, E10 and E11 also belong to the claim but have no shared proposition pointer in the current reference set. | Accept the eight links as source-pointer traces only, not eight semantic entailment decisions. They cover selected initial and merged endpoints, not the intervening lineage. The source-backed eight-version proposition-span gap remains explicit. |
+| C07 | Four direct shared-pointer links to all V010 proposition records via E12; one low-strength contextual link to the published RFC no-date proposition. | E12 anchors the PR-merge state. E08 review discussion, E09 change-note commit and E10 revision remain separate evidence items without proposition-span pointers. | Accept the four E12 links as final-merge source pointers. Accept the RFC link as contextual only: a later outcome is not direct evidence of the deliberation itself. Preserve E08's aggregate-record nature. |
+| C08 | One direct shared-pointer link to `HTTP-006-PROP-NODATE-RFC9110` via E13. | Exact published RFC 9110 §13.1.4 source; RFC Editor HTML extraction locator at line 2844. | Accept. This is the cleanest direct claim-to-published-proposition pointer in the case. |
+| C09 | Five direct shared-pointer links: four V010 propositions via E12 and the published no-date proposition via E13. | E12 anchors the merged conditional-prohibition state; E13 anchors the explicit RFC MUST-ignore outcome. E01 and E11 remain unlinked to proposition spans. | Accept as documentary trace pointers for this analyst interpretation, not as evidence that any single proposition alone captures the full 412-to-ignore comparison or proves the causal path. |
+
+**Shared-pointer caveat:** the four propositions at a given version checkpoint share one evidence item (E05 or E12). These links must not be counted as four independent observations. C06's eight links are drawn from two evidence items across two endpoint versions; C07's four links share E12; C09's five links use only E12 and E13. The existing proposal does not supply new proposition spans for VERSION-003 through VERSION-010.
+
+**Recommendation:** accept C06–C09 as proposed with the stated relation semantics and coverage caveats. Keep all four rows' `evidence_ids_without_shared_proposition_pointer` intact. C06 and C09 must not be presented as complete source-history reconstructions until missing intermediate proposition spans are explicitly reviewed.
+
+**Do you ratify the C06–C09 mappings exactly as shown, treating every proposed direct edge as a shared-evidence-pointer trace (not independent evidence support) and retaining all intermediate-version gaps?**
