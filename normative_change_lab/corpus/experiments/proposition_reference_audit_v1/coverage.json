@@ -485,5 +485,47 @@
       "DM_019": "accept C08",
       "DM_020": "accept C08"
     }
+  },
+  "http004_proposition_lineage": {
+    "status": "proposed_pending_researcher_ratification",
+    "existing_gold_nodes_reused": 3,
+    "new_candidate_nodes": 6,
+    "proposed_relations": 9,
+    "source_provenance_records": 2,
+    "relation_review_batches": {
+      "batch_1": {
+        "relation_ids": [
+          "HTTP-004-LREL-001",
+          "HTTP-004-LREL-002",
+          "HTTP-004-LREL-003",
+          "HTTP-004-LREL-004",
+          "HTTP-004-LREL-005"
+        ],
+        "status": "pending_researcher_ratification"
+      },
+      "batch_2": {
+        "relation_ids": [
+          "HTTP-004-LREL-006",
+          "HTTP-004-LREL-007",
+          "HTTP-004-LREL-008",
+          "HTTP-004-LREL-009"
+        ],
+        "status": "pending_researcher_ratification"
+      }
+    },
+    "source_context_rows_reused": 4,
+    "published_predecessor": "RFC 7230 §3.1.1",
+    "published_outcome": "RFC 9110 §2.3",
+    "important_ordering_caveat": "The PR base commit (2019-10-28) is a comparison baseline and postdates the initial feature-branch commit and relocation revision; it is not the chronological predecessor node.",
+    "files": {
+      "candidate_nodes": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_candidates_v1.jsonl",
+      "proposed_relations": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_relations_v1_proposed.jsonl",
+      "published_source_provenance": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_source_provenance_v1.jsonl",
+      "review_note": "normative_change_lab/docs/http004_proposition_lineage_review_v1.md",
+      "candidate_schema": "normative_change_lab/schemas/http004_proposition_lineage_candidate.schema.json",
+      "relation_schema": "normative_change_lab/schemas/http004_proposition_lineage_relation.schema.json",
+      "integrity_tests": "normative_change_lab/tests/test_http004_proposition_lineage_v1_proposed.py"
+    },
+    "note": "RFC 7230 already uses uppercase RECOMMENDED. The proposed lineage therefore treats BCP 14 recommendation force as retained while actor/action remain stable and object, scope and placement are reframed. These are candidate relations, not adjudicated gold. Existing proposition v4 remains unchanged."
   }
 }
