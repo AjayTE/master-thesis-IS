@@ -74,7 +74,8 @@
     "source_type": {
       "enum": [
         "commit_pinned_rfcxml",
-        "published_standard_html"
+        "published_standard_html",
+        "published_standard_text"
       ]
     },
     "source_document_uri": {
@@ -235,7 +236,7 @@
     },
     "list_items": {
       "type": "array",
-      "minItems": 7,
+      "minItems": 6,
       "maxItems": 7
     },
     "logic_model": {

@@ -1,6 +1,6 @@
 # HTTP-007 — Context-inherited normative-force reference design v1
 
-**Status:** source-grounded reference candidate package; all four candidates remain pending researcher review and are not gold.
+**Status:** source-grounded reference candidate package; all five candidates remain pending researcher review and are not gold.
 
 ## 1. Why the surface span is not the whole proposition
 
@@ -37,23 +37,36 @@ RFC 9111 §3 also states that a cache extension can override any of the listed r
 
 ## 3. Source coverage
 
-The package contains four version-specific candidates:
+The package contains five version-specific candidates, ordered from predecessor standard through draft history to published outcome:
 - PR base commit `ddc769a6954324e481a49bf6a04692eb8c4763c4`;
 - PR head commit `93f0cace285ab9496d09ca4ec9e6a89a69268055`;
 - merge result `cd4b9f59c7642bf3aacc2abb418ee9462ec9c750`;
-- published RFC 9111 §3 (June 2022).
+- published predecessor RFC 7234 §3 (June 2014);\n- published outcome RFC 9111 §3 (June 2022).
 
-For each draft version, the candidate JSONL preserves the exact RFCXML focal list item and enclosing MUST-NOT paragraph, a non-duplicating hash-and-offset reference to the full seven-item list, a paraphrased condition inventory, Git blob SHA-1, full-source SHA-256, source line ranges, and Unicode code-point offsets into the version-context excerpt. The head and merge point to the same section blob and the same focal section text, but are retained as distinct version states.
+For each draft version, the candidate JSONL preserves the exact RFCXML focal list item and enclosing MUST-NOT paragraph, a non-duplicating hash-and-offset reference to the full seven-item list, a paraphrased condition inventory, Git blob SHA-1, full-source SHA-256, source line ranges, and Unicode code-point offsets into the version-context excerpt. The head and merge point to the same section blob and the same focal section text, but are retained as distinct version states.\n\nThe predecessor RFC 7234 reference is stored separately in `HTTP-007/published_standard_contexts_v1.jsonl` using the RFC Editor plain-text source. Its list has six top-level conditions, not seven: C1 contains two conjunctive method predicates, C2 is the focal status-understanding condition, and C6 contains six disjunctive freshness/cacheability alternatives. The excerpt and focal/context spans are hashed and line-located; no full-document digest or Git blob SHA is claimed for this published text source.
 
 The published RFC candidate uses the RFC Editor's rendered HTML source. It records exact source text and extracted line ranges (focal bullet line 247; list lines 241–260; override note line 261), but it does not claim a Git blob SHA, raw-HTML digest, or commit-pinned RFCXML offsets.
 
 ## 4. Review boundary
 
-All four records are `pending_researcher_review_not_gold`. No record has been copied into the adjudicated proposition set. Review should decide whether:
+All five records are `pending_researcher_review_not_gold`. No record has been copied into the adjudicated proposition set. Review should decide whether:
 1. the focal list item is the correct target span;
 2. the enclosing paragraph is the correct source of inherited force;
 3. the entire list should be treated as an AND of seven top-level conditions, with C7 as a nested OR;
 4. the base-to-head relation is an applicability narrowing of the status-understanding precondition;
-5. the RFC formulation is a logically aligned, non-verbatim successor for this focal condition, without overclaiming identity of the complete storage rule.
+5. RFC 7234 §3 is accepted as the predecessor-standard checkpoint, with its own six-condition list structure;\n6. the RFC 9111 formulation is a logically aligned, non-verbatim successor for this focal condition, without overclaiming identity of the complete storage rule.
 
 The machine-readable records and schema are `../corpus/experiments/proposition_reference_audit_v1/http007_contextual_force_reference_v1.jsonl` and `../schemas/http007_contextual_force_reference_candidate.schema.json`. No proposition-level gold or performance result is claimed here.
+
+
+## 5. Version-specific list structure and focal trajectory
+
+| Version | Top-level unless-conditions | Focal status-understanding condition | Nested freshness alternatives |
+|---|---:|---|---:|
+| RFC 7234 §3 | 6 | C2: unconditional | 6 under C6 |
+| PR #241 base | 7 | C3: unconditional | 6 under C7 |
+| PR #241 head | 7 | C3: conditional on must-understand or status 206/304 | 6 under C7 |
+| PR #241 merge | 7 | Same as head; separate version state | 6 under C7 |
+| RFC 9111 §3 | 7 | Same logical trigger as head/merge, reversed disjunct order | 7 under C7 |
+
+The structure is version-specific: a system must not transfer the head/merge/RFC 9111 list structure backward to RFC 7234, or mistake equality of the focal condition for equality of the complete storage rule.
