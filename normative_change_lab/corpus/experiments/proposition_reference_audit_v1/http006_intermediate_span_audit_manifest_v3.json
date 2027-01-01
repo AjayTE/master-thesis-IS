@@ -1,0 +1,202 @@
+{
+  "schema_version": "3.0.0",
+  "episode_id": "HTTP-006",
+  "audit_id": "HTTP-006-INTERMEDIATE-PROPOSITION-SPAN-AUDIT-V1-FINAL",
+  "status": "all_nine_decisions_researcher_ratified_all_36_spans_accepted",
+  "created_on": "2027-01-01",
+  "supersedes": "v2 manifest status and counts; original v1 proposal files and previous adjudicated-v1 sidecar are preserved",
+  "source_repository": "httpwg/http-core",
+  "source_document": "draft-ietf-httpbis-semantics-latest.xml",
+  "counts": {
+    "contexts_audited": 8,
+    "core_requirement_families_per_context": 4,
+    "core_candidate_spans": 32,
+    "literal_anomaly_spans": 4,
+    "total_candidate_spans": 36,
+    "source_provenance_rows": 36,
+    "decision_bundles": 9,
+    "decision_batches": 2,
+    "ratified_candidate_spans": 36,
+    "pending_candidate_spans": 0,
+    "ratified_decision_bundles": 9,
+    "pending_decision_bundles": 0,
+    "new_gold_records_in_v6": 16,
+    "cumulative_intermediate_gold_records_since_v4": 36
+  },
+  "gold": {
+    "frozen_v4_records": 46,
+    "v5_records": 66,
+    "v6_records": 82,
+    "http006_v4_records": 13,
+    "http006_v5_records": 33,
+    "http006_v6_records": 49,
+    "v5_file_modified": false,
+    "v4_file_modified": false
+  },
+  "ratification": {
+    "batch_1": {
+      "decisions": 5,
+      "spans": 20,
+      "status": "researcher_ratified"
+    },
+    "batch_2": {
+      "decisions": 4,
+      "spans": 16,
+      "status": "researcher_ratified",
+      "ratification_text": "Yesss I do"
+    },
+    "all_decisions_researcher_ratified": true
+  },
+  "source_integrity": {
+    "sha256_implementation": "standard SHA-256 over exact UTF-8 bytes; verified against standard abc and 56-byte multi-block test vectors",
+    "test_vectors_passed": {
+      "abc": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "long": "248d6a61d20638b8e5c026930c3e6039a33ce45964ff2167f6ecedd419db06c1"
+    },
+    "git_blob_sha1_matches_for_all_eight_contexts": true,
+    "stored_section_excerpts_match_raw_for_all_eight_contexts": true,
+    "all_36_candidate_spans_and_paragraphs_exact_in_pinned_raw_rfcxml": true,
+    "correct_sha256_recorded_for_all_36_spans": true,
+    "checks": [
+      {
+        "version_context_id": "HTTP-006-VERSION-003",
+        "version_id": "2bf4caa79cb8a58e9826525b618a9a604919e20a",
+        "version_order": 2,
+        "version_role": "review_revision_commit",
+        "git_blob_sha1": "b60c9408838ab4a733a8dd8f46e8d7468f01e198",
+        "git_blob_sha1_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "source_document_sha256": "c4c869f14895108b0259567072310d85ee81bc8ce908ab62ad42f7b7d1a6b71f",
+        "stored_context_excerpt_sha256": "739460359b227b622fd94b6b3183a38b8ec12fb56aeb39fae2411d98113da653",
+        "stored_context_excerpt_matches_raw": true,
+        "ratified_source_spans": 4,
+        "all_source_and_paragraph_offsets_exact": true,
+        "all_surface_context_paragraph_hashes_exact": true
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-004",
+        "version_id": "285b227304a069d5efd3bf2ef1b41d2dfe9d3768",
+        "version_order": 3,
+        "version_role": "review_revision_commit",
+        "git_blob_sha1": "b915b98e55a4153b9b2c2a00662b5d1bbc8ee3e8",
+        "git_blob_sha1_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "source_document_sha256": "1888afa431613606fb8e9f252a392473c1c6757283ec8ca9b8f39097ccc8ee00",
+        "stored_context_excerpt_sha256": "349154313ebd7a8109f42cb6a9a5f06a1ab837426fb425a29ab55464da2cd46e",
+        "stored_context_excerpt_matches_raw": true,
+        "ratified_source_spans": 5,
+        "all_source_and_paragraph_offsets_exact": true,
+        "all_surface_context_paragraph_hashes_exact": true
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-005",
+        "version_id": "86d03ca61631c88c89d3a05dfa95381d83a55d96",
+        "version_order": 4,
+        "version_role": "upstream_merge_result",
+        "git_blob_sha1": "4ddf3232515fb8191148005507fc9049eac765d9",
+        "git_blob_sha1_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "source_document_sha256": "0948f15588ed68a3cf14bd18eb66c9556ccc93a8efd9f84616e51e2fef014e3f",
+        "stored_context_excerpt_sha256": "a2f75805421f34594106a3fe2138db386629e8d71e76ac7498716195da858e1b",
+        "stored_context_excerpt_matches_raw": true,
+        "ratified_source_spans": 5,
+        "all_source_and_paragraph_offsets_exact": true,
+        "all_surface_context_paragraph_hashes_exact": true
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-006",
+        "version_id": "2c61c08e3e3385a8daf513542122111d7d672b54",
+        "version_order": 5,
+        "version_role": "review_revision_commit",
+        "git_blob_sha1": "0a77e928b78e069fd4bfbbf13e62db85e729d131",
+        "git_blob_sha1_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "source_document_sha256": "6a79d0df82b5fb22e67a2d63f35fa698d3682b89650cefda4cc3b39948985359",
+        "stored_context_excerpt_sha256": "9b6bbaf6b9e0e96d6e9996f692eb80cccf428d51332e75c50c969b39173ce260",
+        "stored_context_excerpt_matches_raw": true,
+        "ratified_source_spans": 5,
+        "all_source_and_paragraph_offsets_exact": true,
+        "all_surface_context_paragraph_hashes_exact": true
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-007",
+        "version_id": "7c6e10bf2aa0ea345c09ec619641de5b99b3e356",
+        "version_order": 6,
+        "version_role": "change_note_commit",
+        "git_blob_sha1": "06b34ae79d7b3bb1c32a9825408c80df688cfd5f",
+        "git_blob_sha1_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "source_document_sha256": "84ee9fcb3f947e4acb810560a3026efb69280688a0a56a30808d8f7e2cb7722d",
+        "stored_context_excerpt_sha256": "9b6bbaf6b9e0e96d6e9996f692eb80cccf428d51332e75c50c969b39173ce260",
+        "stored_context_excerpt_matches_raw": true,
+        "ratified_source_spans": 5,
+        "all_source_and_paragraph_offsets_exact": true,
+        "all_surface_context_paragraph_hashes_exact": true
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-008",
+        "version_id": "b6088a8b3be54133d6055bf339e99db8be07564b",
+        "version_order": 7,
+        "version_role": "review_revision_commit",
+        "git_blob_sha1": "c1e40e66fadea07e8d557d8713f17248fd241102",
+        "git_blob_sha1_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "source_document_sha256": "e8665d7e8a2d4782e92b984b138eb72bbd830dc48d9e9fffb610f0cc413f68ea",
+        "stored_context_excerpt_sha256": "90fa0d1f9fd91d1ad42cb37691fa772fcdc1f48e8710ef7fc49d3d575c0370f7",
+        "stored_context_excerpt_matches_raw": true,
+        "ratified_source_spans": 4,
+        "all_source_and_paragraph_offsets_exact": true,
+        "all_surface_context_paragraph_hashes_exact": true
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-009",
+        "version_id": "c83b5417ffca7f4dbdeb4f0c22c7fbd86dbcc9fc",
+        "version_order": 8,
+        "version_role": "pull_request_base",
+        "git_blob_sha1": "08ad4e7918c7ed369cddeb5a2b7f898ae64433a1",
+        "git_blob_sha1_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "source_document_sha256": "19bd57ae1f08103548f7865264582e411014ed6c4c1fe97b8b84ffed0aae483d",
+        "stored_context_excerpt_sha256": "dfa7b04d1434c6978313bb0e44037655c5f39aa61553c1c4f02de65dfcbe594e",
+        "stored_context_excerpt_matches_raw": true,
+        "ratified_source_spans": 4,
+        "all_source_and_paragraph_offsets_exact": true,
+        "all_surface_context_paragraph_hashes_exact": true
+      },
+      {
+        "version_context_id": "HTTP-006-VERSION-010",
+        "version_id": "13968d04e8f9a007f0217d33899741f15055bddc",
+        "version_order": 9,
+        "version_role": "upstream_sync_commit",
+        "git_blob_sha1": "6f85ec1be50bb3b029cb3a4ea4c29db87fd144dd",
+        "git_blob_sha1_matches": true,
+        "section_anchor": "header.if-unmodified-since",
+        "source_document_sha256": "e20260578ae3c79de738187a40a0ca5841ce43d9ff27369416de9d37613b4bb4",
+        "stored_context_excerpt_sha256": "9f2bee25df1668c340038ca47003c68f32739ba1514cfa9b57979a799ab2535f",
+        "stored_context_excerpt_matches_raw": true,
+        "ratified_source_spans": 4,
+        "all_source_and_paragraph_offsets_exact": true,
+        "all_surface_context_paragraph_hashes_exact": true
+      }
+    ]
+  },
+  "version_role_cautions": [
+    "VERSION-007 is a change-note commit.",
+    "VERSION-008 is a review revision; the separate If-Modified-Since anomaly is absent.",
+    "VERSION-009 is a pull-request base comparison snapshot, not the chronological successor to VERSION-008.",
+    "VERSION-010 is a separate upstream-sync commit, not a direct linear successor to VERSION-009."
+  ],
+  "lineage_cautions": [
+    "Span ratification does not create temporal edges or causal adoption claims.",
+    "The four literal If-Modified-Since anomaly occurrences remain outside the five established requirement families and are not exact text ancestors of the RFC 9110 If-Unmodified-Since MUST-ignore proposition."
+  ],
+  "files": {
+    "original_candidates": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_intermediate_proposition_span_candidates_v1.jsonl",
+    "original_proposed_provenance": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_intermediate_span_provenance_v1_proposed.jsonl",
+    "adjudicated_candidates": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_intermediate_proposition_span_candidates_v1_adjudicated.jsonl",
+    "adjudicated_provenance": "normative_change_lab/corpus/annotations/http006_intermediate_span_provenance_v2_adjudicated.jsonl",
+    "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http006_intermediate_span_decisions_v1_adjudicated.jsonl",
+    "cumulative_gold": "normative_change_lab/corpus/annotations/adjudicated_propositions_v6.jsonl",
+    "reference_manifest": "normative_change_lab/corpus/annotations/adjudicated_proposition_reference_set_v6_manifest.json"
+  }
+}
