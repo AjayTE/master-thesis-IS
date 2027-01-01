@@ -124,6 +124,27 @@
       "blob_sha": "3cba1932f702549f7bbf46cc17ad982089f4383f",
       "count": 8,
       "status": "all researcher_ratified_adjudicated"
+    },
+    "http010_version_contexts": {
+      "path": "normative_change_lab/corpus/episodes/HTTP-010/http010_versioned_requirement_contexts_v1.jsonl",
+      "blob_sha": "bc6ffde6e2fd966ef65944318b9812456faed5a1",
+      "count": 4
+    },
+    "http010_unchanged_rule_candidates": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_unchanged_rule_candidates_v1.jsonl",
+      "blob_sha": "808524e6a5268d4c5c1e2fe39ef04eef196a537a",
+      "count": 12,
+      "status": "pending_researcher_review_not_gold"
+    },
+    "http010_document_comparison": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_document_comparison_v1.jsonl",
+      "blob_sha": "8675fe619cfc5f9bbcdbee6138eb74a2f3adeeee",
+      "count": 4
+    },
+    "http010_documentary_change": {
+      "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_documentary_change_v1.jsonl",
+      "blob_sha": "e9104ecc95a508d969a66c8b83b44c40a5828959",
+      "count": 4
     }
   },
   "decisions": [
@@ -135,9 +156,25 @@
   ],
   "evaluation_caution": "The original 16-row rule-baseline diagnostic remains tied to v1 only. The 34-row v3 reference set contains HTTP-003, HTTP-004, HTTP-006 and the focal HTTP-007 status-understanding family; HTTP-010 still has no proposition-level gold. This is not a complete five-case benchmark, and no new system performance score is claimed.",
   "source_context_coverage": {
-    "commit_pinned_version_context_rows": 34,
-    "newly_added_published_predecessor_context_excerpts": 1,
-    "total_context_excerpts": 35,
-    "note": "RFC 9111 §3 outcome list context is represented in the contextual-force candidate record with RFC Editor HTML line references and is not a separate JSONL context row."
+    "commit_pinned_version_context_rows": 37,
+    "newly_added_published_predecessor_context_excerpts": 2,
+    "total_context_excerpts": 39,
+    "note": "Includes one RFC 7234 predecessor text excerpt for HTTP-007 and one RFC 9110 HTML-extraction context for HTTP-010; RFC 9111 outcome context is represented in the HTTP-007 contextual-force candidate record."
+  },
+  "candidate_review_queue": {
+    "path": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/candidate_review_queue_v1.jsonl",
+    "blob_sha": "b43423c13ed3602027f9b4ec40dbd54ea5b2257f",
+    "count": 20,
+    "status": "eight ratified HTTP-006/HTTP-007; twelve HTTP-010 pending"
+  },
+  "pending_candidate_work": {
+    "HTTP_010": {
+      "candidate_propositions": 12,
+      "requirement_families": 3,
+      "versions": 4,
+      "grammar_comparison_rows": 4,
+      "documentary_change_rows": 4,
+      "review_status": "pending_researcher_review_not_gold"
+    }
   }
 }
