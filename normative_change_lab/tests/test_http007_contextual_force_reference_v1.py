@@ -73,6 +73,8 @@ def test_force_is_inherited_and_focal_condition_logic_is_versioned():
         assert row["proposed_proposition"]["modal_surface"] is None
         assert row["logic_model"]["operator"] == "MUST_NOT_STORE_UNLESS"
         assert row["logic_model"]["unless_condition_operator"] == "AND"
+        assert "NOT(C1 AND" in row["logic_model"]["logical_semantics"]["formalization"]
+        assert "does not by itself entail MAY" in row["logic_model"]["logical_semantics"]["not_implied"]
         assert len(row["list_items"]) in {6, 7}
         assert all(item["logical_relation"] == "conjunct" for item in row["list_items"])
         assert row["list_items"][-1]["nested_operator"] == "OR"

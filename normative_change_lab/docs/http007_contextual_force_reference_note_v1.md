@@ -20,7 +20,7 @@ The enclosing form is:
 
 `MUST-NOT store(response) UNLESS C1 AND C2 AND C3 AND C4 AND C5 AND C6 AND C7`
 
-All seven top-level list items are conjunctive preconditions. The seventh item is itself a nested disjunction: the response must satisfy at least one of the listed freshness/cacheability alternatives.
+All seven top-level list items are conjunctive preconditions. The seventh item is itself a nested disjunction: the response must satisfy at least one of the listed freshness/cacheability alternatives. These are necessary preconditions inside an exception to a prohibition; their satisfaction is not, on its own, a positive grant of permission to store. The representation therefore records the one-way reading `NOT(C1 AND ... AND Cn) IMPLIES MUST NOT store`, not the inverse implication `C1 AND ... AND Cn IMPLIES MAY store`.
 
 The focal condition differs by version:
 
@@ -43,7 +43,7 @@ The package contains five version-specific candidates, ordered from predecessor 
 - merge result `cd4b9f59c7642bf3aacc2abb418ee9462ec9c750`;
 - published predecessor RFC 7234 §3 (June 2014);\n- published outcome RFC 9111 §3 (June 2022).
 
-For each draft version, the candidate JSONL preserves the exact RFCXML focal list item and enclosing MUST-NOT paragraph, a non-duplicating hash-and-offset reference to the full seven-item list, a paraphrased condition inventory, Git blob SHA-1, full-source SHA-256, source line ranges, and Unicode code-point offsets into the version-context excerpt. The head and merge point to the same section blob and the same focal section text, but are retained as distinct version states.\n\nThe predecessor RFC 7234 reference is stored separately in `HTTP-007/published_standard_contexts_v1.jsonl` using the RFC Editor plain-text source. Its list has six top-level conditions, not seven: C1 contains two conjunctive method predicates, C2 is the focal status-understanding condition, and C6 contains six disjunctive freshness/cacheability alternatives. The excerpt and focal/context spans are hashed and line-located; no full-document digest or Git blob SHA is claimed for this published text source.
+For each draft version, the candidate JSONL preserves the exact RFCXML focal list item and enclosing MUST-NOT paragraph, a non-duplicating hash-and-offset reference to the full seven-item list, a paraphrased condition inventory, Git blob SHA-1, full-source SHA-256, source line ranges, and Unicode code-point offsets into the version-context excerpt. The head and merge point to the same section blob and the same focal section text, but are retained as distinct version states.\n\nThe predecessor RFC 7234 reference is stored separately in `HTTP-007/published_standard_contexts_v1.jsonl` using the RFC Editor plain-text source. Its list has six top-level conditions, not seven: C1 contains two conjunctive method predicates, C2 is the focal status-understanding condition, and C6 contains six disjunctive freshness/cacheability alternatives. For every version, the conditions are necessary preconditions only; satisfying them does not independently create a MAY to store. The excerpt and focal/context spans are hashed and line-located; no full-document digest or Git blob SHA is claimed for this published text source.
 
 The published RFC candidate uses the RFC Editor's rendered HTML source. It records exact source text and extracted line ranges (focal bullet line 247; list lines 241–260; override note line 261), but it does not claim a Git blob SHA, raw-HTML digest, or commit-pinned RFCXML offsets.
 
