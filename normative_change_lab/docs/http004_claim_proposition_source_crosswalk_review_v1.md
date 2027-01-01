@@ -1,6 +1,6 @@
 # HTTP-004 claim-to-proposition/source crosswalk — review v1
 
-**Status:** Proposed; all eight claim rows await explicit researcher ratification. Prepared 2027-01-01. No claim, evidence, proposition, source-provenance, or version-context source records are modified by this proposal.
+**Status:** Batch 1 (C01–C05) is researcher-ratified; Batch 2 (C06–C08) remains pending. Prepared 2027-01-01. The original proposal and initial pending decision ledger remain unchanged. No claim, evidence, proposition, source-provenance, or version-context source records are modified by this adjudication.
 
 ## Purpose and evidence model
 
@@ -78,4 +78,10 @@ The claims file and evidence supports_claim_ids arrays are not fully synchronize
 - **Batch 1:** C01–C05 (five rows; 11 direct pointers and two contextual links across those rows).
 - **Batch 2:** C06–C08 (three rows; five direct pointers and no contextual links).
 
-The initial proposal and decision ledger are pending review. Accepting a row would adjudicate only its claim-to-proposition/source relation. It would not change the v6 proposition gold, promote any candidate source node, add temporal/causal edges, or alter the episode claims/evidence. Integrity tests are authored but have not been executed.
+Batch 1 is now researcher-ratified exactly as proposed: five rows, eleven direct shared-evidence-pointer links and two contextual-only predecessor links. C01 and C04 each retain one contextual-only reference to RFC 7230 §3 through E01; E01 remains unmatched as a direct proposition-source pointer. C02 remains ratified with no proposition link. Batch 2 (C06–C08) is still pending with five direct-pointer proposals and no contextual links. The original eight-row proposal and original pending decision ledger remain unchanged. The separate adjudicated Batch 1 layer, five-row decision ledger, eight-row partial status ledger and partial manifest record the ratification. Accepting these rows adjudicates only the claim-to-proposition/source relation; it does not change v6 proposition gold, promote any candidate source node, add temporal/causal edges, or alter episode claims/evidence. Integrity tests are authored but have not been executed.
+
+## Batch 1 ratification — 2027-01-01
+
+The researcher explicitly accepted C01–C05 exactly as proposed with the text “Yess Agree”. C01 has two direct E04 pointers to the initial HTTP and HTTPS scheme passages plus a medium-strength contextual-only relation to the RFC 7230 predecessor through E01. C02 retains no proposition link because E02 is workflow metadata only. C03 receives its direct E03 pointer to the RFC 9110 §2.3 candidate. C04 receives six direct source pointers and one RFC 7230 contextual-only link; these locate the documentary bases without independently validating the analyst's interpretation. C05 receives two direct E04 pointers to the separate HTTP and HTTPS spans in the same commit.
+
+The five-row adjudicated layer records **11 direct links and two contextual-only links**. The three remaining claim rows (C06–C08) remain pending. The v6 proposition set and all source/evidence records are unchanged.
