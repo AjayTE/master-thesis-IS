@@ -212,3 +212,8 @@ The first five discussion-to-claim alignments are now researcher-ratified. DM-00
 ### HTTP-004 discussion-to-claim crosswalk: second batch ratified (2027-01-01)
 
 DM-006–DM-010 have been researcher-ratified as C08 deliberation links. DM-006 has no exact episode-level evidence-catalog link; DM-007–DM-010 are identified in aggregate E09 as bundle members only. Ten of twenty discussion-contribution alignments are now ratified, with DM-011–DM-015 queued for review. The separate adjudicated layer and decision ledger preserve the decisions without changing the original proposal snapshot or proposition-span gold set.
+
+
+## HTTP-004 proposition lineage proposal
+
+A separate [HTTP-004 proposition-lineage review](http004_proposition_lineage_review_v1.md) proposes six additional source-grounded version snapshots and nine temporal relations linking the RFC 7230 predecessor, the existing initial and generalized draft propositions, later unchanged PR checkpoints and RFC 9110 §2.3. All proposed relations remain pending researcher ratification. The note distinguishes the PR base comparison snapshot from chronological predecessor states and documents that the predecessor already uses uppercase RECOMMENDED. Existing v4 proposition gold remains unchanged.
