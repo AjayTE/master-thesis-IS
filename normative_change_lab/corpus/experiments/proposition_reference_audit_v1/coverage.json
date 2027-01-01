@@ -177,9 +177,6 @@
     }
   ],
   "next_research_actions": [
-    "Review the two amended HTTP-004 lineage edges (LREL-010 and LREL-011) linking the PR merge through draft-ietf-httpbis-semantics-19 to RFC 9110; they remain pending.",
-    "Review the two amended HTTP-004 lineage edges (LREL-010 and LREL-011) linking the PR merge through draft-ietf-httpbis-semantics-19 to RFC 9110; they remain pending.",
-    "Review HTTP-004 proposition-lineage batch 2 (LREL-006 through LREL-009); these four proposed relations remain pending researcher ratification.",
     "Researcher-review and ratify or revise the proposed 7-focal/9-context scope crosswalk for the original HTTP-003/HTTP-004 proposition records.",
     "Complete claim-to-discussion-unit-to-proposition-to-version-to-source crosswalks for all five selected episodes before calculating end-to-end reconstruction metrics.",
     "Assess whether additional version checkpoints are needed for HTTP-003 and whether the HTTP-007/HTTP-010 families adequately cover the selected focal and negative-control questions.",
@@ -361,7 +358,8 @@
     "The 46-record v4 set contains proposition-level gold in each of the five selected episodes, but it is not a complete five-case benchmark because full evidence-chain crosswalks and original HTTP-003/HTTP-004 focality adjudication remain outstanding.",
     "HTTP-004 lineage batch 1 (LREL-001 through LREL-005) is researcher-ratified in a separate temporal-lineage adjudication layer; batch 2 (LREL-006 through LREL-009) remains pending. Proposition spans and the 46-record v4 set are unchanged.",
     "The direct HTTP-004 PR-merge-to-RFC-9110 edge LREL-009 was superseded after review to include the verified 10 September 2021 draft-ietf-httpbis-semantics-19 §4.1 checkpoint. LREL-010 and LREL-011 are proposed replacement edges and remain pending researcher ratification.",
-    "The direct HTTP-004 PR-merge-to-RFC-9110 edge LREL-009 was superseded after review to include the verified 10 September 2021 draft-ietf-httpbis-semantics-19 §4.1 checkpoint. LREL-010 and LREL-011 are proposed replacement edges and remain pending researcher ratification."
+    "The direct HTTP-004 PR-merge-to-RFC-9110 edge LREL-009 was superseded after review to include the verified 10 September 2021 draft-ietf-httpbis-semantics-19 §4.1 checkpoint. LREL-010 and LREL-011 are proposed replacement edges and remain pending researcher ratification.",
+    "The two replacement HTTP-004 lineage edges via draft-ietf-httpbis-semantics-19 (LREL-010 and LREL-011) were explicitly researcher-ratified on 2027-01-01. The direct LREL-009 edge remains superseded. All active HTTP-004 lineage relations are now adjudicated; this does not complete the wider five-case evidence-chain benchmark."
   ],
   "proposed_scope_audit": {
     "status": "historical_proposal_ratified_in_separate_adjudicated_crosswalk",
@@ -493,7 +491,7 @@
     }
   },
   "http004_proposition_lineage": {
-    "status": "eight_relations_researcher_ratified_two_amendment_edges_pending",
+    "status": "all_active_lineage_relations_researcher_ratified",
     "existing_gold_nodes_reused": 3,
     "new_candidate_nodes": 7,
     "proposed_relations": 11,
@@ -534,8 +532,8 @@
           "HTTP-004-LREL-010",
           "HTTP-004-LREL-011"
         ],
-        "status": "pending_researcher_ratification",
-        "pending_relation_count": 2
+        "status": "researcher_ratified",
+        "ratified_relation_count": 2
       }
     },
     "source_context_rows_reused": 4,
@@ -566,18 +564,21 @@
       "candidate_schema_v2": "normative_change_lab/schemas/http004_proposition_lineage_candidate_v2.schema.json",
       "adjudicated_relation_schema_v2": "normative_change_lab/schemas/http004_proposition_lineage_adjudicated_relation_v2.schema.json",
       "amendment_relation_schema": "normative_change_lab/schemas/http004_proposition_lineage_amendment_relation.schema.json",
-      "batch2_decision_schema": "normative_change_lab/schemas/http004_proposition_lineage_batch2_decision.schema.json"
+      "batch2_decision_schema": "normative_change_lab/schemas/http004_proposition_lineage_batch2_decision.schema.json",
+      "amendment1_decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_amendment1_decisions_v1.jsonl",
+      "amendment1_decision_schema": "normative_change_lab/schemas/http004_proposition_lineage_amendment1_decision.schema.json"
     },
-    "note": "Eight of eleven historical/proposed relation IDs are researcher-ratified (LREL-001–008); LREL-009 is superseded by the added draft-19 checkpoint, and replacement relations LREL-010–011 remain pending. The original v1 proposal stays unchanged as review history. The v2 active candidate sequence has seven nodes. The 46-record proposition reference set and underlying spans remain unchanged.",
-    "ratified_relations": 8,
-    "pending_relations": 2,
+    "note": "Ten active temporal lineage relations are researcher-ratified (LREL-001–008 and LREL-010–011). LREL-009 is explicitly superseded and retained only in the original v1 proposal. No active lineage edge remains pending. The 46-record proposition reference set and underlying spans remain unchanged.",
+    "ratified_relations": 10,
+    "pending_relations": 0,
     "ratification": {
-      "status": "batch_1_and_batch_2_partially_researcher_ratified",
+      "status": "all_active_lineage_relations_researcher_ratified",
       "date": "2027-01-01",
-      "decision": "LREL-001–008 accepted. LREL-009 superseded rather than accepted; LREL-010–011 are proposed as the replacement bridge via draft-ietf-httpbis-semantics-19 and remain pending.",
+      "decision": "LREL-001–008 and LREL-010–011 accepted. LREL-009 is superseded, not ratified; it remains only in the original proposal as review history.",
       "adjudicated_relations": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_relations_v1_adjudicated.jsonl",
       "batch1_decision_ledger": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_decisions_v1.jsonl",
       "batch2_decision_ledger": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_batch2_decisions_v1.jsonl",
+      "amendment1_decision_ledger": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http004_proposition_lineage_amendment1_decisions_v1.jsonl",
       "batch2_ratification_note": "normative_change_lab/docs/http004_proposition_lineage_batch2_ratification_v1.md"
     },
     "superseded_relations": 1
