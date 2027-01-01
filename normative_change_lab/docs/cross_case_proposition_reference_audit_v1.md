@@ -1,7 +1,7 @@
 # Cross-case proposition and evidence-link reference audit v1
 
 **Analysis ID:** `CROSS-CASE-PROPOSITION-REFERENCE-AUDIT-V1`  
-**Status:** source/reference inventory completed; five new proposition candidates are awaiting researcher review.  
+**Status:** source/reference inventory completed; all three HTTP-006 candidates are researcher-ratified and included in reference set v2; the two HTTP-007 candidates remain pending.  
 **Portfolio:** five HTTP Core cases, 37 claims, 49 evidence records, 34 exact version contexts.
 
 ## 1. Why this audit comes before the next experiment
@@ -21,7 +21,7 @@ This audit therefore separates four things that were previously easy to conflate
 |---|---:|---:|---:|---:|---|
 | HTTP-003 | 7 | 12 | 9 | 9 records (8 provisionally focal) | Non-monotonic `MAY → can → MAY → can` trajectory; semantic force of lowercase `can` unresolved |
 | HTTP-004 | 8 | 9 | 8 | 7 records (3 provisionally focal) | `RECOMMENDED` retained while URI recommendation scope generalises |
-| HTTP-006 | 9 | 13 | 11 | 0 | Applicability condition and explicit no-modification-date outcome |
+| HTTP-006 | 9 | 13 | 11 | 13 (4 focal states + 9 companion states) | Applicability condition and explicit no-modification-date outcome |
 | HTTP-007 | 8 | 8 | 3 | 0 | Status-code-understanding requirement narrowed by a conditional list item |
 | HTTP-010 | 5 | 7 | 3 | 0 | Negative control: informative warning added, focal grammar and BCP 14 rules unchanged |
 | **Total** | **37** | **49** | **34** | **16** | Five contrasting case roles |
@@ -30,7 +30,7 @@ There are four explicit change records (HTTP-003/004/006/007). HTTP-010 has no `
 
 ## 3. What the existing 16 proposition references actually cover
 
-The current adjudicated file contains 16 versioned proposition records from HTTP-003 and HTTP-004 only. All 16 have span-provenance sidecars and exact-match alignment to pinned raw RFCXML. A provisional case-focus audit separates them into:
+The frozen v1 adjudicated file contains 16 versioned proposition records from HTTP-003 and HTTP-004. The cumulative v2 file preserves those 16 records unchanged and adds 13 researcher-ratified HTTP-006 propositions (29 total). All 16 have span-provenance sidecars and exact-match alignment to pinned raw RFCXML. A provisional case-focus audit separates them into:
 
 - **11 focal propositions:** eight from the HTTP-003 cache-validation passage across four version checkpoints, and three from the HTTP-004 URI-length recommendation (HTTP, HTTPS, and the general URI-in-protocol-elements formulation).
 - **Five adjacent/control propositions:** one general cache-storage permission in HTTP-003, one IANA registry instruction in HTTP-004, and three security-considerations recommendations reconstructed from surrounding context in HTTP-004.
@@ -55,17 +55,36 @@ Five candidate propositions are now prepared from source-verified contexts:
 
 | Candidate | Episode | Comparison role | Why it matters |
 |---|---|---|---|
-| HTTP-006-REF-CAND-001 | HTTP-006 | Pre-change prohibition | Baseline scope for the If-Unmodified-Since condition |
-| HTTP-006-REF-CAND-002 | HTTP-006 | PR merge prohibition | Explicit selected-representation modification-date condition |
-| HTTP-006-REF-CAND-003 | HTTP-006 | Published-standard outcome | Explicit MUST-ignore rule when no modification date is available |
+| HTTP-006-REF-CAND-001 | HTTP-006 | Pre-change prohibition | **Ratified:** `HTTP-006-PROP-PROHIBITION-V000` |
+| HTTP-006-REF-CAND-002 | HTTP-006 | PR merge prohibition | **Ratified:** `HTTP-006-PROP-PROHIBITION-V010` |
+| HTTP-006-REF-CAND-003 | HTTP-006 | Published-standard outcome | **Ratified:** `HTTP-006-PROP-NODATE-RFC9110` |
 | HTTP-007-REF-CAND-001 | HTTP-007 | PR-base list item | Status-code-understanding item under an enclosing MUST-NOT list |
 | HTTP-007-REF-CAND-002 | HTTP-007 | PR-head/merge list item | Conditional must-understand / 206 / 304 formulation under the same enclosing prohibition |
 
 Each queue record preserves the exact source span, commit/version locator, blob SHA where available, evidence IDs, proposed semantic structure, and specific adjudication questions. The two HTTP-007 items deliberately preserve the enclosing `MUST-NOT` context: the bullet itself has no standalone modal token, but inherits its force from the list-opening prohibition.
 
-**None of these five candidates is gold.** They are marked `pending_researcher_review_not_gold` and must be ratified before being moved into the adjudicated proposition dataset.
+The three HTTP-006 candidates have now been researcher-ratified and incorporated into the cumulative v2 proposition file. The two HTTP-007 candidates remain `pending_researcher_review_not_gold`; their list-item force is inherited from the enclosing MUST-NOT unless-list and requires contextual representation.
 
-## 6. Negative-control reference: HTTP-010
+## HTTP-006 proposition adjudication and lineage
+
+The researcher ratified all five HTTP-006 methodological decisions. The new cumulative v2 reference file adds **13 source-specific proposition records** across five families:
+
+| Family | Records | What is retained |
+|---|---:|---|
+| MUST evaluate the condition | 3 | Baseline, temporary unsafe-method-only variant, final PR merge |
+| MUST NOT perform the method | 3 | Baseline, initial PR patch, final PR merge |
+| MUST respond with 412 or qualifying 2xx | 3 | Same three source checkpoints |
+| MUST NOT send validator | 3 | Same three source checkpoints |
+| Published no-date MUST-ignore | 1 | Separate RFC 9110 §13.1.4 formulation |
+
+The nine companion propositions are represented separately and linked to the focal requirement; they are not counted as nine additional independent focal changes. Nine version/family relation edges capture the temporary unsafe-method restriction and retraction, the focal condition explicitisation, companion-clause continuity and the PR-to-RFC non-verbatim relationship.
+
+The intermediate sentence that literally says **If-Modified-Since** inside the If-Unmodified-Since section is preserved in `http006_source_anomalies_v1.jsonl` with exact commit-pinned source text and offsets. It is not treated as a valid If-Unmodified-Since proposition. The four discussion positions are retained separately in `http006_discourse_proposal_nodes_v1.jsonl`; the issue author's 412 proposal and the March 20 “can ignore” proposal are not counted as normative document propositions.
+
+The baseline-to-merge focal relationship is researcher-approved as `condition_explicitation_and_applicability_specification`, not unqualified scope narrowing. The PR merge and RFC sentence are separate proposition records linked as `substantively_aligned_non_verbatim_explicit_outcome`.
+
+The new provenance sidecar records exact proposition and paragraph spans, Unicode code-point offsets, line ranges, immutable Git blob SHA-1 and full-source SHA-256 for the draft versions. The published RFC sentence is linked to the RFC Editor's published HTML section; it is not misrepresented as commit-pinned RFCXML. These proposition references were adjudicated by researcher-led, AI-assisted source review; no independent second span annotation or inter-annotator agreement is claimed.
+## 7. Negative-control reference: HTTP-010
 
 HTTP-010 now has an explicit machine-readable reference specification:
 
@@ -76,17 +95,16 @@ HTTP-010 now has an explicit machine-readable reference specification:
 
 This is a necessary false-positive test. A framework must not classify every new sentence or Changes-section entry as a new normative requirement.
 
-## 7. Repository consistency repair
+## 8. Repository consistency repair
 
 The HTTP-006 `episode.json` still described its 16-unit annotation batch as pending even though the A/B submissions, first-pass agreement report and researcher-adjudicated exports had been completed. That stale status is corrected in this audit commit. The change record itself remains labelled as a candidate lineage because the mapping from the issue author's 412 proposal to the final published wording should not be overclaimed.
 
-## 8. What is required before end-to-end scoring
+## 9. What is required before end-to-end scoring
 
-1. Researcher-review the five queued HTTP-006/HTTP-007 candidates; only ratified records become adjudicated proposition references.
-2. Build the three unchanged HTTP-010 normative proposition pairs (base/head/merge) and retain the informative warning as a separate documentary delta.
-3. Confirm the provisional focality classification of the existing 16 propositions.
-4. Attach evidence IDs and source-record IDs to any retained ancillary/contextual proposition references or explicitly exclude them from evidence-chain scoring.
-5. Create a claim-to-proposition-to-version-to-source crosswalk for all five cases, with unsupported and unresolved links represented rather than guessed.
+1. Review the two remaining HTTP-007 context-inherited candidates, preserving the enclosing MUST-NOT context and list conjunction.
+2. Build the HTTP-010 unchanged normative-rule comparison set (base/head/merge) and retain the informative warning as a separate documentary delta.
+3. Confirm the provisional focality classification and evidence-link gaps for the original 16 HTTP-003/HTTP-004 references.
+4. Create claim-to-proposition-to-version-to-source crosswalks for all five cases, representing unsupported and unresolved links rather than guessing.
 
 Only then should we calculate a full end-to-end evidence-chain score. This audit is the reference-set map and queue, not yet that score.
 
@@ -94,7 +112,7 @@ Only then should we calculate a full end-to-end evidence-chain score. This audit
 
 The HTTP-006 proposition representation has been analysed in a separate researcher-review draft: [proposition graph analysis](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_adjudication_analysis_v1.md) and [machine-readable proposition graph](../corpus/experiments/proposition_reference_audit_v1/http006_proposition_graph_draft_v1.json). The draft distinguishes the focal applicability condition from companion obligations, a temporarily implemented then withdrawn unsafe-method limitation, the intermediate field-name mismatch, and the later RFC MUST-ignore formulation. It does not promote any candidate to gold.
 
-## 9. Reproducibility files
+## 10. Reproducibility files
 
 - [Machine-readable coverage audit](../corpus/experiments/proposition_reference_audit_v1/coverage.json)
 - [Provisional proposition focality crosswalk](../corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v1.jsonl)
