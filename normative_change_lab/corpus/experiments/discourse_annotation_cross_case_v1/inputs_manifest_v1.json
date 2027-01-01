@@ -1,0 +1,74 @@
+{
+  "analysis_id": "DISCOURSE-ANNOTATION-CROSS-CASE-V1",
+  "analysis_script": "normative_change_lab/scripts/analyze_discourse_annotation_agreement.py",
+  "summary_output": "normative_change_lab/corpus/experiments/discourse_annotation_cross_case_v1/summary.json",
+  "disagreement_inventory_output": "normative_change_lab/corpus/experiments/discourse_annotation_cross_case_v1/disagreement_inventory_v1.jsonl",
+  "inputs": {
+    "HTTP-007": {
+      "annotator_A": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-007/annotation_batches/HTTP-007-discourse-v1/adjudication_v1/annotator_A_submission_parsed_v1.jsonl",
+        "blob_sha": "f2f58a42a5cae1775f3a488e21803250fc2c2c17"
+      },
+      "annotator_B": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-007/annotation_batches/HTTP-007-discourse-v1/adjudication_v1/annotator_B_submission_parsed_v1.jsonl",
+        "blob_sha": "5d5a0fb466fc2b82830f1247a6936b18d39fa5f0"
+      },
+      "adjudicated_reference": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-007/annotation_batches/HTTP-007-discourse-v1/adjudication_v1/adjudicated_discourse_annotations_v1.jsonl",
+        "blob_sha": "001abc8d262d97067b1af065143ea81f20ffe7f8"
+      },
+      "frozen_episode_agreement_report_blob_sha": "f112a60bb7b1ef8da5296ed4e0e2c19b1fe5caf0"
+    },
+    "HTTP-006": {
+      "annotator_A": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-006/annotation_batches/HTTP-006-discourse-v1/adjudication_v1/annotator_A_submission.csv",
+        "blob_sha": "ea1a911ca578d7eb1f0be72438757ab0cdc678a1"
+      },
+      "annotator_B": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-006/annotation_batches/HTTP-006-discourse-v1/adjudication_v1/annotator_B_submission.csv",
+        "blob_sha": "471bed0c44e64b5c1ac844efa60a30a52c523ca5"
+      },
+      "adjudicated_reference": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-006/annotation_batches/HTTP-006-discourse-v1/adjudication_v1/adjudicated_annotations_v1.jsonl",
+        "blob_sha": "2a72d9eb0fa454c90a0fde6205eb80f34accdefa"
+      },
+      "frozen_episode_agreement_report_blob_sha": "69dbc3818e540ac233c584fc1582ee0afa9e2a62"
+    },
+    "HTTP-004": {
+      "annotator_A": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-004/annotation_batches/HTTP-004-discourse-v1/adjudication_v1/annotator_A_coding_v1.csv",
+        "blob_sha": "f6e1c44cc7f67666ce8d4c61b7eb606fe324d0ea"
+      },
+      "annotator_B": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-004/annotation_batches/HTTP-004-discourse-v1/adjudication_v1/annotator_B_coding_v1.csv",
+        "blob_sha": "b884f4049f0f3847e68cd3eee63057e86b3aa179"
+      },
+      "adjudicated_reference": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-004/annotation_batches/HTTP-004-discourse-v1/adjudication_v1/adjudicated_annotations_v1.jsonl",
+        "blob_sha": "15d2c8ce67874a3dd6f1b1214c48b06cd73afbe9"
+      },
+      "frozen_episode_agreement_report_blob_sha": "4fa020acf33f49839e6756a0afc9f38d09501a94"
+    },
+    "HTTP-010": {
+      "annotator_A": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-010/annotation_batches/HTTP-010-discourse-v1/adjudication_v1/annotator_A_coding_v1.csv",
+        "blob_sha": "e3dede4c67ff9062c256f2993fe213f9dfd72387"
+      },
+      "annotator_B": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-010/annotation_batches/HTTP-010-discourse-v1/adjudication_v1/annotator_B_coding_v1.csv",
+        "blob_sha": "36bc53953431c0afd8e4c124f443e30ab87c31ec"
+      },
+      "adjudicated_reference": {
+        "path": "normative_change_lab/corpus/episodes/HTTP-010/annotation_batches/HTTP-010-discourse-v1/adjudication_v1/adjudicated_annotations_v1.jsonl",
+        "blob_sha": "3913734a906747999835a90fe6b1b06676040216"
+      },
+      "frozen_episode_agreement_report_blob_sha": "0dafc3a7a29b01fe7babaabda156683bb2431212"
+    }
+  },
+  "notes": [
+    "Input files were read from research/end-to-end-pipeline and paired by annotation_id.",
+    "Original A/B submissions and adjudicated files are preserved unchanged.",
+    "The Python script was added as a reproducible runner; it has not been executed in this session.",
+    "The summary was independently recomputed from the exact committed inputs through the repository connector; read-back validation follows."
+  ]
+}
