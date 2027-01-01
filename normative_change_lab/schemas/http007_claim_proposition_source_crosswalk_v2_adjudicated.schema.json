@@ -1,0 +1,67 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http007-claim-proposition-source-crosswalk-v2-adjudicated.schema.json",
+  "title": "HTTP-007 fully adjudicated claim-to-proposition/source crosswalk v2",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "crosswalk_id",
+    "episode_id",
+    "claim_id",
+    "episode_evidence_ids",
+    "proposed_proposition_links",
+    "proposed_contextual_proposition_links",
+    "evidence_to_version_trace",
+    "evidence_ids_without_shared_proposition_pointer",
+    "status",
+    "adjudication_status",
+    "adjudicated_proposition_links",
+    "adjudicated_contextual_proposition_links",
+    "decision_id",
+    "ratification_text",
+    "ratification_basis",
+    "ratified_on",
+    "effective_crosswalk_version"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "crosswalk_id": {
+      "const": "HTTP-007-CLAIM-PROPOSITION-SOURCE-CROSSWALK-V1"
+    },
+    "episode_id": {
+      "const": "HTTP-007"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^HTTP-007-C0[1-8]$"
+    },
+    "status": {
+      "const": "researcher_ratified"
+    },
+    "adjudication_status": {
+      "const": "researcher_ratified"
+    },
+    "effective_crosswalk_version": {
+      "const": "v2"
+    },
+    "adjudicated_proposition_links": {
+      "type": "array"
+    },
+    "adjudicated_contextual_proposition_links": {
+      "type": "array"
+    },
+    "ratified_on": {
+      "type": "string",
+      "format": "date"
+    },
+    "ratification_text": {
+      "type": "string"
+    },
+    "ratification_basis": {
+      "type": "string"
+    }
+  }
+}
