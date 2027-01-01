@@ -1,6 +1,6 @@
 # HTTP-006 evidence-chain crosswalk — proposal and review v1
 
-**Status:** Batches 1 (DM-001–DM-005) and 2 (DM-006–DM-010) discussion-to-claim mappings researcher-ratified on 2027-01-01; batches 3–4 and all claim-to-proposition links remain pending.  
+**Status:** Batches 1–3 (DM-001–DM-015) discussion-to-claim mappings researcher-ratified on 2027-01-01; batch 4 (DM-016) and all claim-to-proposition links remain pending.  
 **Portfolio slice:** 16 discourse units, 9 claims, 13 researcher-ratified proposition references, 11 version-context rows, 13 episode evidence records.
 
 ## Why HTTP-006 is the next case
@@ -55,7 +55,6 @@ The proposal links discussion units to claims, not to evidential support. DM-001
 
 ## Remaining batches
 
-- Batch 3: DM-011–DM-015
 - Batch 4: DM-016
 
 Each candidate row stores the exact source-map URL, original speaker code, source-record ID where available and researcher-adjudicated discourse labels. The pending decision ledger has one row per contribution.
@@ -87,7 +86,7 @@ All rows remain pending review; this file does not revise claims, evidence, prop
 
 On 2027-01-01, the researcher explicitly ratified the five proposed discussion-to-claim mappings in batch 1 as presented. The adjudicated layer is stored separately from the immutable proposal file. The accepted mappings are DM-001 → C01; DM-002 → C06 and C09; DM-003 → C02; DM-004 → C06; and DM-005 → C06 (six accepted links across five contributions).
 
-The decision preserves the distinction between discussion-to-claim alignment and evidence support. DM-001 has the exact issue-source identity match to E01; DM-002–DM-005 have no exact individual evidence-catalog link. The ratification does not endorse the candidate proposition-context links as adjudicated relations, does not ratify any claim-to-proposition link, and does not create proposition spans or evidence records. The remaining six discussion units (DM-011–DM-016) remain pending.
+The decision preserves the distinction between discussion-to-claim alignment and evidence support. DM-001 has the exact issue-source identity match to E01; DM-002–DM-005 have no exact individual evidence-catalog link. The ratification does not endorse the candidate proposition-context links as adjudicated relations, does not ratify any claim-to-proposition link, and does not create proposition spans or evidence records. The remaining contribution DM-016 remains pending.
 
 Files: `http006_discussion_claim_crosswalk_v1_adjudicated.jsonl` (five accepted rows) and `http006_discussion_claim_decisions_v1.jsonl` (five ratified, eleven pending).
 
@@ -113,3 +112,24 @@ Files: `http006_discussion_claim_crosswalk_v1_adjudicated.jsonl` (ten accepted r
 **Recommendation:** accept the proposed discussion-to-claim mappings as shown. Keep the two C09 links (DM-012 and earlier DM-002) conceptually distinct: DM-012 is an interpretive/logical formulation of the no-date outcome, while the final published wording remains its own proposition. For DM-011–DM-013, E08 only lists the comments within an aggregate review record; this does not create independent unit-level evidence support. The candidate proposition-context links remain orientation only unless separately reviewed.
 
 **Do you ratify the five proposed DM-011–DM-015 mappings exactly as shown, including DM-012 → C09 as a semantic/interpretive alignment rather than direct evidence of final-text adoption?**
+
+
+## Batch 3 ratification — DM-011–DM-015
+
+On 2027-01-01, the researcher explicitly ratified the five proposed discussion-to-claim mappings in batch 3. DM-011 → C07 records the question about whether the no-date rule is a new normative requirement and should be reported in the Changes section. DM-012 → C07 and C09 records both the normative-debate setting and the proposed false-condition interpretation for the no-date case; the C09 relation is explicitly semantic/interpretive, not evidence that the final text adopted that formulation or proof of causal adoption. DM-013 → C06 and C07 captures both the suggestion to delete the separate no-date paragraph because its effect is implied by the conditional clause and the surrounding debate about normative status/change history. DM-014 → C07 and DM-015 → C07 capture the opposing positions on whether this small behavioural clarification should be recorded as a normative change.
+
+This batch adds seven accepted discussion-to-claim links across five contributions. DM-011–DM-013 are named members of aggregate review evidence E08 only; membership is not individual direct support. DM-014 and DM-015 have no exact individual episode evidence-catalog link. The adjudicated rows do not ratify candidate proposition-context links. No claim-to-proposition relation, proposition span or evidence record is created or modified.
+
+Files: `http006_discussion_claim_crosswalk_v1_adjudicated.jsonl` (fifteen accepted rows) and `http006_discussion_claim_decisions_v1.jsonl` (fifteen ratified, one pending).
+
+## Batch 4 review proposal — DM-016
+
+| Unit | Proposed link | Reason and review caveat |
+|---|---|---|
+| DM-016 | C07 | The reviewer argues that Changes sections should help implementers identify implementation work and that this edge case should be included. This is a rationale about change-history practice, not a new normative proposition. |
+
+The contribution has no exact individual episode evidence-catalog link. Its proposed low-strength link to the published RFC no-date proposition is contextual orientation only and is not included in this discussion-to-claim ratification.
+
+**Recommendation:** accept DM-016 → C07 as proposed. The unit is a rationale for including a small but implementation-relevant change in the Changes section, not direct evidence for the RFC's normative sentence.
+
+**Do you ratify the proposed DM-016 → C07 mapping as shown?**
