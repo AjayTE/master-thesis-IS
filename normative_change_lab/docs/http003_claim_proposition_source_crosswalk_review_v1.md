@@ -1,6 +1,6 @@
 # HTTP-003 claim-to-proposition/source crosswalk — review v1
 
-**Status:** Batch 1 (C01–C05) is researcher-ratified; Batch 2 (C06–C07) remains pending. Prepared 2027-01-01. No claim, evidence, proposition, source-provenance or version-context source records are modified.
+**Status:** Both batches (C01–C05 and C06–C07) are researcher-ratified; all seven claim rows are complete. Prepared 2027-01-01. No claim, evidence, proposition, source-provenance or version-context source records are modified.
 
 ## Purpose
 
@@ -89,3 +89,12 @@ The researcher explicitly accepted C01–C05 exactly as proposed with the text �
 The question of whether lowercase **can** was intended to carry exactly the same normative force as BCP 14 **MAY** remains unresolved. The RFC §1.1 contextual link frames the all-capitals convention but does not settle authorial intent. The PR-base snapshot remains a branch comparison, not the chronological parent. The existing version-order discrepancy between proposition records and context rows is preserved explicitly; no source record is rewritten.
 
 The [Batch 1 adjudicated layer](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_crosswalk_batch1_adjudicated.jsonl), [Batch 1 decision ledger](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_decisions_batch1_adjudicated.jsonl), [seven-row status ledger](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_decisions_v2_status.jsonl), and [partial manifest v2](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_crosswalk_manifest_v2.json) record the decision. C06–C07 remain pending with three direct pointers and no contextual links. The original seven-row proposal and initial pending ledger remain unchanged. Candidate source nodes remain candidate-only; no proposition gold, source provenance, temporal edges or causal claims are changed. Tests are authored but not executed.
+
+
+## Batch 2 and final ratification — 2027-01-01
+
+The researcher explicitly accepted C06–C07 exactly as proposed with the text “yesss sounds great”. C06 retains three direct pointers: the final review-revision proposition span, the distinct PR merge-result snapshot, and the published RFC 9111 §4.3.3 outcome. The latter two remain source-verified candidates rather than proposition-span gold. C07 is ratified with no direct or contextual proposition link because E10 is sparse PR review metadata, not proposition-source evidence.
+
+The final [effective v2 crosswalk](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_crosswalk_v2_adjudicated.jsonl) contains seven researcher-ratified claim rows, seventeen direct shared-evidence-pointer links, one contextual-only reference to RFC 9111 §1.1, and zero pending decisions. The [Batch 2 layer](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_crosswalk_batch2_adjudicated.jsonl), [Batch 2 decision ledger](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_decisions_batch2_adjudicated.jsonl), [consolidated decision ledger v3](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_decisions_v3_adjudicated.jsonl) and [final manifest v3](../corpus/experiments/proposition_reference_audit_v1/http003_claim_proposition_source_crosswalk_manifest_v3.json) record completion.
+
+C02 remains workflow-only and C07 remains deliberately proposition-unlinked as sparse deliberation coverage. The RFC candidate states and four version-specific candidate checkpoints remain candidate-only; the four existing focal adjudicated proposition spans are unchanged. Lowercase-can equivalence remains unresolved. The proposition/context version-order discrepancy and E11/C05 evidence metadata discrepancy remain documented, not silently rewritten. The original seven-row proposal and initial pending-decision ledger are preserved. No temporal/causal edges or adoption claims are added. Completion tests are authored but not executed.
