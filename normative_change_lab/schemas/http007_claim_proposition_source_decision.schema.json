@@ -1,0 +1,100 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http007-claim-proposition-source-decision.schema.json",
+  "title": "HTTP-007 claim-to-proposition/source researcher-review decision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "decision_id",
+    "crosswalk_id",
+    "episode_id",
+    "claim_id",
+    "review_batch",
+    "proposed_direct_proposition_ids",
+    "proposed_contextual_proposition_ids",
+    "evidence_ids_without_shared_proposition_pointer",
+    "decision",
+    "status",
+    "decision_date",
+    "ratification_basis",
+    "researcher_note"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^HTTP-007-CLAIM-PROP-SOURCE-C0[1-8]-DEC-01$"
+    },
+    "crosswalk_id": {
+      "const": "HTTP-007-CLAIM-PROPOSITION-SOURCE-CROSSWALK-V1"
+    },
+    "episode_id": {
+      "const": "HTTP-007"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^HTTP-007-C0[1-8]$"
+    },
+    "review_batch": {
+      "enum": [
+        "batch_1",
+        "batch_2"
+      ]
+    },
+    "proposed_direct_proposition_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HTTP-007-PROP-"
+      }
+    },
+    "proposed_contextual_proposition_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HTTP-007-PROP-"
+      }
+    },
+    "evidence_ids_without_shared_proposition_pointer": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^HTTP-007-E0[1-8]$"
+      }
+    },
+    "decision": {
+      "enum": [
+        "pending",
+        "accept_as_proposed",
+        "accept_with_modification",
+        "reject"
+      ]
+    },
+    "status": {
+      "enum": [
+        "pending_researcher_ratification",
+        "researcher_ratified",
+        "researcher_rejected"
+      ]
+    },
+    "decision_date": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "format": "date"
+    },
+    "ratification_basis": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "researcher_note": {
+      "type": "string"
+    }
+  }
+}
