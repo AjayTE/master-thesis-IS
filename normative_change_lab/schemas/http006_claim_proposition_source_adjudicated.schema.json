@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/normtrace/http006-claim-proposition-source-adjudicated.schema.json",
+  "title": "HTTP-006 researcher-ratified claim-to-proposition/source crosswalk row",
+  "type": "object",
+  "additionalProperties": true,
+  "required": [
+    "schema_version",
+    "crosswalk_id",
+    "episode_id",
+    "claim_id",
+    "episode_evidence_ids",
+    "proposed_proposition_links",
+    "proposed_contextual_proposition_links",
+    "evidence_to_version_trace",
+    "evidence_ids_without_shared_proposition_pointer",
+    "status",
+    "adjudication_status",
+    "adjudicated_proposition_links",
+    "adjudicated_contextual_proposition_links",
+    "adjudication_note",
+    "decision_id",
+    "ratification_text",
+    "ratified_on"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0.0"
+    },
+    "crosswalk_id": {
+      "const": "HTTP-006-CLAIM-PROPOSITION-SOURCE-CROSSWALK-V1"
+    },
+    "episode_id": {
+      "const": "HTTP-006"
+    },
+    "claim_id": {
+      "type": "string",
+      "pattern": "^HTTP-006-C0[1-9]$"
+    },
+    "status": {
+      "const": "researcher_ratified"
+    },
+    "adjudication_status": {
+      "const": "researcher_ratified"
+    },
+    "adjudicated_proposition_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "proposition_id",
+          "adjudication_status"
+        ],
+        "properties": {
+          "adjudication_status": {
+            "const": "researcher_ratified"
+          }
+        }
+      }
+    },
+    "adjudicated_contextual_proposition_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "proposition_id",
+          "adjudication_status"
+        ],
+        "properties": {
+          "adjudication_status": {
+            "const": "researcher_ratified_contextual_only"
+          }
+        }
+      }
+    },
+    "adjudication_note": {
+      "type": "string",
+      "minLength": 1
+    },
+    "decision_id": {
+      "type": "string",
+      "pattern": "^HTTP-006-HTTP-006-C0[1-9]-DEC-01$"
+    },
+    "ratification_text": {
+      "type": "string",
+      "minLength": 1
+    },
+    "ratified_on": {
+      "type": "string",
+      "format": "date"
+    }
+  }
+}
