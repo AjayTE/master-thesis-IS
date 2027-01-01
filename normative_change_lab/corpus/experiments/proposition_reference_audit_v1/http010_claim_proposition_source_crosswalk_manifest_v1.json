@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.0.0",
+  "crosswalk_id": "HTTP-010-CLAIM-PROPOSITION-SOURCE-CROSSWALK-V1",
+  "episode_id": "HTTP-010",
+  "status": "proposed_pending_researcher_ratification",
+  "counts": {
+    "claim_rows": 5,
+    "evidence_records": 7,
+    "adjudicated_proposition_references_available": 12,
+    "proposed_direct_pointer_links": 27,
+    "proposed_contextual_links": 0,
+    "claims_with_direct_pointers": 3,
+    "claims_without_any_proposition_link": 2,
+    "pending_decisions": 5,
+    "pending_claim_rows": 5,
+    "researcher_ratified_claim_rows": 0,
+    "unique_direct_source_evidence_ids": 3
+  },
+  "claim_link_counts": {
+    "HTTP-010-C01": {
+      "direct": 0,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": [
+        "HTTP-010-E01",
+        "HTTP-010-E02"
+      ]
+    },
+    "HTTP-010-C02": {
+      "direct": 0,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": [
+        "HTTP-010-E02",
+        "HTTP-010-E03",
+        "HTTP-010-E07"
+      ]
+    },
+    "HTTP-010-C03": {
+      "direct": 9,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": [
+        "HTTP-010-E03"
+      ]
+    },
+    "HTTP-010-C04": {
+      "direct": 9,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": []
+    },
+    "HTTP-010-C05": {
+      "direct": 9,
+      "contextual": 0,
+      "unmapped_direct_pointer_evidence": [
+        "HTTP-010-E01",
+        "HTTP-010-E02",
+        "HTTP-010-E03"
+      ]
+    }
+  },
+  "direct_link_distribution": {
+    "HTTP-010-C01": 0,
+    "HTTP-010-C02": 0,
+    "HTTP-010-C03": 9,
+    "HTTP-010-C04": 9,
+    "HTTP-010-C05": 9
+  },
+  "contextual_link_distribution": {
+    "HTTP-010-C01": 0,
+    "HTTP-010-C02": 0,
+    "HTTP-010-C03": 0,
+    "HTTP-010-C04": 0,
+    "HTTP-010-C05": 0
+  },
+  "version_roles": {
+    "pr_base": 3,
+    "pr_head": 3,
+    "merge_result": 3,
+    "published_standard": 3
+  },
+  "proposal_batches": {
+    "batch_1": {
+      "claim_ids": [
+        "HTTP-010-C01",
+        "HTTP-010-C02",
+        "HTTP-010-C03",
+        "HTTP-010-C04",
+        "HTTP-010-C05"
+      ],
+      "decisions": 5,
+      "status": "pending_researcher_ratification",
+      "proposed_direct_links": 27,
+      "proposed_contextual_links": 0
+    }
+  },
+  "source_node_statuses": {
+    "researcher_ratified_adjudicated_span": 12,
+    "note": "All direct source nodes already exist as researcher-ratified HTTP-010 proposition spans in the cumulative v6 reference set. The crosswalk does not change gold/provenance."
+  },
+  "important_caveats": [
+    "Three distinct requirement families across PR base, PR head, merge result and RFC 9110.",
+    "WWW-Authenticate = #challenge is a syntax comparator, not a fourth normative proposition.",
+    "The interoperability warning is a separate informative/documentary change, not a new BCP 14 obligation.",
+    "PR head and merge are separate immutable version states sharing the same target section blob and E05 evidence record; their two pointers are not independent observations.",
+    "RFC 9110 proxy wording adds 'header' in 'header fields'; retain semantic alignment without claiming verbatim identity.",
+    "RFC Editor source provenance is line-based and claims no raw HTML offsets, full-document digest or Git blob.",
+    "C01 and C02 are deliberately proposition-unlinked; their evidence concerns issue discussion, resolution and workflow metadata, not exact normative proposition text.",
+    "E03 is not silently added as an exact normative proposition source despite its supports_claim_ids metadata.",
+    "The links are documentary pointers, not independent evidence votes, semantic entailment, consensus, adoption or causal lineage."
+  ],
+  "files": {
+    "proposal": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_claim_proposition_source_crosswalk_v1_proposed.jsonl",
+    "decisions": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_claim_proposition_source_decisions_v1_proposed.jsonl",
+    "manifest": "normative_change_lab/corpus/experiments/proposition_reference_audit_v1/http010_claim_proposition_source_crosswalk_manifest_v1.json",
+    "schema": "normative_change_lab/schemas/http010_claim_proposition_source_crosswalk.schema.json",
+    "decisionSchema": "normative_change_lab/schemas/http010_claim_proposition_source_decision.schema.json",
+    "tests": "normative_change_lab/tests/test_http010_claim_proposition_source_crosswalk_v1.py",
+    "review": "normative_change_lab/docs/http010_claim_proposition_source_crosswalk_review_v1.md"
+  },
+  "source_hashes": {
+    "claims": "6a1a88bbe0cb3982808e874a0233731d1a033662",
+    "evidence": "c41b087175cfb83219f62ff0cd0950809a34dd01",
+    "proposition_gold": "a38eab9f2c6e0cfdc311f9e4b507ce2d21ede764",
+    "source_provenance": "2bb058bf28575abca182a636f7c7266e9bf60e46"
+  }
+}
