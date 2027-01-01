@@ -58,6 +58,22 @@ DM-014 retains its no-exact-episode-evidence-catalog-link status. The other four
 
 The five decisions are recorded in the decision ledger and accepted links in the separate adjudicated crosswalk. The original proposal remains unchanged.
 
+## Batch 4 adjudication: DM-016–DM-020
+
+The researcher ratified all five proposed links to C08, the case-level deliberation claim:
+
+| Unit | Ratified link | Interpretation |
+|---|---|---|
+| DM-016 | C08 | Discussion of the recommendation's location and structure. |
+| DM-017 | C08 | Alternative suggestion for an implementation-limits section. |
+| DM-018 | C08 | Argues for scheme-independent placement in the URI section. |
+| DM-019 | C08 | Accepts the placement direction while raising a separate structural suggestion. |
+| DM-020 | C08 | Characterizes the edit as normative and requests a change-history entry; this records the reviewer's position, not proof of the final change. |
+
+All five are members of aggregate discussion evidence E09. Their ratification captures discussion-to-claim alignment only; it does not promote aggregate bundle membership to independent direct evidence. In particular, DM-020's characterization is not treated as proof of the final normative change.
+
+The five decisions are recorded in the decision ledger and accepted links in the separate adjudicated crosswalk. The original proposal remains unchanged.
+
 ## Coverage and limits
 
 | Unit | Proposed link(s) | Review rationale |
@@ -74,10 +90,10 @@ The five candidate mappings are source-grounded and remain pending researcher ra
 
 - 20 discussion units, 20 source-map rows and 20 adjudicated discourse rows.
 - 22 proposed discussion-to-claim links across the complete case.
-- Fifteen of twenty unit-level alignments have been researcher-ratified; five remain pending.
+- All twenty of twenty unit-level alignments have been researcher-ratified.
 - One ratified C01 contribution in batch 1 (DM-003 also has a C08 link) supplies the existing focal proposition candidates. Batch 2's C08-only contributions do not create proposition lineage.
 - No proposition span, evidence row or claim has been edited.
 - The HTTP-004 proposition gold remains seven records; cumulative v4 remains 46 records.
 - Integrity tests for the adjudicated crosswalk are authored but not executed.
 
-Next review batch: DM-016–DM-020.
+The four review batches are complete; the full 20-contribution discussion-to-claim crosswalk is now researcher-ratified.
