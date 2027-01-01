@@ -9,6 +9,7 @@ PROVENANCE = ROOT / "corpus" / "annotations" / "http006_adjudicated_source_prove
 CONTEXTS = ROOT / "corpus" / "episodes" / "HTTP-006" / "versioned_requirement_contexts_v1_1.jsonl"
 RELATIONS = ROOT / "corpus" / "annotations" / "http006_proposition_relations_v1.jsonl"
 DECISIONS = ROOT / "corpus" / "annotations" / "http006_researcher_decisions_v1.jsonl"
+GRAPH = ROOT / "corpus" / "experiments" / "proposition_reference_audit_v1" / "http006_proposition_graph_draft_v1.json"
 
 
 def read_jsonl(path):
@@ -78,3 +79,7 @@ def test_researcher_approved_edges_and_decisions_are_explicit():
     assert published["relation"] == "substantively_aligned_non_verbatim_explicit_outcome"
     decisions = {row["decision_id"] for row in read_jsonl(DECISIONS)}
     assert decisions == {f"HTTP-006-DEC-0{i}" for i in range(1, 7)}
+    graph = json.loads(GRAPH.read_text(encoding="utf-8"))
+    graph_decisions = [row["decision_id"] for row in graph["researcher_decisions"]]
+    assert len(graph_decisions) == 6
+    assert set(graph_decisions) == decisions
