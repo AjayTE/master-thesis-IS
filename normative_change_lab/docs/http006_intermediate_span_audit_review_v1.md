@@ -1,6 +1,6 @@
 # HTTP-006 intermediate-version proposition-span audit — proposal v1
 
-**Status:** Source audit complete; all 36 candidate proposition spans and their provenance remain pending researcher ratification. The cumulative v4 gold is unchanged at 46 records (13 for HTTP-006).
+**Status:** Source audit complete; batch 1 (20 of 36 candidate spans across five decision bundles) was researcher-ratified on 2027-01-01. Batch 2 (16 core candidate spans across VERSION-007 through VERSION-010) remains pending. The frozen v4 gold remains at 46 records (13 for HTTP-006); the new cumulative v5 gold contains 66 records (33 for HTTP-006).
 
 ## Purpose
 
@@ -15,7 +15,7 @@ The proposed set contains:
 - Four additional anomaly spans: the literal `If-Modified-Since` MUST-ignore sentence at VERSION-004 through VERSION-007.
 - Nine review decisions arranged in two batches (five decisions, then four).
 
-No proposition, evidence, source-record, version-context or adjudicated crosswalk file was modified. Candidate records use `annotation_status=unresolved`; provenance rows use `pending_researcher_review`.
+The original proposal candidate, provenance and decision files were not modified. Twenty approved candidates were promoted to a new adjudicated layer; 16 core candidates remain pending. The frozen v4 gold was not modified; a new cumulative v5 snapshot was created.
 
 ## Snapshot-by-snapshot reading
 
@@ -44,7 +44,7 @@ It appears within the If-Unmodified-Since section. The proposal therefore treats
 
 ## Review decisions
 
-The pending decision ledger groups the 36 candidate spans into nine coherent decisions:
+The original proposal decision ledger groups the 36 candidate spans into nine coherent decisions (five ratified; four pending):
 1. VERSION-003 core proposition set (four spans).
 2. VERSION-004 core proposition set (four spans).
 3. Repeated If-Modified-Since anomaly, VERSION-004–007 (four spans).
@@ -55,7 +55,7 @@ The pending decision ledger groups the 36 candidate spans into nine coherent dec
 8. VERSION-009 PR-base core proposition set (four spans).
 9. VERSION-010 upstream-sync core proposition set (four spans).
 
-Batch 1 contains decisions 1–5; batch 2 contains decisions 6–9. A decision ratifies only the listed candidate spans for that source checkpoint. It does not by itself establish the temporal relation, causal adoption, or a full claim-to-proposition link. Those relations remain separately adjudicated.
+Batch 1 contains decisions 1–5 and has been ratified; batch 2 contains decisions 6–9 and remains pending. A decision ratifies only the listed candidate spans for that source checkpoint. It does not by itself establish the temporal relation, causal adoption, or a full claim-to-proposition link. Those relations remain separately adjudicated.
 
 ## Files
 
@@ -68,4 +68,15 @@ Batch 1 contains decisions 1–5; batch 2 contains decisions 6–9. A decision r
 
 This is proposition-span coverage, not independent annotation reliability. The candidate records reuse the existing episode evidence IDs as source pointers; repeated pointers do not count as independent evidence. The decision to ratify a span is separate from the decision to ratify lineage edges. The eight contexts also have different branch/merge roles, so version order alone is not a sufficient temporal graph.
 
-**No candidate is promoted to gold in this proposal.** The 46-record cumulative reference set and the 13 HTTP-006 adjudicated records remain untouched.
+**Batch 1 is ratified; batch 2 remains pending.** The 20 accepted spans are in the new v5 layer. The 46-record v4 file and all original proposal files remain unchanged.
+
+
+## Batch 1 ratification — 20 spans accepted
+
+On 2027-01-01, the researcher ratified HTTP-006-INTSPAN-DEC-01 through HTTP-006-INTSPAN-DEC-05. The accepted core spans are the four requirement families at VERSION-003, VERSION-004, VERSION-005 and VERSION-006 (16 records). Decision 03 separately accepts four literal If-Modified-Since anomaly occurrences from VERSION-004 through VERSION-007. The four anomaly occurrences have no requirement-family ID, are not corrected or linked as exact textual ancestors of the RFC 9110 If-Unmodified-Since MUST-ignore proposition, and are not counted among the focal or companion requirement-family records.
+
+The cumulative v5 reference set now contains 66 records (HTTP-006: 33), while frozen v4 remains at 46. Sixteen core proposition candidates across VERSION-007–010 remain pending. No temporal edge or claim-to-proposition link is inferred by span ratification alone.
+
+## Checksum correction and adjudicated provenance
+
+During the ratification read-back, the SHA-256 routine used when producing the original proposal sidecar was found to generate incorrect digest values. The exact source spans, Git blob SHAs, section excerpts and code-point offsets were independently rechecked against the raw pinned XML and remain exact. The adjudicated proposition and provenance layers therefore recompute all surface, paragraph, context and full-document SHA-256 fields for the ratified five source checkpoints using a standard SHA-256 implementation cross-checked against the previously accepted VERSION-002 full-document digest. The original v1 proposal files remain unchanged as review history; their hash fields are superseded by `http006_intermediate_span_audit_manifest_v2.json` and the adjudicated provenance sidecar. Hashes for pending contexts will be rechecked before promotion.

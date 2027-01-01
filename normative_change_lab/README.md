@@ -113,3 +113,8 @@ The original 16 HTTP-003/HTTP-004 proposition records now have a separate [sourc
 ## Researcher-ratified proposition scope
 
 The original HTTP-003/HTTP-004 proposition-scope review is now ratified. The 16-row [adjudicated scope crosswalk](corpus/experiments/proposition_reference_audit_v1/proposition_scope_crosswalk_v2_adjudicated.jsonl) contains seven focal and nine contextual/control propositions; the 46 proposition-span records in cumulative v4 are unchanged. See [the ratification note](docs/original_16_proposition_scope_ratification_v1.md). Full discussion-to-claim-to-proposition-to-source crosswalks remain outstanding.
+
+
+## Current proposition reference set — v5 (2027-01-01)
+
+The current cumulative [v5 adjudicated proposition set](corpus/annotations/adjudicated_propositions_v5.jsonl) contains 66 records across the five selected cases. It preserves the frozen [46-record v4 predecessor snapshot](corpus/annotations/adjudicated_propositions_v4.jsonl) and adds 20 researcher-ratified HTTP-006 intermediate-version spans: 16 core requirement-family spans across VERSION-003–006 and four literal If-Modified-Since anomaly occurrences across VERSION-004–007. HTTP-006 now has 33 records (8 focal, 21 companion and 4 anomaly-only); 16 core spans across VERSION-007–010 remain pending. The [v5 manifest](corpus/annotations/adjudicated_proposition_reference_set_v5_manifest.json) and [corrected adjudicated provenance](corpus/annotations/http006_intermediate_span_provenance_v1_adjudicated.jsonl) record the current status. Original v1 proposal files are preserved as review history; their SHA-256 fields are superseded for adjudicated use by the corrected provenance and audit manifest v2.

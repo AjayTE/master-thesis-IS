@@ -1,8 +1,8 @@
 # Cross-case proposition and evidence-link reference audit v1
 
 **Analysis ID:** `CROSS-CASE-PROPOSITION-REFERENCE-AUDIT-V1`  
-**Status:** source/reference inventory completed; all three HTTP-006 candidates are researcher-ratified and included in reference set v2; five HTTP-007 contextual-force candidates remain pending.  
-**Portfolio:** five HTTP Core cases, 37 claims, 49 evidence records, 34 exact version contexts.
+**Status:** 66-record cumulative v5 adjudicated proposition reference set; HTTP-006 intermediate-span batch 1 ratified, batch 2 pending.
+**Portfolio:** five HTTP Core cases, 37 claims, 49 evidence records, 39 exact version contexts.
 
 ## 1. Why this audit comes before the next experiment
 
@@ -261,3 +261,8 @@ The first five HTTP-006 claim-to-proposition/source decisions (C01–C05) have b
 ## 18. HTTP-006 claim-to-proposition/source crosswalk complete
 
 All nine HTTP-006 claim rows have now been researcher-ratified across two batches. The adjudicated crosswalk contains 22 direct shared-evidence-pointer relations and three contextual-only relations. The pointer links are provenance traces, not independent evidence votes or automatic semantic-entailment judgements. C05's VALIDATOR-V000 companion-clause caveat and C07's low-strength contextual RFC outcome link are retained. The source contexts VERSION-003 through VERSION-010 remain pinned but lack adjudicated proposition-span records in the current 13-row HTTP-006 proposition set; those gaps have not been fabricated away. The original nine-row proposal is unchanged. See the [adjudicated crosswalk](../corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_crosswalk_v1_adjudicated.jsonl), [decision ledger](../corpus/experiments/proposition_reference_audit_v1/http006_claim_proposition_source_decisions_v1.jsonl), and [review note](http006_evidence_chain_crosswalk_review_v1.md).
+
+
+## Addendum — HTTP-006 intermediate span ratification (2027-01-01)
+
+The frozen v4 cumulative reference set contains 46 proposition records. On 2027-01-01, the researcher ratified the first five HTTP-006 intermediate-span decisions, adding 20 source-specific proposition records. These comprise 16 core requirement-family spans across VERSION-003–006 and four literal If-Modified-Since field-name anomaly occurrences across VERSION-004–007. The anomaly rows have no requirement-family ID and remain separate from the five established requirement families; they are not silently corrected to If-Unmodified-Since or treated as exact textual ancestors of the later RFC 9110 rule. The new cumulative v5 set contains 66 records (HTTP-006: 33, comprising eight focal, 21 companion and four anomaly-only records). Sixteen core candidate spans across VERSION-007–010 remain pending. The original v1 proposal files remain frozen. Their SHA-256 values are superseded for adjudicated use by the corrected v2 audit manifest and adjudicated provenance; the corrected full-document digest routine was cross-checked against the accepted VERSION-002 source hash. The [v5 manifest](../corpus/annotations/adjudicated_proposition_reference_set_v5_manifest.json), [adjudicated spans](../corpus/experiments/proposition_reference_audit_v1/http006_intermediate_proposition_span_candidates_v1_adjudicated.jsonl), [decision ledger](../corpus/experiments/proposition_reference_audit_v1/http006_intermediate_span_decisions_v1_adjudicated.jsonl), and [source provenance](../corpus/annotations/http006_intermediate_span_provenance_v1_adjudicated.jsonl) preserve the exact accepted layer.
