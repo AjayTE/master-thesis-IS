@@ -178,9 +178,19 @@ The nine new source collections contain 345 flattened public records, 31 AI-assi
 
 ### M3 — Run retrieval and extraction experiments
 
-Establish lexical and metadata-aware retrieval baselines. Run rule-based and LLM-assisted proposition extraction over the acquired records. Keep prompts, model identifiers, run settings, raw outputs and source locators.
+**Status: initial deterministic baseline experiments executed on 2027-01-02; LLM-assisted comparison remains pending.**
 
-**Deliverable:** retrieval and extraction comparisons with field-level metrics and error breakdowns.
+The final Stage 3 run passed 62 tests, reran all nine expanded source pipelines, and executed three diagnostics:
+
+- **Evidence retrieval:** 31 claim queries over episode-local source pools, comparing text-only BM25 with fielded BM25 using title/body/metadata weights. Text BM25 achieved MRR 0.378 and Recall@5 0.242; fielded BM25 achieved MRR 0.387 and Recall@5 0.218. The metadata weighting improved the first-ranked recovery slightly but reduced recall at deeper cutoffs.
+- **Rule-based proposition cues:** the 82-row researcher-ratified proposition set was used in a positive-span-conditioned diagnostic. BCP 14 plus lowercase/prose cues achieved exact-span F1 0.893; uppercase BCP 14 only achieved 0.892, with a different precision/recall balance. This is not a full-document extraction score, and the rule baseline does not fill semantic fields such as actor, action, object or scope.
+- **Version alignment candidates:** the lexical aligner generated 144 candidates and recovered 11 of the 22 currently stored adjudicated lineage edges at candidate depth 5 (recall 0.50). Candidate precision and semantic change-classification accuracy are not yet available because the non-edge and change-label references are incomplete.
+
+The run also extracted 148 lexical candidates from 57 before/after patch contexts. This is a descriptive output, not a scored gold task. The complete Stage 3 protocol, report and aggregate output are linked below. No live LLM inference or paid API call was used.
+
+**Deliverables:** [Stage 3 protocol](../docs/normtrace/stage3_experiment_protocol_v1.md), [Stage 3 results report](../results/STAGE3_EXPERIMENTS_2027-01-02.md), [machine-readable aggregate](../results/stage3_2027-01-02/summary.json), and [successful reproducibility run](https://github.com/AjayTE/master-thesis-IS/actions/runs/53342457991).
+
+The next M3 increment is a broader relevance-evaluation pool and a context-aware extraction comparison. The structured LLM condition remains unexecuted until a no-cost inference route is available; no paid inference is assumed.
 
 ### M4 — Reconstruct requirement evolution
 

@@ -57,6 +57,14 @@ See the [Stage 1 reproducibility report](results/STAGE1_REPRODUCIBILITY_2027-01-
 
 See the [Stage 2 corpus and execution report](results/STAGE2_REAL_HTTP_CORE_CORPUS_2027-01-02.md), the [corpus guide](data/real/http_core/README.md), and the [executed Stage 2 Actions run](https://github.com/AjayTE/master-thesis-IS/actions/runs/53337556244). The per-episode outputs are available in the linked research run artifact. No paid model API calls were used.
 
+## Stage 3 — initial retrieval and extraction experiments
+
+**Initial deterministic baselines executed.** The Stage 3 run passed 62 tests, reran all nine new HTTP Core source pipelines, and evaluated 31 evidence-retrieval queries, rule-based cue recovery against the 82-proposition reference set, 57 before/after patch contexts and candidate recall against 22 adjudicated lineage edges.
+
+Text-only BM25 achieved MRR 0.378 and Recall@5 0.242. Fielded BM25 achieved MRR 0.387 but Recall@5 0.218, so the metadata boost was not a consistent improvement. The positive-span-conditioned rule diagnostic achieved F1 0.893 with lowercase/prose cues and F1 0.892 using uppercase BCP 14 cues only. The lexical aligner recovered 11/22 stored relation edges at candidate depth 5. These are bounded diagnostics, not held-out generalization scores. No live LLM inference or paid API calls were used.
+
+See the [Stage 3 experiment report](results/STAGE3_EXPERIMENTS_2027-01-02.md), [frozen protocol](docs/normtrace/stage3_experiment_protocol_v1.md), [aggregate results](results/stage3_2027-01-02/summary.json), and [successful Actions execution](https://github.com/AjayTE/master-thesis-IS/actions/runs/53342457991). Full per-query and per-candidate outputs are in the run artifact.
+
 ## Install the retained NormTrace source package
 
 Python 3.10+ is required:

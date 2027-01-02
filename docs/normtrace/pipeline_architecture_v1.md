@@ -1,10 +1,12 @@
 # NormTrace pipeline architecture — version 1.1
 
-**Status as of 2027-01-02:** the reusable foundation is implemented in several layers, but the full research system is not complete. The research branch contains 14 HTTP Core episode bundles. Nine new real-source episodes (HTTP-011–019) were successfully run through the deterministic baseline in [Stage 2 validation run 53337556244](https://github.com/AjayTE/master-thesis-IS/actions/runs/53337556244); all 56 repository tests passed. The Stage 2 batch includes 345 public source records, 31 AI-assisted structured claims, 43 evidence locators, 13 change records, 21 selected immutable specification commit patches and 57 patch-derived before/after contexts.
+**Status as of 2027-01-02:** the reusable foundation is implemented in several layers, but the full research system is not complete. The research branch contains 14 HTTP Core episode bundles. Nine new real-source episodes (HTTP-011–019) were successfully run through the deterministic baseline in [Stage 2 validation run 53337556244](https://github.com/AjayTE/master-thesis-IS/actions/runs/53337556244); all 56 tests passed. Stage 3 then passed 62 tests and executed initial retrieval, rule-based cue and proposition-alignment diagnostics in [run 53342457991](https://github.com/AjayTE/master-thesis-IS/actions/runs/53342457991).
 
-Implemented components include a GitHub discussion/source adapter, selected Git patch-history ingestion, provenance/locator linking, a structured proposition contract, a provider-neutral LLM extraction adapter and CLI, deterministic rule-based and BM25 baselines, conservative lexical proposition-alignment candidates, an evidence/provenance graph builder, evaluation utilities and reproducible run manifests.
+Stage 2 added 345 public source records, 31 AI-assisted structured claims, 43 evidence locators, 13 change records, 21 selected immutable specification commit patches and 57 patch-derived before/after contexts. Stage 3 added a fielded BM25 implementation, binary ranking metrics, a reproducible experiment harness, and a complete 82-row v6 proposition provenance sidecar on the clean research branch. The first retrieval comparison used 31 queries; the first cue diagnostic covered 82 propositions; and the lexical aligner recovered 11/22 currently stored adjudicated lineage edges at candidate depth 5.
 
-Not yet demonstrated are live LLM inference, dense or hybrid retrieval, reliable semantic proposition identity and before/after change classification, full temporal proposition-graph reconstruction, graph learning, and held-out task-level evaluation. The Stage 2 GitHub Actions run was executed from a temporary validation branch based on the research branch; the research branch intentionally contains no permanent CI workflow.
+Implemented components include a GitHub discussion/source adapter, selected Git patch-history ingestion, provenance/locator linking, a structured proposition contract, a provider-neutral LLM extraction adapter and CLI, deterministic rule-based, text BM25 and fielded BM25 baselines, conservative lexical proposition-alignment candidates, an evidence/provenance graph builder, ranking/span/evidence metrics, and reproducible run manifests.
+
+Not yet demonstrated are live LLM inference, dense embeddings or learned hybrid retrieval, exhaustive retrieval relevance evaluation, reliable semantic proposition identity and before/after change classification, full temporal proposition-graph reconstruction, graph learning, and held-out task-level generalization. Stage 3 used no paid model calls; the provider-neutral LLM adapter exists but was not invoked. The Stage 3 GitHub Actions run was executed from a temporary validation branch based on the research branch; no permanent CI workflow is included.
 
 **Purpose:** connect source collection, evidence and annotation records, computational tasks and evaluation without collapsing their distinct epistemic status.
 ## 1. Design principle
@@ -89,9 +91,8 @@ The change label is an analytical judgement, not a direct output of a text diff.
 ### Task A — evidence retrieval
 Given a reconstruction question or a target requirement, rank source records likely to support or challenge a specific historical claim.
 
-Baselines: keyword/lexicon search and the existing BM25 implementation.  
-Candidate extensions: metadata-aware BM25, dense retrieval and hybrid fusion.  
-Metrics: Recall@k, Precision@k, MRR, MAP and nDCG on human-labelled relevance judgments. Relevance means evidential usefulness for the question, not merely topical similarity.
+Baselines: keyword/lexicon search and text-only BM25. Fielded BM25 over title/body/metadata is implemented and has an initial diagnostic comparison; dense retrieval and hybrid fusion remain future extensions.  
+Metrics: Recall@k, Precision@k, MRR, MAP and nDCG. Stage 3 currently scores recovery of curated positive evidence links, not exhaustive human-labelled relevance judgments. Relevance means evidential usefulness for the question, not merely topical similarity.
 
 ### Task B — discourse and proposition extraction
 Identify atomic units and classify discourse function, stance target, stance, actor and relevant argument relation. Separately extract candidate normative propositions and their dimensions.
@@ -125,6 +126,8 @@ Human evaluation: support/entailment, source validity, attribution, temporal ord
 
 **Implemented in the repository:**
 - structured episode bundle loader/exporter and a 14-episode real HTTP Core corpus;
+- text-only and fielded BM25 retrieval baselines, binary ranking metrics and a reproducible 31-query Stage 3 experiment harness;
+- complete consolidated provenance sidecar for all 82 researcher-ratified v6 proposition references;
 - public GitHub source collections with issue/PR discussion, review contributions and commit metadata;
 - selected immutable Git patch inventories with parent links, patch hashes and RFCXML-aware normative-surface candidates;
 - exact-URL/unique-commit-prefix evidence locator linking;
@@ -134,12 +137,12 @@ Human evaluation: support/entailment, source validity, attribution, temporal ord
 - conservative adjacent-version lexical alignment candidate generator;
 - provenance/evidence graph construction, including source links and selected Git-parent edges;
 - structural validation, source-readiness checks, metric utilities and reproducible per-episode run outputs;
-- 56 passing repository tests and a green Stage 2 execution covering nine new real-source episodes.
+- 62 passing repository tests, a green nine-episode Stage 2 rerun and a green initial Stage 3 experiment execution.
 
 **Not implemented or not yet demonstrated:**
 - live LLM inference and measured rule-vs-LLM or hybrid extraction comparisons;
-- dense embeddings and metadata-aware/hybrid retrieval;
-- a frozen query-to-relevant-source benchmark and held-out Recall@k/MRR/nDCG results;
+- dense embeddings and learned hybrid retrieval (fielded lexical retrieval is implemented, but not a dense/semantic method);
+- an exhaustive query-to-relevant-source benchmark and held-out Recall@k/MRR/nDCG results (Stage 3's 31 queries recover only currently curated positive evidence links);
 - robust proposition identity across paraphrase, relocation, split and merge;
 - semantic before/after change classification and scored temporal-lineage reconstruction;
 - discourse segmentation, stance, argument and actor-attribution evaluation at scale;

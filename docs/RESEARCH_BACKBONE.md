@@ -54,7 +54,7 @@ The first study focuses on:
 - reconstructing a coherent timeline;
 - supporting each reconstructed claim with traceable source spans.
 
-The HTTP Core application now contains 14 source-derived episode bundles: five seed histories plus nine additional cases (HTTP-011–019), including eight issue-to-merged-PR specification-change histories and one discussion-only control. The nine new collections include 345 public source records, AI-assisted proposition/change records, exact XML patch histories and reproducible pipeline outputs. Further coverage can be added as later experiments reveal gaps; the five-case seed corpus is no longer the sole real-data application.
+The HTTP Core application now contains 14 source-derived episode bundles: five seed histories plus nine additional cases (HTTP-011–019), including eight issue-to-merged-PR specification-change histories and one discussion-only control. The nine new collections include 345 public source records, AI-assisted proposition/change records, exact XML patch histories and reproducible pipeline outputs. The first Stage 3 experiments compare text-only with fielded BM25 on 31 claim queries, test rule-based cue recovery against 82 proposition references, and measure lexical alignment candidate recall against 22 adjudicated lineage edges. Further coverage can be added as later experiments reveal gaps; the five-case seed corpus is no longer the sole real-data application.
 
 ## Domain adapters and potential papers
 

@@ -1,0 +1,192 @@
+{
+  "schema_version": "1.0.0",
+  "stage": "Stage 3 initial retrieval and extraction experiments",
+  "date": "2027-01-02",
+  "validation": {
+    "workflow_run_id": 53342457991,
+    "url": "https://github.com/AjayTE/master-thesis-IS/actions/runs/53342457991",
+    "conclusion": "success",
+    "tests_passed": 62,
+    "source_episodes_rerun": 9,
+    "llm_inference": false,
+    "paid_api_calls": 0,
+    "artifact_id": 18483391929,
+    "artifact_name": "normtrace-stage3-experiment-results",
+    "artifact_sha256": "85d57ccaf07e03668ad93ceedafeff0bd4f99d9ad11cc9235cbdfa3b8fa54657"
+  },
+  "retrieval": {
+    "query_count": 31,
+    "episode_count": 9,
+    "source_record_count": 345,
+    "positive_claim_to_source_links": 71,
+    "candidate_pool": "all normalized source records within the query's episode",
+    "positive_label_definition": "source records connected to a claim's curated evidence IDs by the Stage 2 evidence-locator mapping",
+    "exhaustiveness": "positive-only; not exhaustive human relevance judgements",
+    "bm25_text_only": {
+      "mrr": 0.37799,
+      "recall_at_1": 0.123656,
+      "recall_at_3": 0.209677,
+      "recall_at_5": 0.241935,
+      "recall_at_10": 0.397849,
+      "precision_at_5": 0.109677,
+      "ndcg_at_10": 0.302197,
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "fielded_bm25": {
+      "mrr": 0.387285,
+      "recall_at_1": 0.13172,
+      "recall_at_3": 0.185484,
+      "recall_at_5": 0.217742,
+      "recall_at_10": 0.389785,
+      "precision_at_5": 0.096774,
+      "ndcg_at_10": 0.294646,
+      "field_weights": {
+        "title": 2,
+        "body": 1,
+        "metadata": 0.5
+      },
+      "k1": 1.5,
+      "b": 0.75
+    },
+    "by_episode": {
+      "HTTP-011": {
+        "queries": 3,
+        "bm25_mrr": 0.060185,
+        "fielded_mrr": 0.059814,
+        "bm25_recall_at_5": 0,
+        "fielded_recall_at_5": 0
+      },
+      "HTTP-012": {
+        "queries": 3,
+        "bm25_mrr": 0.412698,
+        "fielded_mrr": 0.412698,
+        "bm25_recall_at_5": 0.166667,
+        "fielded_recall_at_5": 0.166667
+      },
+      "HTTP-013": {
+        "queries": 3,
+        "bm25_mrr": 0.708333,
+        "fielded_mrr": 0.722222,
+        "bm25_recall_at_5": 0.5,
+        "fielded_recall_at_5": 0.333333
+      },
+      "HTTP-014": {
+        "queries": 3,
+        "bm25_mrr": 0.07326,
+        "fielded_mrr": 0.07326,
+        "bm25_recall_at_5": 0,
+        "fielded_recall_at_5": 0
+      },
+      "HTTP-015": {
+        "queries": 5,
+        "bm25_mrr": 0.282509,
+        "fielded_mrr": 0.227178,
+        "bm25_recall_at_5": 0.15,
+        "fielded_recall_at_5": 0.1
+      },
+      "HTTP-016": {
+        "queries": 5,
+        "bm25_mrr": 0.411438,
+        "fielded_mrr": 0.411288,
+        "bm25_recall_at_5": 0.333333,
+        "fielded_recall_at_5": 0.333333
+      },
+      "HTTP-017": {
+        "queries": 2,
+        "bm25_mrr": 0.5,
+        "fielded_mrr": 0.75,
+        "bm25_recall_at_5": 0.375,
+        "fielded_recall_at_5": 0.375
+      },
+      "HTTP-018": {
+        "queries": 3,
+        "bm25_mrr": 0.447619,
+        "fielded_mrr": 0.447619,
+        "bm25_recall_at_5": 0.5,
+        "fielded_recall_at_5": 0.5
+      },
+      "HTTP-019": {
+        "queries": 4,
+        "bm25_mrr": 0.535417,
+        "fielded_mrr": 0.541667,
+        "bm25_recall_at_5": 0.208333,
+        "fielded_recall_at_5": 0.208333
+      }
+    }
+  },
+  "rule_based_positive_span_diagnostic": {
+    "gold_propositions": 82,
+    "source_provenance_rows": 82,
+    "episodes": [
+      "HTTP-003",
+      "HTTP-004",
+      "HTTP-006",
+      "HTTP-007",
+      "HTTP-010"
+    ],
+    "input_policy": "one exact known gold proposition surface per input; not full-document context",
+    "bcp14_plus_lowercase_and_prose_can": {
+      "candidates": 86,
+      "tp": 75,
+      "fp": 11,
+      "fn": 7,
+      "precision": 0.872093,
+      "recall": 0.914634,
+      "f1": 0.892857
+    },
+    "uppercase_bcp14_only": {
+      "candidates": 66,
+      "tp": 66,
+      "fp": 0,
+      "fn": 16,
+      "precision": 1,
+      "recall": 0.804878,
+      "f1": 0.891892
+    },
+    "semantic_fields": "not extracted by deterministic cue baseline",
+    "modal_force_score": "not a headline result because current exact-surface pairing can be ambiguous when one sentence contains multiple cues"
+  },
+  "patch_context_rule_extraction": {
+    "patch_contexts": 57,
+    "before_inputs": 57,
+    "after_inputs": 57,
+    "total_inputs": 114,
+    "candidates": 148,
+    "candidate_inputs": 64,
+    "input_coverage": 0.561404,
+    "evaluation": "descriptive only; selected patch hunks, no exhaustive proposition gold"
+  },
+  "alignment": {
+    "gold_propositions": 82,
+    "adjudicated_relations": 22,
+    "relation_episodes": [
+      "HTTP-006",
+      "HTTP-007",
+      "HTTP-010"
+    ],
+    "candidate_alignments": 144,
+    "candidate_edges_matching_gold": 11,
+    "recall_at_5": 0.5,
+    "precision": "not scored; non-edge pairs are not exhaustively adjudicated",
+    "semantic_change_labels_assigned": 0,
+    "by_episode": {
+      "HTTP-006": {
+        "gold_edges": 9,
+        "hits": 3,
+        "recall_at_5": 0.333333
+      },
+      "HTTP-007": {
+        "gold_edges": 4,
+        "hits": 2,
+        "recall_at_5": 0.5
+      },
+      "HTTP-010": {
+        "gold_edges": 9,
+        "hits": 6,
+        "recall_at_5": 0.666667
+      }
+    }
+  },
+  "interpretation": "Initial deterministic diagnostics only. Not a held-out generalization evaluation or a complete end-to-end reconstruction score."
+}
