@@ -1,0 +1,949 @@
+{
+  "schema_version": "stage2-source-collection-1.0",
+  "episode_id": "HTTP-019",
+  "repository": "httpwg/http-core",
+  "acquired_at_utc": "2027-01-02T00:00:00Z",
+  "collection_method": "GitHub public REST and connector read operations",
+  "issue": {
+    "number": 836,
+    "id": 864087033,
+    "title": "field line recombination vs empty field line value",
+    "body": "5.2 (<https://greenbytes.de/tech/webdav/draft-ietf-httpbis-semantics-latest.html#rfc.section.5.2>):\r\n\r\n\"When a field name is only present once in a section, the combined field value for that field consists of the corresponding field line value. When a field name is repeated within a section, its combined field value consists of the list of corresponding field line values within that section, concatenated in order, with each **_non-empty_** field line value separated by a comma.\"\r\n\r\nThis seems to be a change from RFC 7230, which says in 3.2.2 (<https://greenbytes.de/tech/webdav/rfc7230.html#rfc.section.3.2.2>):\r\n\r\n\"A recipient MAY combine multiple header fields with the same field name into one \"field-name: field-value\" pair, without changing the semantics of the message, by appending each subsequent field value to the combined field value in order, separated by a comma.\"\r\n\r\nSo there's a difference with respect to empty field line values.\r\n\r\nWas this change intentional? In that case it needs to be list as change.\r\n\r\nI'm asking because RFC 8941 currently is aligned with RFC 7230.",
+    "state": "closed",
+    "created_at": "2021-04-21T16:56:27Z",
+    "updated_at": "2021-04-27T07:44:11Z",
+    "closed_at": "2021-04-27T07:44:11Z",
+    "author": "reschke",
+    "labels": [
+      "semantics",
+      "has-proposal"
+    ],
+    "url": "https://github.com/httpwg/http-core/issues/836",
+    "raw": {
+      "id": 864087033,
+      "url": "https://github.com/httpwg/http-core/issues/836",
+      "title": "field line recombination vs empty field line value",
+      "issue_number": 836,
+      "body": "5.2 (<https://greenbytes.de/tech/webdav/draft-ietf-httpbis-semantics-latest.html#rfc.section.5.2>):\r\n\r\n\"When a field name is only present once in a section, the combined field value for that field consists of the corresponding field line value. When a field name is repeated within a section, its combined field value consists of the list of corresponding field line values within that section, concatenated in order, with each **_non-empty_** field line value separated by a comma.\"\r\n\r\nThis seems to be a change from RFC 7230, which says in 3.2.2 (<https://greenbytes.de/tech/webdav/rfc7230.html#rfc.section.3.2.2>):\r\n\r\n\"A recipient MAY combine multiple header fields with the same field name into one \"field-name: field-value\" pair, without changing the semantics of the message, by appending each subsequent field value to the combined field value in order, separated by a comma.\"\r\n\r\nSo there's a difference with respect to empty field line values.\r\n\r\nWas this change intentional? In that case it needs to be list as change.\r\n\r\nI'm asking because RFC 8941 currently is aligned with RFC 7230.",
+      "state": "closed",
+      "user": {
+        "login": "reschke",
+        "name": "reschke",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+        "id": 332994
+      },
+      "assignees": null,
+      "labels": [
+        {
+          "name": "semantics",
+          "color": "fbca04",
+          "description": null
+        },
+        {
+          "name": "has-proposal",
+          "color": "88aaff",
+          "description": ""
+        }
+      ],
+      "milestone": null,
+      "state_reason": "completed",
+      "comments": 9,
+      "created_at": "2021-04-21T16:56:27Z",
+      "updated_at": "2021-04-27T07:44:11Z",
+      "closed_at": "2021-04-27T07:44:11Z",
+      "display_url": "https://github.com/httpwg/http-core/issues/836",
+      "display_title": "field line recombination vs empty field line value"
+    }
+  },
+  "issue_comments": [
+    {
+      "id": 826166475,
+      "created_at": "2021-04-24T23:26:53Z",
+      "updated_at": "2021-04-24T23:26:53Z",
+      "author": "royfielding",
+      "body": "It's entirely consistent with the requirements on list value generation (MUST NOT generate empty elements) and parsing (MUST ignore empty elements) in 7230, so no change there.",
+      "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826166475",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826166475",
+        "body": "It's entirely consistent with the requirements on list value generation (MUST NOT generate empty elements) and parsing (MUST ignore empty elements) in 7230, so no change there.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 826166475,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-04-24T23:26:53Z",
+        "updated_at": "2021-04-24T23:26:53Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">It's entirely consistent with the requirements on list value generation (MUST NOT generate empty elements) and parsing (MUST ignore empty elements) in 7230, so no change there.</p>"
+      }
+    },
+    {
+      "id": 826247698,
+      "created_at": "2021-04-25T03:51:09Z",
+      "updated_at": "2021-04-25T03:51:09Z",
+      "author": "reschke",
+      "body": "1) Yes, we do have that sender requirement. But we can't deduce a recipient requirement from that automatically.\r\n\r\n2) Are you referring to <https://greenbytes.de/tech/webdav/rfc7230.html#rfc.section.7.p.4>:\r\n\r\n> Empty elements do not contribute to the count of elements present. \r\n\r\n?\r\n\r\nThat is about the validation of the *number* of list elements. We even say below:\r\n\r\n~~~\r\nThen the following are valid values for example-list (not including the double quotes, which are present for delimitation only):\r\n\r\n  \"foo,bar\"\r\n  \"foo ,bar,\"\r\n  \"foo , ,bar,charlie   \"\r\n~~~\r\n\r\n",
+      "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826247698",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826247698",
+        "body": "1) Yes, we do have that sender requirement. But we can't deduce a recipient requirement from that automatically.\r\n\r\n2) Are you referring to <https://greenbytes.de/tech/webdav/rfc7230.html#rfc.section.7.p.4>:\r\n\r\n> Empty elements do not contribute to the count of elements present. \r\n\r\n?\r\n\r\nThat is about the validation of the *number* of list elements. We even say below:\r\n\r\n~~~\r\nThen the following are valid values for example-list (not including the double quotes, which are present for delimitation only):\r\n\r\n  \"foo,bar\"\r\n  \"foo ,bar,\"\r\n  \"foo , ,bar,charlie   \"\r\n~~~\r\n\r\n",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 826247698,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-04-25T03:51:09Z",
+        "updated_at": "2021-04-25T03:51:09Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<ol dir=\"auto\">\n<li>\n<p dir=\"auto\">Yes, we do have that sender requirement. But we can't deduce a recipient requirement from that automatically.</p>\n</li>\n<li>\n<p dir=\"auto\">Are you referring to <a href=\"https://greenbytes.de/tech/webdav/rfc7230.html#rfc.section.7.p.4\" rel=\"nofollow\">https://greenbytes.de/tech/webdav/rfc7230.html#rfc.section.7.p.4</a>:</p>\n</li>\n</ol>\n<blockquote>\n<p dir=\"auto\">Empty elements do not contribute to the count of elements present.</p>\n</blockquote>\n<p dir=\"auto\">?</p>\n<p dir=\"auto\">That is about the validation of the <em>number</em> of list elements. We even say below:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"Then the following are valid values for example-list (not including the double quotes, which are present for delimitation only):\n\n  &quot;foo,bar&quot;\n  &quot;foo ,bar,&quot;\n  &quot;foo , ,bar,charlie   &quot;\"><pre class=\"notranslate\"><code class=\"notranslate\">Then the following are valid values for example-list (not including the double quotes, which are present for delimitation only):\n\n  \"foo,bar\"\n  \"foo ,bar,\"\n  \"foo , ,bar,charlie   \"\n</code></pre></div>"
+      }
+    },
+    {
+      "id": 826255357,
+      "created_at": "2021-04-25T05:10:15Z",
+      "updated_at": "2021-04-25T05:10:15Z",
+      "author": "annevk",
+      "body": "It's observable in esoteric cases as also discussed with structured field values (which is why it says what it does), e.g.,:\r\n\r\n```\r\nFoo: \"\r\nFoo:\r\nFoo: \"\r\n```\r\nshould be equivalent to\r\n```\r\nFoo: \", , \"\r\n```\r\nto account for naïvely-combining intermediaries.",
+      "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826255357",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826255357",
+        "body": "It's observable in esoteric cases as also discussed with structured field values (which is why it says what it does), e.g.,:\r\n\r\n```\r\nFoo: \"\r\nFoo:\r\nFoo: \"\r\n```\r\nshould be equivalent to\r\n```\r\nFoo: \", , \"\r\n```\r\nto account for naïvely-combining intermediaries.",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 826255357,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-04-25T05:10:15Z",
+        "updated_at": "2021-04-25T05:10:15Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">It's observable in esoteric cases as also discussed with structured field values (which is why it says what it does), e.g.,:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"Foo: &quot;\nFoo:\nFoo: &quot;\"><pre class=\"notranslate\"><code class=\"notranslate\">Foo: \"\nFoo:\nFoo: \"\n</code></pre></div>\n<p dir=\"auto\">should be equivalent to</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"Foo: &quot;, , &quot;\"><pre class=\"notranslate\"><code class=\"notranslate\">Foo: \", , \"\n</code></pre></div>\n<p dir=\"auto\">to account for naïvely-combining intermediaries.</p>"
+      }
+    },
+    {
+      "id": 826304346,
+      "created_at": "2021-04-25T10:57:56Z",
+      "updated_at": "2021-04-25T10:57:56Z",
+      "author": "reschke",
+      "body": "My concern with the new text is that it makes it impossible to detect whether the sender violated the MUST-level requirement.\r\n\r\nConsider:\r\n\r\n~~~\r\nfoo: 1\r\nfoo:\r\nfoo: 2\r\n~~~\r\n\r\nUnder RFC 7230 and 8941, the SF parser would receive \"1,,2\" (plus whitespace) and then fail parsing.\r\n\r\nWith the new recipient requirement, the parser would receive \"1,2\" (plus ws) and parse this as a two-element list.\r\n\r\nThat's why I think this is a new requirement (that would need to be documented as such); but I would prefer to get rid of it.\r\n\r\n(unless I'm missing something)",
+      "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826304346",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826304346",
+        "body": "My concern with the new text is that it makes it impossible to detect whether the sender violated the MUST-level requirement.\r\n\r\nConsider:\r\n\r\n~~~\r\nfoo: 1\r\nfoo:\r\nfoo: 2\r\n~~~\r\n\r\nUnder RFC 7230 and 8941, the SF parser would receive \"1,,2\" (plus whitespace) and then fail parsing.\r\n\r\nWith the new recipient requirement, the parser would receive \"1,2\" (plus ws) and parse this as a two-element list.\r\n\r\nThat's why I think this is a new requirement (that would need to be documented as such); but I would prefer to get rid of it.\r\n\r\n(unless I'm missing something)",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 826304346,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-04-25T10:57:56Z",
+        "updated_at": "2021-04-25T10:57:56Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">My concern with the new text is that it makes it impossible to detect whether the sender violated the MUST-level requirement.</p>\n<p dir=\"auto\">Consider:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"foo: 1\nfoo:\nfoo: 2\"><pre class=\"notranslate\"><code class=\"notranslate\">foo: 1\nfoo:\nfoo: 2\n</code></pre></div>\n<p dir=\"auto\">Under RFC 7230 and 8941, the SF parser would receive \"1,,2\" (plus whitespace) and then fail parsing.</p>\n<p dir=\"auto\">With the new recipient requirement, the parser would receive \"1,2\" (plus ws) and parse this as a two-element list.</p>\n<p dir=\"auto\">That's why I think this is a new requirement (that would need to be documented as such); but I would prefer to get rid of it.</p>\n<p dir=\"auto\">(unless I'm missing something)</p>"
+      }
+    },
+    {
+      "id": 826350982,
+      "created_at": "2021-04-25T16:26:17Z",
+      "updated_at": "2021-04-25T16:26:35Z",
+      "author": "royfielding",
+      "body": ">     1. Yes, we do have that sender requirement. But we can't deduce a recipient requirement from that automatically.\r\n\r\n\"For compatibility with legacy list rules, a recipient MUST parse and ignore a reasonable number of empty list elements\" is a recipient requirement that does exactly that. The only way to \"parse and ignore\" is to exclude empty list elements.",
+      "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826350982",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826350982",
+        "body": ">     1. Yes, we do have that sender requirement. But we can't deduce a recipient requirement from that automatically.\r\n\r\n\"For compatibility with legacy list rules, a recipient MUST parse and ignore a reasonable number of empty list elements\" is a recipient requirement that does exactly that. The only way to \"parse and ignore\" is to exclude empty list elements.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 826350982,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-04-25T16:26:17Z",
+        "updated_at": "2021-04-25T16:26:35Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"1. Yes, we do have that sender requirement. But we can't deduce a recipient requirement from that automatically.\"><pre class=\"notranslate\"><code class=\"notranslate\">1. Yes, we do have that sender requirement. But we can't deduce a recipient requirement from that automatically.\n</code></pre></div>\n</blockquote>\n<p dir=\"auto\">\"For compatibility with legacy list rules, a recipient MUST parse and ignore a reasonable number of empty list elements\" is a recipient requirement that does exactly that. The only way to \"parse and ignore\" is to exclude empty list elements.</p>"
+      }
+    },
+    {
+      "id": 826377427,
+      "created_at": "2021-04-25T19:31:31Z",
+      "updated_at": "2021-04-25T19:31:31Z",
+      "author": "reschke",
+      "body": "Well. Under that interpretation, we'll need an erratum for RFC 8941, right?",
+      "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826377427",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826377427",
+        "body": "Well. Under that interpretation, we'll need an erratum for RFC 8941, right?",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 826377427,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-04-25T19:31:31Z",
+        "updated_at": "2021-04-25T19:31:31Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Well. Under that interpretation, we'll need an erratum for RFC 8941, right?</p>"
+      }
+    },
+    {
+      "id": 826458060,
+      "created_at": "2021-04-26T02:24:13Z",
+      "updated_at": "2021-04-26T02:24:13Z",
+      "author": "mnot",
+      "body": "The \"for compatibility...\" text that Roy mentions in 7230 is specific to the `#rule` -- it is not a general requirement for all field recipients. \r\n\r\nWe should back this change out. It's fine for a field to define how empty list elements should be handled (either by the `#rule`, by SF, or as a one-off), but it's not something we should generalise. ",
+      "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826458060",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826458060",
+        "body": "The \"for compatibility...\" text that Roy mentions in 7230 is specific to the `#rule` -- it is not a general requirement for all field recipients. \r\n\r\nWe should back this change out. It's fine for a field to define how empty list elements should be handled (either by the `#rule`, by SF, or as a one-off), but it's not something we should generalise. ",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 826458060,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-04-26T02:24:13Z",
+        "updated_at": "2021-04-26T02:24:13Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">The \"for compatibility...\" text that Roy mentions in 7230 is specific to the <code class=\"notranslate\">#rule</code> -- it is not a general requirement for all field recipients.</p>\n<p dir=\"auto\">We should back this change out. It's fine for a field to define how empty list elements should be handled (either by the <code class=\"notranslate\">#rule</code>, by SF, or as a one-off), but it's not something we should generalise.</p>"
+      }
+    },
+    {
+      "id": 826687260,
+      "created_at": "2021-04-26T09:46:58Z",
+      "updated_at": "2021-04-26T09:46:58Z",
+      "author": "reschke",
+      "body": "FWIW, the text was added as part of <https://github.com/httpwg/http-core/pull/557>.",
+      "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826687260",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826687260",
+        "body": "FWIW, the text was added as part of <https://github.com/httpwg/http-core/pull/557>.",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 826687260,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-04-26T09:46:58Z",
+        "updated_at": "2021-04-26T09:46:58Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">FWIW, the text was added as part of <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"755814019\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/557\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/httpwg/http-core/pull/557/hovercard\" href=\"https://github.com/httpwg/http-core/pull/557\">#557</a>.</p>"
+      }
+    },
+    {
+      "id": 826692334,
+      "created_at": "2021-04-26T09:53:41Z",
+      "updated_at": "2021-04-26T10:03:15Z",
+      "author": "reschke",
+      "body": "In particular, with the current text, these two messages\r\n~~~\r\nFoo: x\r\nFoo:\r\nFoo: y\r\n~~~\r\n and\r\n~~~\r\nFoo: x,,y\r\n~~~\r\n\r\n...would be treated differently.\r\n\r\n(wrt layering: field line combination happens at a lower level than \"list\" processing, right?)\r\n",
+      "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826692334",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/836#issuecomment-826692334",
+        "body": "In particular, with the current text, these two messages\r\n~~~\r\nFoo: x\r\nFoo:\r\nFoo: y\r\n~~~\r\n and\r\n~~~\r\nFoo: x,,y\r\n~~~\r\n\r\n...would be treated differently.\r\n\r\n(wrt layering: field line combination happens at a lower level than \"list\" processing, right?)\r\n",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 826692334,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-04-26T09:53:41Z",
+        "updated_at": "2021-04-26T10:03:15Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">In particular, with the current text, these two messages</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"Foo: x\nFoo:\nFoo: y\"><pre class=\"notranslate\"><code class=\"notranslate\">Foo: x\nFoo:\nFoo: y\n</code></pre></div>\n<p dir=\"auto\">and</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"Foo: x,,y\"><pre class=\"notranslate\"><code class=\"notranslate\">Foo: x,,y\n</code></pre></div>\n<p dir=\"auto\">...would be treated differently.</p>\n<p dir=\"auto\">(wrt layering: field line combination happens at a lower level than \"list\" processing, right?)</p>"
+      }
+    }
+  ],
+  "pull_request": {
+    "number": 557,
+    "title": "improve message abstraction to reflect semantics after message is parsed",
+    "body": "Fixes #556 ",
+    "state": "closed",
+    "created_at": "2020-12-03T04:22:05Z",
+    "updated_at": "2020-12-05T06:40:34Z",
+    "closed_at": "2020-12-05T06:40:33Z",
+    "merged_at": "2020-12-05T06:40:33Z",
+    "author": "royfielding",
+    "base": "master",
+    "base_sha": "d54b1e0597a52f5b58cf63f5b10174f52e8a9de6",
+    "head": "fielding-i556",
+    "head_sha": "dae7d75eb7d7ccf77d47de5731395eb6c5ff2fe3",
+    "merge_commit_sha": "eea23487c4c425a6e32d592b9d0de797f81baeb9",
+    "changed_files": [
+      "draft-ietf-httpbis-semantics-latest.xml"
+    ],
+    "commit_count": 6,
+    "additions": 137,
+    "deletions": 69,
+    "diff": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -1376,15 +1376,21 @@ Content-Type: text/plain\n \n <section title=\"Fields\" anchor=\"fields\">\n <iref primary=\"true\" item=\"field\"/>\n+<t>\n+   HTTP uses \"<x:dfn>fields</x:dfn>\" to provide data in the form of extensible\n+   key/value pairs with a registered key namespace. Fields are sent and\n+   received within the header and trailer sections of messages\n+   (<xref target=\"message.abstraction\"/>).\n+</t>\n \n <section title=\"Field Names\" anchor=\"field-names\">\n   <x:anchor-alias value=\"header.names\"/>\n   <x:anchor-alias value=\"field-name\"/>\n <t>\n-   The field-name token labels the corresponding field value as having the\n-   semantics defined by that field.  For example, the <x:ref>Date</x:ref>\n-   header field is defined in <xref target=\"field.date\"/> as containing the origination\n-   timestamp for the message in which it appears.\n+   A field name labels the corresponding field value as having the\n+   semantics defined by that name.  For example, the <x:ref>Date</x:ref>\n+   header field is defined in <xref target=\"field.date\"/> as containing the\n+   origination timestamp for the message in which it appears.\n </t>\n <sourcecode type=\"abnf7230\"><iref primary=\"true\" item=\"Grammar\" subitem=\"field-name\"/>\n   <x:ref>field-name</x:ref>     = <x:ref>token</x:ref>\n@@ -1413,8 +1419,8 @@ Content-Type: text/plain\n    (<xref target=\"field.connection\"/>) or the proxy is specifically\n    configured to block, or otherwise transform, such fields.\n    Other recipients &SHOULD; ignore unrecognized header and trailer fields.\n-   These requirements allow HTTP's functionality to be enhanced without\n-   requiring prior update of deployed intermediaries.\n+   Adhering to these requirements allows HTTP's functionality to be extended\n+   without updating or removing deployed intermediaries.\n </t>\n </section>\n \n@@ -1423,19 +1429,20 @@ Content-Type: text/plain\n    <iref item=\"field line\"/>\n    <iref item=\"field name\"/>\n    <iref item=\"field line value\"/>\n-   Both sections are composed of any number of \"<x:dfn>field lines</x:dfn>\",\n+   Field sections are composed of any number of \"<x:dfn>field lines</x:dfn>\",\n    each with a \"<x:dfn>field name</x:dfn>\" (see <xref target=\"field-names\"/>)\n    identifying the field, and a \"<x:dfn>field line value</x:dfn>\" that conveys\n-   data for the field.\n+   data for that instance of the field.\n </t>\n <t>\n    <iref item=\"field value\"/>\n-   Each field name present in a section has a corresponding \"<x:dfn>field value</x:dfn>\"\n-   for that section, composed from all field line values with that given\n-   field name in that section, concatenated together and separated with\n-   commas. See <xref target=\"field-order\"/> for further discussion of the\n-   semantics of field ordering and combination in messages, and <xref\n-   target=\"field-values\"/> for more discussion of field values.\n+   When a field name is only present once in a section, the combined\n+   \"<x:dfn>field value</x:dfn>\" for that field consists of the corresponding\n+   field line value.\n+   When a field name is repeated within a section, its combined field value\n+   consists of the list of corresponding field line values within that section,\n+   concatenated in order, with each non-empty field line value separated by a\n+   comma.\n </t>\n <t>\n    For example, this section:\n@@ -1452,10 +1459,11 @@ Content-Type: text/plain\n </t>\n </section>\n \n-<section title=\"Field Ordering and Combination\" anchor=\"field-order\">\n+<section title=\"Field Order\" anchor=\"field-order\">\n   <x:anchor-alias value=\"header.order\"/>\n <t>\n-   A recipient &MAY; combine multiple field lines within a field section that have the same field name\n+   A recipient &MAY; combine multiple field lines within a field section that\n+   have the same field name\n    into one field line, without changing the semantics of the message, by\n    appending each subsequent field line value to the initial field line value\n    in order, separated by a comma and <x:ref>OWS</x:ref> (optional whitespace).\n@@ -1489,16 +1497,17 @@ Content-Type: text/plain\n   </t>\n </aside>\n <t>\n-   The order in which field lines with differing names are\n-   received in a message is not significant. However, it is good practice to send\n-   header fields that contain control data first, such as <x:ref>Host</x:ref>\n-   on requests and <x:ref>Date</x:ref> on responses, so that implementations\n-   can decide when not to handle a message as early as possible.\n+   The order in which field lines with differing field names are received in a\n+   section is not significant. However, it is good practice to send header\n+   fields that contain additional control data first, such as\n+   <x:ref>Host</x:ref> on requests and <x:ref>Date</x:ref> on responses, so\n+   that implementations can decide when not to handle a message as early as\n+   possible.\n </t>\n <t>\n    A server &MUST-NOT; apply a request to the target resource until the entire\n-   request header section is received, since later header field lines might include\n-   conditionals, authentication credentials, or deliberately misleading\n+   request header section is received, since later header field lines might\n+   include conditionals, authentication credentials, or deliberately misleading\n    duplicate header fields that would impact request processing.\n </t>\n </section>\n@@ -1841,7 +1850,7 @@ Content-Type: text/plain\n    <x:anchor-alias value=\"parameters\"/>\n    <x:anchor-alias value=\"parameter-name\"/>\n    <x:anchor-alias value=\"parameter-value\"/>\n-   Parameters are zero or more instances of a name=value pair; they are often used in field\n+   Parameters are instances of name=value pairs; they are often used in field\n    values as a common syntax for appending auxiliary information to an item.\n    Each parameter is usually delimited by an immediately preceding semicolon.\n </t>\n@@ -2015,24 +2024,57 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n \n <section title=\"Message Abstraction\" anchor=\"message.abstraction\">\n <iref primary=\"true\" item=\"message abstraction\"/>\n-<iref item=\"message\"/>\n+<iref primary=\"true\" item=\"message\"/>\n+<iref primary=\"true\" item=\"self-descriptive\"/>\n+<t>\n+   Each major version of HTTP defines its own syntax for communicating\n+   messages. This section defines an abstract data type for HTTP messages\n+   based on a generalization of those message characteristics, common structure,\n+   and capacity for conveying semantics. This abstraction is used to define\n+   requirements on senders and recipients that are independent of the HTTP\n+   version, such that a message in one version can be relayed through other\n+   versions without changing its meaning.\n+</t>\n+<t>\n+   A <x:dfn>message</x:dfn> consists of control data to describe and route the\n+   message, a headers lookup table of key/value pairs for extending that\n+   control data and conveying additional information about the sender, message,\n+   payload, or context, a potentially unbounded stream of payload data, and a\n+   trailers lookup table of key/value pairs for communicating information\n+   obtained while sending the payload.\n+</t>\n <t>\n-   Each major version of HTTP defines its own syntax for the communication of\n-   messages. However, they share a common data abstraction.\n+   Framing and control data is sent first, followed by a header section\n+   containing fields for the headers table. When a message includes a payload,\n+   the payload data is sent after the header section and potentially\n+   interleaved with zero or more trailer sections containing fields for the\n+   trailers table.\n </t>\n <t>\n-   A message consists of control data to describe and route the message,\n-   optional header fields that modify or extend the message semantics,\n-   describe the sender, the payload, or provide additional context,\n-   a potentially unbounded stream of payload data, and optional\n-   trailer fields for metadata collected while sending the payload.\n+   Messages are expected to be processed as a stream, wherein the purpose of\n+   that stream and its continued processing is revealed while being read.\n+   Hence, control data describes what the recipient needs to know immediately,\n+   header fields describe what needs to be known before receiving a payload,\n+   the payload (when present) presumably contains what the recipient wants or\n+   needs to fulfill the message semantics, and trailer fields provide\n+   additional metadata that can be dropped (safely ignored) when not desired.\n </t>\n <t>\n-   Messages are intended to be self-descriptive. This means that everything a\n-   recipient needs to know about the message can be determined by looking at\n-   the message itself, after decoding or reconstituting parts that have been\n-   compressed or elided in transit, without requiring an understanding of the\n-   sender's current application state (established via prior messages).\n+   Messages are intended to be <x:dfn>self-descriptive</x:dfn>:\n+   everything a recipient needs to know about the message can be determined by\n+   looking at the message itself, after decoding or reconstituting parts that\n+   have been compressed or elided in transit, without requiring an\n+   understanding of the sender's current application state (established via\n+   prior messages).\n+</t>\n+<t>\n+   Note that this message abstraction is a generalization across many versions\n+   of HTTP, including features that might not be found in some versions. For\n+   example, trailers were introduced within the HTTP/1.1 chunked transfer\n+   coding as a single trailer section at the end of the payload data. An\n+   equivalent feature is present in HTTP/2 and HTTP/3 within the header block\n+   that terminates each stream. However, multiple trailer sections interleaved\n+   with payload data have only been deployed as frame extensions.\n </t>\n \n <section title=\"Framing and Completeness\" anchor=\"message.framing\">\n@@ -2045,7 +2087,7 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n </t>\n <t>\n    HTTP/0.9 and early deployments of HTTP/1.0 used closure of the underlying\n-   connection to end each response. For backwards compatibility, this implicit\n+   connection to end a response. For backwards compatibility, this implicit\n    framing is also allowed in HTTP/1.1. However, implicit framing can fail to\n    distinguish an incomplete response if the connection closes early. For\n    that reason, almost all modern implementations use explicit framing in\n@@ -2064,11 +2106,31 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n <section title=\"Control Data\" anchor=\"message.control.data\">\n <iref primary=\"true\" item=\"control data\"/>\n <t>\n-   Every HTTP message has a protocol version. Depending on the version in use, it\n-   might be carried in the message explicitly, or it might be inferred by the\n-   connection that the message is carried on. A message can change versions as it\n-   passes through intermediaries, because the semantics of a HTTP message are\n-   independent of its version.\n+   Messages start with control data that describe its primary purpose. Request\n+   message control data includes a request method (<xref target=\"methods\"/>),\n+   request target (<xref target=\"request.target\"/>), and protocol version\n+   (<xref target=\"protocol.version\"/>). Response message control data includes\n+   a status code (<xref target=\"status.codes\"/>), optional reason phrase, and\n+   protocol version.\n+</t>\n+<t>\n+   In HTTP/1.1 <xref target=\"Messaging\"/> and earlier, control data is sent\n+   as the first line of a message. In HTTP/2 (<xref target=\"RFC7540\"/>) and\n+   HTTP/3 (<xref target=\"HTTP3\"/>), control data is sent as pseudo-header\n+   fields with a reserved name prefix (e.g., \":authority\").\n+</t>\n+<t>\n+   Every HTTP message has a protocol version. Depending on the version in use,\n+   it might be identified within the message explicitly or inferred by the\n+   connection over which the message is received. Recipients use that version\n+   information to determine limitations or potential for later communication\n+   with that sender.\n+</t>\n+<t>\n+   When a message is forwarded by an intermediary, the protocol version is\n+   updated to reflect the version used by that intermediary.\n+   The <x:ref>Via</x:ref> header field (<xref target=\"field.via\"/>) is used to\n+   communicate upstream protocol information within a forwarded message.\n </t>\n <t>\n    A client &SHOULD; send a request version equal to the highest\n@@ -2106,22 +2168,24 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n </section>\n \n <section title=\"Header Fields\" anchor=\"header.fields\">\n-<t>\n+   <iref primary=\"true\" item=\"header section\"/>\n    <iref item=\"field\"/>\n-   <iref item=\"section\"/>\n-   HTTP messages use key/value pairs to convey data about the\n-   message, its payload, the target resource, or the connection.\n-   They are called \"HTTP fields\" or just \"<x:dfn>fields</x:dfn>\".\n-   Fields occur in groups called \"<x:dfn>field sections</x:dfn>\" or just \"sections\".\n+<t>\n+   Fields (<xref target=\"fields\"/>) that are sent/received before the payload\n+   are referred to as \"header fields\" (or just \"headers\", colloquially).\n </t>\n <t>\n-   <iref item=\"header section\"/>\n-   Fields that are sent/received before the payload data are referred to as\n-   \"header fields\" (or just \"headers\", colloquially) and are located within the\n-   \"<x:dfn>header section</x:dfn>\" of a message. We refer to some named fields\n-   specifically as a \"header field\" when they are only allowed to be sent in\n-   the header section.\n+   The \"<x:dfn>header section</x:dfn>\" of a message consists of a sequence of\n+   of header field lines. Each header field might modify or extend message\n+   semantics, describe the sender, define the payload, or provide additional\n+   context.\n </t>\n+<aside>\n+  <t>\n+    &Note; We refer to named fields specifically as a \"header field\" when they\n+    are only allowed to be sent in the header section.\n+  </t>\n+</aside>\n </section>\n \n <section title=\"Payload\" anchor=\"payload\">\n@@ -2250,22 +2314,16 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n </section>\n \n <section title=\"Trailer Fields\" anchor=\"trailer.fields\">\n-   <iref item=\"trailer fields\"/>\n-   <iref item=\"trailers\"/>\n-\n-<section title=\"Purpose\" anchor=\"trailers.purpose\">\n+<iref primary=\"true\" item=\"trailer section\"/>\n+<iref primary=\"true\" item=\"trailer fields\"/>\n+<iref primary=\"true\" item=\"trailers\"/>\n <t>\n-   <iref item=\"trailer section\"/>\n-   Fields that are sent/received after the header\n-   section has ended (usually after the message body begins to stream) are\n+   Fields (<xref target=\"fields\"/>) that are sent/received after the header\n+   section has ended (usually after the payload data begins to stream) are\n    referred to as \"trailer fields\" (or just \"trailers\", colloquially) and\n    located within a \"<x:dfn>trailer section</x:dfn>\".\n-</t>\n-<t>\n-   In some HTTP versions, additional\n-   metadata can be sent after the initial header section has been completed\n-   (during or after transmission of the payload body), such as a message\n-   integrity check, digital signature, or post-processing status.\n+   Trailer fields can be useful for supplying message integrity checks, digital\n+   signatures, delivery metrics, or post-processing status information.\n </t>\n <t>\n    Trailer fields ought to be processed and stored separately from the fields\n@@ -2275,7 +2333,6 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n    processing of the message as a whole before the trailers are received;\n    those choices cannot be unmade by the later discovery of trailer fields.\n </t>\n-</section>\n \n <section title=\"Limitations on use of Trailers\" anchor=\"trailers.limitations\">\n <t>\n@@ -12981,6 +13038,16 @@ transfer-coding = &lt;transfer-coding, see <xref target=\"Messaging\" x:fmt=\",\" x:\n    one or more trailing semicolons.\n    (<xref target=\"parameter\"/>)\n </t>\n+<t>\n+   An abstract data type for HTTP messages has been introduced to define the\n+   components of a message and their semantics as an abstraction across\n+   multiple HTTP versions, rather than in terms of the specific syntax form of\n+   HTTP/1.1 in <xref target=\"Messaging\"/>, and reflect the contents after the\n+   message is parsed. This makes it easier to distinguish between requirements\n+   on the payload data (what is conveyed) versus requirements on the messaging\n+   syntax (how it is conveyed) and avoids baking limitations of early protocol\n+   versions into the future of HTTP. (<xref target=\"message.abstraction\"/>)\n+</t>\n <t>\n    The term \"effective request URI\" has been replaced with \"target URI\".\n    (<xref target=\"target.resource\"/>)\n@@ -13352,6 +13419,7 @@ transfer-coding = &lt;transfer-coding, see <xref target=\"Messaging\" x:fmt=\",\" x:\n   <li>In <xref target=\"PUT\"/>, clarify handling of unrecognized fields (<eref target=\"https://github.com/httpwg/http-core/issues/502\"/>)</li>\n   <li>In <xref target=\"status.1xx\"/>, align language about bodies and trailers with 204 and 304 (<eref target=\"https://github.com/httpwg/http-core/issues/503\"/>)</li>\n   <li>Moved table of content codings into <xref target=\"content.coding.registration\"/>, moved table of range units into <xref target=\"range.unit.registration\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/506\"/>)</li>\n+  <li>In <xref target=\"message.abstraction\"/>, add an abstract data type for message to help define semantics without being dependent on the specific structure of HTTP/1.1 (<eref target=\"https://github.com/httpwg/http-core/issues/557\"/>)</li>\n   <li>In <xref target=\"lastmod.comparison\"/>, relax arbitrary 60-second comparison limit (<eref target=\"https://github.com/httpwg/http-core/issues/510\"/>)</li>\n   <li>In <xref target=\"field.name.registration\"/>, note that this document updates <xref target=\"RFC3864\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/515\"/>)</li>\n   <li>In <xref target=\"protection.space\"/>, replace \"canonical root URI\" by \"origin\" (<eref target=\"https://github.com/httpwg/http-core/issues/542\"/>)</li>",
+    "url": "https://github.com/httpwg/http-core/pull/557",
+    "file_patches": [
+      {
+        "filename": "draft-ietf-httpbis-semantics-latest.xml",
+        "patch": "@@ -1376,15 +1376,21 @@ Content-Type: text/plain\n \n <section title=\"Fields\" anchor=\"fields\">\n <iref primary=\"true\" item=\"field\"/>\n+<t>\n+   HTTP uses \"<x:dfn>fields</x:dfn>\" to provide data in the form of extensible\n+   key/value pairs with a registered key namespace. Fields are sent and\n+   received within the header and trailer sections of messages\n+   (<xref target=\"message.abstraction\"/>).\n+</t>\n \n <section title=\"Field Names\" anchor=\"field-names\">\n   <x:anchor-alias value=\"header.names\"/>\n   <x:anchor-alias value=\"field-name\"/>\n <t>\n-   The field-name token labels the corresponding field value as having the\n-   semantics defined by that field.  For example, the <x:ref>Date</x:ref>\n-   header field is defined in <xref target=\"field.date\"/> as containing the origination\n-   timestamp for the message in which it appears.\n+   A field name labels the corresponding field value as having the\n+   semantics defined by that name.  For example, the <x:ref>Date</x:ref>\n+   header field is defined in <xref target=\"field.date\"/> as containing the\n+   origination timestamp for the message in which it appears.\n </t>\n <sourcecode type=\"abnf7230\"><iref primary=\"true\" item=\"Grammar\" subitem=\"field-name\"/>\n   <x:ref>field-name</x:ref>     = <x:ref>token</x:ref>\n@@ -1413,8 +1419,8 @@ Content-Type: text/plain\n    (<xref target=\"field.connection\"/>) or the proxy is specifically\n    configured to block, or otherwise transform, such fields.\n    Other recipients &SHOULD; ignore unrecognized header and trailer fields.\n-   These requirements allow HTTP's functionality to be enhanced without\n-   requiring prior update of deployed intermediaries.\n+   Adhering to these requirements allows HTTP's functionality to be extended\n+   without updating or removing deployed intermediaries.\n </t>\n </section>\n \n@@ -1423,19 +1429,20 @@ Content-Type: text/plain\n    <iref item=\"field line\"/>\n    <iref item=\"field name\"/>\n    <iref item=\"field line value\"/>\n-   Both sections are composed of any number of \"<x:dfn>field lines</x:dfn>\",\n+   Field sections are composed of any number of \"<x:dfn>field lines</x:dfn>\",\n    each with a \"<x:dfn>field name</x:dfn>\" (see <xref target=\"field-names\"/>)\n    identifying the field, and a \"<x:dfn>field line value</x:dfn>\" that conveys\n-   data for the field.\n+   data for that instance of the field.\n </t>\n <t>\n    <iref item=\"field value\"/>\n-   Each field name present in a section has a corresponding \"<x:dfn>field value</x:dfn>\"\n-   for that section, composed from all field line values with that given\n-   field name in that section, concatenated together and separated with\n-   commas. See <xref target=\"field-order\"/> for further discussion of the\n-   semantics of field ordering and combination in messages, and <xref\n-   target=\"field-values\"/> for more discussion of field values.\n+   When a field name is only present once in a section, the combined\n+   \"<x:dfn>field value</x:dfn>\" for that field consists of the corresponding\n+   field line value.\n+   When a field name is repeated within a section, its combined field value\n+   consists of the list of corresponding field line values within that section,\n+   concatenated in order, with each non-empty field line value separated by a\n+   comma.\n </t>\n <t>\n    For example, this section:\n@@ -1452,10 +1459,11 @@ Content-Type: text/plain\n </t>\n </section>\n \n-<section title=\"Field Ordering and Combination\" anchor=\"field-order\">\n+<section title=\"Field Order\" anchor=\"field-order\">\n   <x:anchor-alias value=\"header.order\"/>\n <t>\n-   A recipient &MAY; combine multiple field lines within a field section that have the same field name\n+   A recipient &MAY; combine multiple field lines within a field section that\n+   have the same field name\n    into one field line, without changing the semantics of the message, by\n    appending each subsequent field line value to the initial field line value\n    in order, separated by a comma and <x:ref>OWS</x:ref> (optional whitespace).\n@@ -1489,16 +1497,17 @@ Content-Type: text/plain\n   </t>\n </aside>\n <t>\n-   The order in which field lines with differing names are\n-   received in a message is not significant. However, it is good practice to send\n-   header fields that contain control data first, such as <x:ref>Host</x:ref>\n-   on requests and <x:ref>Date</x:ref> on responses, so that implementations\n-   can decide when not to handle a message as early as possible.\n+   The order in which field lines with differing field names are received in a\n+   section is not significant. However, it is good practice to send header\n+   fields that contain additional control data first, such as\n+   <x:ref>Host</x:ref> on requests and <x:ref>Date</x:ref> on responses, so\n+   that implementations can decide when not to handle a message as early as\n+   possible.\n </t>\n <t>\n    A server &MUST-NOT; apply a request to the target resource until the entire\n-   request header section is received, since later header field lines might include\n-   conditionals, authentication credentials, or deliberately misleading\n+   request header section is received, since later header field lines might\n+   include conditionals, authentication credentials, or deliberately misleading\n    duplicate header fields that would impact request processing.\n </t>\n </section>\n@@ -1841,7 +1850,7 @@ Content-Type: text/plain\n    <x:anchor-alias value=\"parameters\"/>\n    <x:anchor-alias value=\"parameter-name\"/>\n    <x:anchor-alias value=\"parameter-value\"/>\n-   Parameters are zero or more instances of a name=value pair; they are often used in field\n+   Parameters are instances of name=value pairs; they are often used in field\n    values as a common syntax for appending auxiliary information to an item.\n    Each parameter is usually delimited by an immediately preceding semicolon.\n </t>\n@@ -2015,24 +2024,57 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n \n <section title=\"Message Abstraction\" anchor=\"message.abstraction\">\n <iref primary=\"true\" item=\"message abstraction\"/>\n-<iref item=\"message\"/>\n+<iref primary=\"true\" item=\"message\"/>\n+<iref primary=\"true\" item=\"self-descriptive\"/>\n+<t>\n+   Each major version of HTTP defines its own syntax for communicating\n+   messages. This section defines an abstract data type for HTTP messages\n+   based on a generalization of those message characteristics, common structure,\n+   and capacity for conveying semantics. This abstraction is used to define\n+   requirements on senders and recipients that are independent of the HTTP\n+   version, such that a message in one version can be relayed through other\n+   versions without changing its meaning.\n+</t>\n+<t>\n+   A <x:dfn>message</x:dfn> consists of control data to describe and route the\n+   message, a headers lookup table of key/value pairs for extending that\n+   control data and conveying additional information about the sender, message,\n+   payload, or context, a potentially unbounded stream of payload data, and a\n+   trailers lookup table of key/value pairs for communicating information\n+   obtained while sending the payload.\n+</t>\n <t>\n-   Each major version of HTTP defines its own syntax for the communication of\n-   messages. However, they share a common data abstraction.\n+   Framing and control data is sent first, followed by a header section\n+   containing fields for the headers table. When a message includes a payload,\n+   the payload data is sent after the header section and potentially\n+   interleaved with zero or more trailer sections containing fields for the\n+   trailers table.\n </t>\n <t>\n-   A message consists of control data to describe and route the message,\n-   optional header fields that modify or extend the message semantics,\n-   describe the sender, the payload, or provide additional context,\n-   a potentially unbounded stream of payload data, and optional\n-   trailer fields for metadata collected while sending the payload.\n+   Messages are expected to be processed as a stream, wherein the purpose of\n+   that stream and its continued processing is revealed while being read.\n+   Hence, control data describes what the recipient needs to know immediately,\n+   header fields describe what needs to be known before receiving a payload,\n+   the payload (when present) presumably contains what the recipient wants or\n+   needs to fulfill the message semantics, and trailer fields provide\n+   additional metadata that can be dropped (safely ignored) when not desired.\n </t>\n <t>\n-   Messages are intended to be self-descriptive. This means that everything a\n-   recipient needs to know about the message can be determined by looking at\n-   the message itself, after decoding or reconstituting parts that have been\n-   compressed or elided in transit, without requiring an understanding of the\n-   sender's current application state (established via prior messages).\n+   Messages are intended to be <x:dfn>self-descriptive</x:dfn>:\n+   everything a recipient needs to know about the message can be determined by\n+   looking at the message itself, after decoding or reconstituting parts that\n+   have been compressed or elided in transit, without requiring an\n+   understanding of the sender's current application state (established via\n+   prior messages).\n+</t>\n+<t>\n+   Note that this message abstraction is a generalization across many versions\n+   of HTTP, including features that might not be found in some versions. For\n+   example, trailers were introduced within the HTTP/1.1 chunked transfer\n+   coding as a single trailer section at the end of the payload data. An\n+   equivalent feature is present in HTTP/2 and HTTP/3 within the header block\n+   that terminates each stream. However, multiple trailer sections interleaved\n+   with payload data have only been deployed as frame extensions.\n </t>\n \n <section title=\"Framing and Completeness\" anchor=\"message.framing\">\n@@ -2045,7 +2087,7 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n </t>\n <t>\n    HTTP/0.9 and early deployments of HTTP/1.0 used closure of the underlying\n-   connection to end each response. For backwards compatibility, this implicit\n+   connection to end a response. For backwards compatibility, this implicit\n    framing is also allowed in HTTP/1.1. However, implicit framing can fail to\n    distinguish an incomplete response if the connection closes early. For\n    that reason, almost all modern implementations use explicit framing in\n@@ -2064,11 +2106,31 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n <section title=\"Control Data\" anchor=\"message.control.data\">\n <iref primary=\"true\" item=\"control data\"/>\n <t>\n-   Every HTTP message has a protocol version. Depending on the version in use, it\n-   might be carried in the message explicitly, or it might be inferred by the\n-   connection that the message is carried on. A message can change versions as it\n-   passes through intermediaries, because the semantics of a HTTP message are\n-   independent of its version.\n+   Messages start with control data that describe its primary purpose. Request\n+   message control data includes a request method (<xref target=\"methods\"/>),\n+   request target (<xref target=\"request.target\"/>), and protocol version\n+   (<xref target=\"protocol.version\"/>). Response message control data includes\n+   a status code (<xref target=\"status.codes\"/>), optional reason phrase, and\n+   protocol version.\n+</t>\n+<t>\n+   In HTTP/1.1 <xref target=\"Messaging\"/> and earlier, control data is sent\n+   as the first line of a message. In HTTP/2 (<xref target=\"RFC7540\"/>) and\n+   HTTP/3 (<xref target=\"HTTP3\"/>), control data is sent as pseudo-header\n+   fields with a reserved name prefix (e.g., \":authority\").\n+</t>\n+<t>\n+   Every HTTP message has a protocol version. Depending on the version in use,\n+   it might be identified within the message explicitly or inferred by the\n+   connection over which the message is received. Recipients use that version\n+   information to determine limitations or potential for later communication\n+   with that sender.\n+</t>\n+<t>\n+   When a message is forwarded by an intermediary, the protocol version is\n+   updated to reflect the version used by that intermediary.\n+   The <x:ref>Via</x:ref> header field (<xref target=\"field.via\"/>) is used to\n+   communicate upstream protocol information within a forwarded message.\n </t>\n <t>\n    A client &SHOULD; send a request version equal to the highest\n@@ -2106,22 +2168,24 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n </section>\n \n <section title=\"Header Fields\" anchor=\"header.fields\">\n-<t>\n+   <iref primary=\"true\" item=\"header section\"/>\n    <iref item=\"field\"/>\n-   <iref item=\"section\"/>\n-   HTTP messages use key/value pairs to convey data about the\n-   message, its payload, the target resource, or the connection.\n-   They are called \"HTTP fields\" or just \"<x:dfn>fields</x:dfn>\".\n-   Fields occur in groups called \"<x:dfn>field sections</x:dfn>\" or just \"sections\".\n+<t>\n+   Fields (<xref target=\"fields\"/>) that are sent/received before the payload\n+   are referred to as \"header fields\" (or just \"headers\", colloquially).\n </t>\n <t>\n-   <iref item=\"header section\"/>\n-   Fields that are sent/received before the payload data are referred to as\n-   \"header fields\" (or just \"headers\", colloquially) and are located within the\n-   \"<x:dfn>header section</x:dfn>\" of a message. We refer to some named fields\n-   specifically as a \"header field\" when they are only allowed to be sent in\n-   the header section.\n+   The \"<x:dfn>header section</x:dfn>\" of a message consists of a sequence of\n+   of header field lines. Each header field might modify or extend message\n+   semantics, describe the sender, define the payload, or provide additional\n+   context.\n </t>\n+<aside>\n+  <t>\n+    &Note; We refer to named fields specifically as a \"header field\" when they\n+    are only allowed to be sent in the header section.\n+  </t>\n+</aside>\n </section>\n \n <section title=\"Payload\" anchor=\"payload\">\n@@ -2250,22 +2314,16 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n </section>\n \n <section title=\"Trailer Fields\" anchor=\"trailer.fields\">\n-   <iref item=\"trailer fields\"/>\n-   <iref item=\"trailers\"/>\n-\n-<section title=\"Purpose\" anchor=\"trailers.purpose\">\n+<iref primary=\"true\" item=\"trailer section\"/>\n+<iref primary=\"true\" item=\"trailer fields\"/>\n+<iref primary=\"true\" item=\"trailers\"/>\n <t>\n-   <iref item=\"trailer section\"/>\n-   Fields that are sent/received after the header\n-   section has ended (usually after the message body begins to stream) are\n+   Fields (<xref target=\"fields\"/>) that are sent/received after the header\n+   section has ended (usually after the payload data begins to stream) are\n    referred to as \"trailer fields\" (or just \"trailers\", colloquially) and\n    located within a \"<x:dfn>trailer section</x:dfn>\".\n-</t>\n-<t>\n-   In some HTTP versions, additional\n-   metadata can be sent after the initial header section has been completed\n-   (during or after transmission of the payload body), such as a message\n-   integrity check, digital signature, or post-processing status.\n+   Trailer fields can be useful for supplying message integrity checks, digital\n+   signatures, delivery metrics, or post-processing status information.\n </t>\n <t>\n    Trailer fields ought to be processed and stored separately from the fields\n@@ -2275,7 +2333,6 @@ Sun Nov  6 08:49:37 1994         ; ANSI C's asctime() format\n    processing of the message as a whole before the trailers are received;\n    those choices cannot be unmade by the later discovery of trailer fields.\n </t>\n-</section>\n \n <section title=\"Limitations on use of Trailers\" anchor=\"trailers.limitations\">\n <t>\n@@ -12981,6 +13038,16 @@ transfer-coding = &lt;transfer-coding, see <xref target=\"Messaging\" x:fmt=\",\" x:\n    one or more trailing semicolons.\n    (<xref target=\"parameter\"/>)\n </t>\n+<t>\n+   An abstract data type for HTTP messages has been introduced to define the\n+   components of a message and their semantics as an abstraction across\n+   multiple HTTP versions, rather than in terms of the specific syntax form of\n+   HTTP/1.1 in <xref target=\"Messaging\"/>, and reflect the contents after the\n+   message is parsed. This makes it easier to distinguish between requirements\n+   on the payload data (what is conveyed) versus requirements on the messaging\n+   syntax (how it is conveyed) and avoids baking limitations of early protocol\n+   versions into the future of HTTP. (<xref target=\"message.abstraction\"/>)\n+</t>\n <t>\n    The term \"effective request URI\" has been replaced with \"target URI\".\n    (<xref target=\"target.resource\"/>)\n@@ -13352,6 +13419,7 @@ transfer-coding = &lt;transfer-coding, see <xref target=\"Messaging\" x:fmt=\",\" x:\n   <li>In <xref target=\"PUT\"/>, clarify handling of unrecognized fields (<eref target=\"https://github.com/httpwg/http-core/issues/502\"/>)</li>\n   <li>In <xref target=\"status.1xx\"/>, align language about bodies and trailers with 204 and 304 (<eref target=\"https://github.com/httpwg/http-core/issues/503\"/>)</li>\n   <li>Moved table of content codings into <xref target=\"content.coding.registration\"/>, moved table of range units into <xref target=\"range.unit.registration\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/506\"/>)</li>\n+  <li>In <xref target=\"message.abstraction\"/>, add an abstract data type for message to help define semantics without being dependent on the specific structure of HTTP/1.1 (<eref target=\"https://github.com/httpwg/http-core/issues/557\"/>)</li>\n   <li>In <xref target=\"lastmod.comparison\"/>, relax arbitrary 60-second comparison limit (<eref target=\"https://github.com/httpwg/http-core/issues/510\"/>)</li>\n   <li>In <xref target=\"field.name.registration\"/>, note that this document updates <xref target=\"RFC3864\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/515\"/>)</li>\n   <li>In <xref target=\"protection.space\"/>, replace \"canonical root URI\" by \"origin\" (<eref target=\"https://github.com/httpwg/http-core/issues/542\"/>)</li>"
+      }
+    ],
+    "stored_diff_scope": "Exact per-file unified patches for XML documents; generated HTML omitted."
+  },
+  "pull_request_comments": [
+    {
+      "id": 737660665,
+      "created_at": "2020-12-03T04:38:32Z",
+      "updated_at": "2020-12-03T04:38:32Z",
+      "author": "royfielding",
+      "body": "This is also related to #294 ",
+      "url": "https://github.com/httpwg/http-core/pull/557#issuecomment-737660665",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#issuecomment-737660665",
+        "body": "This is also related to #294 ",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 737660665,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-03T04:38:32Z",
+        "updated_at": "2020-12-03T04:38:32Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">This is also related to <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"559105978\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/294\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/294/hovercard\" href=\"https://github.com/httpwg/http-core/issues/294\">#294</a></p>"
+      }
+    },
+    {
+      "id": 543909235,
+      "created_at": "2020-12-03T12:35:52Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-543909235",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-543909235",
+        "body": "",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 543909235,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-03T12:35:52Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "id": 535788012,
+      "created_at": "2020-12-04T02:23:57Z",
+      "updated_at": "2020-12-05T06:39:09Z",
+      "author": "mnot",
+      "body": "```suggestion\r\n   of header field lines. Each header field might modify or extend message\r\n```",
+      "url": "https://github.com/httpwg/http-core/pull/557#discussion_r535788012",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": 544611382,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#discussion_r535788012",
+        "body": "```suggestion\r\n   of header field lines. Each header field might modify or extend message\r\n```",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 535788012,
+        "pull_request_review_id": 544611382,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-04T02:23:57Z",
+        "updated_at": "2020-12-05T06:39:09Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "  <div class=\"my-2 border rounded-2 js-suggested-changes-blob diff-view js-check-hidden-unicode\" id=\"\">\n    <div class=\"f6 p-2 lh-condensed border-bottom d-flex\">\n      <div class=\"flex-auto flex-items-center color-fg-muted\">\n        Suggested change\n      </div>\n    </div>\n    <div itemprop=\"text\" class=\"blob-wrapper data file rounded-0\" style=\"margin: 0; border: none; overflow-y: visible; overflow-x: auto;\">\n      <table class=\"d-table tab-size mb-0 width-full\" data-paste-markdown-skip=\"\">\n          <tbody><tr class=\"border-0\">\n            <td class=\"blob-num blob-num-deletion text-right border-0 px-2 py-1 lh-default blob-num-hidden\" data-line-number=\"·\"></td>\n            <td class=\"border-0 px-2 py-1 blob-code-inner blob-code-deletion js-blob-code-deletion blob-code-marker-deletion\">   of header <span class=\"x x-first x-last\">fields</span>. Each header field might modify or extend message</td>\n          </tr>\n          <tr class=\"border-0\">\n            <td class=\"blob-num blob-num-addition text-right border-0 px-2 py-1 lh-default blob-num-hidden\" data-line-number=\"·\"></td>\n            <td class=\"border-0 px-2 py-1 blob-code-inner blob-code-addition js-blob-code-addition blob-code-marker-addition\">   of header <span class=\"x x-first x-last\">field lines</span>. Each header field might modify or extend message</td>\n          </tr>\n      </tbody></table>\n    </div>\n    <div class=\"js-apply-changes\"></div>\n  </div>\n"
+      }
+    },
+    {
+      "id": 544611382,
+      "created_at": "2020-12-04T02:23:57Z",
+      "updated_at": null,
+      "author": "mnot",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-544611382",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-544611382",
+        "body": "",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?u=866c930e985ba2aaa7d4b7963f758df402274dd1&v=4",
+          "id": 74384
+        },
+        "id": 544611382,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-04T02:23:57Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "id": 535788554,
+      "created_at": "2020-12-04T02:25:35Z",
+      "updated_at": "2020-12-05T06:39:09Z",
+      "author": "mnot",
+      "body": "I think we should explicitly note that trailers are constrained in some protocol versions.",
+      "url": "https://github.com/httpwg/http-core/pull/557#discussion_r535788554",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": 2051,
+      "in_reply_to_id": null,
+      "pull_request_review_id": 544611930,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#discussion_r535788554",
+        "body": "I think we should explicitly note that trailers are constrained in some protocol versions.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 535788554,
+        "pull_request_review_id": 544611930,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-04T02:25:35Z",
+        "updated_at": "2020-12-05T06:39:09Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 2051,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">I think we should explicitly note that trailers are constrained in some protocol versions.</p>"
+      }
+    },
+    {
+      "id": 544611930,
+      "created_at": "2020-12-04T02:25:35Z",
+      "updated_at": null,
+      "author": "mnot",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-544611930",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-544611930",
+        "body": "",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?u=866c930e985ba2aaa7d4b7963f758df402274dd1&v=4",
+          "id": 74384
+        },
+        "id": 544611930,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-04T02:25:35Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "id": 544612043,
+      "created_at": "2020-12-04T02:25:54Z",
+      "updated_at": null,
+      "author": "mnot",
+      "body": "Left a couple of notes, otherwise looks good.",
+      "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-544612043",
+      "review": "CHANGES_REQUESTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-544612043",
+        "body": "Left a couple of notes, otherwise looks good.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?u=866c930e985ba2aaa7d4b7963f758df402274dd1&v=4",
+          "id": 74384
+        },
+        "id": 544612043,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-04T02:25:54Z",
+        "updated_at": null,
+        "review": "CHANGES_REQUESTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Left a couple of notes, otherwise looks good.</p>"
+      }
+    },
+    {
+      "id": 535855131,
+      "created_at": "2020-12-04T05:56:48Z",
+      "updated_at": "2020-12-05T06:39:09Z",
+      "author": "royfielding",
+      "body": "We do that in the section on Trailers, to the extent they are constrained. HTTP/2 and 3 do not explicitly constrain trailers, they just don't have a frame to carry them yet.",
+      "url": "https://github.com/httpwg/http-core/pull/557#discussion_r535855131",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": 2051,
+      "in_reply_to_id": 535788554,
+      "pull_request_review_id": 544675640,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#discussion_r535855131",
+        "body": "We do that in the section on Trailers, to the extent they are constrained. HTTP/2 and 3 do not explicitly constrain trailers, they just don't have a frame to carry them yet.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 535855131,
+        "pull_request_review_id": 544675640,
+        "in_reply_to_id": 535788554,
+        "created_at": "2020-12-04T05:56:48Z",
+        "updated_at": "2020-12-05T06:39:09Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 2051,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">We do that in the section on Trailers, to the extent they are constrained. HTTP/2 and 3 do not explicitly constrain trailers, they just don't have a frame to carry them yet.</p>"
+      }
+    },
+    {
+      "id": 544675640,
+      "created_at": "2020-12-04T05:56:48Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-544675640",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-544675640",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 544675640,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-04T05:56:48Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "id": 536477264,
+      "created_at": "2020-12-05T01:44:36Z",
+      "updated_at": "2020-12-05T06:39:09Z",
+      "author": "royfielding",
+      "body": "https://github.com/httpwg/http-core/pull/557/commits/3a96888c38b67b28e045f75fc111ac38fb7e5fb7",
+      "url": "https://github.com/httpwg/http-core/pull/557#discussion_r536477264",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": 2051,
+      "in_reply_to_id": 535788554,
+      "pull_request_review_id": 545389924,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#discussion_r536477264",
+        "body": "https://github.com/httpwg/http-core/pull/557/commits/3a96888c38b67b28e045f75fc111ac38fb7e5fb7",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 536477264,
+        "pull_request_review_id": 545389924,
+        "in_reply_to_id": 535788554,
+        "created_at": "2020-12-05T01:44:36Z",
+        "updated_at": "2020-12-05T06:39:09Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 2051,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\"><a class=\"commit-link\" data-hovercard-type=\"commit\" data-hovercard-url=\"https://github.com/httpwg/http-core/commit/3a96888c38b67b28e045f75fc111ac38fb7e5fb7/hovercard\" href=\"https://github.com/httpwg/http-core/pull/557/commits/3a96888c38b67b28e045f75fc111ac38fb7e5fb7\"><tt>3a96888</tt></a></p>"
+      }
+    },
+    {
+      "id": 545389924,
+      "created_at": "2020-12-05T01:44:36Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-545389924",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-545389924",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 545389924,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-05T01:44:36Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "id": 545408467,
+      "created_at": "2020-12-05T04:10:16Z",
+      "updated_at": null,
+      "author": "mnot",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-545408467",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-545408467",
+        "body": "",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?u=866c930e985ba2aaa7d4b7963f758df402274dd1&v=4",
+          "id": 74384
+        },
+        "id": 545408467,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-05T04:10:16Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "id": 545416989,
+      "created_at": "2020-12-05T06:40:26Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-545416989",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/557#pullrequestreview-545416989",
+        "body": "",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 545416989,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-12-05T06:40:26Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    }
+  ],
+  "pull_request_commits": [
+    {
+      "sha": "08b1e2ca13b12a3ad4352a543975cb66c5eb480f",
+      "html_url": "https://github.com/httpwg/http-core/commit/08b1e2ca13b12a3ad4352a543975cb66c5eb480f",
+      "author": "royfielding",
+      "commit_author": {
+        "name": "Roy T. Fielding",
+        "email": "fielding@gbiv.com",
+        "date": "2020-12-03T04:16:31Z"
+      },
+      "commit_committer": {
+        "name": "Roy T. Fielding",
+        "email": "fielding@gbiv.com",
+        "date": "2020-12-03T04:16:31Z"
+      },
+      "message": "improve message abstraction to reflect semantics after message is parsed",
+      "parents": [
+        "36290509308e8274ac8a9b32f5755e2dcf644181"
+      ]
+    },
+    {
+      "sha": "b160ed8161fe2bb9a3827503f74c08f10e796a10",
+      "html_url": "https://github.com/httpwg/http-core/commit/b160ed8161fe2bb9a3827503f74c08f10e796a10",
+      "author": "royfielding",
+      "commit_author": {
+        "name": "Roy T. Fielding",
+        "email": "fielding@gbiv.com",
+        "date": "2020-12-04T05:53:47Z"
+      },
+      "commit_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2020-12-04T05:53:47Z"
+      },
+      "message": "Update draft-ietf-httpbis-semantics-latest.xml\n\nCo-authored-by: Mark Nottingham <mnot@mnot.net>",
+      "parents": [
+        "08b1e2ca13b12a3ad4352a543975cb66c5eb480f"
+      ]
+    },
+    {
+      "sha": "3a96888c38b67b28e045f75fc111ac38fb7e5fb7",
+      "html_url": "https://github.com/httpwg/http-core/commit/3a96888c38b67b28e045f75fc111ac38fb7e5fb7",
+      "author": "royfielding",
+      "commit_author": {
+        "name": "Roy T. Fielding",
+        "email": "fielding@gbiv.com",
+        "date": "2020-12-05T01:43:50Z"
+      },
+      "commit_committer": {
+        "name": "Roy T. Fielding",
+        "email": "fielding@gbiv.com",
+        "date": "2020-12-05T01:43:50Z"
+      },
+      "message": "clarify that trailers in practice are more limited than the abstraction",
+      "parents": [
+        "b160ed8161fe2bb9a3827503f74c08f10e796a10"
+      ]
+    },
+    {
+      "sha": "41f1a25136294c1dd0c5c775db563aa656fbeeb0",
+      "html_url": "https://github.com/httpwg/http-core/commit/41f1a25136294c1dd0c5c775db563aa656fbeeb0",
+      "author": "royfielding",
+      "commit_author": {
+        "name": "Roy T. Fielding",
+        "email": "fielding@gbiv.com",
+        "date": "2020-12-05T02:23:02Z"
+      },
+      "commit_committer": {
+        "name": "Roy T. Fielding",
+        "email": "fielding@gbiv.com",
+        "date": "2020-12-05T02:23:02Z"
+      },
+      "message": "add change notes",
+      "parents": [
+        "3a96888c38b67b28e045f75fc111ac38fb7e5fb7"
+      ]
+    },
+    {
+      "sha": "66182f995e612d59285f499b51ea7b5ec27cedc6",
+      "html_url": "https://github.com/httpwg/http-core/commit/66182f995e612d59285f499b51ea7b5ec27cedc6",
+      "author": "reschke",
+      "commit_author": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2020-12-05T06:27:56Z"
+      },
+      "commit_committer": {
+        "name": "GitHub",
+        "email": "noreply@github.com",
+        "date": "2020-12-05T06:27:56Z"
+      },
+      "message": "Merge branch 'master' into fielding-i556",
+      "parents": [
+        "41f1a25136294c1dd0c5c775db563aa656fbeeb0",
+        "d54b1e0597a52f5b58cf63f5b10174f52e8a9de6"
+      ]
+    },
+    {
+      "sha": "dae7d75eb7d7ccf77d47de5731395eb6c5ff2fe3",
+      "html_url": "https://github.com/httpwg/http-core/commit/dae7d75eb7d7ccf77d47de5731395eb6c5ff2fe3",
+      "author": "reschke",
+      "commit_author": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2020-12-05T06:38:32Z"
+      },
+      "commit_committer": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2020-12-05T06:38:32Z"
+      },
+      "message": "sort \"Changes from RFC 7231\"",
+      "parents": [
+        "66182f995e612d59285f499b51ea7b5ec27cedc6"
+      ]
+    }
+  ]
+}
