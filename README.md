@@ -33,9 +33,13 @@ The same architecture supports standards, public policy, scientific peer review,
 
 ## NEH-8D benchmark release
 
-NEH-8D v2.0.0 contains 1,200 longitudinal histories, 4,800 proposition families, 19,200 discussion threads, 83,200 messages and 19,200 revision events across eight domains. Its generator records known transition histories for controlled method evaluation. The source package is integrated under `benchmarks/neh8d/`; the full generated JSONL data is distributed separately and can also be deterministically regenerated using the included generator. See [the benchmark release guide](benchmarks/neh8d/README.md).
+NEH-8D v2.0.0 contains 1,200 longitudinal histories, 4,800 proposition families, 19,200 discussion threads, 83,200 messages and 19,200 revision events across eight domains. Its generator records known transition histories for controlled method evaluation.
+
+The benchmark source code, generator, tests, schemas, prompts and paper materials are integrated under `benchmarks/neh8d/`. The raw JSONL data is distributed separately as a versioned data release and can be regenerated exactly from the included generator. The source archive does not duplicate the large generated tables or result/figure outputs.
 
 The reported benchmark scores are controlled-benchmark NLP results, not scores on real IETF standards. The reconstruction prompt and provider runner define the LLM experiment, but no live LLM inference score is claimed.
+
+See [the benchmark restore and run guide](benchmarks/neh8d/README.md).
 
 ## Fixed first-paper plan
 
@@ -52,14 +56,28 @@ PYTHONPATH=src pytest -q
 
 The scripts are under `scripts/normtrace/`; inspect each command with `--help` before running it. The source-derived HTTP Core bundles are under `data/real/http_core/`.
 
-To restore the separate NEH-8D source package:
+## Restore and run the NEH-8D benchmark
+
+From the repository root:
 
 ```bash
 python scripts/unpack_neh8d_source.py
 cd benchmarks/neh8d/package
 python -m pip install -e ".[dev]"
 PYTHONPATH=src pytest -q
+
+# Regenerate the frozen dataset into a separate directory
+PYTHONPATH=src python -m normative_evolution.generate \
+  --episodes 1200 --seed 20270102 --out ./rebuild
+
+# Run the corpus audit, graph build and baseline experiments
+python -m normative_evolution.audit --root ./rebuild
+python -m normative_evolution.graph --root ./rebuild
+python -m normative_evolution.experiment --root ./rebuild
+python -m normative_evolution.retrieval_global --root ./rebuild
 ```
+
+The pre-generated `NEH-8D_v2.0.0_data.zip` is an alternative to regeneration. It expands under `normative_evolution_lab/data/`; copy that directory to `benchmarks/neh8d/package/data/` before using `--root .` for the audit and experiments. The exact steps are in the benchmark guide.
 
 ## Branch policy
 
