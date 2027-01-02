@@ -248,7 +248,10 @@ def run_span_conditioned_rule_experiment(
             "version_id": proposition["version_id"],
             "version_order": proposition["version_order"],
             "document_uri": proposition["document_uri"],
-            "document_locator": proposition["document_locator"],
+            "document_locator": (
+                str(proposition["document_locator"])
+                + "|stage3_gold_span=" + str(proposition["proposition_id"])
+            ),
             "source_text": source_text,
             "source_text_sha256": hashlib.sha256(source_text.encode("utf-8")).hexdigest(),
             "source_record_ids": list(proposition.get("source_record_ids") or []),
