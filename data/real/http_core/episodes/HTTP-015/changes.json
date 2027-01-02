@@ -1,0 +1,62 @@
+[
+  {
+    "change_id": "HTTP-015-CH01",
+    "episode_id": "HTTP-015",
+    "label": "Explicitly enumerated exceptions to cache storage and forwarding",
+    "from_claim_id": "HTTP-015-C01",
+    "to_claim_id": "HTTP-015-C02",
+    "dimensions": [
+      "actor",
+      "action",
+      "scope",
+      "conditions"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-015-E01",
+      "HTTP-015-E02",
+      "HTTP-015-E03",
+      "HTTP-015-E05"
+    ],
+    "notes": "General MUST to store fields is retained but given explicit removal/pre-storage exceptions."
+  },
+  {
+    "change_id": "HTTP-015-CH02",
+    "episode_id": "HTTP-015",
+    "label": "New prohibition on merging trailer fields with header fields and constrained proxy-field storage",
+    "from_claim_id": "HTTP-015-C01",
+    "to_claim_id": "HTTP-015-C04",
+    "dimensions": [
+      "object",
+      "modal_force",
+      "storage_semantics",
+      "conditions"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-015-E02",
+      "HTTP-015-E04",
+      "HTTP-015-E05"
+    ],
+    "notes": "Trailer storage and proxy configuration restrictions are separately stated."
+  },
+  {
+    "change_id": "HTTP-015-CH03",
+    "episode_id": "HTTP-015",
+    "label": "Explicit field-specific exceptions to 304 response header updates",
+    "from_claim_id": "HTTP-015-C01",
+    "to_claim_id": "HTTP-015-C05",
+    "dimensions": [
+      "action",
+      "object",
+      "conditions"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-015-E02",
+      "HTTP-015-E03",
+      "HTTP-015-E05"
+    ],
+    "notes": "The general update rule is qualified by a list of fields that must not be updated."
+  }
+]

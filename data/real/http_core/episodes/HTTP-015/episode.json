@@ -1,0 +1,28 @@
+{
+  "episode_id": "HTTP-015",
+  "repository": "httpwg/http-core",
+  "title": "Updating stored headers",
+  "topic": "HTTP caching / response field storage and updates",
+  "candidate_prs": [
+    337
+  ],
+  "related_issue_ids": [
+    165
+  ],
+  "candidate_stratum": "multi-dimensional storage, update and trailer-field rule change",
+  "screening_status": "source_verified_positive_normative_requirement_change",
+  "evidence_coverage": "issue discussion, merged cache/messaging XML diffs and selected immutable commit patches",
+  "version": "1.0-working",
+  "normative_change_status": "explicit storage exceptions, proxy configuration exception, trailer merge prohibition and 304 update exceptions",
+  "source_collection_path": "data/real/http_core/source_collections/HTTP-015/collection.json",
+  "version_lineage": {
+    "status": "selected_commit_patch_inventory",
+    "selected_commit_shas": [
+      "6b84a84cf0dc9dbd9d1031a07ca3f0d44906f6a9",
+      "d1dd6bc9b91e52e8e19e7d67429ebf0eedcd181c",
+      "26a9e2466316ed9c8e41f89494d0e9b81615ae3d",
+      "67af3e3bd58478a16bc086c5b5e42950ed1c7040"
+    ],
+    "merge_commit": "62eb9d19ded093bf9117b3ca77854f5e46714c07"
+  }
+}

@@ -1,0 +1,107 @@
+[
+  {
+    "claim_id": "HTTP-015-C01",
+    "episode_id": "HTTP-015",
+    "claim_type": "storage_requirement",
+    "status": "source_verified",
+    "text": "Caches MUST include all received header fields, including unrecognised fields, when storing a response, subject to the stated exceptions.",
+    "evidence_ids": [
+      "HTTP-015-E01",
+      "HTTP-015-E02",
+      "HTTP-015-E03",
+      "HTTP-015-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from issue discussion and exact commit patches",
+    "proposition": {
+      "actor": "cache",
+      "modal_force": "MUST",
+      "action": "include",
+      "object": "all received header fields including unrecognised fields",
+      "scope": "response storage",
+      "condition": "subject to enumerated exceptions"
+    }
+  },
+  {
+    "claim_id": "HTTP-015-C02",
+    "episode_id": "HTTP-015",
+    "claim_type": "forwarding_exception",
+    "status": "source_verified",
+    "text": "Connection and fields named by Connection must be removed before forwarding; this removal MAY be performed before storage. Other fields whose semantics require removal before forwarding MAY likewise be removed before storage.",
+    "evidence_ids": [
+      "HTTP-015-E02",
+      "HTTP-015-E03",
+      "HTTP-015-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "proxy / cache",
+      "modal_force": "MUST; MAY",
+      "action": "remove",
+      "object": "Connection and fields required to be removed before forwarding",
+      "scope": "forwarding and optional pre-storage",
+      "condition": "field semantics require removal"
+    }
+  },
+  {
+    "claim_id": "HTTP-015-C03",
+    "episode_id": "HTTP-015",
+    "claim_type": "proxy_configuration_exception",
+    "status": "source_verified",
+    "text": "Header fields specific to a client's proxy configuration MUST NOT be stored unless the cache incorporates the identity of the proxy into the cache key; the text identifies Proxy-Authenticate, Proxy-Authentication-Info and Proxy-Authorization.",
+    "evidence_ids": [
+      "HTTP-015-E04",
+      "HTTP-015-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "cache",
+      "modal_force": "MUST NOT",
+      "action": "store",
+      "object": "proxy-configuration-specific header fields",
+      "scope": "shared cache storage",
+      "condition": "unless proxy identity is part of cache key"
+    }
+  },
+  {
+    "claim_id": "HTTP-015-C04",
+    "episode_id": "HTTP-015",
+    "claim_type": "trailer_storage_and_merge",
+    "status": "source_verified",
+    "text": "Caches MAY store trailer fields separately from header fields or discard them, but MUST NOT combine trailer fields with header fields.",
+    "evidence_ids": [
+      "HTTP-015-E02",
+      "HTTP-015-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "cache",
+      "modal_force": "MAY; MUST NOT",
+      "action": "store separately or discard; not combine",
+      "object": "trailer fields",
+      "scope": "cache storage",
+      "condition": null
+    }
+  },
+  {
+    "claim_id": "HTTP-015-C05",
+    "episode_id": "HTTP-015",
+    "claim_type": "304_update_exception",
+    "status": "source_verified",
+    "text": "For header-field updates from a 304 response, the revised text applies storage exceptions and states that caches MUST NOT update Content-Encoding, Content-Length, Content-MD5, Content-Range or ETag.",
+    "evidence_ids": [
+      "HTTP-015-E01",
+      "HTTP-015-E02",
+      "HTTP-015-E03",
+      "HTTP-015-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "cache",
+      "modal_force": "MUST NOT",
+      "action": "update",
+      "object": "Content-Encoding, Content-Length, Content-MD5, Content-Range and ETag",
+      "scope": "304 response updates",
+      "condition": null
+    }
+  }
+]
