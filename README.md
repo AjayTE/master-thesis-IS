@@ -65,6 +65,14 @@ Text-only BM25 achieved MRR 0.378 and Recall@5 0.242. Fielded BM25 achieved MRR 
 
 See the [Stage 3 experiment report](results/STAGE3_EXPERIMENTS_2027-01-02.md), [frozen protocol](docs/normtrace/stage3_experiment_protocol_v1.md), [aggregate results](results/stage3_2027-01-02/summary.json), and [successful Actions execution](https://github.com/AjayTE/master-thesis-IS/actions/runs/53342457991). Full per-query and per-candidate outputs are in the run artifact.
 
+## Stage 4 — first requirement-change reconstruction baseline
+
+**First M4 diagnostic executed.** A deterministic proposition-change classifier was added and tested, then run against all 22 currently adjudicated lineage pairs across HTTP-006, HTTP-007 and HTTP-010. The run passed 72 tests. The baseline identified 9 pairs with populated-dimension changes (8 condition changes and 1 multi-dimension change), 2 dimensionally stable pairs and 11 underdetermined pairs. Six pairs cross from draft documents into a published RFC. No direction was inferred for the 20 changed/underdetermined pairs; no force-direction case occurred in this sample.
+
+These are descriptive classifier outputs, not accuracy or F1: the stored lineage relation labels are richer than the baseline's dimension-delta classes, and the 22 pairs are not an exhaustive labelled set of positive and negative candidate links. The output is preserved in the 30-day Actions artifact.
+
+See the [Stage 4 implementation and results report](results/STAGE4_CHANGE_CLASSIFICATION_2027-01-02.md), [classifier module](src/normtrace/change_classification.py), [diagnostic runner](scripts/normtrace/run_stage4_change_classification.py), and [successful M4 Actions run](https://github.com/AjayTE/master-thesis-IS/actions/runs/53350882924). No live LLM inference or paid API calls were used.
+
 ## Install the retained NormTrace source package
 
 Python 3.10+ is required:

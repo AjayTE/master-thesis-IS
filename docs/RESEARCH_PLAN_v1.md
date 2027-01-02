@@ -194,9 +194,17 @@ The next M3 increment is a broader relevance-evaluation pool and a context-aware
 
 ### M4 — Reconstruct requirement evolution
 
-Align propositions across discussion and specification versions; classify semantic changes; link each reconstructed transition to supporting and opposing evidence.
+**Status: first deterministic change-classification baseline executed on 2027-01-02; contextual semantic classification and full reconstruction remain in progress.**
+
+A conservative classifier now compares actor, force, action, object, scope, condition, polarity and exception fields across proposition versions. It distinguishes dimensionally stable pairs, observed populated-field changes and underdetermined pairs. It permits cross-document lineage so draft requirements can continue into published standards. Null fields remain unassessed rather than being interpreted as absent. The initial direction heuristic only compares a coarse force hierarchy; other dimension changes remain direction-unresolved.
+
+The first run applied this baseline to the 22 stored adjudicated lineage pairs across HTTP-006, HTTP-007 and HTTP-010. It passed 72 tests and returned 9 pairs with populated-dimension changes, 2 dimensionally stable pairs and 11 underdetermined pairs. Six pairs crossed document boundaries into published RFCs. Eight of the changed pairs involved condition-field differences and one involved multiple dimensions. No pair in this sample exercised the force-direction heuristic. These are descriptive baseline outputs, not accuracy or F1 scores: the current gold lineage labels do not map one-to-one onto this coarse classification taxonomy.
+
+**Next M4 work:** add contextual LLM classification on a no-cost inference route, distinguish semantic narrowing/broadening from merely different condition wording, represent proposition persistence/replacement and split/merge lineage, and compare against stronger lexical and document-diff baselines. Then evaluate evidence-linked event reconstruction and temporal graph structure. Do not treat the current diagnostic as a completed M4 evaluation.
 
 **Deliverable:** proposition histories, evidence-linked transition records and change-reconstruction results.
+
+See the [Stage 4 implementation and diagnostic report](../results/STAGE4_CHANGE_CLASSIFICATION_2027-01-02.md) and [successful M4 Actions run](https://github.com/AjayTE/master-thesis-IS/actions/runs/53350882924).
 
 ### M5 — Evaluate temporal graph, robustness and controlled transfer
 
