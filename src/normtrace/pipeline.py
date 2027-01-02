@@ -23,7 +23,7 @@ from .provenance import link_evidence_to_sources, summarise_source_links
 from .retrieval import BM25
 from .evidence_graph import validate_episode_bundle, summarise_validation, build_evidence_graph
 
-PIPELINE_VERSION = "0.1.0"
+PIPELINE_VERSION = "0.1.1"
 
 
 def _sha256_bytes(value: bytes) -> str:
@@ -232,7 +232,7 @@ def run_baseline_pipeline(
     episode = json.loads(required["episode"].read_text(encoding="utf-8"))
     claims = json.loads(required["claims"].read_text(encoding="utf-8"))
     evidence = read_jsonl(required["evidence"])
-    changes = json.loads(required["changes"])
+    changes = json.loads(required["changes"].read_text(encoding="utf-8"))
     raw_records = read_jsonl(source_path)
     collection_manifest_path = source_path.parent / "collection_manifest.json"
     collection_metadata = None

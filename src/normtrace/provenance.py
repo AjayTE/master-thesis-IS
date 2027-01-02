@@ -107,8 +107,8 @@ def link_evidence_to_sources(
             "candidate_source_record_ids": sorted(_source_id(item) for item in candidate_records),
             "candidate_count": len(candidate_records),
             "interpretation_note": (
-                "Locator linkage only; semantic support, contradiction, attribution, "
-                "and consensus remain separate human-evaluated judgements."
+                "Locator linkage only; it does not validate semantic support, contradiction, attribution, "
+                "or consensus; those remain separate evaluation judgements."
             ),
         })
     return links

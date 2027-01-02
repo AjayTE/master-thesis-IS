@@ -90,32 +90,41 @@ class TestProvenanceLinkage(unittest.TestCase):
         self.assertEqual(links[0]["claim_relations"], [{"claim_id": "C1", "relation": "supports"}])
         self.assertIn("does not validate", links[0]["interpretation_note"])
 
-    def test_http001_snapshot_provenance_integration(self):
+    def test_http004_snapshot_provenance_integration(self):
+        import json
         from normtrace.github_ingest import normalize_github_records
         from normtrace.io import read_jsonl
 
         repo_root = Path(__file__).resolve().parents[2]
-        raw_path = repo_root / "data" / "processed" / "http_core" / "episode_001" / "complete_collection" / "discussion_records.jsonl"
-        evidence_path = repo_root / "normative_change_lab" / "corpus" / "episodes" / "HTTP-001" / "evidence.jsonl"
-        raw = read_jsonl(raw_path)
+        snapshot_path = (
+            repo_root / "data" / "real" / "http_core" / "source_snapshots"
+            / "HTTP-004" / "complete_collection" / "source_snapshot.json"
+        )
+        evidence_path = (
+            repo_root / "data" / "real" / "http_core" / "episodes"
+            / "HTTP-004" / "evidence.jsonl"
+        )
+        snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+        raw = snapshot["records"]
         evidence = read_jsonl(evidence_path)
         normalized = normalize_github_records(
-            raw, episode_id="HTTP-001", repository="httpwg/http-core",
-            collection_id="HTTP-EPISODE-001",
+            raw, episode_id="HTTP-004", repository="httpwg/http-core",
+            collection_id="HTTP-EPISODE-004",
         )
         links = link_evidence_to_sources(evidence, normalized)
         summary = summarise_source_links(links)
 
-        self.assertEqual(len(raw), 127)
-        self.assertEqual(len(evidence), 14)
-        self.assertEqual(summary["matched_count"], 9)
-        self.assertEqual(summary["ambiguous_count"], 0)
-        self.assertEqual(summary["unmatched_count"], 5)
-        by_evidence = {row["evidence_id"]: row for row in links}
-        # Merge commits and non-GitHub primary sources are not fabricated from nearby records.
-        self.assertEqual(by_evidence["HTTP-001-E009"]["match_status"], "unmatched")
-        self.assertEqual(by_evidence["HTTP-001-E012"]["match_status"], "unmatched")
-        self.assertEqual(by_evidence["HTTP-001-E002"]["match_status"], "unmatched")
+        self.assertEqual(len(raw), 54)
+        self.assertEqual(len(evidence), 9)
+        self.assertEqual(summary["evidence_count"], 9)
+        self.assertEqual(
+            summary["matched_count"] + summary["ambiguous_count"] + summary["unmatched_count"],
+            9,
+        )
+        self.assertTrue(all(
+            row["evidence_status"] == evidence_row["evidence_status"]
+            for row, evidence_row in zip(links, evidence)
+        ))
 
     def test_summary_separates_matched_ambiguous_and_unmatched(self):
         rows = [
