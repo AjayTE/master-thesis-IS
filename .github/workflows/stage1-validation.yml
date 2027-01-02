@@ -1,0 +1,102 @@
+name: Temporary Stage 1 Validation
+
+on:
+  push:
+    branches:
+      - stage1-validation-run-20270102
+
+permissions:
+  contents: read
+
+jobs:
+  stage1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Show environment
+        run: |
+          python --version
+          pip --version
+      - name: Restore benchmark source archive
+        id: restore
+        continue-on-error: true
+        run: python scripts/unpack_neh8d_source.py
+      - name: Install and test NEH-8D package
+        id: neh8d_tests
+        continue-on-error: true
+        working-directory: benchmarks/neh8d/package
+        run: |
+          python -m pip install -e ".[dev]"
+          PYTHONPATH=src pytest -q
+      - name: Regenerate frozen-size NEH-8D corpus
+        id: generate
+        continue-on-error: true
+        working-directory: benchmarks/neh8d/package
+        run: |
+          PYTHONPATH=src python -m normative_evolution.generate --episodes 1200 --seed 20270102 --out ./rebuild
+      - name: Audit regenerated corpus
+        id: audit
+        continue-on-error: true
+        working-directory: benchmarks/neh8d/package
+        run: PYTHONPATH=src python -m normative_evolution.audit --root ./rebuild
+      - name: Build temporal graph
+        id: graph
+        continue-on-error: true
+        working-directory: benchmarks/neh8d/package
+        run: PYTHONPATH=src python -m normative_evolution.graph --root ./rebuild
+      - name: Reproduce NLP baseline experiments
+        id: experiment
+        continue-on-error: true
+        working-directory: benchmarks/neh8d/package
+        run: PYTHONPATH=src python -m normative_evolution.experiment --root ./rebuild
+      - name: Reproduce global retrieval experiment
+        id: retrieval
+        continue-on-error: true
+        working-directory: benchmarks/neh8d/package
+        run: PYTHONPATH=src python -m normative_evolution.retrieval_global --root ./rebuild
+      - name: Install and run NormTrace tests
+        id: normtrace_tests
+        continue-on-error: true
+        run: |
+          python -m pip install -e ".[dev]"
+          PYTHONPATH=src pytest -q
+      - name: Exercise real HTTP Core case pipeline
+        id: http004_pipeline
+        continue-on-error: true
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          snapshot = Path("data/real/http_core/source_snapshots/HTTP-004/complete_collection/source_snapshot.json")
+          payload = json.loads(snapshot.read_text(encoding="utf-8"))
+          out = Path("/tmp/http004_discussion_records.jsonl")
+          with out.open("w", encoding="utf-8") as f:
+              for row in payload["records"]:
+                  f.write(json.dumps(row, ensure_ascii=False) + "\n")
+          print(f"episode=HTTP-004 records={len(payload['records'])} jsonl={out}")
+          PY
+          PYTHONPATH=src python scripts/normtrace/run_episode_pipeline.py             --episode-dir data/real/http_core/episodes/HTTP-004             --source-jsonl /tmp/http004_discussion_records.jsonl             --output-dir /tmp/normtrace-http004-stage1             --top-k 5
+      - name: Stage 1 execution summary
+        if: always()
+        run: |
+          {
+            echo "## Stage 1 execution report"
+            echo
+            echo "| Check | Result |"
+            echo "|---|---|"
+            echo "| Source archive restore | ${{ steps.restore.outcome }} |"
+            echo "| NEH-8D tests | ${{ steps.neh8d_tests.outcome }} |"
+            echo "| NEH-8D generation | ${{ steps.generate.outcome }} |"
+            echo "| NEH-8D audit | ${{ steps.audit.outcome }} |"
+            echo "| NEH-8D graph build | ${{ steps.graph.outcome }} |"
+            echo "| NLP baseline experiment | ${{ steps.experiment.outcome }} |"
+            echo "| Global retrieval experiment | ${{ steps.retrieval.outcome }} |"
+            echo "| NormTrace tests | ${{ steps.normtrace_tests.outcome }} |"
+            echo "| HTTP-004 pipeline | ${{ steps.http004_pipeline.outcome }} |"
+          } >> "$GITHUB_STEP_SUMMARY"
