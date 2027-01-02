@@ -1,0 +1,688 @@
+{
+  "schema_version": "stage2-source-collection-1.0",
+  "episode_id": "HTTP-014",
+  "repository": "httpwg/http-core",
+  "acquired_at_utc": "2027-01-02T00:00:00Z",
+  "collection_method": "GitHub public REST and connector read operations",
+  "issue": {
+    "number": 53,
+    "id": 312604492,
+    "title": "Clarify semantics of OWS in header field values",
+    "body": "From Julian Reschke:\r\n\"We probably should clarify\r\nhttps://www.greenbytes.de/tech/webdav/rfc7230.html#rule.OWS\r\n\r\nwith statements about what kind of rewriting is allowed. And, for\r\n\r\nhttps://www.greenbytes.de/tech/webdav/rfc7231.html#header.allow\r\n\r\nwe need to clarify that \"MUST NOT modify\" doesn't apply to the *WS rewriting we allow in general.\"",
+    "state": "closed",
+    "created_at": "2018-04-09T16:43:47Z",
+    "updated_at": "2020-02-04T10:43:49Z",
+    "closed_at": "2020-02-04T10:43:49Z",
+    "author": "davidmatson",
+    "labels": [
+      "semantics",
+      "erratum",
+      "has-proposal"
+    ],
+    "url": "https://github.com/httpwg/http-core/issues/53",
+    "raw": {
+      "id": 312604492,
+      "url": "https://github.com/httpwg/http-core/issues/53",
+      "title": "Clarify semantics of OWS in header field values",
+      "issue_number": 53,
+      "body": "From Julian Reschke:\r\n\"We probably should clarify\r\nhttps://www.greenbytes.de/tech/webdav/rfc7230.html#rule.OWS\r\n\r\nwith statements about what kind of rewriting is allowed. And, for\r\n\r\nhttps://www.greenbytes.de/tech/webdav/rfc7231.html#header.allow\r\n\r\nwe need to clarify that \"MUST NOT modify\" doesn't apply to the *WS rewriting we allow in general.\"",
+      "state": "closed",
+      "user": {
+        "login": "davidmatson",
+        "name": "davidmatson",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/3360277?v=4",
+        "id": 3360277
+      },
+      "assignees": [
+        {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        }
+      ],
+      "labels": [
+        {
+          "name": "semantics",
+          "color": "fbca04",
+          "description": null
+        },
+        {
+          "name": "erratum",
+          "color": "e1c5f9",
+          "description": ""
+        },
+        {
+          "name": "has-proposal",
+          "color": "88aaff",
+          "description": ""
+        }
+      ],
+      "milestone": null,
+      "state_reason": "completed",
+      "comments": 12,
+      "created_at": "2018-04-09T16:43:47Z",
+      "updated_at": "2020-02-04T10:43:49Z",
+      "closed_at": "2020-02-04T10:43:49Z",
+      "display_url": "https://github.com/httpwg/http-core/issues/53",
+      "display_title": "Clarify semantics of OWS in header field values"
+    }
+  },
+  "issue_comments": [
+    {
+      "id": 379817507,
+      "created_at": "2018-04-09T16:44:56Z",
+      "updated_at": "2018-04-09T16:44:56Z",
+      "author": "davidmatson",
+      "body": "Further details from the original erratum report:\r\n\r\n# Section: 3.2.4\r\n\r\nOriginal Text\r\n-------------\r\nA field value might be preceded and/or followed by optional whitespace (OWS); a single SP preceding the field-value is preferred for consistent readability by humans.  The field value does not include any leading or trailing whitespace: OWS occurring before the first non-whitespace octet of the field value or after the last non-whitespace octet of the field value ought to be excluded by parsers when extracting the field value from a header field.\r\n\r\nCorrected Text\r\n-------------\r\nA field value might be preceded and/or followed by optional whitespace (OWS); a single SP preceding the field-value is preferred for consistent readability by humans.  The field value does not include any leading or trailing whitespace: OWS occurring before the first non-whitespace octet of the field value or after the last non-whitespace octet of the field value ought to be excluded by parsers when extracting the field value from a header field.\r\n\r\nAll optional whitespace between tokens in field-content has the same semantics as SP. Any sequence of SP / HTAB that occurs between tokens in field-content MAY be replaced with a single SP before interpreting the field value or forwarding the message downstream.\r\n\r\nNotes\r\n-------------\r\nRFC 2616, section 2.2, contained the following text:\r\n\r\nAll linear white space, including folding, has the same semantics as SP. A recipient MAY replace any linear white space with a single SP before interpreting the field value or forwarding the message downstream.\r\n\r\nSimilarly, RFC 2616 section 4.2 contained the following text:\r\nAny LWS that occurs between field-content MAY be replaced with a single SP before interpreting the field value or forwarding the message downstream.\r\n\r\nIn section A.2. Changes from RFC 2616, the document does not list any intended change for how space and tab are handled, but the current text does appear to constitute a change. I suspect the change is accidental due to rewording the document when line folding was made deprecated.\r\n\r\nNote that in RFC 2616, LWS is defined as follows:\r\nLWS            = [CRLF] 1*( SP | HT )\r\n\r\nIn particular, the leading CRLF was optional.\r\n\r\nThus, the wording in RFC 2616 covered two cases:\r\n1. LWS that includes line folding.\r\n2. LWS that does not include line folding.\r\n\r\nThe current text does cover how to handle case #1 - former LWS that began with a CRLF; later in section 3.2.4 it requires rejecting or replacing with SP. (The old \"MAY\" language has effectively become a \"MUST\" for the leading CRLF case.)\r\n\r\nHowever, the current text does not appear to address case #2 - former LWS that does not begin with a CRLF - in other words, SP and HTAB occurring between field-content. I suspect the intention is still that a recipient should treat such whitespace as insignificant, and may replace any sequence of SP and HTAB with a single SP before interpreting the field content, but I believe the text of the current RFC no longer provides this behavior.\r\n",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-379817507",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-379817507",
+        "body": "Further details from the original erratum report:\r\n\r\n# Section: 3.2.4\r\n\r\nOriginal Text\r\n-------------\r\nA field value might be preceded and/or followed by optional whitespace (OWS); a single SP preceding the field-value is preferred for consistent readability by humans.  The field value does not include any leading or trailing whitespace: OWS occurring before the first non-whitespace octet of the field value or after the last non-whitespace octet of the field value ought to be excluded by parsers when extracting the field value from a header field.\r\n\r\nCorrected Text\r\n-------------\r\nA field value might be preceded and/or followed by optional whitespace (OWS); a single SP preceding the field-value is preferred for consistent readability by humans.  The field value does not include any leading or trailing whitespace: OWS occurring before the first non-whitespace octet of the field value or after the last non-whitespace octet of the field value ought to be excluded by parsers when extracting the field value from a header field.\r\n\r\nAll optional whitespace between tokens in field-content has the same semantics as SP. Any sequence of SP / HTAB that occurs between tokens in field-content MAY be replaced with a single SP before interpreting the field value or forwarding the message downstream.\r\n\r\nNotes\r\n-------------\r\nRFC 2616, section 2.2, contained the following text:\r\n\r\nAll linear white space, including folding, has the same semantics as SP. A recipient MAY replace any linear white space with a single SP before interpreting the field value or forwarding the message downstream.\r\n\r\nSimilarly, RFC 2616 section 4.2 contained the following text:\r\nAny LWS that occurs between field-content MAY be replaced with a single SP before interpreting the field value or forwarding the message downstream.\r\n\r\nIn section A.2. Changes from RFC 2616, the document does not list any intended change for how space and tab are handled, but the current text does appear to constitute a change. I suspect the change is accidental due to rewording the document when line folding was made deprecated.\r\n\r\nNote that in RFC 2616, LWS is defined as follows:\r\nLWS            = [CRLF] 1*( SP | HT )\r\n\r\nIn particular, the leading CRLF was optional.\r\n\r\nThus, the wording in RFC 2616 covered two cases:\r\n1. LWS that includes line folding.\r\n2. LWS that does not include line folding.\r\n\r\nThe current text does cover how to handle case #1 - former LWS that began with a CRLF; later in section 3.2.4 it requires rejecting or replacing with SP. (The old \"MAY\" language has effectively become a \"MUST\" for the leading CRLF case.)\r\n\r\nHowever, the current text does not appear to address case #2 - former LWS that does not begin with a CRLF - in other words, SP and HTAB occurring between field-content. I suspect the intention is still that a recipient should treat such whitespace as insignificant, and may replace any sequence of SP and HTAB with a single SP before interpreting the field content, but I believe the text of the current RFC no longer provides this behavior.\r\n",
+        "user": {
+          "login": "davidmatson",
+          "name": "davidmatson",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/3360277?v=4",
+          "id": 3360277
+        },
+        "id": 379817507,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-04-09T16:44:56Z",
+        "updated_at": "2018-04-09T16:44:56Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Further details from the original erratum report:</p>\n<h1 dir=\"auto\">Section: 3.2.4</h1>\n<h2 dir=\"auto\">Original Text</h2>\n<p dir=\"auto\">A field value might be preceded and/or followed by optional whitespace (OWS); a single SP preceding the field-value is preferred for consistent readability by humans.  The field value does not include any leading or trailing whitespace: OWS occurring before the first non-whitespace octet of the field value or after the last non-whitespace octet of the field value ought to be excluded by parsers when extracting the field value from a header field.</p>\n<h2 dir=\"auto\">Corrected Text</h2>\n<p dir=\"auto\">A field value might be preceded and/or followed by optional whitespace (OWS); a single SP preceding the field-value is preferred for consistent readability by humans.  The field value does not include any leading or trailing whitespace: OWS occurring before the first non-whitespace octet of the field value or after the last non-whitespace octet of the field value ought to be excluded by parsers when extracting the field value from a header field.</p>\n<p dir=\"auto\">All optional whitespace between tokens in field-content has the same semantics as SP. Any sequence of SP / HTAB that occurs between tokens in field-content MAY be replaced with a single SP before interpreting the field value or forwarding the message downstream.</p>\n<h2 dir=\"auto\">Notes</h2>\n<p dir=\"auto\">RFC 2616, section 2.2, contained the following text:</p>\n<p dir=\"auto\">All linear white space, including folding, has the same semantics as SP. A recipient MAY replace any linear white space with a single SP before interpreting the field value or forwarding the message downstream.</p>\n<p dir=\"auto\">Similarly, RFC 2616 section 4.2 contained the following text:<br>\nAny LWS that occurs between field-content MAY be replaced with a single SP before interpreting the field value or forwarding the message downstream.</p>\n<p dir=\"auto\">In section A.2. Changes from RFC 2616, the document does not list any intended change for how space and tab are handled, but the current text does appear to constitute a change. I suspect the change is accidental due to rewording the document when line folding was made deprecated.</p>\n<p dir=\"auto\">Note that in RFC 2616, LWS is defined as follows:<br>\nLWS            = [CRLF] 1*( SP | HT )</p>\n<p dir=\"auto\">In particular, the leading CRLF was optional.</p>\n<p dir=\"auto\">Thus, the wording in RFC 2616 covered two cases:</p>\n<ol dir=\"auto\">\n<li>LWS that includes line folding.</li>\n<li>LWS that does not include line folding.</li>\n</ol>\n<p dir=\"auto\">The current text does cover how to handle case <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"39582286\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/1\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/1/hovercard\" href=\"https://github.com/httpwg/http-core/issues/1\">#1</a> - former LWS that began with a CRLF; later in section 3.2.4 it requires rejecting or replacing with SP. (The old \"MAY\" language has effectively become a \"MUST\" for the leading CRLF case.)</p>\n<p dir=\"auto\">However, the current text does not appear to address case <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"69670333\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/2\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/2/hovercard\" href=\"https://github.com/httpwg/http-core/issues/2\">#2</a> - former LWS that does not begin with a CRLF - in other words, SP and HTAB occurring between field-content. I suspect the intention is still that a recipient should treat such whitespace as insignificant, and may replace any sequence of SP and HTAB with a single SP before interpreting the field content, but I believe the text of the current RFC no longer provides this behavior.</p>"
+      }
+    },
+    {
+      "id": 379817874,
+      "created_at": "2018-04-09T16:46:10Z",
+      "updated_at": "2018-04-09T16:46:10Z",
+      "author": "davidmatson",
+      "body": "And from later emails on the subject:\r\n\r\nWhen generic code does know the ABNF of the header field, is it still allowed to remove spaces in field values before processing/passing downstream? If so, where should this behavior be documented as permissible? (Is this something that each field now needs to document separately?)\r\n\r\n(FWIW, the spec doesn't technically use OWS inside field-content; the ABNF between field-vchar is equivalent to RWS, I believe.)\r\n\r\nFor example, if a proxy understands the ABNF of all the following headers and receives a response with Allow, Server, Vary, etc header fields set where there's more than one space separating items in the list, can it still normalize down to one space before passing the response back to the client? The Allow case is perhaps the most interesting - RFC 7231 specifically prohibits modifying the Allow header field, but I suspect the intent there is more around the list of methods rather than the whitespace characters between them.\r\n\r\n---\r\n\r\nFor context, the reason this came up is that in Microsoft Azure Storage, certain header fields are canonicalized to be used in a cryptographic hash, and the canonocalized form normalizes this whitespace to a single SP to ensure the signature doesn't break when a proxy makes the kind of transformation formerly allowed under RFC 2616. Had this transformation not been permitted by the RFC, I suspect we would have left the inside of the string as-is when canonicalizing.\r\nhttps://docs.microsoft.com/en-us/rest/api/storageservices/authentication-for-the-azure-storage-services",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-379817874",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-379817874",
+        "body": "And from later emails on the subject:\r\n\r\nWhen generic code does know the ABNF of the header field, is it still allowed to remove spaces in field values before processing/passing downstream? If so, where should this behavior be documented as permissible? (Is this something that each field now needs to document separately?)\r\n\r\n(FWIW, the spec doesn't technically use OWS inside field-content; the ABNF between field-vchar is equivalent to RWS, I believe.)\r\n\r\nFor example, if a proxy understands the ABNF of all the following headers and receives a response with Allow, Server, Vary, etc header fields set where there's more than one space separating items in the list, can it still normalize down to one space before passing the response back to the client? The Allow case is perhaps the most interesting - RFC 7231 specifically prohibits modifying the Allow header field, but I suspect the intent there is more around the list of methods rather than the whitespace characters between them.\r\n\r\n---\r\n\r\nFor context, the reason this came up is that in Microsoft Azure Storage, certain header fields are canonicalized to be used in a cryptographic hash, and the canonocalized form normalizes this whitespace to a single SP to ensure the signature doesn't break when a proxy makes the kind of transformation formerly allowed under RFC 2616. Had this transformation not been permitted by the RFC, I suspect we would have left the inside of the string as-is when canonicalizing.\r\nhttps://docs.microsoft.com/en-us/rest/api/storageservices/authentication-for-the-azure-storage-services",
+        "user": {
+          "login": "davidmatson",
+          "name": "davidmatson",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/3360277?v=4",
+          "id": 3360277
+        },
+        "id": 379817874,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-04-09T16:46:10Z",
+        "updated_at": "2018-04-09T16:46:10Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">And from later emails on the subject:</p>\n<p dir=\"auto\">When generic code does know the ABNF of the header field, is it still allowed to remove spaces in field values before processing/passing downstream? If so, where should this behavior be documented as permissible? (Is this something that each field now needs to document separately?)</p>\n<p dir=\"auto\">(FWIW, the spec doesn't technically use OWS inside field-content; the ABNF between field-vchar is equivalent to RWS, I believe.)</p>\n<p dir=\"auto\">For example, if a proxy understands the ABNF of all the following headers and receives a response with Allow, Server, Vary, etc header fields set where there's more than one space separating items in the list, can it still normalize down to one space before passing the response back to the client? The Allow case is perhaps the most interesting - RFC 7231 specifically prohibits modifying the Allow header field, but I suspect the intent there is more around the list of methods rather than the whitespace characters between them.</p>\n<hr>\n<p dir=\"auto\">For context, the reason this came up is that in Microsoft Azure Storage, certain header fields are canonicalized to be used in a cryptographic hash, and the canonocalized form normalizes this whitespace to a single SP to ensure the signature doesn't break when a proxy makes the kind of transformation formerly allowed under RFC 2616. Had this transformation not been permitted by the RFC, I suspect we would have left the inside of the string as-is when canonicalizing.<br>\n<a href=\"https://docs.microsoft.com/en-us/rest/api/storageservices/authentication-for-the-azure-storage-services\" rel=\"nofollow\">https://docs.microsoft.com/en-us/rest/api/storageservices/authentication-for-the-azure-storage-services</a></p>"
+      }
+    },
+    {
+      "id": 399398024,
+      "created_at": "2018-06-22T10:26:55Z",
+      "updated_at": "2018-06-22T10:26:55Z",
+      "author": "reschke",
+      "body": "See https://www.rfc-editor.org/errata/eid5163",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-399398024",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-399398024",
+        "body": "See https://www.rfc-editor.org/errata/eid5163",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 399398024,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-06-22T10:26:55Z",
+        "updated_at": "2018-06-22T10:26:55Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">See <a href=\"https://www.rfc-editor.org/errata/eid5163\" rel=\"nofollow\">https://www.rfc-editor.org/errata/eid5163</a></p>"
+      }
+    },
+    {
+      "id": 409029930,
+      "created_at": "2018-07-30T22:16:36Z",
+      "updated_at": "2018-07-30T22:16:36Z",
+      "author": "peteroupc",
+      "body": "The suggested correction is ambiguous: \"Any sequence of SP / HTAB...\" ought to be \"Any sequence of SP and/or HTAB...\"",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-409029930",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-409029930",
+        "body": "The suggested correction is ambiguous: \"Any sequence of SP / HTAB...\" ought to be \"Any sequence of SP and/or HTAB...\"",
+        "user": {
+          "login": "peteroupc",
+          "name": "peteroupc",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/2554980?v=4",
+          "id": 2554980
+        },
+        "id": 409029930,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-07-30T22:16:36Z",
+        "updated_at": "2018-07-30T22:16:36Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">The suggested correction is ambiguous: \"Any sequence of SP / HTAB...\" ought to be \"Any sequence of SP and/or HTAB...\"</p>"
+      }
+    },
+    {
+      "id": 428449971,
+      "created_at": "2018-10-10T06:11:08Z",
+      "updated_at": "2018-10-10T06:11:08Z",
+      "author": "mnot",
+      "body": "\"All optional whitespace between tokens in field-content\" implies that the header is defined using ABNF and that the party replacing the whitespace knows it. \r\n\r\nThe original text in 2616 was more precise and actionable - \"All linear white space, including folding, has the same semantics as SP. A recipient MAY replace any linear white space with a single SP before interpreting the field value or forwarding the message downstream.\"\r\n\r\nHaving said that, I very much wonder if this is widely understood or implemented. If we keep this intent, I think we need to highlight it in \"Considerations for New Header Fields\", otherwise some header author is going to think that whitespace inside of quotes (for example) is \"protected.\"",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428449971",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428449971",
+        "body": "\"All optional whitespace between tokens in field-content\" implies that the header is defined using ABNF and that the party replacing the whitespace knows it. \r\n\r\nThe original text in 2616 was more precise and actionable - \"All linear white space, including folding, has the same semantics as SP. A recipient MAY replace any linear white space with a single SP before interpreting the field value or forwarding the message downstream.\"\r\n\r\nHaving said that, I very much wonder if this is widely understood or implemented. If we keep this intent, I think we need to highlight it in \"Considerations for New Header Fields\", otherwise some header author is going to think that whitespace inside of quotes (for example) is \"protected.\"",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 428449971,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-10T06:11:08Z",
+        "updated_at": "2018-10-10T06:11:08Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">\"All optional whitespace between tokens in field-content\" implies that the header is defined using ABNF and that the party replacing the whitespace knows it.</p>\n<p dir=\"auto\">The original text in 2616 was more precise and actionable - \"All linear white space, including folding, has the same semantics as SP. A recipient MAY replace any linear white space with a single SP before interpreting the field value or forwarding the message downstream.\"</p>\n<p dir=\"auto\">Having said that, I very much wonder if this is widely understood or implemented. If we keep this intent, I think we need to highlight it in \"Considerations for New Header Fields\", otherwise some header author is going to think that whitespace inside of quotes (for example) is \"protected.\"</p>"
+      }
+    },
+    {
+      "id": 428473591,
+      "created_at": "2018-10-10T07:52:12Z",
+      "updated_at": "2018-10-10T12:33:52Z",
+      "author": "reschke",
+      "body": "SP in quoted strings *is* protected. If we give the impression that it is not, we need to fix this.\r\n\r\nI guess the misunderstanding is based on the use of \"linear white space\" when it's really only about places in the ABNF that use LWS (implied or explicit).",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428473591",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428473591",
+        "body": "SP in quoted strings *is* protected. If we give the impression that it is not, we need to fix this.\r\n\r\nI guess the misunderstanding is based on the use of \"linear white space\" when it's really only about places in the ABNF that use LWS (implied or explicit).",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 428473591,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-10T07:52:12Z",
+        "updated_at": "2018-10-10T12:33:52Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">SP in quoted strings <em>is</em> protected. If we give the impression that it is not, we need to fix this.</p>\n<p dir=\"auto\">I guess the misunderstanding is based on the use of \"linear white space\" when it's really only about places in the ABNF that use LWS (implied or explicit).</p>"
+      }
+    },
+    {
+      "id": 428756266,
+      "created_at": "2018-10-10T22:34:26Z",
+      "updated_at": "2018-10-10T22:34:26Z",
+      "author": "mnot",
+      "body": "Right. We should restrict this so it only applies to headers that are defined using ABNF and OWS/BWS specifically.\r\n\r\nI do wonder at the practicality of it, however, since the recipient has to have the ABNF for the header.",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428756266",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428756266",
+        "body": "Right. We should restrict this so it only applies to headers that are defined using ABNF and OWS/BWS specifically.\r\n\r\nI do wonder at the practicality of it, however, since the recipient has to have the ABNF for the header.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 428756266,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-10T22:34:26Z",
+        "updated_at": "2018-10-10T22:34:26Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Right. We should restrict this so it only applies to headers that are defined using ABNF and OWS/BWS specifically.</p>\n<p dir=\"auto\">I do wonder at the practicality of it, however, since the recipient has to have the ABNF for the header.</p>"
+      }
+    },
+    {
+      "id": 428771415,
+      "created_at": "2018-10-10T23:56:13Z",
+      "updated_at": "2018-10-10T23:56:13Z",
+      "author": "royfielding",
+      "body": "The description is just using ABNF rules as a shorthand for the content. This does not say anything about how a field is defined.  All fields match ABNF regardless of how a specification defines them.",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428771415",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428771415",
+        "body": "The description is just using ABNF rules as a shorthand for the content. This does not say anything about how a field is defined.  All fields match ABNF regardless of how a specification defines them.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 428771415,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-10T23:56:13Z",
+        "updated_at": "2018-10-10T23:56:13Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">The description is just using ABNF rules as a shorthand for the content. This does not say anything about how a field is defined.  All fields match ABNF regardless of how a specification defines them.</p>"
+      }
+    },
+    {
+      "id": 428785694,
+      "created_at": "2018-10-11T01:22:55Z",
+      "updated_at": "2018-10-11T01:22:55Z",
+      "author": "mnot",
+      "body": "Right now, we define:\r\n\r\n~~~\r\nfield-content  = field-vchar [ 1*( SP / HTAB ) field-vchar ]\r\n~~~\r\n\r\nSo, all fields match `field-content`, thereby matching _that_ ABNF. However, my understanding from #74 was that we do not require header values use ABNF to define their specific syntax (which I think is correct).\r\n\r\nIf you're saying that all of those `1*( SP / HTAB)` sequences can be collapsed into single SP, that's something we could do. I don't think it's a great idea, as it will surprise some people, especially inside quoted strings.\r\n\r\nIf you're saying they can be collapsed _except inside of quoted strings_, it would require all instances of `\"` in all HTTP headers -- no matter how defined -- to adopt the quoted string conventions, including escaping. I don't know how we can support doing that.\r\n\r\nWhat I *thought* we were saying was that when header fields are using ABNF, and they specifically use the `OWS` or `BWS` rules, those sequences can be collapsed to a single space. I think that's entirely sane and should be made clear.\r\n",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428785694",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-428785694",
+        "body": "Right now, we define:\r\n\r\n~~~\r\nfield-content  = field-vchar [ 1*( SP / HTAB ) field-vchar ]\r\n~~~\r\n\r\nSo, all fields match `field-content`, thereby matching _that_ ABNF. However, my understanding from #74 was that we do not require header values use ABNF to define their specific syntax (which I think is correct).\r\n\r\nIf you're saying that all of those `1*( SP / HTAB)` sequences can be collapsed into single SP, that's something we could do. I don't think it's a great idea, as it will surprise some people, especially inside quoted strings.\r\n\r\nIf you're saying they can be collapsed _except inside of quoted strings_, it would require all instances of `\"` in all HTTP headers -- no matter how defined -- to adopt the quoted string conventions, including escaping. I don't know how we can support doing that.\r\n\r\nWhat I *thought* we were saying was that when header fields are using ABNF, and they specifically use the `OWS` or `BWS` rules, those sequences can be collapsed to a single space. I think that's entirely sane and should be made clear.\r\n",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 428785694,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-11T01:22:55Z",
+        "updated_at": "2018-10-11T01:22:55Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Right now, we define:</p>\n<div class=\"snippet-clipboard-content notranslate position-relative overflow-auto\" data-snippet-clipboard-copy-content=\"field-content  = field-vchar [ 1*( SP / HTAB ) field-vchar ]\"><pre class=\"notranslate\"><code class=\"notranslate\">field-content  = field-vchar [ 1*( SP / HTAB ) field-vchar ]\n</code></pre></div>\n<p dir=\"auto\">So, all fields match <code class=\"notranslate\">field-content</code>, thereby matching <em>that</em> ABNF. However, my understanding from <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"329026063\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/74\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/74/hovercard\" href=\"https://github.com/httpwg/http-core/issues/74\">#74</a> was that we do not require header values use ABNF to define their specific syntax (which I think is correct).</p>\n<p dir=\"auto\">If you're saying that all of those <code class=\"notranslate\">1*( SP / HTAB)</code> sequences can be collapsed into single SP, that's something we could do. I don't think it's a great idea, as it will surprise some people, especially inside quoted strings.</p>\n<p dir=\"auto\">If you're saying they can be collapsed <em>except inside of quoted strings</em>, it would require all instances of <code class=\"notranslate\">\"</code> in all HTTP headers -- no matter how defined -- to adopt the quoted string conventions, including escaping. I don't know how we can support doing that.</p>\n<p dir=\"auto\">What I <em>thought</em> we were saying was that when header fields are using ABNF, and they specifically use the <code class=\"notranslate\">OWS</code> or <code class=\"notranslate\">BWS</code> rules, those sequences can be collapsed to a single space. I think that's entirely sane and should be made clear.</p>"
+      }
+    },
+    {
+      "id": 429035790,
+      "created_at": "2018-10-11T16:59:59Z",
+      "updated_at": "2018-10-11T16:59:59Z",
+      "author": "royfielding",
+      "body": "We seem to be in the weeds. The original errata was about line-folding being included in LWS.  It doesn't recognize that we disallowed line-folding to be sent, so that doesn't appear in the ABNF any more, so more words are required to account for its processing to SP.  This is already defined in the spec already, but we need to be consistent in every section.\r\n\r\nWhat @mnot is saying about the spec talking about transforming ABNF rules is not the case. The spec uses ABNF rules to match the content reflected by those rules. The bit about spaces between tokens and other grammar elements dates back to the original descriptions of HTTP parsing, in general, and is now found in \"https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#rfc.section.4.2.3\".\r\n\r\nThese sections (and Whitespace) are still due for a general rewrite. All we did so far is place the old text in approximately the right place -- we still need to do the work of defining just the field value syntax here and somehow explain only the 1.1-specific field manipulation in Messaging. This is a work in progress.",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-429035790",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-429035790",
+        "body": "We seem to be in the weeds. The original errata was about line-folding being included in LWS.  It doesn't recognize that we disallowed line-folding to be sent, so that doesn't appear in the ABNF any more, so more words are required to account for its processing to SP.  This is already defined in the spec already, but we need to be consistent in every section.\r\n\r\nWhat @mnot is saying about the spec talking about transforming ABNF rules is not the case. The spec uses ABNF rules to match the content reflected by those rules. The bit about spaces between tokens and other grammar elements dates back to the original descriptions of HTTP parsing, in general, and is now found in \"https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#rfc.section.4.2.3\".\r\n\r\nThese sections (and Whitespace) are still due for a general rewrite. All we did so far is place the old text in approximately the right place -- we still need to do the work of defining just the field value syntax here and somehow explain only the 1.1-specific field manipulation in Messaging. This is a work in progress.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 429035790,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-11T16:59:59Z",
+        "updated_at": "2018-10-11T16:59:59Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">We seem to be in the weeds. The original errata was about line-folding being included in LWS.  It doesn't recognize that we disallowed line-folding to be sent, so that doesn't appear in the ABNF any more, so more words are required to account for its processing to SP.  This is already defined in the spec already, but we need to be consistent in every section.</p>\n<p dir=\"auto\">What <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/mnot/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/mnot\">@mnot</a> is saying about the spec talking about transforming ABNF rules is not the case. The spec uses ABNF rules to match the content reflected by those rules. The bit about spaces between tokens and other grammar elements dates back to the original descriptions of HTTP parsing, in general, and is now found in \"<a href=\"https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#rfc.section.4.2.3\" rel=\"nofollow\">https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#rfc.section.4.2.3</a>\".</p>\n<p dir=\"auto\">These sections (and Whitespace) are still due for a general rewrite. All we did so far is place the old text in approximately the right place -- we still need to do the work of defining just the field value syntax here and somehow explain only the 1.1-specific field manipulation in Messaging. This is a work in progress.</p>"
+      }
+    },
+    {
+      "id": 429221809,
+      "created_at": "2018-10-12T06:44:35Z",
+      "updated_at": "2018-10-12T06:44:35Z",
+      "author": "mnot",
+      "body": "That \"bit about spaces between tokens and other grammar elements\" begins with \"Most HTTP header fields are defined...\" -- so I don't see how it can be read to imply the ability to process whitespace in *all* header fields in any particular way. \r\n\r\nPlease make a proposal for explicit text / requirements that reflects what you think should happen.",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-429221809",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-429221809",
+        "body": "That \"bit about spaces between tokens and other grammar elements\" begins with \"Most HTTP header fields are defined...\" -- so I don't see how it can be read to imply the ability to process whitespace in *all* header fields in any particular way. \r\n\r\nPlease make a proposal for explicit text / requirements that reflects what you think should happen.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 429221809,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-12T06:44:35Z",
+        "updated_at": "2018-10-12T06:44:35Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">That \"bit about spaces between tokens and other grammar elements\" begins with \"Most HTTP header fields are defined...\" -- so I don't see how it can be read to imply the ability to process whitespace in <em>all</em> header fields in any particular way.</p>\n<p dir=\"auto\">Please make a proposal for explicit text / requirements that reflects what you think should happen.</p>"
+      }
+    },
+    {
+      "id": 581115988,
+      "created_at": "2020-02-02T09:26:46Z",
+      "updated_at": "2020-02-02T09:26:46Z",
+      "author": "mnot",
+      "body": "Discussed in Basel. Suggestion:\r\n\r\n> OWS has the same semantics as a single SP. Any field-content known to be defined as OWS MAY be replaced with a single SP before interpreting the field value or forwarding the message downstream.",
+      "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-581115988",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/53#issuecomment-581115988",
+        "body": "Discussed in Basel. Suggestion:\r\n\r\n> OWS has the same semantics as a single SP. Any field-content known to be defined as OWS MAY be replaced with a single SP before interpreting the field value or forwarding the message downstream.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 581115988,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-02-02T09:26:46Z",
+        "updated_at": "2020-02-02T09:26:46Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Discussed in Basel. Suggestion:</p>\n<blockquote>\n<p dir=\"auto\">OWS has the same semantics as a single SP. Any field-content known to be defined as OWS MAY be replaced with a single SP before interpreting the field value or forwarding the message downstream.</p>\n</blockquote>"
+      }
+    }
+  ],
+  "pull_request": {
+    "number": 299,
+    "title": "Define semantics and acceptable replacement of WS",
+    "body": "Fixes #53",
+    "state": "closed",
+    "created_at": "2020-02-03T16:16:48Z",
+    "updated_at": "2020-02-04T10:43:50Z",
+    "closed_at": "2020-02-04T10:43:49Z",
+    "merged_at": "2020-02-04T10:43:49Z",
+    "author": "mnot",
+    "base": "master",
+    "base_sha": "462668dcb8cff3c37963a0205e48e81dcabc9294",
+    "head": "mnot-53",
+    "head_sha": "b3a307417afde1b1349c79055e0320775621b7ad",
+    "merge_commit_sha": "8449c3a939fb5033df2f0c0756d3209e568a15ea",
+    "changed_files": [
+      "draft-ietf-httpbis-semantics-latest.html",
+      "draft-ietf-httpbis-semantics-latest.xml"
+    ],
+    "commit_count": 6,
+    "additions": 25,
+    "deletions": 4,
+    "diff": "@@ -1263,10 +1263,17 @@ <h4 id=\"rfc.section.1.2.1\"><a href=\"#rfc.section.1.2.1\">1.2.1.</a>&nbsp;<a href=\n                      field tokens. A sender <em class=\"bcp14\">SHOULD</em> generate RWS as a single SP.<a class=\"self\" href=\"#rfc.section.1.2.1.p.3\">¶</a></p>\n                </div>\n                <div id=\"rfc.section.1.2.1.p.4\">\n+                  <p>OWS and RWS have the same semantics as a single SP. Any content known to be defined\n+                     as OWS or RWS <em class=\"bcp14\">MAY</em> be replaced with a single SP before interpreting it or forwarding the message downstream.<a class=\"self\" href=\"#rfc.section.1.2.1.p.4\">¶</a></p>\n+               </div>\n+               <div id=\"rfc.section.1.2.1.p.5\">\n                   <p>The BWS rule is used where the grammar allows optional whitespace only for historical\n-                     reasons. A sender <em class=\"bcp14\">MUST NOT</em> generate BWS in messages. A recipient <em class=\"bcp14\">MUST</em> parse for such bad whitespace and remove it before interpreting the protocol element.<a class=\"self\" href=\"#rfc.section.1.2.1.p.4\">¶</a></p>\n+                     reasons. A sender <em class=\"bcp14\">MUST NOT</em> generate BWS in messages. A recipient <em class=\"bcp14\">MUST</em> parse for such bad whitespace and remove it before interpreting the protocol element.<a class=\"self\" href=\"#rfc.section.1.2.1.p.5\">¶</a></p>\n+               </div>\n+               <div id=\"rfc.section.1.2.1.p.6\">\n+                  <p>BWS has no semantics. Any content known to be defined as BWS <em class=\"bcp14\">MAY</em> be removed before interpreting it or forwarding the message downstream.<a class=\"self\" href=\"#rfc.section.1.2.1.p.6\">¶</a></p>\n                </div>\n-               <div id=\"rfc.section.1.2.1.p.5\"><pre class=\"inline prettyprint lang-ietf_abnf\"><span id=\"rfc.iref.g.1\"></span><span id=\"rfc.iref.g.2\"></span><span id=\"rfc.iref.g.3\"></span>  <a href=\"#whitespace\" class=\"smpl\">OWS</a>            = *( <a href=\"#core.rules\" class=\"smpl\">SP</a> / <a href=\"#core.rules\" class=\"smpl\">HTAB</a> )\n+               <div id=\"rfc.section.1.2.1.p.7\"><pre class=\"inline prettyprint lang-ietf_abnf\"><span id=\"rfc.iref.g.1\"></span><span id=\"rfc.iref.g.2\"></span><span id=\"rfc.iref.g.3\"></span>  <a href=\"#whitespace\" class=\"smpl\">OWS</a>            = *( <a href=\"#core.rules\" class=\"smpl\">SP</a> / <a href=\"#core.rules\" class=\"smpl\">HTAB</a> )\n                  ; optional whitespace\n   <a href=\"#whitespace\" class=\"smpl\">RWS</a>            = 1*( <a href=\"#core.rules\" class=\"smpl\">SP</a> / <a href=\"#core.rules\" class=\"smpl\">HTAB</a> )\n                  ; required whitespace\n@@ -10297,19 +10304,22 @@ <h3 id=\"rfc.section.J.7\"><a href=\"#rfc.section.J.7\">J.7.</a>&nbsp;<a href=\"#chan\n             <h3 id=\"rfc.section.J.8\"><a href=\"#rfc.section.J.8\">J.8.</a>&nbsp;<a href=\"#changes.since.06\">Since draft-ietf-httpbis-semantics-06</a> <a class=\"self\" href=\"https://tools.ietf.org/html/draft-ietf-httpbis-semantics-06\" title=\"plain text\">📄</a></h3>\n             <div id=\"rfc.section.J.8.p.1\">\n                <ul>\n+                  <li>In <a href=\"#whitespace\" title=\"Whitespace\">Section 1.2.1</a>, define the semantics and possible replacement of whitespace when it is known to\n+                     occur (&lt;<a href=\"https://github.com/httpwg/http-core/issues/53\">https://github.com/httpwg/http-core/issues/53</a>&gt;)\n+                  </li>\n                   <li>In <a href=\"#header.fields\" title=\"Header and Trailer Fields\">Section 4</a>, introduce field terminology and distinguish between field line values and field\n                      values; use terminology consistently throughout (&lt;<a href=\"https://github.com/httpwg/http-core/issues/111\">https://github.com/httpwg/http-core/issues/111</a>&gt;)\n                   </li>\n                   <li>Moved #rule definition into <a href=\"#field.values\" title=\"Field Values\">Section 4.4</a> and whitespace into <a href=\"#notation\" title=\"Syntax Notation\">Section 1.2</a> (&lt;<a href=\"https://github.com/httpwg/http-core/issues/162\">https://github.com/httpwg/http-core/issues/162</a>&gt;)\n                   </li>\n+                  <li>In <a href=\"#DELETE\" id=\"rfc.xref.DELETE.5\" title=\"DELETE\">Section 7.3.5</a>, caution against a request body more strongly (&lt;<a href=\"https://github.com/httpwg/http-core/issues/258\">https://github.com/httpwg/http-core/issues/258</a>&gt;)\n+                  </li>\n                   <li>In <a href=\"#header.etag\" id=\"rfc.xref.header.etag.4\" title=\"ETag\">Section 10.2.3</a>, note that Etag can be used in trailers (&lt;<a href=\"https://github.com/httpwg/http-core/issues/262\">https://github.com/httpwg/http-core/issues/262</a>&gt;)\n                   </li>\n                   <li>In <a href=\"#header.field.registration\" title=\"HTTP Field Name Registration\">Section 12.4</a>, consider reserved fields as well (&lt;<a href=\"https://github.com/httpwg/http-core/issues/273\">https://github.com/httpwg/http-core/issues/273</a>&gt;)\n                   </li>\n                   <li>In <a href=\"#http.userinfo\" title=\"Deprecated userinfo\">Section 2.5.4</a>, be more correct about what was deprecated by RFC 3986 (&lt;<a href=\"https://github.com/httpwg/http-core/issues/278\">https://github.com/httpwg/http-core/issues/278</a>&gt;, &lt;<a href=\"https://www.rfc-editor.org/errata/eid5964\">https://www.rfc-editor.org/errata/eid5964</a>&gt;)\n                   </li>\n-                  <li>In <a href=\"#DELETE\" id=\"rfc.xref.DELETE.5\" title=\"DELETE\">Section 7.3.5</a>, caution against a request body more strongly (&lt;<a href=\"https://github.com/httpwg/http-core/issues/258\">https://github.com/httpwg/http-core/issues/258</a>&gt;)\n-                  </li>\n                </ul>\n             </div>\n          </section>\n@@ -336,12 +336,22 @@\n    The RWS rule is used when at least one linear whitespace octet is required\n    to separate field tokens. A sender &SHOULD; generate RWS as a single SP.\n </t>\n+<t>\n+   OWS and RWS have the same semantics as a single SP. Any content known to\n+   be defined as OWS or RWS &MAY; be replaced with a single SP before\n+   interpreting it or forwarding the message downstream.\n+</t>\n <t>\n    The BWS rule is used where the grammar allows optional whitespace only for\n    historical reasons. A sender &MUST-NOT; generate BWS in messages.\n    A recipient &MUST; parse for such bad whitespace and remove it before\n    interpreting the protocol element.\n </t>\n+<t>\n+   BWS has no semantics. Any content known to be\n+   defined as BWS &MAY; be removed before interpreting it or forwarding the\n+   message downstream.\n+</t>\n <sourcecode type=\"abnf7230\"><iref primary=\"true\" item=\"Grammar\" subitem=\"OWS\"/><iref primary=\"true\" item=\"Grammar\" subitem=\"RWS\"/><iref primary=\"true\" item=\"Grammar\" subitem=\"BWS\"/>\n   <x:ref>OWS</x:ref>            = *( <x:ref>SP</x:ref> / <x:ref>HTAB</x:ref> )\n                  ; optional whitespace\n@@ -12037,6 +12047,7 @@ Content-Encoding: gzip\n \n <section title=\"Since draft-ietf-httpbis-semantics-06\" anchor=\"changes.since.06\">\n <ul x:when-empty=\"None yet.\">\n+  <li>In <xref target=\"whitespace\"/>, define the semantics and possible replacement of whitespace when it is known to occur (<eref target=\"https://github.com/httpwg/http-core/issues/53\"/>)</li>\n   <li>In <xref target=\"header.fields\"/>, introduce field terminology and distinguish between field line values and field values; use terminology consistently throughout (<eref target=\"https://github.com/httpwg/http-core/issues/111\"/>)</li>\n   <li>Moved #rule definition into <xref target=\"field.values\"/> and whitespace into <xref target=\"notation\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/162\"/>)</li>\n   <li>In <xref target=\"DELETE\"/>, caution against a request body more strongly (<eref target=\"https://github.com/httpwg/http-core/issues/258\"/>)</li>",
+    "url": "https://github.com/httpwg/http-core/pull/299"
+  },
+  "pull_request_comments": [
+    {
+      "id": 374590427,
+      "created_at": "2020-02-04T10:30:39Z",
+      "updated_at": "2020-02-04T10:43:11Z",
+      "author": "royfielding",
+      "body": "\"BWS has the same semantics as an empty string\" could be confused with an empty quoted-string.  How about \"BWS has the same semantics as no whitespace\", or more simply that \"BWS has no semantics\".",
+      "url": "https://github.com/httpwg/http-core/pull/299#discussion_r374590427",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": 352870098,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/299#discussion_r374590427",
+        "body": "\"BWS has the same semantics as an empty string\" could be confused with an empty quoted-string.  How about \"BWS has the same semantics as no whitespace\", or more simply that \"BWS has no semantics\".",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 374590427,
+        "pull_request_review_id": 352870098,
+        "in_reply_to_id": null,
+        "created_at": "2020-02-04T10:30:39Z",
+        "updated_at": "2020-02-04T10:43:11Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">\"BWS has the same semantics as an empty string\" could be confused with an empty quoted-string.  How about \"BWS has the same semantics as no whitespace\", or more simply that \"BWS has no semantics\".</p>"
+      }
+    },
+    {
+      "id": 352870098,
+      "created_at": "2020-02-04T10:30:48Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/299#pullrequestreview-352870098",
+      "review": "CHANGES_REQUESTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/299#pullrequestreview-352870098",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 352870098,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-02-04T10:30:48Z",
+        "updated_at": null,
+        "review": "CHANGES_REQUESTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "id": 352878438,
+      "created_at": "2020-02-04T10:43:38Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/299#pullrequestreview-352878438",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/299#pullrequestreview-352878438",
+        "body": "",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 352878438,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2020-02-04T10:43:38Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    }
+  ],
+  "pull_request_commits": [
+    {
+      "sha": "3617bd29051f104aa6d1dcd9d20c83d824787520",
+      "html_url": "https://github.com/httpwg/http-core/commit/3617bd29051f104aa6d1dcd9d20c83d824787520",
+      "author": "mnot",
+      "commit_author": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2020-02-03T16:14:40Z"
+      },
+      "commit_committer": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2020-02-03T16:14:40Z"
+      },
+      "message": "Define semantics and acceptable replacement of WS\n\nFixes #53",
+      "parents": [
+        "8d0b77b6cf1e5bcbb00bddf5ee598461c1adff9d"
+      ]
+    },
+    {
+      "sha": "c7b9c8054df126855f376200aec93ec33cd587f1",
+      "html_url": "https://github.com/httpwg/http-core/commit/c7b9c8054df126855f376200aec93ec33cd587f1",
+      "author": "mnot",
+      "commit_author": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2020-02-03T16:16:06Z"
+      },
+      "commit_committer": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2020-02-03T16:16:06Z"
+      },
+      "message": "change note",
+      "parents": [
+        "3617bd29051f104aa6d1dcd9d20c83d824787520"
+      ]
+    },
+    {
+      "sha": "864ccebee1099387aa37c1791b689f376c6ac366",
+      "html_url": "https://github.com/httpwg/http-core/commit/864ccebee1099387aa37c1791b689f376c6ac366",
+      "author": "mnot",
+      "commit_author": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2020-02-04T10:40:09Z"
+      },
+      "commit_committer": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2020-02-04T10:40:09Z"
+      },
+      "message": "Roy's suggestion",
+      "parents": [
+        "c7b9c8054df126855f376200aec93ec33cd587f1"
+      ]
+    },
+    {
+      "sha": "3a66d7f4502f6d58468b3e69e2a055c5d7c0066c",
+      "html_url": "https://github.com/httpwg/http-core/commit/3a66d7f4502f6d58468b3e69e2a055c5d7c0066c",
+      "author": "reschke",
+      "commit_author": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2020-02-04T10:41:21Z"
+      },
+      "commit_committer": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2020-02-04T10:41:21Z"
+      },
+      "message": "Merge branch 'master' into mnot-53",
+      "parents": [
+        "c7b9c8054df126855f376200aec93ec33cd587f1",
+        "462668dcb8cff3c37963a0205e48e81dcabc9294"
+      ]
+    },
+    {
+      "sha": "551fb89f965a3f6cf4291b75ff6c6066d9ee9dce",
+      "html_url": "https://github.com/httpwg/http-core/commit/551fb89f965a3f6cf4291b75ff6c6066d9ee9dce",
+      "author": "reschke",
+      "commit_author": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2020-02-04T10:41:38Z"
+      },
+      "commit_committer": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2020-02-04T10:41:38Z"
+      },
+      "message": "Merge branch 'mnot-53' of github.com:httpwg/http-core into mnot-53",
+      "parents": [
+        "3a66d7f4502f6d58468b3e69e2a055c5d7c0066c",
+        "864ccebee1099387aa37c1791b689f376c6ac366"
+      ]
+    },
+    {
+      "sha": "b3a307417afde1b1349c79055e0320775621b7ad",
+      "html_url": "https://github.com/httpwg/http-core/commit/b3a307417afde1b1349c79055e0320775621b7ad",
+      "author": "reschke",
+      "commit_author": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2020-02-04T10:42:58Z"
+      },
+      "commit_committer": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2020-02-04T10:42:58Z"
+      },
+      "message": "change log",
+      "parents": [
+        "551fb89f965a3f6cf4291b75ff6c6066d9ee9dce"
+      ]
+    }
+  ]
+}
