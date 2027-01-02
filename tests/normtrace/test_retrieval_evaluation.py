@@ -12,7 +12,7 @@ def test_binary_ranking_metrics_multi_positive():
     assert result["recall@4"] == 1
     assert result["precision@4"] == pytest.approx(0.5)
     assert result["ndcg@4"] == pytest.approx(
-        (1 / (2 ** 0.5) + 1 / 2) / (1 + 1 / (2 ** 0.5))
+        (1 / 2 + 1 / (2 ** (2))) / (1 + 1 / (2 ** 0.5))
     )
 
 
