@@ -168,9 +168,13 @@ The validation also fixed the `changes.json` Path-reading bug, replaced stale HT
 
 ### M2 — Build the real standards evidence corpus
 
-Extend the source-derived standards material through reproducible acquisition of discussion records, issue/PR/commit links and document versions. Normalise source metadata, timestamps, identifiers and exact evidence spans.
+**Status: initial expansion batch completed on 2027-01-02.**
 
-**Deliverable:** a versioned, traceable standards-development corpus suitable for the original RQ1–RQ5.
+The real HTTP Core corpus now contains 14 episode bundles: the five seed histories (HTTP-003, 004, 006, 007 and 010) plus nine newly acquired cases (HTTP-011–019). The new batch includes eight issue-to-merged-PR specification-change histories and one discussion-only no-change control.
+
+The nine new source collections contain 345 flattened public records, 31 AI-assisted structured claims, 43 evidence locator records, 13 change records, 21 selected immutable specification commit patches and 57 patch-derived before/after contexts. The final execution ran 56 tests and all nine episode pipelines. All nine bundles passed structural validation; all 43 evidence locators matched a unique collected source record; no selected patch had an inventory-size mismatch.
+
+**Deliverables:** the [real HTTP Core corpus guide](../data/real/http_core/README.md), [Stage 2 corpus and execution report](../results/STAGE2_REAL_HTTP_CORE_CORPUS_2027-01-02.md), nine runnable episode bundles and a per-episode execution artifact. This is the first expanded research corpus, not yet the held-out evaluation set or final retrieval/extraction benchmark.
 
 ### M3 — Run retrieval and extraction experiments
 

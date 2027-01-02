@@ -54,7 +54,7 @@ The first study focuses on:
 - reconstructing a coherent timeline;
 - supporting each reconstructed claim with traceable source spans.
 
-The existing HTTP Core material is the source-derived seed corpus. The standards application should be expanded through reproducible source acquisition and LLM-assisted processing, rather than treating the current seed cases as the final scale of the research.
+The HTTP Core application now contains 14 source-derived episode bundles: five seed histories plus nine additional cases (HTTP-011–019), including eight issue-to-merged-PR specification-change histories and one discussion-only control. The nine new collections include 345 public source records, AI-assisted proposition/change records, exact XML patch histories and reproducible pipeline outputs. Further coverage can be added as later experiments reveal gaps; the five-case seed corpus is no longer the sole real-data application.
 
 ## Domain adapters and potential papers
 

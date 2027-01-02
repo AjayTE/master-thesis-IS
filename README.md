@@ -14,7 +14,7 @@ The project combines LLM/NLP extraction, proposition-level semantic change analy
 
 - `src/normtrace/`: reusable source, provenance, proposition, alignment, graph, retrieval, pipeline and LLM modules carried forward from the original project.
 - `scripts/normtrace/`: operational commands for extraction, alignment, retrieval and evaluation. Manual annotation-batch builders are deliberately excluded.
-- `data/real/http_core/`: five curated source-derived HTTP Core histories (HTTP-003, 004, 006, 007 and 010), selected source snapshots and the latest adjudicated proposition reference with provenance.
+- `data/real/http_core/`: 14 source-derived HTTP Core episode bundles: five seed histories plus nine additional cases (HTTP-011–019), including issue/PR discussions, reviews, commit patches, version contexts and a discussion-only control.
 - `benchmarks/neh8d/`: integrated NEH-8D benchmark source package, regeneration instructions, release manifest and reproducibility entry point.
 - `docs/normtrace/`: architecture, LLM extraction contract, proposition alignment and multi-case evaluation notes needed to interpret the inherited real-data work.
 - `prompts/` and `schemas/`: the shared proposition reconstruction task contract.
@@ -50,6 +50,12 @@ The original first-paper research question and five subquestions are restored in
 **M1 is complete.** The benchmark source restored, 5 benchmark tests and 56 NormTrace tests passed, the 1,200-history dataset regenerated and audited, the 148,000-node/292,000-edge graph rebuilt, NLP and global retrieval baselines reproduced, and the deterministic HTTP-004 real-data pipeline ran with valid structural checks.
 
 See the [Stage 1 reproducibility report](results/STAGE1_REPRODUCIBILITY_2027-01-02.md) and [executed GitHub Actions run](https://github.com/AjayTE/master-thesis-IS/actions/runs/53333615605). No paid model calls or live LLM inference were used.
+
+## Stage 2 — real standards corpus expansion
+
+**Initial corpus expansion is complete.** The real HTTP Core dataset now contains 14 episode bundles: five seed histories plus nine new cases (HTTP-011–019). The new batch contains 345 public source records, 31 AI-assisted claims, 43 evidence locators, 13 change records and 21 selected commit patches. All nine new cases completed the NormTrace pipeline and passed structural validation; 56/56 tests passed.
+
+See the [Stage 2 corpus and execution report](results/STAGE2_REAL_HTTP_CORE_CORPUS_2027-01-02.md), the [corpus guide](data/real/http_core/README.md), and the [executed Stage 2 Actions run](https://github.com/AjayTE/master-thesis-IS/actions/runs/53337556244). The per-episode outputs are available in the linked research run artifact. No paid model API calls were used.
 
 ## Install the retained NormTrace source package
 
