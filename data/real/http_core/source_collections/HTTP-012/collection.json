@@ -1,0 +1,696 @@
+{
+  "schema_version": "stage2-source-collection-1.0",
+  "episode_id": "HTTP-012",
+  "repository": "httpwg/http-core",
+  "acquired_at_utc": "2027-01-02T00:00:00Z",
+  "collection_method": "GitHub public REST and connector read operations",
+  "issue": {
+    "number": 788,
+    "id": 818536263,
+    "title": "Who must normalise URIs?",
+    "body": "The text on [http(s) Normalization and Comparison](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#uri.comparison) doesn't assign any behaviours to roles; it just passively states that http(s) URIs 'are' normalised and compared.\r\n\r\nThis leads to some confusion about what roles are responsible for normalising. E.g., can a server consider `https://example.com/foo/` and `https://example.com/bar/../foo/` as two different target URIs? I think we all agree on the answer to that, but it isn't clearly stated in the specs AFAICT.",
+    "state": "closed",
+    "created_at": "2021-03-01T06:45:51Z",
+    "updated_at": "2021-03-26T11:13:59Z",
+    "closed_at": "2021-03-26T10:39:09Z",
+    "author": "mnot",
+    "labels": [
+      "semantics",
+      "has-proposal"
+    ],
+    "url": "https://github.com/httpwg/http-core/issues/788",
+    "raw": {
+      "id": 818536263,
+      "url": "https://github.com/httpwg/http-core/issues/788",
+      "title": "Who must normalise URIs?",
+      "issue_number": 788,
+      "body": "The text on [http(s) Normalization and Comparison](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#uri.comparison) doesn't assign any behaviours to roles; it just passively states that http(s) URIs 'are' normalised and compared.\r\n\r\nThis leads to some confusion about what roles are responsible for normalising. E.g., can a server consider `https://example.com/foo/` and `https://example.com/bar/../foo/` as two different target URIs? I think we all agree on the answer to that, but it isn't clearly stated in the specs AFAICT.",
+      "state": "closed",
+      "user": {
+        "login": "mnot",
+        "name": "mnot",
+        "email": null,
+        "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+        "id": 74384
+      },
+      "assignees": [
+        {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        }
+      ],
+      "labels": [
+        {
+          "name": "semantics",
+          "color": "fbca04",
+          "description": null
+        },
+        {
+          "name": "has-proposal",
+          "color": "88aaff",
+          "description": ""
+        }
+      ],
+      "milestone": null,
+      "state_reason": "completed",
+      "comments": 15,
+      "created_at": "2021-03-01T06:45:51Z",
+      "updated_at": "2021-03-26T11:13:59Z",
+      "closed_at": "2021-03-26T10:39:09Z",
+      "display_url": "https://github.com/httpwg/http-core/issues/788",
+      "display_title": "Who must normalise URIs?"
+    }
+  },
+  "issue_comments": [
+    {
+      "id": 787698654,
+      "created_at": "2021-03-01T06:51:19Z",
+      "updated_at": "2021-03-01T06:51:19Z",
+      "author": "annevk",
+      "body": "I'm not sure about that example (as a browser would never emit the latter), but they can certainly rely on some of the other variants and have been known to do so.",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-787698654",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-787698654",
+        "body": "I'm not sure about that example (as a browser would never emit the latter), but they can certainly rely on some of the other variants and have been known to do so.",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 787698654,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-01T06:51:19Z",
+        "updated_at": "2021-03-01T06:51:19Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">I'm not sure about that example (as a browser would never emit the latter), but they can certainly rely on some of the other variants and have been known to do so.</p>"
+      }
+    },
+    {
+      "id": 789011356,
+      "created_at": "2021-03-02T15:55:59Z",
+      "updated_at": "2021-03-02T15:55:59Z",
+      "author": "reschke",
+      "body": "We currently just point to https://www.rfc-editor.org/rfc/rfc3986.html#section-6 - so \"path segment normalization\" is something that may or may not happen, depending on who's doing the comparison.\r\n\r\n> This leads to some confusion about what roles are responsible for normalising. E.g., can a server consider https://example.com/foo/ and https://example.com/bar/../foo/ as two different target URIs? I think we all agree on the answer to that, but it isn't clearly stated in the specs AFAICT.\r\n\r\nMy answer would be \"a server could do that, but it would be stupid\". What's your take?",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-789011356",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-789011356",
+        "body": "We currently just point to https://www.rfc-editor.org/rfc/rfc3986.html#section-6 - so \"path segment normalization\" is something that may or may not happen, depending on who's doing the comparison.\r\n\r\n> This leads to some confusion about what roles are responsible for normalising. E.g., can a server consider https://example.com/foo/ and https://example.com/bar/../foo/ as two different target URIs? I think we all agree on the answer to that, but it isn't clearly stated in the specs AFAICT.\r\n\r\nMy answer would be \"a server could do that, but it would be stupid\". What's your take?",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 789011356,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-02T15:55:59Z",
+        "updated_at": "2021-03-02T15:55:59Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">We currently just point to <a href=\"https://www.rfc-editor.org/rfc/rfc3986.html#section-6\" rel=\"nofollow\">https://www.rfc-editor.org/rfc/rfc3986.html#section-6</a> - so \"path segment normalization\" is something that may or may not happen, depending on who's doing the comparison.</p>\n<blockquote>\n<p dir=\"auto\">This leads to some confusion about what roles are responsible for normalising. E.g., can a server consider <a href=\"https://example.com/foo/\" rel=\"nofollow\">https://example.com/foo/</a> and <a href=\"https://example.com/bar/../foo/\" rel=\"nofollow\">https://example.com/bar/../foo/</a> as two different target URIs? I think we all agree on the answer to that, but it isn't clearly stated in the specs AFAICT.</p>\n</blockquote>\n<p dir=\"auto\">My answer would be \"a server could do that, but it would be stupid\". What's your take?</p>"
+      }
+    },
+    {
+      "id": 789197290,
+      "created_at": "2021-03-02T20:34:35Z",
+      "updated_at": "2021-03-02T20:34:35Z",
+      "author": "mnot",
+      "body": "I agree with your answer, but think we should say something about it -- perhaps going as far as saying a server should/must not do that (as it's not interoperable).",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-789197290",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-789197290",
+        "body": "I agree with your answer, but think we should say something about it -- perhaps going as far as saying a server should/must not do that (as it's not interoperable).",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 789197290,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-02T20:34:35Z",
+        "updated_at": "2021-03-02T20:34:35Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">I agree with your answer, but think we should say something about it -- perhaps going as far as saying a server should/must not do that (as it's not interoperable).</p>"
+      }
+    },
+    {
+      "id": 789275689,
+      "created_at": "2021-03-02T22:39:45Z",
+      "updated_at": "2021-03-02T22:39:45Z",
+      "author": "martinthomson",
+      "body": "Security is probably a stronger reason not to allow `/../` in request targets.  Another reason that specific example, as opposed to '+' vs '%20', might be a bad idea.",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-789275689",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-789275689",
+        "body": "Security is probably a stronger reason not to allow `/../` in request targets.  Another reason that specific example, as opposed to '+' vs '%20', might be a bad idea.",
+        "user": {
+          "login": "martinthomson",
+          "name": "martinthomson",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/67641?v=4",
+          "id": 67641
+        },
+        "id": 789275689,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-02T22:39:45Z",
+        "updated_at": "2021-03-02T22:39:45Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Security is probably a stronger reason not to allow <code class=\"notranslate\">/../</code> in request targets.  Another reason that specific example, as opposed to '+' vs '%20', might be a bad idea.</p>"
+      }
+    },
+    {
+      "id": 789526961,
+      "created_at": "2021-03-03T08:14:47Z",
+      "updated_at": "2021-03-03T08:14:47Z",
+      "author": "reschke",
+      "body": "see also https://github.com/httpwg/http-core/issues/228",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-789526961",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-789526961",
+        "body": "see also https://github.com/httpwg/http-core/issues/228",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 789526961,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-03T08:14:47Z",
+        "updated_at": "2021-03-03T08:14:47Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">see also <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"459942675\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/228\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/228/hovercard\" href=\"https://github.com/httpwg/http-core/issues/228\">#228</a></p>"
+      }
+    },
+    {
+      "id": 790292981,
+      "created_at": "2021-03-04T05:02:04Z",
+      "updated_at": "2021-03-04T05:02:04Z",
+      "author": "royfielding",
+      "body": "I think the comment is more confusing than the spec. The request target is whatever is provided by the client. If the server responds to the second example target with a 301/302 to the first, then it does consider them to be two different target URIs\r\nfor the same resource. In practice, that is the best way to respond because it forces the client to change its own copy of the target URI before it makes the \"right\" request. IIRC, that what we do in Apache httpd.\r\n\r\nThis type of response is not canonicalization -- it's reasonable handling of an unsafe target without breaking the intended request. We might call that responsible handling after the client fails to canonicalize a reference, but keep in mind that a \"..\" path segment only has meaning for relative references (not references that are already in absolute form). In any case, a client is not required to canonicalize beyond resolving of relative form to absolute form.\r\n\r\nSome other servers might want to respond with 403 (e.g., an authoring server responding to a link checker). That's okay too.",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-790292981",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-790292981",
+        "body": "I think the comment is more confusing than the spec. The request target is whatever is provided by the client. If the server responds to the second example target with a 301/302 to the first, then it does consider them to be two different target URIs\r\nfor the same resource. In practice, that is the best way to respond because it forces the client to change its own copy of the target URI before it makes the \"right\" request. IIRC, that what we do in Apache httpd.\r\n\r\nThis type of response is not canonicalization -- it's reasonable handling of an unsafe target without breaking the intended request. We might call that responsible handling after the client fails to canonicalize a reference, but keep in mind that a \"..\" path segment only has meaning for relative references (not references that are already in absolute form). In any case, a client is not required to canonicalize beyond resolving of relative form to absolute form.\r\n\r\nSome other servers might want to respond with 403 (e.g., an authoring server responding to a link checker). That's okay too.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 790292981,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-04T05:02:04Z",
+        "updated_at": "2021-03-04T05:02:04Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">I think the comment is more confusing than the spec. The request target is whatever is provided by the client. If the server responds to the second example target with a 301/302 to the first, then it does consider them to be two different target URIs<br>\nfor the same resource. In practice, that is the best way to respond because it forces the client to change its own copy of the target URI before it makes the \"right\" request. IIRC, that what we do in Apache httpd.</p>\n<p dir=\"auto\">This type of response is not canonicalization -- it's reasonable handling of an unsafe target without breaking the intended request. We might call that responsible handling after the client fails to canonicalize a reference, but keep in mind that a \"..\" path segment only has meaning for relative references (not references that are already in absolute form). In any case, a client is not required to canonicalize beyond resolving of relative form to absolute form.</p>\n<p dir=\"auto\">Some other servers might want to respond with 403 (e.g., an authoring server responding to a link checker). That's okay too.</p>"
+      }
+    },
+    {
+      "id": 790352116,
+      "created_at": "2021-03-04T06:39:47Z",
+      "updated_at": "2021-03-04T06:39:47Z",
+      "author": "mnot",
+      "body": "> but keep in mind that a \"..\" path segment only has meaning for relative references (not references that are already in absolute form).\r\n\r\nOn the face of it, that conflicts with [this commentary in 3986](https://tools.ietf.org/html/rfc3986#section-6.2.2.3):\r\n\r\n> However, some deployed implementations incorrectly assume that reference resolution is not necessary when the reference is already a URI and thus fail to remove dot-segments when they occur in non-relative paths.  URI normalizers should remove dot-segments by applying the remove_dot_segments algorithm to the path, as described in Section 5.2.4.\r\n\r\nRegardless, the question is whether we give any advice about servers considering these to be genuinely separate resources (putting aside corrective actions, as you illustrate), as it's not practically interoperable with most HTTP implementations. Even something in the normalisation section to the effect of:\r\n\r\n> Note that implementations - client, server and intermediary - can and often do normalise URLs when handling messages, although they are not required to. This means that when two URIs normalise to the same string, it is likely that it will be difficult to distinguish them in an interoperable fashion. ",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-790352116",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-790352116",
+        "body": "> but keep in mind that a \"..\" path segment only has meaning for relative references (not references that are already in absolute form).\r\n\r\nOn the face of it, that conflicts with [this commentary in 3986](https://tools.ietf.org/html/rfc3986#section-6.2.2.3):\r\n\r\n> However, some deployed implementations incorrectly assume that reference resolution is not necessary when the reference is already a URI and thus fail to remove dot-segments when they occur in non-relative paths.  URI normalizers should remove dot-segments by applying the remove_dot_segments algorithm to the path, as described in Section 5.2.4.\r\n\r\nRegardless, the question is whether we give any advice about servers considering these to be genuinely separate resources (putting aside corrective actions, as you illustrate), as it's not practically interoperable with most HTTP implementations. Even something in the normalisation section to the effect of:\r\n\r\n> Note that implementations - client, server and intermediary - can and often do normalise URLs when handling messages, although they are not required to. This means that when two URIs normalise to the same string, it is likely that it will be difficult to distinguish them in an interoperable fashion. ",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 790352116,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-04T06:39:47Z",
+        "updated_at": "2021-03-04T06:39:47Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">but keep in mind that a \"..\" path segment only has meaning for relative references (not references that are already in absolute form).</p>\n</blockquote>\n<p dir=\"auto\">On the face of it, that conflicts with <a href=\"https://tools.ietf.org/html/rfc3986#section-6.2.2.3\" rel=\"nofollow\">this commentary in 3986</a>:</p>\n<blockquote>\n<p dir=\"auto\">However, some deployed implementations incorrectly assume that reference resolution is not necessary when the reference is already a URI and thus fail to remove dot-segments when they occur in non-relative paths.  URI normalizers should remove dot-segments by applying the remove_dot_segments algorithm to the path, as described in Section 5.2.4.</p>\n</blockquote>\n<p dir=\"auto\">Regardless, the question is whether we give any advice about servers considering these to be genuinely separate resources (putting aside corrective actions, as you illustrate), as it's not practically interoperable with most HTTP implementations. Even something in the normalisation section to the effect of:</p>\n<blockquote>\n<p dir=\"auto\">Note that implementations - client, server and intermediary - can and often do normalise URLs when handling messages, although they are not required to. This means that when two URIs normalise to the same string, it is likely that it will be difficult to distinguish them in an interoperable fashion.</p>\n</blockquote>"
+      }
+    },
+    {
+      "id": 791783427,
+      "created_at": "2021-03-05T23:16:56Z",
+      "updated_at": "2021-03-05T23:17:11Z",
+      "author": "ByteEater-pl",
+      "body": "There's clearly no consensus whether the current relevant specs (RFC 3986 and RFC 7230) allow it or not. This is indeed an obscure case, modern browsers don't request such URIs (not even programatically, from content scripts), neither does cURL with default options. But it should still be settled, for the sake of implementors of web servers and other backend tools, frameworks and authoring tools which help with IA by emitting appropriate server configuration (the question being whether they should allow, possibly with a discouraging message, to create different resources at such URIs, or even assume, given some site not created in them, that they must be the same) and also for defensive coders who believe, as Sir Tim does, that cool URIs don't change, and want to tightly control the set of URIs they respond to with representations of resources and thus admit that the URI is valid – identifies some resource. (I do. Therefore I forbid (default to 404 if they're encountered) trailing slashes, empty path segments, query strings containing only a question mark and so on, except when they are after explicit consideration added to a whitelist.)\r\n\r\nFor all the reasons above I ask you to either declare request with dot segments in targets invalid (some handling may and probably should be defined, but if a client fails to conform to standards by sending malformed requests and gets inconsistent responses, so be it, some bets may be off, the semantics is preserved on the condition of conformance) or specify (MUST level) that the URIs are equivalent (and in thas case it's the servers which are non-conforming if they serve different resources at them).\r\n\r\nThere are also purely practical reasons to do either of the two (as opposed to a SHOULD contemplated in some comments above). Being an uncommon case, it presents a problem for implementations, causing numerous bugs, and confusion (around bugs or otherwise) even among knowledgeable people. Cf. a sample of links resulting from my research of the subject:\r\n\r\n- https://bz.apache.org/bugzilla/show_bug.cgi?id=59688\r\n- https://daniel.haxx.se/blog/2020/07/29/curl-ootw-path-as-is/\r\n- https://stackoverflow.com/questions/13275046/http-html-resolution-of-double-dots-in-the-uri-request-location-header-e\r\n- https://stackoverflow.com/questions/9367686/dots-in-url-or-path\r\n- https://stackoverflow.com/questions/6008829/what-does-a-dot-mean-in-a-url-path\r\n- https://stackoverflow.com/questions/29977809/why-not-use-the-dot-in-url-rewrite\r\n- https://dzone.com/articles/uri-segments-dots-rest-and-net\r\n- https://community.jitsi.org/t/jitsi-dev-rfc-3986-section-5-2-4-remove-dot-segments/11256",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791783427",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791783427",
+        "body": "There's clearly no consensus whether the current relevant specs (RFC 3986 and RFC 7230) allow it or not. This is indeed an obscure case, modern browsers don't request such URIs (not even programatically, from content scripts), neither does cURL with default options. But it should still be settled, for the sake of implementors of web servers and other backend tools, frameworks and authoring tools which help with IA by emitting appropriate server configuration (the question being whether they should allow, possibly with a discouraging message, to create different resources at such URIs, or even assume, given some site not created in them, that they must be the same) and also for defensive coders who believe, as Sir Tim does, that cool URIs don't change, and want to tightly control the set of URIs they respond to with representations of resources and thus admit that the URI is valid – identifies some resource. (I do. Therefore I forbid (default to 404 if they're encountered) trailing slashes, empty path segments, query strings containing only a question mark and so on, except when they are after explicit consideration added to a whitelist.)\r\n\r\nFor all the reasons above I ask you to either declare request with dot segments in targets invalid (some handling may and probably should be defined, but if a client fails to conform to standards by sending malformed requests and gets inconsistent responses, so be it, some bets may be off, the semantics is preserved on the condition of conformance) or specify (MUST level) that the URIs are equivalent (and in thas case it's the servers which are non-conforming if they serve different resources at them).\r\n\r\nThere are also purely practical reasons to do either of the two (as opposed to a SHOULD contemplated in some comments above). Being an uncommon case, it presents a problem for implementations, causing numerous bugs, and confusion (around bugs or otherwise) even among knowledgeable people. Cf. a sample of links resulting from my research of the subject:\r\n\r\n- https://bz.apache.org/bugzilla/show_bug.cgi?id=59688\r\n- https://daniel.haxx.se/blog/2020/07/29/curl-ootw-path-as-is/\r\n- https://stackoverflow.com/questions/13275046/http-html-resolution-of-double-dots-in-the-uri-request-location-header-e\r\n- https://stackoverflow.com/questions/9367686/dots-in-url-or-path\r\n- https://stackoverflow.com/questions/6008829/what-does-a-dot-mean-in-a-url-path\r\n- https://stackoverflow.com/questions/29977809/why-not-use-the-dot-in-url-rewrite\r\n- https://dzone.com/articles/uri-segments-dots-rest-and-net\r\n- https://community.jitsi.org/t/jitsi-dev-rfc-3986-section-5-2-4-remove-dot-segments/11256",
+        "user": {
+          "login": "ByteEater-pl",
+          "name": "ByteEater-pl",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/38271367?v=4",
+          "id": 38271367
+        },
+        "id": 791783427,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-05T23:16:56Z",
+        "updated_at": "2021-03-05T23:17:11Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">There's clearly no consensus whether the current relevant specs (RFC 3986 and RFC 7230) allow it or not. This is indeed an obscure case, modern browsers don't request such URIs (not even programatically, from content scripts), neither does cURL with default options. But it should still be settled, for the sake of implementors of web servers and other backend tools, frameworks and authoring tools which help with IA by emitting appropriate server configuration (the question being whether they should allow, possibly with a discouraging message, to create different resources at such URIs, or even assume, given some site not created in them, that they must be the same) and also for defensive coders who believe, as Sir Tim does, that cool URIs don't change, and want to tightly control the set of URIs they respond to with representations of resources and thus admit that the URI is valid – identifies some resource. (I do. Therefore I forbid (default to 404 if they're encountered) trailing slashes, empty path segments, query strings containing only a question mark and so on, except when they are after explicit consideration added to a whitelist.)</p>\n<p dir=\"auto\">For all the reasons above I ask you to either declare request with dot segments in targets invalid (some handling may and probably should be defined, but if a client fails to conform to standards by sending malformed requests and gets inconsistent responses, so be it, some bets may be off, the semantics is preserved on the condition of conformance) or specify (MUST level) that the URIs are equivalent (and in thas case it's the servers which are non-conforming if they serve different resources at them).</p>\n<p dir=\"auto\">There are also purely practical reasons to do either of the two (as opposed to a SHOULD contemplated in some comments above). Being an uncommon case, it presents a problem for implementations, causing numerous bugs, and confusion (around bugs or otherwise) even among knowledgeable people. Cf. a sample of links resulting from my research of the subject:</p>\n<ul dir=\"auto\">\n<li><a href=\"https://bz.apache.org/bugzilla/show_bug.cgi?id=59688\" rel=\"nofollow\">https://bz.apache.org/bugzilla/show_bug.cgi?id=59688</a></li>\n<li><a href=\"https://daniel.haxx.se/blog/2020/07/29/curl-ootw-path-as-is/\" rel=\"nofollow\">https://daniel.haxx.se/blog/2020/07/29/curl-ootw-path-as-is/</a></li>\n<li><a href=\"https://stackoverflow.com/questions/13275046/http-html-resolution-of-double-dots-in-the-uri-request-location-header-e\" rel=\"nofollow\">https://stackoverflow.com/questions/13275046/http-html-resolution-of-double-dots-in-the-uri-request-location-header-e</a></li>\n<li><a href=\"https://stackoverflow.com/questions/9367686/dots-in-url-or-path\" rel=\"nofollow\">https://stackoverflow.com/questions/9367686/dots-in-url-or-path</a></li>\n<li><a href=\"https://stackoverflow.com/questions/6008829/what-does-a-dot-mean-in-a-url-path\" rel=\"nofollow\">https://stackoverflow.com/questions/6008829/what-does-a-dot-mean-in-a-url-path</a></li>\n<li><a href=\"https://stackoverflow.com/questions/29977809/why-not-use-the-dot-in-url-rewrite\" rel=\"nofollow\">https://stackoverflow.com/questions/29977809/why-not-use-the-dot-in-url-rewrite</a></li>\n<li><a href=\"https://dzone.com/articles/uri-segments-dots-rest-and-net\" rel=\"nofollow\">https://dzone.com/articles/uri-segments-dots-rest-and-net</a></li>\n<li><a href=\"https://community.jitsi.org/t/jitsi-dev-rfc-3986-section-5-2-4-remove-dot-segments/11256\" rel=\"nofollow\">https://community.jitsi.org/t/jitsi-dev-rfc-3986-section-5-2-4-remove-dot-segments/11256</a></li>\n</ul>"
+      }
+    },
+    {
+      "id": 791790200,
+      "created_at": "2021-03-05T23:37:16Z",
+      "updated_at": "2021-03-05T23:37:16Z",
+      "author": "ByteEater-pl",
+      "body": "As for the percent-encoding, section 6 of RFC 3986 seems to have the answer that servers aren't allowed to interpret URIs differing only in them as identifying different resources. However, I have 3 more remarks:\r\n\r\n- I wish the MUST requirement were stated explicitly to avoid confusion among implementors, content authors, server administrators and other audiences.\r\n- The following excerpt seems to erroneously (because absolute examples are present in the following section) limit the whole chapter 6. to relative URI references, thus excluding e.g. the `absolute-form` of `request-target`s (RFC 7230, section 5.3.2.):\r\n> In testing for equivalence, applications should not directly compare\r\n> relative references; the references should be converted to their\r\n> respective target URIs before comparison.\r\n- The difference, introduced in RFC 3986, between URIs (which are always absolute and don't undergo resolution) and URI references (which may be absolute or relative and chapter 5. defines how to resolve them to obtain a URI) is subtle. Extra care to pick the right one each time should be exercised when using the terms. Particularly with normalization. Currently it's not easy to find and definitively interpret text in the standards clarifying whether both are normalized, when, and how normalization rules for them differ.",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791790200",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791790200",
+        "body": "As for the percent-encoding, section 6 of RFC 3986 seems to have the answer that servers aren't allowed to interpret URIs differing only in them as identifying different resources. However, I have 3 more remarks:\r\n\r\n- I wish the MUST requirement were stated explicitly to avoid confusion among implementors, content authors, server administrators and other audiences.\r\n- The following excerpt seems to erroneously (because absolute examples are present in the following section) limit the whole chapter 6. to relative URI references, thus excluding e.g. the `absolute-form` of `request-target`s (RFC 7230, section 5.3.2.):\r\n> In testing for equivalence, applications should not directly compare\r\n> relative references; the references should be converted to their\r\n> respective target URIs before comparison.\r\n- The difference, introduced in RFC 3986, between URIs (which are always absolute and don't undergo resolution) and URI references (which may be absolute or relative and chapter 5. defines how to resolve them to obtain a URI) is subtle. Extra care to pick the right one each time should be exercised when using the terms. Particularly with normalization. Currently it's not easy to find and definitively interpret text in the standards clarifying whether both are normalized, when, and how normalization rules for them differ.",
+        "user": {
+          "login": "ByteEater-pl",
+          "name": "ByteEater-pl",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/38271367?v=4",
+          "id": 38271367
+        },
+        "id": 791790200,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-05T23:37:16Z",
+        "updated_at": "2021-03-05T23:37:16Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">As for the percent-encoding, section 6 of RFC 3986 seems to have the answer that servers aren't allowed to interpret URIs differing only in them as identifying different resources. However, I have 3 more remarks:</p>\n<ul dir=\"auto\">\n<li>I wish the MUST requirement were stated explicitly to avoid confusion among implementors, content authors, server administrators and other audiences.</li>\n<li>The following excerpt seems to erroneously (because absolute examples are present in the following section) limit the whole chapter 6. to relative URI references, thus excluding e.g. the <code class=\"notranslate\">absolute-form</code> of <code class=\"notranslate\">request-target</code>s (RFC 7230, section 5.3.2.):</li>\n</ul>\n<blockquote>\n<p dir=\"auto\">In testing for equivalence, applications should not directly compare<br>\nrelative references; the references should be converted to their<br>\nrespective target URIs before comparison.</p>\n</blockquote>\n<ul dir=\"auto\">\n<li>The difference, introduced in RFC 3986, between URIs (which are always absolute and don't undergo resolution) and URI references (which may be absolute or relative and chapter 5. defines how to resolve them to obtain a URI) is subtle. Extra care to pick the right one each time should be exercised when using the terms. Particularly with normalization. Currently it's not easy to find and definitively interpret text in the standards clarifying whether both are normalized, when, and how normalization rules for them differ.</li>\n</ul>"
+      }
+    },
+    {
+      "id": 791794665,
+      "created_at": "2021-03-05T23:45:51Z",
+      "updated_at": "2021-03-05T23:45:51Z",
+      "author": "timbray",
+      "body": "https://tools.ietf.org/html/rfc3986#section-6 is useful to the extent it provides a way to talk about this.  Would it be sane to say that servers MUST do the things described in 6.2.2 of that document?  When I'm a client implementor I would be shocked, and my caching software might well break, in dealing with a server that didn't. \r\n\r\nSection 6.2.3?  I *think* so probably, but it's not nearly as clear and concise as 6.2.2.",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791794665",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791794665",
+        "body": "https://tools.ietf.org/html/rfc3986#section-6 is useful to the extent it provides a way to talk about this.  Would it be sane to say that servers MUST do the things described in 6.2.2 of that document?  When I'm a client implementor I would be shocked, and my caching software might well break, in dealing with a server that didn't. \r\n\r\nSection 6.2.3?  I *think* so probably, but it's not nearly as clear and concise as 6.2.2.",
+        "user": {
+          "login": "timbray",
+          "name": "timbray",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/17555?v=4",
+          "id": 17555
+        },
+        "id": 791794665,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-05T23:45:51Z",
+        "updated_at": "2021-03-05T23:45:51Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\"><a href=\"https://tools.ietf.org/html/rfc3986#section-6\" rel=\"nofollow\">https://tools.ietf.org/html/rfc3986#section-6</a> is useful to the extent it provides a way to talk about this.  Would it be sane to say that servers MUST do the things described in 6.2.2 of that document?  When I'm a client implementor I would be shocked, and my caching software might well break, in dealing with a server that didn't.</p>\n<p dir=\"auto\">Section 6.2.3?  I <em>think</em> so probably, but it's not nearly as clear and concise as 6.2.2.</p>"
+      }
+    },
+    {
+      "id": 791866828,
+      "created_at": "2021-03-06T04:22:12Z",
+      "updated_at": "2021-03-06T04:22:12Z",
+      "author": "ByteEater-pl",
+      "body": "@timbray, I concur, make the language of 6.2.2 and 6.2.3 more precise and with uppercase MUSTs instead of present shoulds. On the other hand, 6.2.4 is bogus in this context, may be moved somewhere and rephrased to be clearly just informative advice. A trailing slash does make a URI semantically different, at least with the `http:` and `https:` schemes, unless it's immediately preceded by an authority.",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791866828",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791866828",
+        "body": "@timbray, I concur, make the language of 6.2.2 and 6.2.3 more precise and with uppercase MUSTs instead of present shoulds. On the other hand, 6.2.4 is bogus in this context, may be moved somewhere and rephrased to be clearly just informative advice. A trailing slash does make a URI semantically different, at least with the `http:` and `https:` schemes, unless it's immediately preceded by an authority.",
+        "user": {
+          "login": "ByteEater-pl",
+          "name": "ByteEater-pl",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/38271367?v=4",
+          "id": 38271367
+        },
+        "id": 791866828,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-06T04:22:12Z",
+        "updated_at": "2021-03-06T04:22:12Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/timbray/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/timbray\">@timbray</a>, I concur, make the language of 6.2.2 and 6.2.3 more precise and with uppercase MUSTs instead of present shoulds. On the other hand, 6.2.4 is bogus in this context, may be moved somewhere and rephrased to be clearly just informative advice. A trailing slash does make a URI semantically different, at least with the <code class=\"notranslate\">http:</code> and <code class=\"notranslate\">https:</code> schemes, unless it's immediately preceded by an authority.</p>"
+      }
+    },
+    {
+      "id": 791891551,
+      "created_at": "2021-03-06T07:54:01Z",
+      "updated_at": "2021-03-06T07:54:01Z",
+      "author": "mnot",
+      "body": "Saying servers MUST do anything has the effect of requiring intermediaries to modify URIs on the way through. That's clearly not going to happen, especially given how many different places URIs occur (request target, `Location`, `Content-Location`, `Link`, etc.).\r\n\r\nOTOH there are some security implications if policy is applied before normalisation. Caches are less efficient as well (not an interop problem, just an efficiency one).\r\n\r\nRoy, you say 'The request target is whatever is provided by the client.' Do you mean the bytes on the wire (if so, what about h2/h3)? or do you mean after some amount of processing? I think we're just talking about the level of processing that's necessary before the protocol element is consumed (but not necessarily forwarded).\r\n",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791891551",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-791891551",
+        "body": "Saying servers MUST do anything has the effect of requiring intermediaries to modify URIs on the way through. That's clearly not going to happen, especially given how many different places URIs occur (request target, `Location`, `Content-Location`, `Link`, etc.).\r\n\r\nOTOH there are some security implications if policy is applied before normalisation. Caches are less efficient as well (not an interop problem, just an efficiency one).\r\n\r\nRoy, you say 'The request target is whatever is provided by the client.' Do you mean the bytes on the wire (if so, what about h2/h3)? or do you mean after some amount of processing? I think we're just talking about the level of processing that's necessary before the protocol element is consumed (but not necessarily forwarded).\r\n",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 791891551,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-06T07:54:01Z",
+        "updated_at": "2021-03-06T07:54:01Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Saying servers MUST do anything has the effect of requiring intermediaries to modify URIs on the way through. That's clearly not going to happen, especially given how many different places URIs occur (request target, <code class=\"notranslate\">Location</code>, <code class=\"notranslate\">Content-Location</code>, <code class=\"notranslate\">Link</code>, etc.).</p>\n<p dir=\"auto\">OTOH there are some security implications if policy is applied before normalisation. Caches are less efficient as well (not an interop problem, just an efficiency one).</p>\n<p dir=\"auto\">Roy, you say 'The request target is whatever is provided by the client.' Do you mean the bytes on the wire (if so, what about h2/h3)? or do you mean after some amount of processing? I think we're just talking about the level of processing that's necessary before the protocol element is consumed (but not necessarily forwarded).</p>"
+      }
+    },
+    {
+      "id": 792056852,
+      "created_at": "2021-03-06T21:21:42Z",
+      "updated_at": "2021-03-06T21:21:42Z",
+      "author": "ByteEater-pl",
+      "body": "> Saying servers MUST do anything has the effect of requiring intermediaries to modify URIs on the way through.\r\n\r\nIs there a notion of a server which isn't an intermediary for a given request? If so, how about requiring it only of them?\r\n\r\nIf not, can creators and administrators of resources (people minting URIs for them, either by hand or directing some tool to do it, possibly dynamically) be distinguished as an audience subject to its own set of requirements and have them MUST conform? The advantage of this approach would lie in abstracting from authorities, origins, websites, servers and intermediaries – just the assumptions about the semantics embodied in returned representations and metadata (responses in the case of HTTP) would count as the measure by which to judge conformance. (And they could achieve it with a single server, a server cluster, a CDN, proxies, including non-transparent ones, or whatever else.)",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-792056852",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-792056852",
+        "body": "> Saying servers MUST do anything has the effect of requiring intermediaries to modify URIs on the way through.\r\n\r\nIs there a notion of a server which isn't an intermediary for a given request? If so, how about requiring it only of them?\r\n\r\nIf not, can creators and administrators of resources (people minting URIs for them, either by hand or directing some tool to do it, possibly dynamically) be distinguished as an audience subject to its own set of requirements and have them MUST conform? The advantage of this approach would lie in abstracting from authorities, origins, websites, servers and intermediaries – just the assumptions about the semantics embodied in returned representations and metadata (responses in the case of HTTP) would count as the measure by which to judge conformance. (And they could achieve it with a single server, a server cluster, a CDN, proxies, including non-transparent ones, or whatever else.)",
+        "user": {
+          "login": "ByteEater-pl",
+          "name": "ByteEater-pl",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/38271367?v=4",
+          "id": 38271367
+        },
+        "id": 792056852,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-06T21:21:42Z",
+        "updated_at": "2021-03-06T21:21:42Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">Saying servers MUST do anything has the effect of requiring intermediaries to modify URIs on the way through.</p>\n</blockquote>\n<p dir=\"auto\">Is there a notion of a server which isn't an intermediary for a given request? If so, how about requiring it only of them?</p>\n<p dir=\"auto\">If not, can creators and administrators of resources (people minting URIs for them, either by hand or directing some tool to do it, possibly dynamically) be distinguished as an audience subject to its own set of requirements and have them MUST conform? The advantage of this approach would lie in abstracting from authorities, origins, websites, servers and intermediaries – just the assumptions about the semantics embodied in returned representations and metadata (responses in the case of HTTP) would count as the measure by which to judge conformance. (And they could achieve it with a single server, a server cluster, a CDN, proxies, including non-transparent ones, or whatever else.)</p>"
+      }
+    },
+    {
+      "id": 807833107,
+      "created_at": "2021-03-26T00:40:41Z",
+      "updated_at": "2021-03-26T00:40:41Z",
+      "author": "mnot",
+      "body": "See PR.",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-807833107",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-807833107",
+        "body": "See PR.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 807833107,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-26T00:40:41Z",
+        "updated_at": "2021-03-26T00:40:41Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">See PR.</p>"
+      }
+    },
+    {
+      "id": 808130178,
+      "created_at": "2021-03-26T11:13:59Z",
+      "updated_at": "2021-03-26T11:13:59Z",
+      "author": "ByteEater-pl",
+      "body": "Thank you, LGTM mostly.\r\n\r\nIt still does allow minting URIs for different resources which are equal after normalization. It's a SHOULD NOT. I assume that the reluctance to go with MUST NOT results from the concerns raised above, but still it's such a corner case that support for it should IMO be trumped by clarity of semantics and ease of use and implementation. Though users and implementors are, by a MAY, explicitly allowed to conflate such URIs, making some resources unavailable via URI from their perspective, so it's a very strong SHOULD NOT and groups of people wishing to violate it for a good cause (whatever that may be, can you give a use case?) have to ensure there's nothing in either their systems or any intermediaries that would thwart their endeavour by performing normalization (which is always legal per the proposed spec). Would it be feasible to spec that equivalent URIs simply **do** identify the same resource, and if different representations are returned for different forms, it's a strange but unambiguously identifiable resource? (That's exactly already the semantics for URIs resolved by servers using their file systems,which is the most popular method. If there's an RSS feed at `/info`, then the file gets deleted, and after some time a new webmaster (possibly even not knowing that there used to be an RSS feed) places an icon (like ℹ️) there (and configures the appropriate `Content-Type`), the resource doesn't change. It's just a weird resource whose representation (independent of other factors, thus no `Vary`) is an RSS feed for some period, then it has no representation (`404 Not Found` or `410 Gone`), and still later it's represented by an icon.) It doesn't break backward compatibility with implementations doing crazy things, those things remain technically spec compliant, it just pinpoints the semantics, saying that, despite possibly different representations, some things are the same resource (which current specs leave unclear, so some might have assumed otherwise, but, as I wrote above, it's such a corner case that I'd be surprised to learn that somebody actually not only held this interpretation, but also relied on it). The added burden of compliance to the stricter semantics is on people minting URIs for resources. And if they're unaware of normalization, we'd actually do them a favour by defaulting to the anyway likely desirable thing – having all those other equivalent forms of the URI identify the same resource (and yield the same representation, unless they put enough effort to circumvent normalization and have different representations for the same resource depending on which of the equivalent URIs was used, but doing that indicates they do know of this stuff).\r\n\r\nOne more nit. Is normalization all or nothing? Or are HTTP components allowed to e.g. only omit port 80 and keep dot segments? I think it should be specified and prefer the former (which also follows Postel's law), though I realize there may be popular implementations doing otherwise; if so, a SHOULD is probably the most that could be counted on. (For completeness: are they allowed to denormalize, e.g. introduce case variation in the authority part?)",
+      "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-808130178",
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/issues/788#issuecomment-808130178",
+        "body": "Thank you, LGTM mostly.\r\n\r\nIt still does allow minting URIs for different resources which are equal after normalization. It's a SHOULD NOT. I assume that the reluctance to go with MUST NOT results from the concerns raised above, but still it's such a corner case that support for it should IMO be trumped by clarity of semantics and ease of use and implementation. Though users and implementors are, by a MAY, explicitly allowed to conflate such URIs, making some resources unavailable via URI from their perspective, so it's a very strong SHOULD NOT and groups of people wishing to violate it for a good cause (whatever that may be, can you give a use case?) have to ensure there's nothing in either their systems or any intermediaries that would thwart their endeavour by performing normalization (which is always legal per the proposed spec). Would it be feasible to spec that equivalent URIs simply **do** identify the same resource, and if different representations are returned for different forms, it's a strange but unambiguously identifiable resource? (That's exactly already the semantics for URIs resolved by servers using their file systems,which is the most popular method. If there's an RSS feed at `/info`, then the file gets deleted, and after some time a new webmaster (possibly even not knowing that there used to be an RSS feed) places an icon (like ℹ️) there (and configures the appropriate `Content-Type`), the resource doesn't change. It's just a weird resource whose representation (independent of other factors, thus no `Vary`) is an RSS feed for some period, then it has no representation (`404 Not Found` or `410 Gone`), and still later it's represented by an icon.) It doesn't break backward compatibility with implementations doing crazy things, those things remain technically spec compliant, it just pinpoints the semantics, saying that, despite possibly different representations, some things are the same resource (which current specs leave unclear, so some might have assumed otherwise, but, as I wrote above, it's such a corner case that I'd be surprised to learn that somebody actually not only held this interpretation, but also relied on it). The added burden of compliance to the stricter semantics is on people minting URIs for resources. And if they're unaware of normalization, we'd actually do them a favour by defaulting to the anyway likely desirable thing – having all those other equivalent forms of the URI identify the same resource (and yield the same representation, unless they put enough effort to circumvent normalization and have different representations for the same resource depending on which of the equivalent URIs was used, but doing that indicates they do know of this stuff).\r\n\r\nOne more nit. Is normalization all or nothing? Or are HTTP components allowed to e.g. only omit port 80 and keep dot segments? I think it should be specified and prefer the former (which also follows Postel's law), though I realize there may be popular implementations doing otherwise; if so, a SHOULD is probably the most that could be counted on. (For completeness: are they allowed to denormalize, e.g. introduce case variation in the authority part?)",
+        "user": {
+          "login": "ByteEater-pl",
+          "name": "ByteEater-pl",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/38271367?v=4",
+          "id": 38271367
+        },
+        "id": 808130178,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-26T11:13:59Z",
+        "updated_at": "2021-03-26T11:13:59Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Thank you, LGTM mostly.</p>\n<p dir=\"auto\">It still does allow minting URIs for different resources which are equal after normalization. It's a SHOULD NOT. I assume that the reluctance to go with MUST NOT results from the concerns raised above, but still it's such a corner case that support for it should IMO be trumped by clarity of semantics and ease of use and implementation. Though users and implementors are, by a MAY, explicitly allowed to conflate such URIs, making some resources unavailable via URI from their perspective, so it's a very strong SHOULD NOT and groups of people wishing to violate it for a good cause (whatever that may be, can you give a use case?) have to ensure there's nothing in either their systems or any intermediaries that would thwart their endeavour by performing normalization (which is always legal per the proposed spec). Would it be feasible to spec that equivalent URIs simply <strong>do</strong> identify the same resource, and if different representations are returned for different forms, it's a strange but unambiguously identifiable resource? (That's exactly already the semantics for URIs resolved by servers using their file systems,which is the most popular method. If there's an RSS feed at <code class=\"notranslate\">/info</code>, then the file gets deleted, and after some time a new webmaster (possibly even not knowing that there used to be an RSS feed) places an icon (like ℹ️) there (and configures the appropriate <code class=\"notranslate\">Content-Type</code>), the resource doesn't change. It's just a weird resource whose representation (independent of other factors, thus no <code class=\"notranslate\">Vary</code>) is an RSS feed for some period, then it has no representation (<code class=\"notranslate\">404 Not Found</code> or <code class=\"notranslate\">410 Gone</code>), and still later it's represented by an icon.) It doesn't break backward compatibility with implementations doing crazy things, those things remain technically spec compliant, it just pinpoints the semantics, saying that, despite possibly different representations, some things are the same resource (which current specs leave unclear, so some might have assumed otherwise, but, as I wrote above, it's such a corner case that I'd be surprised to learn that somebody actually not only held this interpretation, but also relied on it). The added burden of compliance to the stricter semantics is on people minting URIs for resources. And if they're unaware of normalization, we'd actually do them a favour by defaulting to the anyway likely desirable thing – having all those other equivalent forms of the URI identify the same resource (and yield the same representation, unless they put enough effort to circumvent normalization and have different representations for the same resource depending on which of the equivalent URIs was used, but doing that indicates they do know of this stuff).</p>\n<p dir=\"auto\">One more nit. Is normalization all or nothing? Or are HTTP components allowed to e.g. only omit port 80 and keep dot segments? I think it should be specified and prefer the former (which also follows Postel's law), though I realize there may be popular implementations doing otherwise; if so, a SHOULD is probably the most that could be counted on. (For completeness: are they allowed to denormalize, e.g. introduce case variation in the authority part?)</p>"
+      }
+    }
+  ],
+  "pull_request": {
+    "number": 812,
+    "title": "Clarify normalisation ",
+    "body": "Fixes #788",
+    "state": "closed",
+    "created_at": "2021-03-26T00:40:20Z",
+    "updated_at": "2021-03-26T10:39:09Z",
+    "closed_at": "2021-03-26T10:39:09Z",
+    "merged_at": "2021-03-26T10:39:09Z",
+    "author": "mnot",
+    "base": "master",
+    "base_sha": "bd8f0c6a0ab2e88b88826e32e6b013837d62ba48",
+    "head": "mnot-788",
+    "head_sha": "84476cf38aa4661e14e6a05d3326b299ce127fda",
+    "merge_commit_sha": "7bbec4fef5a4447c90e5d57d752ff7bba8d1e175",
+    "changed_files": [
+      "draft-ietf-httpbis-semantics-latest.xml"
+    ],
+    "commit_count": 4,
+    "additions": 35,
+    "deletions": 15,
+    "diff": "@@ -1149,24 +1149,43 @@ Content-Type: text/plain\n \n <section title=\"http(s) Normalization and Comparison\" anchor=\"uri.comparison\">\n <t>\n-   Since the \"http\" and \"https\" schemes conform to the URI generic syntax,\n-   such URIs are normalized and compared according to the algorithm defined\n-   in <xref target=\"RFC3986\" x:fmt=\"of\" x:sec=\"6\"/>, using the defaults\n-   described above for each scheme.\n+   The \"http\" and \"https\" URI are normalized and compared according to the\n+   methods defined in <xref target=\"RFC3986\" x:fmt=\"of\" x:sec=\"6\"/>, using\n+   the defaults described above for each scheme.\n </t>\n <t>\n-   If the port is equal to the default port for a scheme, the normal form is\n-   to omit the port subcomponent. When not being used as the\n-   target of an OPTIONS request, an empty path component is equivalent\n-   to an absolute path of \"/\", so the normal form is to provide a path of \"/\"\n-   instead. The scheme and host are case-insensitive and normally provided in\n-   lowercase; all other components are compared in a case-sensitive manner.\n-   Characters other than those in the \"reserved\" set are equivalent to their\n-   percent-encoded octets: the normal form is to not encode them\n-   (see Sections <xref target=\"RFC3986\" x:fmt=\"number\" x:sec=\"2.1\"/> and\n-   <xref target=\"RFC3986\" x:fmt=\"number\" x:sec=\"2.2\"/> of \n-   <xref target=\"RFC3986\"/>).\n+   HTTP does not require use of a specific method for determining\n+   equivalence. For example, a cache key might be compared as a simple\n+   string, after syntax-based normalization, or after scheme-based\n+   normalization.\n </t>\n+<t>\n+   Two HTTP URIs that are equivalent after normalization (using any method)\n+   can be assumed to identify the same resource, and any HTTP component &MAY;\n+   perform normalization. As a result, distinct resources &SHOULD-NOT; be\n+   identified by HTTP URIs that are equivalent after normalization (using any\n+   method defined in <xref target=\"RFC3986\" x:fmt=\"of\" x:sec=\"6.2\"/>).\n+</t>\n+<t>\n+   Scheme-based normalization (<xref target=\"RFC3986\" x:fmt=\"of\"\n+   x:sec=\"6.2.3\"/>) of \"http\" and \"https\" URIs involves the following\n+   additional rules:\n+</t>\n+<ul>\n+   <li>If the port is equal to the default port for a scheme, the normal form\n+   is to omit the port subcomponent.</li>\n+   <li>When not being used as the target of an OPTIONS request, an empty path\n+   component is equivalent to an absolute path of \"/\", so the normal form is\n+   to provide a path of \"/\" instead.</li>\n+   <li>The scheme and host are case-insensitive and normally provided in\n+   lowercase; all other components are compared in a case-sensitive\n+   manner.</li>\n+   <li>Characters other than those in the \"reserved\" set are equivalent to\n+   their percent-encoded octets: the normal form is to not encode them (see\n+   Sections <xref target=\"RFC3986\" x:fmt=\"number\" x:sec=\"2.1\"/> and <xref\n+   target=\"RFC3986\" x:fmt=\"number\" x:sec=\"2.2\"/> of <xref\n+   target=\"RFC3986\"/>).</li>\n+</ul>\n <t>\n    For example, the following three URIs are equivalent:\n </t>\n@@ -13484,6 +13503,7 @@ Content-Type: text/plain\n   <li>In <xref target=\"field.content-length\"/>, be more explicit about invalid and incorrect values (<eref target=\"https://github.com/httpwg/http-core/issues/748\"/> and <eref target=\"https://github.com/httpwg/http-core/issues/749\"/>)</li>\n   <li>Move discussion of statelessness from <xref target=\"intermediaries\"/> to <xref target=\"connections\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/753\"/>)</li>\n   <li>In <xref target=\"status.101\"/>, clarify that the upgraded protocol is in effect after the 101 response (<eref target=\"https://github.com/httpwg/http-core/issues/776\"/>)</li>\n+  <li>In <xref target=\"uri.comparison\"/>, clarify how normalization works, and align with RF3986 (<eref target=\"https://github.com/httpwg/http-core/issues/788\"/>)</li>\n   <li>Throughout, remove unneeded normative references to <xref target=\"Messaging\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/795\"/>)</li>\n </ul>\n </section>",
+    "url": "https://github.com/httpwg/http-core/pull/812"
+  },
+  "pull_request_comments": [
+    {
+      "id": 621693018,
+      "created_at": "2021-03-26T00:48:45Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/812#pullrequestreview-621693018",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/812#pullrequestreview-621693018",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 621693018,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-26T00:48:45Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "id": 621990615,
+      "created_at": "2021-03-26T10:38:59Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "",
+      "url": "https://github.com/httpwg/http-core/pull/812#pullrequestreview-621990615",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "pull_request_review_id": null,
+      "raw": {
+        "url": "https://github.com/httpwg/http-core/pull/812#pullrequestreview-621990615",
+        "body": "",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 621990615,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-03-26T10:38:59Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    }
+  ],
+  "pull_request_commits": [
+    {
+      "sha": "72a537cbc77e16b3d0066a2a8a29b85ba4ca23ba",
+      "html_url": "https://github.com/httpwg/http-core/commit/72a537cbc77e16b3d0066a2a8a29b85ba4ca23ba",
+      "author": "mnot",
+      "commit_author": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2021-03-26T00:37:53Z"
+      },
+      "commit_committer": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2021-03-26T00:37:53Z"
+      },
+      "message": "Rework normalization and comparison\n\nFixes #788",
+      "parents": [
+        "88e9132f88d15a0736314f999e6b9fea702664f5"
+      ]
+    },
+    {
+      "sha": "026f76174a7307de829e3202cd26b7f9d38447af",
+      "html_url": "https://github.com/httpwg/http-core/commit/026f76174a7307de829e3202cd26b7f9d38447af",
+      "author": "mnot",
+      "commit_author": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2021-03-26T00:39:30Z"
+      },
+      "commit_committer": {
+        "name": "Mark Nottingham",
+        "email": "mnot@mnot.net",
+        "date": "2021-03-26T00:39:30Z"
+      },
+      "message": "Change notes",
+      "parents": [
+        "72a537cbc77e16b3d0066a2a8a29b85ba4ca23ba"
+      ]
+    },
+    {
+      "sha": "12e6de4f342d65df1ec4069f1e94da8d525e388a",
+      "html_url": "https://github.com/httpwg/http-core/commit/12e6de4f342d65df1ec4069f1e94da8d525e388a",
+      "author": "reschke",
+      "commit_author": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2021-03-26T10:33:27Z"
+      },
+      "commit_committer": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2021-03-26T10:33:27Z"
+      },
+      "message": "Merge branch 'master' into mnot-788",
+      "parents": [
+        "026f76174a7307de829e3202cd26b7f9d38447af",
+        "bd8f0c6a0ab2e88b88826e32e6b013837d62ba48"
+      ]
+    },
+    {
+      "sha": "84476cf38aa4661e14e6a05d3326b299ce127fda",
+      "html_url": "https://github.com/httpwg/http-core/commit/84476cf38aa4661e14e6a05d3326b299ce127fda",
+      "author": "reschke",
+      "commit_author": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2021-03-26T10:34:23Z"
+      },
+      "commit_committer": {
+        "name": "Julian Reschke",
+        "email": "julian.reschke@gmx.de",
+        "date": "2021-03-26T10:34:23Z"
+      },
+      "message": "change log",
+      "parents": [
+        "12e6de4f342d65df1ec4069f1e94da8d525e388a"
+      ]
+    }
+  ]
+}
