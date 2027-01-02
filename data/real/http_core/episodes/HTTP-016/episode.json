@@ -1,0 +1,27 @@
+{
+  "episode_id": "HTTP-016",
+  "repository": "httpwg/http-core",
+  "title": "Trailers",
+  "topic": "HTTP message trailers / field semantics / intermediary handling",
+  "candidate_prs": [
+    219
+  ],
+  "related_issue_ids": [
+    16
+  ],
+  "candidate_stratum": "multiple actor-specific requirements and message-part handling",
+  "screening_status": "source_verified_positive_normative_semantic_change",
+  "evidence_coverage": "issue discussion, merged Messaging/Semantics XML diffs and selected immutable commit patches",
+  "version": "1.0-working",
+  "normative_change_status": "sender and recipient MUST NOT constraints plus server SHOULD NOT and sender SHOULD for trailer handling",
+  "source_collection_path": "data/real/http_core/source_collections/HTTP-016/collection.json",
+  "version_lineage": {
+    "status": "selected_commit_patch_inventory",
+    "selected_commit_shas": [
+      "5f4d8069f4087141f4060bae1fc7034619976e77",
+      "e9e375e4f115274be22284d87af059992b1ac68c",
+      "132bb1877a12e34e6ecc12d3276339a665557b81"
+    ],
+    "merge_commit": "9e53de1cd7fac7c7c36a160813a43051bd8e4b08"
+  }
+}

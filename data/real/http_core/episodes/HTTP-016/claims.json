@@ -1,0 +1,98 @@
+[
+  {
+    "claim_id": "HTTP-016-C01",
+    "episode_id": "HTTP-016",
+    "claim_type": "architectural_rule",
+    "status": "source_verified",
+    "text": "Trailer fields ought to be processed and stored separately from fields in the header section to avoid contradicting message semantics known before the trailers arrive.",
+    "evidence_ids": [
+      "HTTP-016-E01",
+      "HTTP-016-E03"
+    ],
+    "annotation_origin": "AI-assisted extraction from issue discussion and exact commit diff"
+  },
+  {
+    "claim_id": "HTTP-016-C02",
+    "episode_id": "HTTP-016",
+    "claim_type": "sender_prohibition",
+    "status": "source_verified",
+    "text": "A sender MUST NOT generate a trailer field unless it knows that the corresponding header field definition permits the field to be sent in trailers.",
+    "evidence_ids": [
+      "HTTP-016-E02",
+      "HTTP-016-E03",
+      "HTTP-016-E06"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "sender",
+      "modal_force": "MUST NOT",
+      "action": "generate",
+      "object": "trailer field",
+      "scope": "all trailer fields",
+      "condition": "corresponding field definition explicitly permits trailer use"
+    }
+  },
+  {
+    "claim_id": "HTTP-016-C03",
+    "episode_id": "HTTP-016",
+    "claim_type": "recipient_prohibition",
+    "status": "source_verified",
+    "text": "A recipient MUST NOT merge a trailer field into the header section unless it understands the corresponding field definition and that definition explicitly permits and defines how the values can be safely merged.",
+    "evidence_ids": [
+      "HTTP-016-E02",
+      "HTTP-016-E03",
+      "HTTP-016-E06"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "recipient",
+      "modal_force": "MUST NOT",
+      "action": "merge",
+      "object": "trailer field into header section",
+      "scope": "message processing",
+      "condition": "field definition must explicitly permit and define safe merge"
+    }
+  },
+  {
+    "claim_id": "HTTP-016-C04",
+    "episode_id": "HTTP-016",
+    "claim_type": "server_recommendation",
+    "status": "source_verified",
+    "text": "A server SHOULD NOT generate trailer fields that it believes are necessary for the user agent to receive, because intermediaries may discard trailers in transit.",
+    "evidence_ids": [
+      "HTTP-016-E03",
+      "HTTP-016-E04",
+      "HTTP-016-E06"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "server",
+      "modal_force": "SHOULD NOT",
+      "action": "generate",
+      "object": "trailer fields necessary for user-agent receipt",
+      "scope": "trailer transmission",
+      "condition": "trailers may be discarded in transit"
+    }
+  },
+  {
+    "claim_id": "HTTP-016-C05",
+    "episode_id": "HTTP-016",
+    "claim_type": "sender_recommendation",
+    "status": "source_verified",
+    "text": "A sender intending to generate one or more trailer fields SHOULD generate a Trailer header field in the header section to indicate which fields might be present.",
+    "evidence_ids": [
+      "HTTP-016-E03",
+      "HTTP-016-E05",
+      "HTTP-016-E06"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "sender",
+      "modal_force": "SHOULD",
+      "action": "generate",
+      "object": "Trailer header field",
+      "scope": "messages with trailer fields",
+      "condition": "sender intends to generate one or more trailer fields"
+    }
+  }
+]

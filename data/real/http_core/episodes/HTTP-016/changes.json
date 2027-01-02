@@ -1,0 +1,64 @@
+[
+  {
+    "change_id": "HTTP-016-CH01",
+    "episode_id": "HTTP-016",
+    "label": "Explicit sender prohibition on trailer fields not permitted by their field definitions",
+    "from_claim_id": "HTTP-016-C01",
+    "to_claim_id": "HTTP-016-C02",
+    "dimensions": [
+      "actor",
+      "modal_force",
+      "scope",
+      "object"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-016-E01",
+      "HTTP-016-E02",
+      "HTTP-016-E03",
+      "HTTP-016-E06"
+    ],
+    "notes": "Changes trailer permission from a general description into a field-definition-dependent MUST NOT rule."
+  },
+  {
+    "change_id": "HTTP-016-CH02",
+    "episode_id": "HTTP-016",
+    "label": "Explicit recipient prohibition on merging trailer fields into header fields without a field-specific safe-merge rule",
+    "from_claim_id": "HTTP-016-C01",
+    "to_claim_id": "HTTP-016-C03",
+    "dimensions": [
+      "actor",
+      "modal_force",
+      "action",
+      "conditions"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-016-E01",
+      "HTTP-016-E02",
+      "HTTP-016-E03",
+      "HTTP-016-E06"
+    ],
+    "notes": "Merging is disallowed by default unless the specific field definition explicitly specifies safe merging."
+  },
+  {
+    "change_id": "HTTP-016-CH03",
+    "episode_id": "HTTP-016",
+    "label": "New server SHOULD NOT against relying on delivery of critical trailer fields",
+    "from_claim_id": "HTTP-016-C01",
+    "to_claim_id": "HTTP-016-C04",
+    "dimensions": [
+      "actor",
+      "modal_force",
+      "conditions",
+      "delivery_assumptions"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-016-E03",
+      "HTTP-016-E04",
+      "HTTP-016-E06"
+    ],
+    "notes": "The text recognizes that intermediaries can discard trailers."
+  }
+]

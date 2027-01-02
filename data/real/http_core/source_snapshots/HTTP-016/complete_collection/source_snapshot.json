@@ -1,0 +1,3054 @@
+{
+  "manifest": {
+    "collection_id": "HTTP-EPISODE-16",
+    "episode_id": "HTTP-016",
+    "repository": "httpwg/http-core",
+    "issues": [
+      16
+    ],
+    "pull_requests": [
+      219
+    ],
+    "acquired_at_utc": "2027-01-02T00:00:00Z",
+    "acquisition_channel": "GitHub public REST and connector read tools",
+    "discussion_record_count": 89,
+    "record_type_counts": {
+      "issue": 1,
+      "issue_comment": 30,
+      "pull_request": 1,
+      "pr_review": 14,
+      "pr_comment": 12,
+      "pr_review_comment": 12,
+      "pr_commit": 19
+    },
+    "notes": [
+      "Normalized public-source snapshot, not byte-for-byte raw API archive.",
+      "Issue comments, PR comments and review records are retained as separate contribution records.",
+      "PR commit metadata is separate from exact immutable XML commit patches.",
+      "No stance, support, consensus or normative-change labels are inferred in this source snapshot."
+    ]
+  },
+  "records": [
+    {
+      "record_type": "issue",
+      "source": "issue:16",
+      "record_id": 167623568,
+      "created_at": "2016-07-26T14:36:50Z",
+      "updated_at": "2019-10-28T21:57:47Z",
+      "author": "mnot",
+      "body": "7230 says:\r\n\r\n> The trailer fields are identical to header fields, except they are sent in a chunked trailer instead of the message's header section.\r\n\r\nand:\r\n\r\n> When a chunked message containing a non-empty trailer is received, the recipient MAY process the fields (aside from those forbidden above) as if they were appended to the message's header section.\r\n\r\nAs discussed at the 2016 HTTP Workshop as part of @annevk's Fetch presentation, this isn't necessarily sensible.\r\n",
+      "title": "Trailers",
+      "state": "closed",
+      "html_url": "https://github.com/httpwg/http-core/issues/16",
+      "raw_event": {
+        "id": 167623568,
+        "url": "https://github.com/httpwg/http-core/issues/16",
+        "title": "Trailers",
+        "issue_number": 16,
+        "body": "7230 says:\r\n\r\n> The trailer fields are identical to header fields, except they are sent in a chunked trailer instead of the message's header section.\r\n\r\nand:\r\n\r\n> When a chunked message containing a non-empty trailer is received, the recipient MAY process the fields (aside from those forbidden above) as if they were appended to the message's header section.\r\n\r\nAs discussed at the 2016 HTTP Workshop as part of @annevk's Fetch presentation, this isn't necessarily sensible.\r\n",
+        "state": "closed",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "assignees": [
+          {
+            "login": "mnot",
+            "name": "mnot",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+            "id": 74384
+          }
+        ],
+        "labels": [
+          {
+            "name": "semantics",
+            "color": "fbca04",
+            "description": null
+          },
+          {
+            "name": "discuss",
+            "color": "e28988",
+            "description": ""
+          },
+          {
+            "name": "needs-data",
+            "color": "f9a7d8",
+            "description": ""
+          }
+        ],
+        "milestone": null,
+        "state_reason": "completed",
+        "comments": 30,
+        "created_at": "2016-07-26T14:36:50Z",
+        "updated_at": "2019-10-28T21:57:47Z",
+        "closed_at": "2019-10-28T21:57:47Z",
+        "display_url": "https://github.com/httpwg/http-core/issues/16",
+        "display_title": "Trailers"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 320513541,
+      "created_at": "2017-08-06T15:24:01Z",
+      "updated_at": "2017-08-06T15:26:37Z",
+      "author": "mnot",
+      "body": "I wonder whether it would be best to add something like:\r\n\r\n> A header field MUST NOT appear in trailers unless its definition allows it. Receiving implementations MUST ignore header fields appearing in trailers when their definitions do not allow it.\r\n\r\n... with an appropriate column in the header field registry to record this. I don't think this would break any existing implementations, because trailers are so seldom used right now, and I think there's a strong argument that this is the case anyway; the consuming application has to expect something in trailers to act upon it. ",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-320513541",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-320513541",
+        "body": "I wonder whether it would be best to add something like:\r\n\r\n> A header field MUST NOT appear in trailers unless its definition allows it. Receiving implementations MUST ignore header fields appearing in trailers when their definitions do not allow it.\r\n\r\n... with an appropriate column in the header field registry to record this. I don't think this would break any existing implementations, because trailers are so seldom used right now, and I think there's a strong argument that this is the case anyway; the consuming application has to expect something in trailers to act upon it. ",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 320513541,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2017-08-06T15:24:01Z",
+        "updated_at": "2017-08-06T15:26:37Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">I wonder whether it would be best to add something like:</p>\n<blockquote>\n<p dir=\"auto\">A header field MUST NOT appear in trailers unless its definition allows it. Receiving implementations MUST ignore header fields appearing in trailers when their definitions do not allow it.</p>\n</blockquote>\n<p dir=\"auto\">... with an appropriate column in the header field registry to record this. I don't think this would break any existing implementations, because trailers are so seldom used right now, and I think there's a strong argument that this is the case anyway; the consuming application has to expect something in trailers to act upon it.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 320587180,
+      "created_at": "2017-08-07T07:13:52Z",
+      "updated_at": "2017-08-07T07:13:52Z",
+      "author": "annevk",
+      "body": "Can we differentiate between what is processed and what is exposed to APIs? I think we should expose the headers to APIs still and let consumers of those make their own choice.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-320587180",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-320587180",
+        "body": "Can we differentiate between what is processed and what is exposed to APIs? I think we should expose the headers to APIs still and let consumers of those make their own choice.",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 320587180,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2017-08-07T07:13:52Z",
+        "updated_at": "2017-08-07T07:13:52Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Can we differentiate between what is processed and what is exposed to APIs? I think we should expose the headers to APIs still and let consumers of those make their own choice.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 320587821,
+      "created_at": "2017-08-07T07:17:35Z",
+      "updated_at": "2017-08-07T07:17:35Z",
+      "author": "mnot",
+      "body": "Yep, I was thinking that too. It's really hard for a generic implementation to know the semantics of individual headers. For ones that the implementation *does* look at, however (e.g., caching headers), it should pay attention. \r\n\r\nThis is really just clarifying current behaviour, I think.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-320587821",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-320587821",
+        "body": "Yep, I was thinking that too. It's really hard for a generic implementation to know the semantics of individual headers. For ones that the implementation *does* look at, however (e.g., caching headers), it should pay attention. \r\n\r\nThis is really just clarifying current behaviour, I think.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 320587821,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2017-08-07T07:17:35Z",
+        "updated_at": "2017-08-07T07:17:35Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Yep, I was thinking that too. It's really hard for a generic implementation to know the semantics of individual headers. For ones that the implementation <em>does</em> look at, however (e.g., caching headers), it should pay attention.</p>\n<p dir=\"auto\">This is really just clarifying current behaviour, I think.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 332007004,
+      "created_at": "2017-09-25T20:45:43Z",
+      "updated_at": "2017-09-25T20:45:43Z",
+      "author": "royfielding",
+      "body": "I don't think that is helpful.  First, nobody reads header field definitions. Second, servers will not differentiate the processing of extension fields according to their extension semantics, since they don't know the semantics.\r\n\r\nIn any case, we can't assume the client is a browser and the server is a website; that's not the scope of HTTP. When a use case is more limited, an API, media type, or specific application of HTTP may choose to exclude or otherwise narrow the use of trailers. This doesn't prevent them from being used in other contexts.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-332007004",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-332007004",
+        "body": "I don't think that is helpful.  First, nobody reads header field definitions. Second, servers will not differentiate the processing of extension fields according to their extension semantics, since they don't know the semantics.\r\n\r\nIn any case, we can't assume the client is a browser and the server is a website; that's not the scope of HTTP. When a use case is more limited, an API, media type, or specific application of HTTP may choose to exclude or otherwise narrow the use of trailers. This doesn't prevent them from being used in other contexts.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 332007004,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2017-09-25T20:45:43Z",
+        "updated_at": "2017-09-25T20:45:43Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">I don't think that is helpful.  First, nobody reads header field definitions. Second, servers will not differentiate the processing of extension fields according to their extension semantics, since they don't know the semantics.</p>\n<p dir=\"auto\">In any case, we can't assume the client is a browser and the server is a website; that's not the scope of HTTP. When a use case is more limited, an API, media type, or specific application of HTTP may choose to exclude or otherwise narrow the use of trailers. This doesn't prevent them from being used in other contexts.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 363971155,
+      "created_at": "2018-02-08T01:24:49Z",
+      "updated_at": "2018-02-08T01:24:49Z",
+      "author": "mnot",
+      "body": "Roy, what we're trying to avoid is the assumption that headers and trailers are semantically equivalent (which 7230 heavily implies), mostly for the benefit of senders. The requirements proposed above aren't intended to be targeted at generic HTTP software.\r\n\r\nHow about:\r\n\r\n> When a message is generated, a header field MUST NOT be included in trailers unless explicitly allowed by its definition. When consuming messages, recipients MUST ignore header fields appearing in trailers if their definitions do not allow it. Note that these requirements apply to the party actually responsible for generating or consuming the header in the implementation; it does not imply that a generic implementation is responsible for filtering trailers.\r\n",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-363971155",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-363971155",
+        "body": "Roy, what we're trying to avoid is the assumption that headers and trailers are semantically equivalent (which 7230 heavily implies), mostly for the benefit of senders. The requirements proposed above aren't intended to be targeted at generic HTTP software.\r\n\r\nHow about:\r\n\r\n> When a message is generated, a header field MUST NOT be included in trailers unless explicitly allowed by its definition. When consuming messages, recipients MUST ignore header fields appearing in trailers if their definitions do not allow it. Note that these requirements apply to the party actually responsible for generating or consuming the header in the implementation; it does not imply that a generic implementation is responsible for filtering trailers.\r\n",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 363971155,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-02-08T01:24:49Z",
+        "updated_at": "2018-02-08T01:24:49Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Roy, what we're trying to avoid is the assumption that headers and trailers are semantically equivalent (which 7230 heavily implies), mostly for the benefit of senders. The requirements proposed above aren't intended to be targeted at generic HTTP software.</p>\n<p dir=\"auto\">How about:</p>\n<blockquote>\n<p dir=\"auto\">When a message is generated, a header field MUST NOT be included in trailers unless explicitly allowed by its definition. When consuming messages, recipients MUST ignore header fields appearing in trailers if their definitions do not allow it. Note that these requirements apply to the party actually responsible for generating or consuming the header in the implementation; it does not imply that a generic implementation is responsible for filtering trailers.</p>\n</blockquote>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 428594461,
+      "created_at": "2018-10-10T14:29:17Z",
+      "updated_at": "2018-10-10T14:29:17Z",
+      "author": "reschke",
+      "body": "WFM.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-428594461",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-428594461",
+        "body": "WFM.",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 428594461,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-10T14:29:17Z",
+        "updated_at": "2018-10-10T14:29:17Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">WFM.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 428697747,
+      "created_at": "2018-10-10T19:17:51Z",
+      "updated_at": "2018-10-10T19:17:51Z",
+      "author": "royfielding",
+      "body": "> How about:\r\n> \r\n> > When a message is generated, a header field MUST NOT be included in trailers unless explicitly allowed by its definition. When consuming messages, recipients MUST ignore header fields appearing in trailers if their definitions do not allow it. Note that these requirements apply to the party actually responsible for generating or consuming the header in the implementation; it does not imply that a generic implementation is responsible for filtering trailers.\r\n\r\nThe phrasing is important and shouldn't diverge from our existing forms.\r\n\r\n> A sender MUST NOT generate a trailer field having the same name as a header field that is not defined as being allowed in trailers. A recipient that processes a trailer field for conversion to a corresponding header field MUST ignore and discard any such fields that are not known by the recipient to be allowed in trailers (by definition). Hence, extension fields that are not understood by the recipient are discarded rather than risk trailer fields being abused to bypass filtering or routing by header field values.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-428697747",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-428697747",
+        "body": "> How about:\r\n> \r\n> > When a message is generated, a header field MUST NOT be included in trailers unless explicitly allowed by its definition. When consuming messages, recipients MUST ignore header fields appearing in trailers if their definitions do not allow it. Note that these requirements apply to the party actually responsible for generating or consuming the header in the implementation; it does not imply that a generic implementation is responsible for filtering trailers.\r\n\r\nThe phrasing is important and shouldn't diverge from our existing forms.\r\n\r\n> A sender MUST NOT generate a trailer field having the same name as a header field that is not defined as being allowed in trailers. A recipient that processes a trailer field for conversion to a corresponding header field MUST ignore and discard any such fields that are not known by the recipient to be allowed in trailers (by definition). Hence, extension fields that are not understood by the recipient are discarded rather than risk trailer fields being abused to bypass filtering or routing by header field values.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 428697747,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-10T19:17:51Z",
+        "updated_at": "2018-10-10T19:17:51Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">How about:</p>\n<blockquote>\n<p dir=\"auto\">When a message is generated, a header field MUST NOT be included in trailers unless explicitly allowed by its definition. When consuming messages, recipients MUST ignore header fields appearing in trailers if their definitions do not allow it. Note that these requirements apply to the party actually responsible for generating or consuming the header in the implementation; it does not imply that a generic implementation is responsible for filtering trailers.</p>\n</blockquote>\n</blockquote>\n<p dir=\"auto\">The phrasing is important and shouldn't diverge from our existing forms.</p>\n<blockquote>\n<p dir=\"auto\">A sender MUST NOT generate a trailer field having the same name as a header field that is not defined as being allowed in trailers. A recipient that processes a trailer field for conversion to a corresponding header field MUST ignore and discard any such fields that are not known by the recipient to be allowed in trailers (by definition). Hence, extension fields that are not understood by the recipient are discarded rather than risk trailer fields being abused to bypass filtering or routing by header field values.</p>\n</blockquote>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 428841285,
+      "created_at": "2018-10-11T06:51:20Z",
+      "updated_at": "2018-10-11T06:51:20Z",
+      "author": "annevk",
+      "body": "What is a recipient?\r\n\r\nIn browsers at least there's the low-level HTTP library that's the initial recipient, then there's something akin to what Fetch describes, which is what most features would use, and then there's various APIs such as `<img>` or `fetch()` which is what web applications would end up using.\r\n\r\nCurrently `fetch()` is described in such a way as to expose trailers as a separate field on `Response` objects, assuming none of them get discarded at a lower layer. Nobody has thus far implemented that so we will likely drop it, but I'd still like to know what the architecture should be if it ever came back.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-428841285",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-428841285",
+        "body": "What is a recipient?\r\n\r\nIn browsers at least there's the low-level HTTP library that's the initial recipient, then there's something akin to what Fetch describes, which is what most features would use, and then there's various APIs such as `<img>` or `fetch()` which is what web applications would end up using.\r\n\r\nCurrently `fetch()` is described in such a way as to expose trailers as a separate field on `Response` objects, assuming none of them get discarded at a lower layer. Nobody has thus far implemented that so we will likely drop it, but I'd still like to know what the architecture should be if it ever came back.",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 428841285,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-11T06:51:20Z",
+        "updated_at": "2018-10-11T06:51:20Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">What is a recipient?</p>\n<p dir=\"auto\">In browsers at least there's the low-level HTTP library that's the initial recipient, then there's something akin to what Fetch describes, which is what most features would use, and then there's various APIs such as <code class=\"notranslate\">&lt;img&gt;</code> or <code class=\"notranslate\">fetch()</code> which is what web applications would end up using.</p>\n<p dir=\"auto\">Currently <code class=\"notranslate\">fetch()</code> is described in such a way as to expose trailers as a separate field on <code class=\"notranslate\">Response</code> objects, assuming none of them get discarded at a lower layer. Nobody has thus far implemented that so we will likely drop it, but I'd still like to know what the architecture should be if it ever came back.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 429107894,
+      "created_at": "2018-10-11T20:31:38Z",
+      "updated_at": "2018-10-11T20:31:38Z",
+      "author": "carl-mastrangelo",
+      "body": "> Nobody has thus far implemented that so we will likely drop it, but I'd still like to know what the architecture should be if it ever came back.\r\n\r\nThis is really a shame, and was one of the features I was hoping to use.  I can't speak for what the standard should say, but my own usage (gRPC) would treat trailers as a key-value list not treated specially by the browser (or any other intermediaries).  That means they only have meaning  (from the browser POV) to the JS applications, not anything else.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429107894",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429107894",
+        "body": "> Nobody has thus far implemented that so we will likely drop it, but I'd still like to know what the architecture should be if it ever came back.\r\n\r\nThis is really a shame, and was one of the features I was hoping to use.  I can't speak for what the standard should say, but my own usage (gRPC) would treat trailers as a key-value list not treated specially by the browser (or any other intermediaries).  That means they only have meaning  (from the browser POV) to the JS applications, not anything else.",
+        "user": {
+          "login": "carl-mastrangelo",
+          "name": "carl-mastrangelo",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/8943572?v=4",
+          "id": 8943572
+        },
+        "id": 429107894,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-11T20:31:38Z",
+        "updated_at": "2018-10-11T20:31:38Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">Nobody has thus far implemented that so we will likely drop it, but I'd still like to know what the architecture should be if it ever came back.</p>\n</blockquote>\n<p dir=\"auto\">This is really a shame, and was one of the features I was hoping to use.  I can't speak for what the standard should say, but my own usage (gRPC) would treat trailers as a key-value list not treated specially by the browser (or any other intermediaries).  That means they only have meaning  (from the browser POV) to the JS applications, not anything else.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 429128430,
+      "created_at": "2018-10-11T21:40:25Z",
+      "updated_at": "2018-10-11T21:40:25Z",
+      "author": "royfielding",
+      "body": "A _recipient_ is the role associated with anyone/anything receiving the message (as opposed to sending a message). Which API is involved cannot matter for a messaging protocol. However, the reason I narrow the scope to the convoluted \"that processes a trailer field for conversion to a corresponding header field\" is because this requirement only matters for code that takes a trailer field and merges it with a set of header fields. It would not apply to code that keeps headers and trailers as separate tables.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429128430",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429128430",
+        "body": "A _recipient_ is the role associated with anyone/anything receiving the message (as opposed to sending a message). Which API is involved cannot matter for a messaging protocol. However, the reason I narrow the scope to the convoluted \"that processes a trailer field for conversion to a corresponding header field\" is because this requirement only matters for code that takes a trailer field and merges it with a set of header fields. It would not apply to code that keeps headers and trailers as separate tables.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 429128430,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-11T21:40:25Z",
+        "updated_at": "2018-10-11T21:40:25Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">A <em>recipient</em> is the role associated with anyone/anything receiving the message (as opposed to sending a message). Which API is involved cannot matter for a messaging protocol. However, the reason I narrow the scope to the convoluted \"that processes a trailer field for conversion to a corresponding header field\" is because this requirement only matters for code that takes a trailer field and merges it with a set of header fields. It would not apply to code that keeps headers and trailers as separate tables.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 429207733,
+      "created_at": "2018-10-12T05:22:31Z",
+      "updated_at": "2018-10-12T05:22:31Z",
+      "author": "mnot",
+      "body": "> A sender MUST NOT generate a trailer field having the same name as a header field that is not defined as being allowed in trailers.\r\n\r\nWhat's the import of \"having the same name as a header field\"? It seems to imply that there are two separate name spaces for headers and trailers, which is surprising to me.\r\n\r\n",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429207733",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429207733",
+        "body": "> A sender MUST NOT generate a trailer field having the same name as a header field that is not defined as being allowed in trailers.\r\n\r\nWhat's the import of \"having the same name as a header field\"? It seems to imply that there are two separate name spaces for headers and trailers, which is surprising to me.\r\n\r\n",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 429207733,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-12T05:22:31Z",
+        "updated_at": "2018-10-12T05:22:31Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">A sender MUST NOT generate a trailer field having the same name as a header field that is not defined as being allowed in trailers.</p>\n</blockquote>\n<p dir=\"auto\">What's the import of \"having the same name as a header field\"? It seems to imply that there are two separate name spaces for headers and trailers, which is surprising to me.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 429227306,
+      "created_at": "2018-10-12T07:09:10Z",
+      "updated_at": "2018-10-12T07:09:10Z",
+      "author": "spaceone",
+      "body": "@mnot there are just some headers which can't be send as a trailer, e.g Transfer-Encoding, Content-Length and Trailer.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429227306",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429227306",
+        "body": "@mnot there are just some headers which can't be send as a trailer, e.g Transfer-Encoding, Content-Length and Trailer.",
+        "user": {
+          "login": "spaceone",
+          "name": "spaceone",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1100188?v=4",
+          "id": 1100188
+        },
+        "id": 429227306,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-12T07:09:10Z",
+        "updated_at": "2018-10-12T07:09:10Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/mnot/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/mnot\">@mnot</a> there are just some headers which can't be send as a trailer, e.g Transfer-Encoding, Content-Length and Trailer.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 429227938,
+      "created_at": "2018-10-12T07:11:59Z",
+      "updated_at": "2018-10-12T07:11:59Z",
+      "author": "mnot",
+      "body": "Sure. I just found that turn of phrase very confusing. I think we can simplify it.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429227938",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429227938",
+        "body": "Sure. I just found that turn of phrase very confusing. I think we can simplify it.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 429227938,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-12T07:11:59Z",
+        "updated_at": "2018-10-12T07:11:59Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Sure. I just found that turn of phrase very confusing. I think we can simplify it.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 429228408,
+      "created_at": "2018-10-12T07:14:07Z",
+      "updated_at": "2018-10-12T07:14:07Z",
+      "author": "spaceone",
+      "body": "Okay :)\r\nBtw, if it's not already answered, I would like that it's explained what a component should do if e.g. the server tells that it has Trailer: xyz but doesn't send them then. Should the whole response then be dropped as invalid. Does it influence security?",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429228408",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429228408",
+        "body": "Okay :)\r\nBtw, if it's not already answered, I would like that it's explained what a component should do if e.g. the server tells that it has Trailer: xyz but doesn't send them then. Should the whole response then be dropped as invalid. Does it influence security?",
+        "user": {
+          "login": "spaceone",
+          "name": "spaceone",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1100188?v=4",
+          "id": 1100188
+        },
+        "id": 429228408,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-12T07:14:07Z",
+        "updated_at": "2018-10-12T07:14:07Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Okay :)<br>\nBtw, if it's not already answered, I would like that it's explained what a component should do if e.g. the server tells that it has Trailer: xyz but doesn't send them then. Should the whole response then be dropped as invalid. Does it influence security?</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 429229910,
+      "created_at": "2018-10-12T07:20:24Z",
+      "updated_at": "2018-10-12T07:20:24Z",
+      "author": "annevk",
+      "body": "@spaceone please file a new issue for that.\r\n\r\n@royfielding thanks, I guess I'm still a bit confused. Generally I would expect trailers not to be merged with headers. They might perhaps end up overriding some functionality, but the initial message parse would just pass data on to a streaming API, which most naturally would expose these as separate fields and not expose trailers as updates to the headers field.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429229910",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-429229910",
+        "body": "@spaceone please file a new issue for that.\r\n\r\n@royfielding thanks, I guess I'm still a bit confused. Generally I would expect trailers not to be merged with headers. They might perhaps end up overriding some functionality, but the initial message parse would just pass data on to a streaming API, which most naturally would expose these as separate fields and not expose trailers as updates to the headers field.",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 429229910,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-10-12T07:20:24Z",
+        "updated_at": "2018-10-12T07:20:24Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/spaceone/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/spaceone\">@spaceone</a> please file a new issue for that.</p>\n<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/royfielding/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/royfielding\">@royfielding</a> thanks, I guess I'm still a bit confused. Generally I would expect trailers not to be merged with headers. They might perhaps end up overriding some functionality, but the initial message parse would just pass data on to a streaming API, which most naturally would expose these as separate fields and not expose trailers as updates to the headers field.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 436057023,
+      "created_at": "2018-11-05T22:19:21Z",
+      "updated_at": "2018-11-05T22:19:21Z",
+      "author": "royfielding",
+      "body": "@annevk My original expectation regarding trailers was an attempt to supply the same information as header fields for data that wasn't known at the message start. Making them the same space was both an editorial simplification (we didn't have to define a new space and could reuse the field definitions) and a byproduct of how we expected shared caches to store them for later use. In other words, I expected a shared cache to merge the fields when storing it, since then it could supply that data as normal header fields on later hits that might serve both HTTP/1.0 and HTTP/1.1 clients.\r\n\r\nWith 20 years of hindsight and better awareness of the security issues, I agree we should have just defined them as two different spaces.  I am not sure if we can undo that now.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-436057023",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-436057023",
+        "body": "@annevk My original expectation regarding trailers was an attempt to supply the same information as header fields for data that wasn't known at the message start. Making them the same space was both an editorial simplification (we didn't have to define a new space and could reuse the field definitions) and a byproduct of how we expected shared caches to store them for later use. In other words, I expected a shared cache to merge the fields when storing it, since then it could supply that data as normal header fields on later hits that might serve both HTTP/1.0 and HTTP/1.1 clients.\r\n\r\nWith 20 years of hindsight and better awareness of the security issues, I agree we should have just defined them as two different spaces.  I am not sure if we can undo that now.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 436057023,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-11-05T22:19:21Z",
+        "updated_at": "2018-11-05T22:19:21Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/annevk/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/annevk\">@annevk</a> My original expectation regarding trailers was an attempt to supply the same information as header fields for data that wasn't known at the message start. Making them the same space was both an editorial simplification (we didn't have to define a new space and could reuse the field definitions) and a byproduct of how we expected shared caches to store them for later use. In other words, I expected a shared cache to merge the fields when storing it, since then it could supply that data as normal header fields on later hits that might serve both HTTP/1.0 and HTTP/1.1 clients.</p>\n<p dir=\"auto\">With 20 years of hindsight and better awareness of the security issues, I agree we should have just defined them as two different spaces.  I am not sure if we can undo that now.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 436135684,
+      "created_at": "2018-11-06T05:29:34Z",
+      "updated_at": "2018-11-06T05:29:34Z",
+      "author": "PiotrSikora",
+      "body": "@royfielding I'm not sure if there is too much undoing to do, really, because:\r\n\r\n1. Existing implementations don't merge trailers with headers. AFAIK, none of the browsers support trailers. Apache HTTPD used to merge trailers with headers, but switched to treating them separately a few years ago due to [CVE-2013-5704](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-5704). NGINX only added support for them in the middle of last year (and only for gRPC, not when proxying HTTP/1.1 responses), and it always passes them to the clients as trailers, without any merging.\r\n\r\n2. This is mostly unused feature. The only real-world use case for trailers, that I'm aware of, is gRPC, which sends `grpc-status` trailing status after completed response body.\r\n\r\nTherefore, I think that we should sync with the real-world and split headers and trailers into two different spaces.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-436135684",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-436135684",
+        "body": "@royfielding I'm not sure if there is too much undoing to do, really, because:\r\n\r\n1. Existing implementations don't merge trailers with headers. AFAIK, none of the browsers support trailers. Apache HTTPD used to merge trailers with headers, but switched to treating them separately a few years ago due to [CVE-2013-5704](http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-5704). NGINX only added support for them in the middle of last year (and only for gRPC, not when proxying HTTP/1.1 responses), and it always passes them to the clients as trailers, without any merging.\r\n\r\n2. This is mostly unused feature. The only real-world use case for trailers, that I'm aware of, is gRPC, which sends `grpc-status` trailing status after completed response body.\r\n\r\nTherefore, I think that we should sync with the real-world and split headers and trailers into two different spaces.",
+        "user": {
+          "login": "PiotrSikora",
+          "name": "PiotrSikora",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/190297?v=4",
+          "id": 190297
+        },
+        "id": 436135684,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-11-06T05:29:34Z",
+        "updated_at": "2018-11-06T05:29:34Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/royfielding/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/royfielding\">@royfielding</a> I'm not sure if there is too much undoing to do, really, because:</p>\n<ol dir=\"auto\">\n<li>\n<p dir=\"auto\">Existing implementations don't merge trailers with headers. AFAIK, none of the browsers support trailers. Apache HTTPD used to merge trailers with headers, but switched to treating them separately a few years ago due to <a href=\"http://cve.mitre.org/cgi-bin/cvename.cgi?name=CVE-2013-5704\" rel=\"nofollow\">CVE-2013-5704</a>. NGINX only added support for them in the middle of last year (and only for gRPC, not when proxying HTTP/1.1 responses), and it always passes them to the clients as trailers, without any merging.</p>\n</li>\n<li>\n<p dir=\"auto\">This is mostly unused feature. The only real-world use case for trailers, that I'm aware of, is gRPC, which sends <code class=\"notranslate\">grpc-status</code> trailing status after completed response body.</p>\n</li>\n</ol>\n<p dir=\"auto\">Therefore, I think that we should sync with the real-world and split headers and trailers into two different spaces.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 436148261,
+      "created_at": "2018-11-06T06:47:00Z",
+      "updated_at": "2018-11-06T06:47:00Z",
+      "author": "mcmanus",
+      "body": "server-timings also uses http trailers successfully.\r\n\r\nLike Piotr mentions, the http trailer is used to populate the server-timing information but is not merged with the header information for security and sanity reasons.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-436148261",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-436148261",
+        "body": "server-timings also uses http trailers successfully.\r\n\r\nLike Piotr mentions, the http trailer is used to populate the server-timing information but is not merged with the header information for security and sanity reasons.",
+        "user": {
+          "login": "mcmanus",
+          "name": "mcmanus",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/260531?v=4",
+          "id": 260531
+        },
+        "id": 436148261,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-11-06T06:47:00Z",
+        "updated_at": "2018-11-06T06:47:00Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">server-timings also uses http trailers successfully.</p>\n<p dir=\"auto\">Like Piotr mentions, the http trailer is used to populate the server-timing information but is not merged with the header information for security and sanity reasons.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 437743996,
+      "created_at": "2018-11-12T03:46:04Z",
+      "updated_at": "2018-11-12T03:46:04Z",
+      "author": "mnot",
+      "body": "Discussed in Bangkok; result was \"improve wording.\"",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-437743996",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-437743996",
+        "body": "Discussed in Bangkok; result was \"improve wording.\"",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 437743996,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-11-12T03:46:04Z",
+        "updated_at": "2018-11-12T03:46:04Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Discussed in Bangkok; result was \"improve wording.\"</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 442695141,
+      "created_at": "2018-11-29T03:39:05Z",
+      "updated_at": "2018-11-29T03:39:05Z",
+      "author": "mnot",
+      "body": "Friendly edit to Roy's suggestion:\r\n\r\n> A sender MUST NOT generate a trailer field when that field is not explicitly defined as being allowed in trailers. A recipient converting a message's trailer fields into header fields MUST ignore and discard any such fields that are not known by them to be explicitly allowed in trailers (by definition). Hence, trailer fields that are not understood by the recipient are discarded, thereby avoiding the risk of their being a means of bypassing controls on header fields.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-442695141",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-442695141",
+        "body": "Friendly edit to Roy's suggestion:\r\n\r\n> A sender MUST NOT generate a trailer field when that field is not explicitly defined as being allowed in trailers. A recipient converting a message's trailer fields into header fields MUST ignore and discard any such fields that are not known by them to be explicitly allowed in trailers (by definition). Hence, trailer fields that are not understood by the recipient are discarded, thereby avoiding the risk of their being a means of bypassing controls on header fields.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 442695141,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-11-29T03:39:05Z",
+        "updated_at": "2018-11-29T03:39:05Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Friendly edit to Roy's suggestion:</p>\n<blockquote>\n<p dir=\"auto\">A sender MUST NOT generate a trailer field when that field is not explicitly defined as being allowed in trailers. A recipient converting a message's trailer fields into header fields MUST ignore and discard any such fields that are not known by them to be explicitly allowed in trailers (by definition). Hence, trailer fields that are not understood by the recipient are discarded, thereby avoiding the risk of their being a means of bypassing controls on header fields.</p>\n</blockquote>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 443152912,
+      "created_at": "2018-11-30T09:59:42Z",
+      "updated_at": "2018-11-30T09:59:42Z",
+      "author": "annevk",
+      "body": "Unless I'm missing something that still leaves the issue unaddressed. Are implementations allowed to maintain trailers separately from headers? (Note that per @mcmanus's comment they already do.) Can something \"downstream\" from HTTP require that?",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-443152912",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-443152912",
+        "body": "Unless I'm missing something that still leaves the issue unaddressed. Are implementations allowed to maintain trailers separately from headers? (Note that per @mcmanus's comment they already do.) Can something \"downstream\" from HTTP require that?",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 443152912,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-11-30T09:59:42Z",
+        "updated_at": "2018-11-30T09:59:42Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Unless I'm missing something that still leaves the issue unaddressed. Are implementations allowed to maintain trailers separately from headers? (Note that per <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/mcmanus/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/mcmanus\">@mcmanus</a>'s comment they already do.) Can something \"downstream\" from HTTP require that?</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 443474370,
+      "created_at": "2018-12-02T02:04:20Z",
+      "updated_at": "2018-12-02T02:04:20Z",
+      "author": "mnot",
+      "body": "I think implementations are free to consider them separate, but they have to understand that somewhere in the chain, an intermediary may have collapsed trailers into headers -- so if something depends on a particular field showing up in headers, they're going to be disappointed. ",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-443474370",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-443474370",
+        "body": "I think implementations are free to consider them separate, but they have to understand that somewhere in the chain, an intermediary may have collapsed trailers into headers -- so if something depends on a particular field showing up in headers, they're going to be disappointed. ",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 443474370,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-12-02T02:04:20Z",
+        "updated_at": "2018-12-02T02:04:20Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">I think implementations are free to consider them separate, but they have to understand that somewhere in the chain, an intermediary may have collapsed trailers into headers -- so if something depends on a particular field showing up in headers, they're going to be disappointed.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 444055593,
+      "created_at": "2018-12-04T10:43:43Z",
+      "updated_at": "2018-12-04T10:43:43Z",
+      "author": "annevk",
+      "body": "Hmm, I guess as long as that's true it's better to not support them in clients at all, to prevent that kind of thing from messing with application security.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-444055593",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-444055593",
+        "body": "Hmm, I guess as long as that's true it's better to not support them in clients at all, to prevent that kind of thing from messing with application security.",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 444055593,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-12-04T10:43:43Z",
+        "updated_at": "2018-12-04T10:43:43Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Hmm, I guess as long as that's true it's better to not support them in clients at all, to prevent that kind of thing from messing with application security.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 445135234,
+      "created_at": "2018-12-07T06:21:02Z",
+      "updated_at": "2018-12-07T06:21:02Z",
+      "author": "mnot",
+      "body": "How do you get there, Anne? How would this \"mess with application security\"?",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-445135234",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-445135234",
+        "body": "How do you get there, Anne? How would this \"mess with application security\"?",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 445135234,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-12-07T06:21:02Z",
+        "updated_at": "2018-12-07T06:21:02Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">How do you get there, Anne? How would this \"mess with application security\"?</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 445245125,
+      "created_at": "2018-12-07T14:15:38Z",
+      "updated_at": "2018-12-07T14:15:38Z",
+      "author": "annevk",
+      "body": "Right, for what I'm worried about it doesn't really matter if browsers implement it or not, it's mostly intermediaries that might do such combining naïvely. E.g., if they put a `Content-Type` in a trailer block in the header block. Still, browsers not supporting them might make it more likely that this feature goes away.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-445245125",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-445245125",
+        "body": "Right, for what I'm worried about it doesn't really matter if browsers implement it or not, it's mostly intermediaries that might do such combining naïvely. E.g., if they put a `Content-Type` in a trailer block in the header block. Still, browsers not supporting them might make it more likely that this feature goes away.",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 445245125,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-12-07T14:15:38Z",
+        "updated_at": "2018-12-07T14:15:38Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Right, for what I'm worried about it doesn't really matter if browsers implement it or not, it's mostly intermediaries that might do such combining naïvely. E.g., if they put a <code class=\"notranslate\">Content-Type</code> in a trailer block in the header block. Still, browsers not supporting them might make it more likely that this feature goes away.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 445405090,
+      "created_at": "2018-12-07T23:57:07Z",
+      "updated_at": "2018-12-07T23:57:07Z",
+      "author": "mnot",
+      "body": "If someone designs a field that *has* to be in the trailer, and is somehow insecure if it's promoted into a header by an intermediary, they're going to have a bad time (because intermediaries are allowed to fold all trailers into headers).\r\n\r\nMore generally, if someone designs a field that is allowed to be in a trailer and they depend on it being available there end-to-end, they're going to have a bad time. `TE` might give them some help here, though (see #18).\r\n\r\nIf someone puts a header that doesn't explicitly say it's allowed in trailers into trailers, they're going to have a bad time (because if it arrives at the other end, someone may not be looking for it there -- i.e., trailers are *not always* automatically folded into headers).\r\n\r\nAIUI Firefox already supports `Server-Timing` in trailers, and that works well for its use case. It doesn't have any of the bad interactions above.\r\n\r\nThere are other specific cases where a browser could make a decision about whether or not it supports trailers for a header that it processes -- e.g., `ETag` is asked for once in a while (so that a server can compute an identifier based upon the body without buffering it). \r\n\r\nI think that browsers can also expose trailers in an API safely, provided that they're not automatically collapsed into headers. That said, the constraints above still apply to the people using them -- and we definitely need to do a better job documenting them.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-445405090",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-445405090",
+        "body": "If someone designs a field that *has* to be in the trailer, and is somehow insecure if it's promoted into a header by an intermediary, they're going to have a bad time (because intermediaries are allowed to fold all trailers into headers).\r\n\r\nMore generally, if someone designs a field that is allowed to be in a trailer and they depend on it being available there end-to-end, they're going to have a bad time. `TE` might give them some help here, though (see #18).\r\n\r\nIf someone puts a header that doesn't explicitly say it's allowed in trailers into trailers, they're going to have a bad time (because if it arrives at the other end, someone may not be looking for it there -- i.e., trailers are *not always* automatically folded into headers).\r\n\r\nAIUI Firefox already supports `Server-Timing` in trailers, and that works well for its use case. It doesn't have any of the bad interactions above.\r\n\r\nThere are other specific cases where a browser could make a decision about whether or not it supports trailers for a header that it processes -- e.g., `ETag` is asked for once in a while (so that a server can compute an identifier based upon the body without buffering it). \r\n\r\nI think that browsers can also expose trailers in an API safely, provided that they're not automatically collapsed into headers. That said, the constraints above still apply to the people using them -- and we definitely need to do a better job documenting them.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 445405090,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-12-07T23:57:07Z",
+        "updated_at": "2018-12-07T23:57:07Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">If someone designs a field that <em>has</em> to be in the trailer, and is somehow insecure if it's promoted into a header by an intermediary, they're going to have a bad time (because intermediaries are allowed to fold all trailers into headers).</p>\n<p dir=\"auto\">More generally, if someone designs a field that is allowed to be in a trailer and they depend on it being available there end-to-end, they're going to have a bad time. <code class=\"notranslate\">TE</code> might give them some help here, though (see <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"168287043\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/18\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/18/hovercard\" href=\"https://github.com/httpwg/http-core/issues/18\">#18</a>).</p>\n<p dir=\"auto\">If someone puts a header that doesn't explicitly say it's allowed in trailers into trailers, they're going to have a bad time (because if it arrives at the other end, someone may not be looking for it there -- i.e., trailers are <em>not always</em> automatically folded into headers).</p>\n<p dir=\"auto\">AIUI Firefox already supports <code class=\"notranslate\">Server-Timing</code> in trailers, and that works well for its use case. It doesn't have any of the bad interactions above.</p>\n<p dir=\"auto\">There are other specific cases where a browser could make a decision about whether or not it supports trailers for a header that it processes -- e.g., <code class=\"notranslate\">ETag</code> is asked for once in a while (so that a server can compute an identifier based upon the body without buffering it).</p>\n<p dir=\"auto\">I think that browsers can also expose trailers in an API safely, provided that they're not automatically collapsed into headers. That said, the constraints above still apply to the people using them -- and we definitely need to do a better job documenting them.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 445451588,
+      "created_at": "2018-12-08T11:16:06Z",
+      "updated_at": "2018-12-08T11:16:06Z",
+      "author": "annevk",
+      "body": "Thanks, I think given this the API is rather tricky to expose, as you cannot depend on there not being intermediaries in the wild, so your application might end up failing for a small number of users without that being very visible, but I'll follow-up in #18.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-445451588",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-445451588",
+        "body": "Thanks, I think given this the API is rather tricky to expose, as you cannot depend on there not being intermediaries in the wild, so your application might end up failing for a small number of users without that being very visible, but I'll follow-up in #18.",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 445451588,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2018-12-08T11:16:06Z",
+        "updated_at": "2018-12-08T11:16:06Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Thanks, I think given this the API is rather tricky to expose, as you cannot depend on there not being intermediaries in the wild, so your application might end up failing for a small number of users without that being very visible, but I'll follow-up in <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"168287043\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/18\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/18/hovercard\" href=\"https://github.com/httpwg/http-core/issues/18\">#18</a>.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 519282470,
+      "created_at": "2019-08-07T21:51:43Z",
+      "updated_at": "2019-08-07T21:51:43Z",
+      "author": "royfielding",
+      "body": "Going back to the core issue of trailers overriding headers, we should first decide whether we continue to recommend/allow trailer fields to be merged with headers. If not, we should actually specify that! None of the changes in #219 are necessary if merging is not allowed.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-519282470",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-519282470",
+        "body": "Going back to the core issue of trailers overriding headers, we should first decide whether we continue to recommend/allow trailer fields to be merged with headers. If not, we should actually specify that! None of the changes in #219 are necessary if merging is not allowed.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 519282470,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-08-07T21:51:43Z",
+        "updated_at": "2019-08-07T21:51:43Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Going back to the core issue of trailers overriding headers, we should first decide whether we continue to recommend/allow trailer fields to be merged with headers. If not, we should actually specify that! None of the changes in <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"432419772\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/219\" data-hovercard-type=\"pull_request\" data-hovercard-url=\"/httpwg/http-core/pull/219/hovercard\" href=\"https://github.com/httpwg/http-core/pull/219\">#219</a> are necessary if merging is not allowed.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 519556233,
+      "created_at": "2019-08-08T15:00:01Z",
+      "updated_at": "2019-08-08T15:00:01Z",
+      "author": "annevk",
+      "body": "It'd be amazing if we could agree that merging is not allowed and they're essentially a separate member of the response to be processed independently. I think that would increase robustness of the whole setup quite a bit.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-519556233",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-519556233",
+        "body": "It'd be amazing if we could agree that merging is not allowed and they're essentially a separate member of the response to be processed independently. I think that would increase robustness of the whole setup quite a bit.",
+        "user": {
+          "login": "annevk",
+          "name": "annevk",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1544111?v=4",
+          "id": 1544111
+        },
+        "id": 519556233,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-08-08T15:00:01Z",
+        "updated_at": "2019-08-08T15:00:01Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">It'd be amazing if we could agree that merging is not allowed and they're essentially a separate member of the response to be processed independently. I think that would increase robustness of the whole setup quite a bit.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:16",
+      "record_id": 526995952,
+      "created_at": "2019-09-02T04:20:05Z",
+      "updated_at": "2019-09-02T04:20:05Z",
+      "author": "mnot",
+      "body": "I think we'd still want to say:\r\n\r\n> A sender &MUST-NOT; generate a trailer field when that field is not explicitly defined as being allowed in trailers.\r\n\r\n... and probably add that older implementations might still merge them, so recipients SHOULD disregard headers that are only defined to appear in trailers.\r\n\r\nAs to whether we should do it -- I doubt that merging is widely implemented in pure intermediaries, since it would require buffering the message. However, I wonder whether it is in proxy/caches; I'll do some testing.",
+      "html_url": "https://github.com/httpwg/http-core/issues/16#issuecomment-526995952",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/16#issuecomment-526995952",
+        "body": "I think we'd still want to say:\r\n\r\n> A sender &MUST-NOT; generate a trailer field when that field is not explicitly defined as being allowed in trailers.\r\n\r\n... and probably add that older implementations might still merge them, so recipients SHOULD disregard headers that are only defined to appear in trailers.\r\n\r\nAs to whether we should do it -- I doubt that merging is widely implemented in pure intermediaries, since it would require buffering the message. However, I wonder whether it is in proxy/caches; I'll do some testing.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 526995952,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-09-02T04:20:05Z",
+        "updated_at": "2019-09-02T04:20:05Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">I think we'd still want to say:</p>\n<blockquote>\n<p dir=\"auto\">A sender &amp;MUST-NOT; generate a trailer field when that field is not explicitly defined as being allowed in trailers.</p>\n</blockquote>\n<p dir=\"auto\">... and probably add that older implementations might still merge them, so recipients SHOULD disregard headers that are only defined to appear in trailers.</p>\n<p dir=\"auto\">As to whether we should do it -- I doubt that merging is widely implemented in pure intermediaries, since it would require buffering the message. However, I wonder whether it is in proxy/caches; I'll do some testing.</p>"
+      }
+    },
+    {
+      "record_type": "pull_request",
+      "source": "pull:219",
+      "record_id": 219,
+      "created_at": "2019-04-12T07:11:10Z",
+      "updated_at": "2019-10-28T21:57:48Z",
+      "merged_at": "2019-10-28T21:57:47Z",
+      "author": "mnot",
+      "title": "Clarify when trailers can be generated",
+      "body": "Fixes #16.",
+      "state": "closed",
+      "html_url": "https://github.com/httpwg/http-core/pull/219"
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 226107264,
+      "created_at": "2019-04-12T14:19:14Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "Hmmm - does't the generic discussion belong into -semantics???",
+      "review": "CHANGES_REQUESTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-226107264",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-226107264",
+        "body": "Hmmm - does't the generic discussion belong into -semantics???",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 226107264,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-04-12T14:19:14Z",
+        "updated_at": null,
+        "review": "CHANGES_REQUESTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Hmmm - does't the generic discussion belong into -semantics???</p>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 482770950,
+      "created_at": "2019-04-13T03:03:46Z",
+      "updated_at": "2019-04-13T03:03:46Z",
+      "author": "mnot",
+      "body": "See #220. ",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-482770950",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-482770950",
+        "body": "See #220. ",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 482770950,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-04-13T03:03:46Z",
+        "updated_at": "2019-04-13T03:03:46Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">See <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"432420947\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/220\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/220/hovercard\" href=\"https://github.com/httpwg/http-core/issues/220\">#220</a>.</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 258693589,
+      "created_at": "2019-07-08T05:33:54Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "Are we planning to add the \"allowed in trailers\" classification to existing header fields?\r\n\r\n",
+      "review": "CHANGES_REQUESTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-258693589",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-258693589",
+        "body": "Are we planning to add the \"allowed in trailers\" classification to existing header fields?\r\n\r\n",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 258693589,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-07-08T05:33:54Z",
+        "updated_at": null,
+        "review": "CHANGES_REQUESTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Are we planning to add the \"allowed in trailers\" classification to existing header fields?</p>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 509087743,
+      "created_at": "2019-07-08T05:48:47Z",
+      "updated_at": "2019-07-08T05:48:47Z",
+      "author": "mnot",
+      "body": "1. Yes; see #220 \r\n2. Only if there's something that can appear in a trailer that isn't currently marked as such.",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509087743",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509087743",
+        "body": "1. Yes; see #220 \r\n2. Only if there's something that can appear in a trailer that isn't currently marked as such.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 509087743,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-07-08T05:48:47Z",
+        "updated_at": "2019-07-08T05:48:47Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<ol dir=\"auto\">\n<li>Yes; see <a class=\"issue-link js-issue-link\" data-error-text=\"Failed to load title\" data-id=\"432420947\" data-permission-text=\"Title is private\" data-url=\"https://github.com/httpwg/http-core/issues/220\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/220/hovercard\" href=\"https://github.com/httpwg/http-core/issues/220\">#220</a></li>\n<li>Only if there's something that can appear in a trailer that isn't currently marked as such.</li>\n</ol>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 509091404,
+      "created_at": "2019-07-08T06:07:13Z",
+      "updated_at": "2019-07-08T06:07:13Z",
+      "author": "reschke",
+      "body": "> Only if there's something that can appear in a trailer that isn't currently marked as such.\r\n\r\nJust checking: with the current PR, we end up with no fields being allowed as trailers, right?",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509091404",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509091404",
+        "body": "> Only if there's something that can appear in a trailer that isn't currently marked as such.\r\n\r\nJust checking: with the current PR, we end up with no fields being allowed as trailers, right?",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 509091404,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-07-08T06:07:13Z",
+        "updated_at": "2019-07-08T06:07:13Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">Only if there's something that can appear in a trailer that isn't currently marked as such.</p>\n</blockquote>\n<p dir=\"auto\">Just checking: with the current PR, we end up with no fields being allowed as trailers, right?</p>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 509097508,
+      "created_at": "2019-07-08T06:33:53Z",
+      "updated_at": "2019-07-08T06:33:53Z",
+      "author": "mnot",
+      "body": "in core specs, yes; if we want to allow some, we could open issues (but personally I'd want to see implementations honouring them, or at least planning to).\r\n\r\nWe probably need to reconcile this with [this comment](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#rfc.comment.3).",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509097508",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509097508",
+        "body": "in core specs, yes; if we want to allow some, we could open issues (but personally I'd want to see implementations honouring them, or at least planning to).\r\n\r\nWe probably need to reconcile this with [this comment](https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#rfc.comment.3).",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 509097508,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-07-08T06:33:53Z",
+        "updated_at": "2019-07-08T06:33:53Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">in core specs, yes; if we want to allow some, we could open issues (but personally I'd want to see implementations honouring them, or at least planning to).</p>\n<p dir=\"auto\">We probably need to reconcile this with <a href=\"https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#rfc.comment.3\" rel=\"nofollow\">this comment</a>.</p>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 509137299,
+      "created_at": "2019-07-08T08:48:12Z",
+      "updated_at": "2019-07-08T08:48:12Z",
+      "author": "reschke",
+      "body": "Would be good to identify at least one and insert the required language. ETag comes to mind.",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509137299",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509137299",
+        "body": "Would be good to identify at least one and insert the required language. ETag comes to mind.",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 509137299,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-07-08T08:48:12Z",
+        "updated_at": "2019-07-08T08:48:12Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Would be good to identify at least one and insert the required language. ETag comes to mind.</p>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 509169750,
+      "created_at": "2019-07-08T10:23:16Z",
+      "updated_at": "2019-07-08T10:23:16Z",
+      "author": "mnot",
+      "body": "Alas, no one does anything with `ETag` in a trailer AFAIK.\r\n\r\n`Server-Timing` is the only example I'm aware of that's actually specified.",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509169750",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509169750",
+        "body": "Alas, no one does anything with `ETag` in a trailer AFAIK.\r\n\r\n`Server-Timing` is the only example I'm aware of that's actually specified.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 509169750,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-07-08T10:23:16Z",
+        "updated_at": "2019-07-08T10:23:16Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Alas, no one does anything with <code class=\"notranslate\">ETag</code> in a trailer AFAIK.</p>\n<p dir=\"auto\"><code class=\"notranslate\">Server-Timing</code> is the only example I'm aware of that's actually specified.</p>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 509172161,
+      "created_at": "2019-07-08T10:31:33Z",
+      "updated_at": "2019-07-08T10:31:33Z",
+      "author": "reschke",
+      "body": "Well. Chicken and egg. Previously it didn't *need* to be specified.\r\n\r\nOf the header fields defined in the core specs, \"Etag\" is the first (and maybe only) that comes to mind to allow in trailers. Thus I'd argue that we should do this now.\r\n",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509172161",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509172161",
+        "body": "Well. Chicken and egg. Previously it didn't *need* to be specified.\r\n\r\nOf the header fields defined in the core specs, \"Etag\" is the first (and maybe only) that comes to mind to allow in trailers. Thus I'd argue that we should do this now.\r\n",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 509172161,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-07-08T10:31:33Z",
+        "updated_at": "2019-07-08T10:31:33Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Well. Chicken and egg. Previously it didn't <em>need</em> to be specified.</p>\n<p dir=\"auto\">Of the header fields defined in the core specs, \"Etag\" is the first (and maybe only) that comes to mind to allow in trailers. Thus I'd argue that we should do this now.</p>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 509172699,
+      "created_at": "2019-07-08T10:33:24Z",
+      "updated_at": "2019-07-08T10:33:24Z",
+      "author": "mnot",
+      "body": "I think we should discuss it with the WG to make sure folks are comfortable with that.\n\n> On 8 Jul 2019, at 8:31 pm, Julian Reschke <notifications@github.com> wrote:\n> \n> Well. Chicken and egg. Previously it didn't need to be specified.\n> \n> Of the header fields defined in the core specs, \"Etag\" is the first (and maybe only) that comes to mind to allow in trailers. Thus I'd argue that we should do this now.\n> \n> —\n> You are receiving this because you authored the thread.\n> Reply to this email directly, view it on GitHub, or mute the thread.\n> \n\n--\nMark Nottingham   https://www.mnot.net/\n\n",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509172699",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509172699",
+        "body": "I think we should discuss it with the WG to make sure folks are comfortable with that.\n\n> On 8 Jul 2019, at 8:31 pm, Julian Reschke <notifications@github.com> wrote:\n> \n> Well. Chicken and egg. Previously it didn't need to be specified.\n> \n> Of the header fields defined in the core specs, \"Etag\" is the first (and maybe only) that comes to mind to allow in trailers. Thus I'd argue that we should do this now.\n> \n> —\n> You are receiving this because you authored the thread.\n> Reply to this email directly, view it on GitHub, or mute the thread.\n> \n\n--\nMark Nottingham   https://www.mnot.net/\n\n",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 509172699,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-07-08T10:33:24Z",
+        "updated_at": "2019-07-08T10:33:24Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<div class=\"email-fragment\">I think we should discuss it with the WG to make sure folks are comfortable with that.</div>\n<span class=\"email-hidden-toggle\"><a href=\"#\">…</a></span><div class=\"email-hidden-reply\">\n<div class=\"email-quoted-reply\"> On 8 Jul 2019, at 8:31 pm, Julian Reschke ***@***.***&gt; wrote:\n\n Well. Chicken and egg. Previously it didn't need to be specified.\n\n Of the header fields defined in the core specs, \"Etag\" is the first (and maybe only) that comes to mind to allow in trailers. Thus I'd argue that we should do this now.\n\n —\n You are receiving this because you authored the thread.\n Reply to this email directly, view it on GitHub, or mute the thread.\n</div>\n<div class=\"email-fragment\"></div>\n<div class=\"email-signature-reply\">--\nMark Nottingham   <a href=\"https://www.mnot.net/\">https://www.mnot.net/</a>\n</div>\n</div>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 509174471,
+      "created_at": "2019-07-08T10:39:41Z",
+      "updated_at": "2019-07-08T10:39:41Z",
+      "author": "reschke",
+      "body": "It think the issue here manifests itself in the issue title: it claims that this is a clarification, while it really is a normative change. Yes, it may reflect reality and be a good change to do, but it *is* a change.\r\n\r\nWe need to summarize this change in the \"Changes\" section, and address the consequences (header fields potentially not allowed in trailers anymore).",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509174471",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-509174471",
+        "body": "It think the issue here manifests itself in the issue title: it claims that this is a clarification, while it really is a normative change. Yes, it may reflect reality and be a good change to do, but it *is* a change.\r\n\r\nWe need to summarize this change in the \"Changes\" section, and address the consequences (header fields potentially not allowed in trailers anymore).",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 509174471,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-07-08T10:39:41Z",
+        "updated_at": "2019-07-08T10:39:41Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">It think the issue here manifests itself in the issue title: it claims that this is a clarification, while it really is a normative change. Yes, it may reflect reality and be a good change to do, but it <em>is</em> a change.</p>\n<p dir=\"auto\">We need to summarize this change in the \"Changes\" section, and address the consequences (header fields potentially not allowed in trailers anymore).</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 272242780,
+      "created_at": "2019-08-07T21:35:24Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-272242780",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-272242780",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 272242780,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-08-07T21:35:24Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 272244539,
+      "created_at": "2019-08-07T21:39:51Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "I think we are losing valuable information here. The first paragraph was added to 7230 because people didn't know what couldn't be used in a trailer. Removing it means that people who are supposedly defining new header fields for this purpose will have to guess whether it is appropriate.",
+      "review": "CHANGES_REQUESTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-272244539",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-272244539",
+        "body": "I think we are losing valuable information here. The first paragraph was added to 7230 because people didn't know what couldn't be used in a trailer. Removing it means that people who are supposedly defining new header fields for this purpose will have to guess whether it is appropriate.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 272244539,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-08-07T21:39:51Z",
+        "updated_at": null,
+        "review": "CHANGES_REQUESTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">I think we are losing valuable information here. The first paragraph was added to 7230 because people didn't know what couldn't be used in a trailer. Removing it means that people who are supposedly defining new header fields for this purpose will have to guess whether it is appropriate.</p>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 536410241,
+      "created_at": "2019-09-30T05:45:42Z",
+      "updated_at": "2019-09-30T05:45:42Z",
+      "author": "mnot",
+      "body": "@royfielding would it address your concern if we added a para that stated why some fields are not allowed as trailers (as per the previous text)?",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-536410241",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-536410241",
+        "body": "@royfielding would it address your concern if we added a para that stated why some fields are not allowed as trailers (as per the previous text)?",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 536410241,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-09-30T05:45:42Z",
+        "updated_at": "2019-09-30T05:45:42Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/royfielding/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/royfielding\">@royfielding</a> would it address your concern if we added a para that stated why some fields are not allowed as trailers (as per the previous text)?</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 304108698,
+      "created_at": "2019-10-18T20:00:39Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-304108698",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-304108698",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 304108698,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-18T20:00:39Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 304175901,
+      "created_at": "2019-10-18T23:23:33Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-304175901",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-304175901",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 304175901,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-18T23:23:33Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 337872375,
+      "created_at": "2019-10-23T06:44:15Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "mnot",
+      "body": "\"In some HTTP versions, additional...\"\r\n\r\nor\r\n\r\n\"In some HTTP versions (e.g., using transfer codings in HTTP/1.1)...\"",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r337872375",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r337872375",
+        "body": "\"In some HTTP versions, additional...\"\r\n\r\nor\r\n\r\n\"In some HTTP versions (e.g., using transfer codings in HTTP/1.1)...\"",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 337872375,
+        "pull_request_review_id": 305662272,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-23T06:44:15Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">\"In some HTTP versions, additional...\"</p>\n<p dir=\"auto\">or</p>\n<p dir=\"auto\">\"In some HTTP versions (e.g., using transfer codings in HTTP/1.1)...\"</p>"
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 337872674,
+      "created_at": "2019-10-23T06:45:18Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "mnot",
+      "body": "\"that might be dynamically generated while the body is being sent\" makes this sentence really wordy. Suggest deleting or moving it.",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r337872674",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r337872674",
+        "body": "\"that might be dynamically generated while the body is being sent\" makes this sentence really wordy. Suggest deleting or moving it.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 337872674,
+        "pull_request_review_id": 305662272,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-23T06:45:18Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">\"that might be dynamically generated while the body is being sent\" makes this sentence really wordy. Suggest deleting or moving it.</p>"
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 337872734,
+      "created_at": "2019-10-23T06:45:33Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "mnot",
+      "body": "New para?",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": 1724,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r337872734",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r337872734",
+        "body": "New para?",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 337872734,
+        "pull_request_review_id": 305662272,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-23T06:45:33Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 1724,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">New para?</p>"
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 337872904,
+      "created_at": "2019-10-23T06:46:14Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "mnot",
+      "body": "Hmm. Is \"overriding\" right? \"conflicting\" seems closer to me...",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r337872904",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r337872904",
+        "body": "Hmm. Is \"overriding\" right? \"conflicting\" seems closer to me...",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 337872904,
+        "pull_request_review_id": 305662272,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-23T06:46:14Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">Hmm. Is \"overriding\" right? \"conflicting\" seems closer to me...</p>"
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 337874013,
+      "created_at": "2019-10-23T06:50:14Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "mnot",
+      "body": "It feels like we should say a little bit more about this; right now we're relying on the reader to infer that some HTTP versions don't support trailers, that intermediaries can drop them, and that some implementations just drop them on the floor. Probably worth including in \"purpose\" above.",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": 1766,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r337874013",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r337874013",
+        "body": "It feels like we should say a little bit more about this; right now we're relying on the reader to infer that some HTTP versions don't support trailers, that intermediaries can drop them, and that some implementations just drop them on the floor. Probably worth including in \"purpose\" above.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 337874013,
+        "pull_request_review_id": 305662272,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-23T06:50:14Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 1766,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">It feels like we should say a little bit more about this; right now we're relying on the reader to infer that some HTTP versions don't support trailers, that intermediaries can drop them, and that some implementations just drop them on the floor. Probably worth including in \"purpose\" above.</p>"
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 337874382,
+      "created_at": "2019-10-23T06:51:32Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "mnot",
+      "body": "`trailer-section` is HTTP/1.1-specific potentially, no? Might be better to just say \"A sender that intends to send one or more trailers...\"",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r337874382",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r337874382",
+        "body": "`trailer-section` is HTTP/1.1-specific potentially, no? Might be better to just say \"A sender that intends to send one or more trailers...\"",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 337874382,
+        "pull_request_review_id": 305662272,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-23T06:51:32Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\"><code class=\"notranslate\">trailer-section</code> is HTTP/1.1-specific potentially, no? Might be better to just say \"A sender that intends to send one or more trailers...\"</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 305662272,
+      "created_at": "2019-10-23T06:52:46Z",
+      "updated_at": null,
+      "author": "mnot",
+      "body": "Looks pretty good; some nits. I'm sure we'll adjust it more in time...",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-305662272",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-305662272",
+        "body": "Looks pretty good; some nits. I'm sure we'll adjust it more in time...",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?u=866c930e985ba2aaa7d4b7963f758df402274dd1&v=4",
+          "id": 74384
+        },
+        "id": 305662272,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-23T06:52:46Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Looks pretty good; some nits. I'm sure we'll adjust it more in time...</p>"
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 545297640,
+      "created_at": "2019-10-23T06:54:41Z",
+      "updated_at": "2019-10-23T06:54:41Z",
+      "author": "mnot",
+      "body": "Also, as I mentioned on the issue, older implementations might still merge trailers, so recipients SHOULD disregard headers that are only defined to appear in trailers.\r\n\r\nMaybe in \"Limitations\"?",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-545297640",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-545297640",
+        "body": "Also, as I mentioned on the issue, older implementations might still merge trailers, so recipients SHOULD disregard headers that are only defined to appear in trailers.\r\n\r\nMaybe in \"Limitations\"?",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 545297640,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-23T06:54:41Z",
+        "updated_at": "2019-10-23T06:54:41Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Also, as I mentioned on the issue, older implementations might still merge trailers, so recipients SHOULD disregard headers that are only defined to appear in trailers.</p>\n<p dir=\"auto\">Maybe in \"Limitations\"?</p>"
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 339250749,
+      "created_at": "2019-10-25T21:47:34Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "royfielding",
+      "body": "yep, first alternative is better because next sentence uses chunked as example.",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": 337872375,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r339250749",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r339250749",
+        "body": "yep, first alternative is better because next sentence uses chunked as example.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 339250749,
+        "pull_request_review_id": 307467645,
+        "in_reply_to_id": 337872375,
+        "created_at": "2019-10-25T21:47:34Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">yep, first alternative is better because next sentence uses chunked as example.</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 307467645,
+      "created_at": "2019-10-25T21:47:34Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307467645",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307467645",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 307467645,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-25T21:47:34Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 339250794,
+      "created_at": "2019-10-25T21:47:47Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "royfielding",
+      "body": "deleted",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": 337872674,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r339250794",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r339250794",
+        "body": "deleted",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 339250794,
+        "pull_request_review_id": 307467712,
+        "in_reply_to_id": 337872674,
+        "created_at": "2019-10-25T21:47:47Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">deleted</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 307467712,
+      "created_at": "2019-10-25T21:47:47Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307467712",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307467712",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 307467712,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-25T21:47:47Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 339251226,
+      "created_at": "2019-10-25T21:49:34Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "royfielding",
+      "body": "it's just 2 sentences and looks better after the above deleted.",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": 1724,
+      "in_reply_to_id": 337872734,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r339251226",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r339251226",
+        "body": "it's just 2 sentences and looks better after the above deleted.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 339251226,
+        "pull_request_review_id": 307468267,
+        "in_reply_to_id": 337872734,
+        "created_at": "2019-10-25T21:49:34Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 1724,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">it's just 2 sentences and looks better after the above deleted.</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 307468267,
+      "created_at": "2019-10-25T21:49:34Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307468267",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307468267",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 307468267,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-25T21:49:34Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 339251781,
+      "created_at": "2019-10-25T21:51:59Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "royfielding",
+      "body": "contradicting",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": 337872904,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r339251781",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r339251781",
+        "body": "contradicting",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 339251781,
+        "pull_request_review_id": 307468973,
+        "in_reply_to_id": 337872904,
+        "created_at": "2019-10-25T21:51:59Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">contradicting</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 307468973,
+      "created_at": "2019-10-25T21:51:59Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307468973",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307468973",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 307468973,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-25T21:51:59Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 339260300,
+      "created_at": "2019-10-25T22:31:13Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "royfielding",
+      "body": "intends to generate, yes.",
+      "review": null,
+      "path": "draft-ietf-httpbis-semantics-latest.xml",
+      "side": "RIGHT",
+      "line": null,
+      "in_reply_to_id": 337874382,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r339260300",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r339260300",
+        "body": "intends to generate, yes.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 339260300,
+        "pull_request_review_id": 307479722,
+        "in_reply_to_id": 337874382,
+        "created_at": "2019-10-25T22:31:13Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": null,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-semantics-latest.xml",
+        "body_html": "<p dir=\"auto\">intends to generate, yes.</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 307479722,
+      "created_at": "2019-10-25T22:31:13Z",
+      "updated_at": null,
+      "author": "royfielding",
+      "body": "",
+      "review": "COMMENTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307479722",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307479722",
+        "body": "",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 307479722,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-25T22:31:13Z",
+        "updated_at": null,
+        "review": "COMMENTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_comment",
+      "source": "pull:219",
+      "record_id": 546751940,
+      "created_at": "2019-10-28T00:33:26Z",
+      "updated_at": "2019-10-28T00:33:26Z",
+      "author": "mnot",
+      "body": "LGTM. @reschke ?",
+      "review": null,
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#issuecomment-546751940",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#issuecomment-546751940",
+        "body": "LGTM. @reschke ?",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 546751940,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-28T00:33:26Z",
+        "updated_at": "2019-10-28T00:33:26Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">LGTM. <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/reschke/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/reschke\">@reschke</a> ?</p>"
+      }
+    },
+    {
+      "record_type": "pr_review_comment",
+      "source": "pull:219",
+      "record_id": 339410255,
+      "created_at": "2019-10-28T05:57:16Z",
+      "updated_at": "2019-10-28T19:35:47Z",
+      "author": "reschke",
+      "body": "s/trailers/trailer fields/",
+      "review": null,
+      "path": "draft-ietf-httpbis-messaging-latest.xml",
+      "side": "RIGHT",
+      "line": 1405,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#discussion_r339410255",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#discussion_r339410255",
+        "body": "s/trailers/trailer fields/",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 339410255,
+        "pull_request_review_id": 307651490,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-28T05:57:16Z",
+        "updated_at": "2019-10-28T19:35:47Z",
+        "review": null,
+        "side": "RIGHT",
+        "line": 1405,
+        "start_line": null,
+        "path": "draft-ietf-httpbis-messaging-latest.xml",
+        "body_html": "<p dir=\"auto\">s/trailers/trailer fields/</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 307651490,
+      "created_at": "2019-10-28T06:09:08Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "We do have a change from \"MUST ignore when forbidden\" to \"MUST NOT send when not allowed\". I think this needs to be recorded as change from 723*. I also think it would be good to identify header fields in the base spec that are actually allowed to be sent, such as ETag.",
+      "review": "CHANGES_REQUESTED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307651490",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-307651490",
+        "body": "We do have a change from \"MUST ignore when forbidden\" to \"MUST NOT send when not allowed\". I think this needs to be recorded as change from 723*. I also think it would be good to identify header fields in the base spec that are actually allowed to be sent, such as ETag.",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 307651490,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-28T06:09:08Z",
+        "updated_at": null,
+        "review": "CHANGES_REQUESTED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">We do have a change from \"MUST ignore when forbidden\" to \"MUST NOT send when not allowed\". I think this needs to be recorded as change from 723*. I also think it would be good to identify header fields in the base spec that are actually allowed to be sent, such as ETag.</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:219",
+      "record_id": 308106008,
+      "created_at": "2019-10-28T19:50:41Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-308106008",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/219#pullrequestreview-308106008",
+        "body": "",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 308106008,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2019-10-28T19:50:41Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "5f4d8069f4087141f4060bae1fc7034619976e77",
+      "created_at": "2019-04-12T07:10:51Z",
+      "updated_at": "2019-04-12T07:10:51Z",
+      "author": "mnot",
+      "body": "Clarify when trailers can be generated\n\nFixes #16.",
+      "commit_id": "5f4d8069f4087141f4060bae1fc7034619976e77",
+      "html_url": "https://github.com/httpwg/http-core/commit/5f4d8069f4087141f4060bae1fc7034619976e77",
+      "raw_event": {
+        "sha": "5f4d8069f4087141f4060bae1fc7034619976e77",
+        "html_url": "https://github.com/httpwg/http-core/commit/5f4d8069f4087141f4060bae1fc7034619976e77",
+        "author": "mnot",
+        "commit_author": {
+          "name": "Mark Nottingham",
+          "email": "mnot@mnot.net",
+          "date": "2019-04-12T07:10:51Z"
+        },
+        "commit_committer": {
+          "name": "Mark Nottingham",
+          "email": "mnot@mnot.net",
+          "date": "2019-04-12T07:10:51Z"
+        },
+        "message": "Clarify when trailers can be generated\n\nFixes #16.",
+        "parents": [
+          "371a7f8ad7eff1e0341e585ede333cfd291a4f40"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "2749ff5b52ff3ceaa58bb299d2e42c0b3659645f",
+      "created_at": "2019-04-12T14:15:03Z",
+      "updated_at": "2019-04-12T14:15:03Z",
+      "author": "reschke",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "2749ff5b52ff3ceaa58bb299d2e42c0b3659645f",
+      "html_url": "https://github.com/httpwg/http-core/commit/2749ff5b52ff3ceaa58bb299d2e42c0b3659645f",
+      "raw_event": {
+        "sha": "2749ff5b52ff3ceaa58bb299d2e42c0b3659645f",
+        "html_url": "https://github.com/httpwg/http-core/commit/2749ff5b52ff3ceaa58bb299d2e42c0b3659645f",
+        "author": "reschke",
+        "commit_author": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-04-12T14:15:03Z"
+        },
+        "commit_committer": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-04-12T14:15:03Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "5f4d8069f4087141f4060bae1fc7034619976e77",
+          "a6f2fc6a337d2a6a9441f10073f077e384e171a8"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "876205684197532f8e1b5f8dd62abf1ec7bff621",
+      "created_at": "2019-07-08T05:30:34Z",
+      "updated_at": "2019-07-08T05:30:34Z",
+      "author": "reschke",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "876205684197532f8e1b5f8dd62abf1ec7bff621",
+      "html_url": "https://github.com/httpwg/http-core/commit/876205684197532f8e1b5f8dd62abf1ec7bff621",
+      "raw_event": {
+        "sha": "876205684197532f8e1b5f8dd62abf1ec7bff621",
+        "html_url": "https://github.com/httpwg/http-core/commit/876205684197532f8e1b5f8dd62abf1ec7bff621",
+        "author": "reschke",
+        "commit_author": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-08T05:30:34Z"
+        },
+        "commit_committer": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-08T05:30:34Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "2749ff5b52ff3ceaa58bb299d2e42c0b3659645f",
+          "542cd21d8db59e9fe90b52ec1f83b37f69083955"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "96553f95d4a8a7d7662505cb2609e47e959fc42d",
+      "created_at": "2019-07-09T13:37:38Z",
+      "updated_at": "2019-07-09T13:37:38Z",
+      "author": "reschke",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "96553f95d4a8a7d7662505cb2609e47e959fc42d",
+      "html_url": "https://github.com/httpwg/http-core/commit/96553f95d4a8a7d7662505cb2609e47e959fc42d",
+      "raw_event": {
+        "sha": "96553f95d4a8a7d7662505cb2609e47e959fc42d",
+        "html_url": "https://github.com/httpwg/http-core/commit/96553f95d4a8a7d7662505cb2609e47e959fc42d",
+        "author": "reschke",
+        "commit_author": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-09T13:37:38Z"
+        },
+        "commit_committer": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-09T13:37:38Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "876205684197532f8e1b5f8dd62abf1ec7bff621",
+          "d6ee07489f51c5e6074d88d2e42487e01a1bb3d9"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "05cf6c398a007fad8b953708bf463b117e1e5a69",
+      "created_at": "2019-07-24T12:51:27Z",
+      "updated_at": "2019-07-24T12:51:27Z",
+      "author": "reschke",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "05cf6c398a007fad8b953708bf463b117e1e5a69",
+      "html_url": "https://github.com/httpwg/http-core/commit/05cf6c398a007fad8b953708bf463b117e1e5a69",
+      "raw_event": {
+        "sha": "05cf6c398a007fad8b953708bf463b117e1e5a69",
+        "html_url": "https://github.com/httpwg/http-core/commit/05cf6c398a007fad8b953708bf463b117e1e5a69",
+        "author": "reschke",
+        "commit_author": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-24T12:51:27Z"
+        },
+        "commit_committer": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-24T12:51:27Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "96553f95d4a8a7d7662505cb2609e47e959fc42d",
+          "80e476c90187f3937b6d3cd015a28ad2682a0831"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "24d79a6a9cba1e2e14ec23a06ae7035048acf6a5",
+      "created_at": "2019-07-25T14:27:46Z",
+      "updated_at": "2019-07-25T14:27:46Z",
+      "author": "reschke",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "24d79a6a9cba1e2e14ec23a06ae7035048acf6a5",
+      "html_url": "https://github.com/httpwg/http-core/commit/24d79a6a9cba1e2e14ec23a06ae7035048acf6a5",
+      "raw_event": {
+        "sha": "24d79a6a9cba1e2e14ec23a06ae7035048acf6a5",
+        "html_url": "https://github.com/httpwg/http-core/commit/24d79a6a9cba1e2e14ec23a06ae7035048acf6a5",
+        "author": "reschke",
+        "commit_author": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-25T14:27:46Z"
+        },
+        "commit_committer": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-25T14:27:46Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "05cf6c398a007fad8b953708bf463b117e1e5a69",
+          "1d1f74e191bd49ada6610f50fd94e5a3d0d980e1"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "1c0747fb7ae7a8ad7944a5c56472d9a1a84a6f1a",
+      "created_at": "2019-07-26T09:38:57Z",
+      "updated_at": "2019-07-26T09:38:57Z",
+      "author": "reschke",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "1c0747fb7ae7a8ad7944a5c56472d9a1a84a6f1a",
+      "html_url": "https://github.com/httpwg/http-core/commit/1c0747fb7ae7a8ad7944a5c56472d9a1a84a6f1a",
+      "raw_event": {
+        "sha": "1c0747fb7ae7a8ad7944a5c56472d9a1a84a6f1a",
+        "html_url": "https://github.com/httpwg/http-core/commit/1c0747fb7ae7a8ad7944a5c56472d9a1a84a6f1a",
+        "author": "reschke",
+        "commit_author": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-26T09:38:57Z"
+        },
+        "commit_committer": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-07-26T09:38:57Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "24d79a6a9cba1e2e14ec23a06ae7035048acf6a5",
+          "65572c4ed6e2bcf298018fe06b00c4cd00b3844a"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "f4c000c3383eec239793e8dd6ca327170786827c",
+      "created_at": "2019-08-19T12:00:46Z",
+      "updated_at": "2019-08-19T12:00:46Z",
+      "author": "reschke",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "f4c000c3383eec239793e8dd6ca327170786827c",
+      "html_url": "https://github.com/httpwg/http-core/commit/f4c000c3383eec239793e8dd6ca327170786827c",
+      "raw_event": {
+        "sha": "f4c000c3383eec239793e8dd6ca327170786827c",
+        "html_url": "https://github.com/httpwg/http-core/commit/f4c000c3383eec239793e8dd6ca327170786827c",
+        "author": "reschke",
+        "commit_author": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-08-19T12:00:46Z"
+        },
+        "commit_committer": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-08-19T12:00:46Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "1c0747fb7ae7a8ad7944a5c56472d9a1a84a6f1a",
+          "5285f555a2caca456667285cd0ed7abe06ba6b66"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "ade0c81c08e79496726dbdaa7e9d1ba3802507d9",
+      "created_at": "2019-10-16T17:39:21Z",
+      "updated_at": "2019-10-16T17:39:21Z",
+      "author": "royfielding",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "ade0c81c08e79496726dbdaa7e9d1ba3802507d9",
+      "html_url": "https://github.com/httpwg/http-core/commit/ade0c81c08e79496726dbdaa7e9d1ba3802507d9",
+      "raw_event": {
+        "sha": "ade0c81c08e79496726dbdaa7e9d1ba3802507d9",
+        "html_url": "https://github.com/httpwg/http-core/commit/ade0c81c08e79496726dbdaa7e9d1ba3802507d9",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-16T17:39:21Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-16T17:39:21Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "f4c000c3383eec239793e8dd6ca327170786827c",
+          "443c16c969b91700a855b6ca5cfe803affc17349"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "41bf5a0134f5f151219c301cc3a9ae1c4ef19ac0",
+      "created_at": "2019-10-18T19:23:58Z",
+      "updated_at": "2019-10-18T19:23:58Z",
+      "author": "royfielding",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "41bf5a0134f5f151219c301cc3a9ae1c4ef19ac0",
+      "html_url": "https://github.com/httpwg/http-core/commit/41bf5a0134f5f151219c301cc3a9ae1c4ef19ac0",
+      "raw_event": {
+        "sha": "41bf5a0134f5f151219c301cc3a9ae1c4ef19ac0",
+        "html_url": "https://github.com/httpwg/http-core/commit/41bf5a0134f5f151219c301cc3a9ae1c4ef19ac0",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-18T19:23:58Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-18T19:23:58Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "ade0c81c08e79496726dbdaa7e9d1ba3802507d9",
+          "ea1638ea76978de298d8b1f522c699f28f802905"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "9e21cc0e43d7069917ae30fa4e0b4cf98ce43684",
+      "created_at": "2019-10-18T19:26:32Z",
+      "updated_at": "2019-10-18T19:26:32Z",
+      "author": "royfielding",
+      "body": "update generated files",
+      "commit_id": "9e21cc0e43d7069917ae30fa4e0b4cf98ce43684",
+      "html_url": "https://github.com/httpwg/http-core/commit/9e21cc0e43d7069917ae30fa4e0b4cf98ce43684",
+      "raw_event": {
+        "sha": "9e21cc0e43d7069917ae30fa4e0b4cf98ce43684",
+        "html_url": "https://github.com/httpwg/http-core/commit/9e21cc0e43d7069917ae30fa4e0b4cf98ce43684",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-18T19:26:32Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-18T19:26:32Z"
+        },
+        "message": "update generated files",
+        "parents": [
+          "41bf5a0134f5f151219c301cc3a9ae1c4ef19ac0"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "e9e375e4f115274be22284d87af059992b1ac68c",
+      "created_at": "2019-10-18T19:48:27Z",
+      "updated_at": "2019-10-18T19:48:27Z",
+      "author": "royfielding",
+      "body": "Move definition of trailer fields to semantics and define limits on merging trailers into headers",
+      "commit_id": "e9e375e4f115274be22284d87af059992b1ac68c",
+      "html_url": "https://github.com/httpwg/http-core/commit/e9e375e4f115274be22284d87af059992b1ac68c",
+      "raw_event": {
+        "sha": "e9e375e4f115274be22284d87af059992b1ac68c",
+        "html_url": "https://github.com/httpwg/http-core/commit/e9e375e4f115274be22284d87af059992b1ac68c",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-18T19:48:27Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-18T19:48:27Z"
+        },
+        "message": "Move definition of trailer fields to semantics and define limits on merging trailers into headers",
+        "parents": [
+          "9e21cc0e43d7069917ae30fa4e0b4cf98ce43684"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "8bdbc0afde3cc8789595cf37e150545810b24a28",
+      "created_at": "2019-10-22T16:20:06Z",
+      "updated_at": "2019-10-22T16:20:06Z",
+      "author": "royfielding",
+      "body": "rename trailer-part to trailer-section",
+      "commit_id": "8bdbc0afde3cc8789595cf37e150545810b24a28",
+      "html_url": "https://github.com/httpwg/http-core/commit/8bdbc0afde3cc8789595cf37e150545810b24a28",
+      "raw_event": {
+        "sha": "8bdbc0afde3cc8789595cf37e150545810b24a28",
+        "html_url": "https://github.com/httpwg/http-core/commit/8bdbc0afde3cc8789595cf37e150545810b24a28",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-22T16:20:06Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-22T16:20:06Z"
+        },
+        "message": "rename trailer-part to trailer-section",
+        "parents": [
+          "e9e375e4f115274be22284d87af059992b1ac68c"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "53aebcb308fb74bc2d989171ce49aa9da7b60292",
+      "created_at": "2019-10-22T16:28:38Z",
+      "updated_at": "2019-10-22T16:28:38Z",
+      "author": "royfielding",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "53aebcb308fb74bc2d989171ce49aa9da7b60292",
+      "html_url": "https://github.com/httpwg/http-core/commit/53aebcb308fb74bc2d989171ce49aa9da7b60292",
+      "raw_event": {
+        "sha": "53aebcb308fb74bc2d989171ce49aa9da7b60292",
+        "html_url": "https://github.com/httpwg/http-core/commit/53aebcb308fb74bc2d989171ce49aa9da7b60292",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-22T16:28:38Z"
+        },
+        "commit_committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2019-10-22T16:28:38Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "8bdbc0afde3cc8789595cf37e150545810b24a28",
+          "7e709322844ce2f76ee77aac0037fd8c2cd5059c"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "dfe348b163817c658b68cb56b94310c43936dfda",
+      "created_at": "2019-10-22T16:47:08Z",
+      "updated_at": "2019-10-22T16:47:08Z",
+      "author": "royfielding",
+      "body": "Merge branch 'master' into mnot-16",
+      "commit_id": "dfe348b163817c658b68cb56b94310c43936dfda",
+      "html_url": "https://github.com/httpwg/http-core/commit/dfe348b163817c658b68cb56b94310c43936dfda",
+      "raw_event": {
+        "sha": "dfe348b163817c658b68cb56b94310c43936dfda",
+        "html_url": "https://github.com/httpwg/http-core/commit/dfe348b163817c658b68cb56b94310c43936dfda",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-22T16:47:08Z"
+        },
+        "commit_committer": {
+          "name": "GitHub",
+          "email": "noreply@github.com",
+          "date": "2019-10-22T16:47:08Z"
+        },
+        "message": "Merge branch 'master' into mnot-16",
+        "parents": [
+          "53aebcb308fb74bc2d989171ce49aa9da7b60292",
+          "1c46acf0302089ecd18b8bffb3255b9e831384c0"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "2abc9e7d7e67c9f1f08857dd55e692791ecc41f9",
+      "created_at": "2019-10-22T16:52:50Z",
+      "updated_at": "2019-10-22T16:52:50Z",
+      "author": "royfielding",
+      "body": "update generated files",
+      "commit_id": "2abc9e7d7e67c9f1f08857dd55e692791ecc41f9",
+      "html_url": "https://github.com/httpwg/http-core/commit/2abc9e7d7e67c9f1f08857dd55e692791ecc41f9",
+      "raw_event": {
+        "sha": "2abc9e7d7e67c9f1f08857dd55e692791ecc41f9",
+        "html_url": "https://github.com/httpwg/http-core/commit/2abc9e7d7e67c9f1f08857dd55e692791ecc41f9",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-22T16:52:50Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-22T16:52:50Z"
+        },
+        "message": "update generated files",
+        "parents": [
+          "dfe348b163817c658b68cb56b94310c43936dfda"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "42e9347e0c065a1a0ca10c3ed070b699d5b8e0fe",
+      "created_at": "2019-10-25T22:41:22Z",
+      "updated_at": "2019-10-25T22:41:22Z",
+      "author": "royfielding",
+      "body": "refine details of trailers as suggested by mnot",
+      "commit_id": "42e9347e0c065a1a0ca10c3ed070b699d5b8e0fe",
+      "html_url": "https://github.com/httpwg/http-core/commit/42e9347e0c065a1a0ca10c3ed070b699d5b8e0fe",
+      "raw_event": {
+        "sha": "42e9347e0c065a1a0ca10c3ed070b699d5b8e0fe",
+        "html_url": "https://github.com/httpwg/http-core/commit/42e9347e0c065a1a0ca10c3ed070b699d5b8e0fe",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-25T22:41:22Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-25T22:41:22Z"
+        },
+        "message": "refine details of trailers as suggested by mnot",
+        "parents": [
+          "2abc9e7d7e67c9f1f08857dd55e692791ecc41f9"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "7c5552efa38bdac2242356710a16a1af7390706b",
+      "created_at": "2019-10-28T07:54:12Z",
+      "updated_at": "2019-10-28T07:54:12Z",
+      "author": "reschke",
+      "body": "tune the change log",
+      "commit_id": "7c5552efa38bdac2242356710a16a1af7390706b",
+      "html_url": "https://github.com/httpwg/http-core/commit/7c5552efa38bdac2242356710a16a1af7390706b",
+      "raw_event": {
+        "sha": "7c5552efa38bdac2242356710a16a1af7390706b",
+        "html_url": "https://github.com/httpwg/http-core/commit/7c5552efa38bdac2242356710a16a1af7390706b",
+        "author": "reschke",
+        "commit_author": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-10-28T07:54:12Z"
+        },
+        "commit_committer": {
+          "name": "Julian Reschke",
+          "email": "julian.reschke@gmx.de",
+          "date": "2019-10-28T07:54:12Z"
+        },
+        "message": "tune the change log",
+        "parents": [
+          "42e9347e0c065a1a0ca10c3ed070b699d5b8e0fe"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:219",
+      "record_id": "132bb1877a12e34e6ecc12d3276339a665557b81",
+      "created_at": "2019-10-28T19:35:36Z",
+      "updated_at": "2019-10-28T19:35:36Z",
+      "author": "royfielding",
+      "body": "Note changes since RFC7230 and editorial tweaks",
+      "commit_id": "132bb1877a12e34e6ecc12d3276339a665557b81",
+      "html_url": "https://github.com/httpwg/http-core/commit/132bb1877a12e34e6ecc12d3276339a665557b81",
+      "raw_event": {
+        "sha": "132bb1877a12e34e6ecc12d3276339a665557b81",
+        "html_url": "https://github.com/httpwg/http-core/commit/132bb1877a12e34e6ecc12d3276339a665557b81",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-28T19:35:36Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2019-10-28T19:35:36Z"
+        },
+        "message": "Note changes since RFC7230 and editorial tweaks",
+        "parents": [
+          "7c5552efa38bdac2242356710a16a1af7390706b"
+        ]
+      }
+    }
+  ]
+}
