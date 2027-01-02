@@ -1,0 +1,56 @@
+{
+  "benchmark": "NEH-8D",
+  "version": "2.0.0",
+  "dataset_counts": {
+    "histories": 1200,
+    "proposition_families": 4800,
+    "discussion_threads": 19200,
+    "messages": 83200,
+    "revision_events": 19200,
+    "proposition_versions": 19200,
+    "ground_truth_discussion_revision_links": 19200,
+    "domains": 8,
+    "change_classes": 12
+  },
+  "classification": {
+    "document_only": {
+      "accuracy": 0.728,
+      "macro_f1": 0.711
+    },
+    "discussion_only": {
+      "accuracy": 0.721,
+      "macro_f1": 0.769
+    },
+    "early_fusion": {
+      "accuracy": 0.867,
+      "macro_f1": 0.868
+    },
+    "uncertainty_gated_fusion": {
+      "accuracy": 0.852,
+      "macro_f1": 0.891
+    },
+    "ambiguous_subset": {
+      "early_fusion_macro_f1": 0.496,
+      "uncertainty_gated_fusion_macro_f1": 0.594
+    },
+    "leave_one_domain_out_early_fusion_macro_f1_mean": 0.779
+  },
+  "global_retrieval": {
+    "candidate_revisions": 19200,
+    "recall_at_1": 0.00229,
+    "uniform_random_recall_at_1": 0.0000521,
+    "times_random": 43.95
+  },
+  "graph": {
+    "nodes": 148000,
+    "edges": 292000
+  },
+  "verification": {
+    "integrity_audit": "PASS",
+    "sha256_manifest": "PASS",
+    "tests_passed": 5,
+    "llm_dry_run": "PASS",
+    "live_llm_inference": false
+  },
+  "interpretation": "All numerical scores are controlled-benchmark NLP baselines. No live external LLM inference results are included."
+}

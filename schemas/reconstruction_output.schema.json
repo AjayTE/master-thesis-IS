@@ -1,0 +1,215 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "NormTrace-Evo reconstruction output",
+  "type": "object",
+  "required": [
+    "history_id",
+    "proposition_versions",
+    "transitions",
+    "evidence_links"
+  ],
+  "properties": {
+    "history_id": {
+      "type": "string"
+    },
+    "proposition_versions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "version_id",
+          "family_id",
+          "source_id",
+          "text"
+        ],
+        "properties": {
+          "version_id": {
+            "type": "string"
+          },
+          "family_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "force": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "actor": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "action": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "object": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scope": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "condition": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "polarity": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "exception": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "transition_id",
+          "family_id",
+          "from_version_ids",
+          "to_version_ids",
+          "relation"
+        ],
+        "properties": {
+          "transition_id": {
+            "type": "string"
+          },
+          "family_id": {
+            "type": "string"
+          },
+          "from_version_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "to_version_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "relation": {
+            "enum": [
+              "addition",
+              "narrowing",
+              "broadening",
+              "conditioning",
+              "strengthening",
+              "weakening",
+              "repeal",
+              "replacement",
+              "split",
+              "merge",
+              "contradiction",
+              "persistence",
+              "clarification",
+              "unresolved"
+            ]
+          },
+          "rationale": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "confidence": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "minimum": 0,
+            "maximum": 1
+          }
+        }
+      }
+    },
+    "evidence_links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "transition_id",
+          "source_id",
+          "quote"
+        ],
+        "properties": {
+          "transition_id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "quote": {
+            "type": "string"
+          },
+          "start_offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "end_offset": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "stance": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "evidence_role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
