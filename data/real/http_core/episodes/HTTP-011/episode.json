@@ -1,0 +1,26 @@
+{
+  "episode_id": "HTTP-011",
+  "repository": "httpwg/http-core",
+  "title": "GET request content requirement strength",
+  "topic": "method semantics / request content",
+  "candidate_prs": [
+    906
+  ],
+  "related_issue_ids": [
+    904
+  ],
+  "candidate_stratum": "modal-force and condition change with intermediary-aware scope",
+  "screening_status": "source_verified_positive_normative_requirement_change",
+  "evidence_coverage": "issue discussion, comments, PR reviews, merged XML diff and immutable commit patches",
+  "version": "1.0-working",
+  "normative_change_status": "client SHOULD NOT conditioned on prior origin indication; new origin-server SHOULD NOT",
+  "source_collection_path": "data/real/http_core/source_collections/HTTP-011/collection.json",
+  "version_lineage": {
+    "status": "selected_commit_patch_inventory",
+    "selected_commit_shas": [
+      "8a4cf9a20445a40cf5e2fe73c9bb6ba148ded78e",
+      "fbdad50aa9bb577b13518a610c12a2fa36d4f0f1"
+    ],
+    "merge_commit": "3f080996322b823f765200ad5ea5feeaacb8b917"
+  }
+}

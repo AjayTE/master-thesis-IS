@@ -1,0 +1,63 @@
+[
+  {
+    "claim_id": "HTTP-011-C01",
+    "episode_id": "HTTP-011",
+    "claim_type": "prior_requirement",
+    "status": "source_verified",
+    "text": "Before PR #906, the specification used a general SHOULD NOT for clients generating content in GET, HEAD and DELETE requests, alongside text stating that such content had no defined semantics.",
+    "evidence_ids": [
+      "HTTP-011-E01",
+      "HTTP-011-E02",
+      "HTTP-011-E03"
+    ],
+    "annotation_origin": "AI-assisted extraction from linked issue discussion and exact commit diff",
+    "proposition": {
+      "actor": "client",
+      "modal_force": "SHOULD NOT",
+      "action": "generate",
+      "object": "content in GET/HEAD/DELETE request",
+      "scope": "general",
+      "condition": null
+    }
+  },
+  {
+    "claim_id": "HTTP-011-C02",
+    "episode_id": "HTTP-011",
+    "claim_type": "revised_requirement",
+    "status": "source_verified",
+    "text": "The revised text retains SHOULD NOT but makes the client recommendation conditional: content should not be generated unless the request is made directly to an origin server that previously indicated a purpose and adequate support.",
+    "evidence_ids": [
+      "HTTP-011-E03",
+      "HTTP-011-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "client",
+      "modal_force": "SHOULD NOT",
+      "action": "generate",
+      "object": "content in GET/HEAD/DELETE request",
+      "scope": "direct-to-origin requests",
+      "condition": "prior indication of purpose and adequate support"
+    }
+  },
+  {
+    "claim_id": "HTTP-011-C03",
+    "episode_id": "HTTP-011",
+    "claim_type": "additional_requirement",
+    "status": "source_verified",
+    "text": "The revised text states that an origin server SHOULD NOT rely on private agreements to receive content in GET, HEAD or DELETE requests because intermediaries in the request chain may be outside the parties' awareness or control.",
+    "evidence_ids": [
+      "HTTP-011-E04",
+      "HTTP-011-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "origin server",
+      "modal_force": "SHOULD NOT",
+      "action": "rely",
+      "object": "private agreements for request content",
+      "scope": "GET/HEAD/DELETE",
+      "condition": "participants may be unaware of intermediary infrastructure"
+    }
+  }
+]

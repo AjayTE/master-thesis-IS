@@ -1,0 +1,23 @@
+[
+  {
+    "change_id": "HTTP-011-CH01",
+    "episode_id": "HTTP-011",
+    "label": "Conditioning of the client SHOULD NOT on direct origin-server support, plus an origin-server SHOULD NOT against relying on private agreements",
+    "from_claim_id": "HTTP-011-C01",
+    "to_claim_id": "HTTP-011-C02",
+    "dimensions": [
+      "conditions",
+      "scope",
+      "actor",
+      "intermediary_assumptions"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-011-E01",
+      "HTTP-011-E03",
+      "HTTP-011-E04",
+      "HTTP-011-E05"
+    ],
+    "notes": "Modal force on client remains SHOULD NOT; the important change is the introduction of a prior-indication condition and a separate origin-server recommendation."
+  }
+]
