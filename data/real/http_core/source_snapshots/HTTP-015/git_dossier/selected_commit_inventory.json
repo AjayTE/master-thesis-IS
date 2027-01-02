@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-015",
+  "repository": "httpwg/http-core",
+  "target_file": [
+    "draft-ietf-httpbis-cache-latest.xml",
+    "draft-ietf-httpbis-messaging-latest.xml"
+  ],
+  "pull_request": 337,
+  "source": "Exact selected immutable GitHub commit patches for target specification XML files.",
+  "commit_count_from_pr": 16,
+  "selected_target_file_commit_count": 4,
+  "selected_commit_shas": [
+    "6b84a84cf0dc9dbd9d1031a07ca3f0d44906f6a9",
+    "d1dd6bc9b91e52e8e19e7d67429ebf0eedcd181c",
+    "26a9e2466316ed9c8e41f89494d0e9b81615ae3d",
+    "67af3e3bd58478a16bc086c5b5e42950ed1c7040"
+  ],
+  "commits": [
+    {
+      "full_hash": "6b84a84cf0dc9dbd9d1031a07ca3f0d44906f6a9",
+      "short_hash": "6b84a84c",
+      "author": "mnot",
+      "subject": "List known hop-by-hop headers\n\n... and encourage their removal.",
+      "commit_type": "content_change",
+      "patch_file": "6b84a84c.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-messaging-latest.xml b/draft-ietf-httpbis-messaging-latest.xml\n--- a/draft-ietf-httpbis-messaging-latest.xml\n+++ b/draft-ietf-httpbis-messaging-latest.xml\n@@ -1623,15 +1623,15 @@ https://www.example.org\n   <x:anchor-alias value=\"close\"/>\n <t>\n    The \"Connection\" header field allows the sender to list desired\n-   control options for the current connection.  In order to avoid confusing\n-   downstream recipients, a proxy or gateway &MUST; remove or replace any\n-   received connection options before forwarding the message.\n+   control options for the current connection.\n </t>\n <t>\n    When a field aside from Connection is used to supply control\n    information for or about the current connection, the sender &MUST; list\n    the corresponding field name within the Connection header field.\n-   A proxy or gateway &MUST; parse a received Connection\n+</t>\n+<t>\n+   Intermediaries &MUST; parse a received Connection\n    header field before a message is forwarded and, for each\n    connection-option in this field, remove any header or trailer field(s) from\n    the message with the same name as the connection-option, and then\n@@ -1647,6 +1647,20 @@ https://www.example.org\n    extensions to be deployed without fear that they will be blindly\n    forwarded by older intermediaries.\n </t>\n+<t>\n+   Furthermore, intermediaries &SHOULD; remove or replace field(s) that are\n+   known to be \"hop-by-hop\" (whether or not they appear as a Connection\n+   option) including but not limited to:\n+</t>\n+<ul>\n+   <li><t>Connection <xref target=\"header.connection\"/></t></li>\n+   <li><t>Proxy-Connection <xref target=\"compatibility.with.http.1.0.persistent.connections\"/></t></li>\n+   <li><t>Keep-Alive <xref x:sec=\"19.7.1\" x:fmt=\"of\"\n+   target=\"RFC2068\"/></t></li>\n+   <li><t>TE <xref target=\"header.te\"/></t></li>\n+   <li><t>Trailer <xref target=\"header.trailer\"/></t></li>\n+   <li><t>Transfer-Encoding <xref target=\"header.transfer-encoding\"/></t></li>\n+   <li><t>Upgrade <xref target=\"header.upgrade\"/></t></li>\n <t>\n    The Connection header field's value has the following grammar:\n </t>\n@@ -2587,6 +2601,8 @@ Upgrade: websocket\n     <x:has anchor=\"header.expect\"/>\n     <x:has anchor=\"header.fields\"/>\n     <x:has anchor=\"header.host\"/>\n+    <x:has anchor=\"header.proxy-authenticate\"/>\n+    <x:has anchor=\"header.proxy-authorization\"/>\n     <x:has anchor=\"header.trailer\"/>\n     <x:has anchor=\"header.via\"/>\n     <x:has anchor=\"http.date\"/>",
+      "parents": [
+        "5bafdbef6049c350f87bc3b3b55f1ebd1ca2d129"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-messaging-latest.xml"
+      ]
+    },
+    {
+      "full_hash": "d1dd6bc9b91e52e8e19e7d67429ebf0eedcd181c",
+      "short_hash": "d1dd6bc9",
+      "author": "mnot",
+      "subject": "Talk about exceptions to stored/updated hdrs",
+      "commit_type": "content_change",
+      "patch_file": "d1dd6bc9.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-cache-latest.xml b/draft-ietf-httpbis-cache-latest.xml\n--- a/draft-ietf-httpbis-cache-latest.xml\n+++ b/draft-ietf-httpbis-cache-latest.xml\n@@ -384,6 +384,36 @@\n    prohibited from storing such responses.\n </t>\n \n+<section title\"Storing Header and Trailer Fields\" anchor=\"storing.fields\">\n+<t>\n+   Caches are generally expected to include all received header fields --\n+   particularly unrecognised ones -- when storing a response; this assures\n+   that new HTTP headers can be successfully deployed. However, in some\n+   circumstances, it can be advisable to remove headers before storing the\n+   response:\n+</t>\n+<ul>\n+   <li>Headers with field names in the Connection header field are\n+   required by <xref target=\"header.connection\"/> to be removed before\n+   forwarding the message. One way this can be achieved when a cache is used\n+   is to do so before storage.</li>\n+   <li>Likewise, headers that are known to be \"hop-by-hop\" are also\n+   required to be removed before forwarding, and this can be assisted by\n+   removing them before storage; see <xref target=\"header.connection\"/> for\n+   some examples.</li>\n+   <li>Header fields that are specific to the connection they occur on are\n+   not appropriate to store. Effectively, this is limited to\n+   Proxy-Authenticate <xref target=\"header.proxy-authenticate\"/> and\n+   Proxy-Authorization <xref target=\"header.proxy-authorization\">, since new\n+   header fields are discouraged from being tied to a specific\n+   connection.</li>\n+</ul>\n+<t>\n+   Caches &MAY; either store trailer fields separately from header fields, or\n+   discard them. Caches &MUST-NOT; combine trailer fields with header fields.\n+</t>\n+</section>\n+\n <section title=\"Storing Incomplete Responses\" anchor=\"incomplete.responses\">\n <t>\n    A response message is considered complete when all of the octets indicated\n@@ -1052,8 +1082,14 @@\n    For each stored response identified for update, the cache &MUST; use the\n    header fields provided in the <x:ref>304 (Not Modified)</x:ref> response\n    to replace all instances of the corresponding header fields in the stored\n-   response.\n+   response, with the following exceptions:\n </t>\n+<ul>\n+   <li>Caches are not required to update stored header fields that are not\n+   required to be stored; see <xref target=\"storing.fields\"/>.</li>\n+   <li>Caches &MUST-NOT; update the following header fields:\n+   Content-Encoding, Content-Length, Content-MD5, Content-Range, ETag.</li>\n+</ul>\n </section>\n \n <section title=\"Freshening Responses with HEAD\" anchor=\"head.effects\">\n@@ -1085,8 +1121,9 @@\n    If a cache updates a stored response with the metadata provided in a HEAD\n    response, the cache &MUST; use the header fields provided in the HEAD\n    response to replace all instances of the corresponding header fields in\n-   the stored response and append new header fields to the stored response's\n-   header section unless otherwise restricted by the\n+   the stored response (subject to the exceptions in <xref\n+   target=\"freshening.responses\"/>) and append new header fields to the\n+   stored response's header section unless otherwise restricted by the\n    <x:ref>Cache-Control</x:ref> header field.\n </t>\n </section>",
+      "parents": [
+        "6b84a84cf0dc9dbd9d1031a07ca3f0d44906f6a9"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-cache-latest.xml"
+      ]
+    },
+    {
+      "full_hash": "26a9e2466316ed9c8e41f89494d0e9b81615ae3d",
+      "short_hash": "26a9e246",
+      "author": "mnot",
+      "subject": "Move to more requirements language",
+      "commit_type": "content_change",
+      "patch_file": "26a9e246.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-cache-latest.xml b/draft-ietf-httpbis-cache-latest.xml\n--- a/draft-ietf-httpbis-cache-latest.xml\n+++ b/draft-ietf-httpbis-cache-latest.xml\n@@ -386,27 +386,25 @@\n \n <section title\"Storing Header and Trailer Fields\" anchor=\"storing.fields\">\n <t>\n-   Caches are generally expected to include all received header fields --\n-   particularly unrecognised ones -- when storing a response; this assures\n-   that new HTTP headers can be successfully deployed. However, in some\n-   circumstances, it can be advisable to remove headers before storing the\n-   response:\n+   Caches &MUST; include all received header fields -- particularly\n+   unrecognised ones -- when storing a response; this assures that new HTTP\n+   headers can be successfully deployed. However, the following exceptions\n+   are made:\n </t>\n <ul>\n    <li>Headers with field names in the Connection header field are\n    required by <xref target=\"header.connection\"/> to be removed before\n-   forwarding the message. One way this can be achieved when a cache is used\n-   is to do so before storage.</li>\n-   <li>Likewise, headers that are known to be \"hop-by-hop\" are also\n-   required to be removed before forwarding, and this can be assisted by\n-   removing them before storage; see <xref target=\"header.connection\"/> for\n-   some examples.</li>\n-   <li>Header fields that are specific to the connection they occur on are\n-   not appropriate to store. Effectively, this is limited to\n-   Proxy-Authenticate <xref target=\"header.proxy-authenticate\"/> and\n-   Proxy-Authorization <xref target=\"header.proxy-authorization\">, since new\n-   header fields are discouraged from being tied to a specific\n-   connection.</li>\n+   forwarding the message. This &MAY; be implemented by doing so\n+   before storage.</li>\n+   <li>Likewise, headers that are known to be \"hop-by-hop\" are also required\n+   to be removed before forwarding, and this &MAY; be implemented by doing so\n+   before storage; see <xref target=\"header.connection\"/> for some\n+   examples.</li>\n+   <li>Header fields that are specific to the connection they occur\n+   &MUST-NOT; be stored. Effectively, this is limited to Proxy-Authenticate\n+   <xref target=\"header.proxy-authenticate\"/> and Proxy-Authorization <xref\n+   target=\"header.proxy-authorization\">, since new header fields are\n+   discouraged from being tied to a specific connection.</li>\n </ul>\n <t>\n    Caches &MAY; either store trailer fields separately from header fields, or",
+      "parents": [
+        "d1dd6bc9b91e52e8e19e7d67429ebf0eedcd181c"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-cache-latest.xml"
+      ]
+    },
+    {
+      "full_hash": "67af3e3bd58478a16bc086c5b5e42950ed1c7040",
+      "short_hash": "67af3e3b",
+      "author": "mnot",
+      "subject": "Proxy-* headers are specific to proxy configuration\n\nnot the connection, as per #331",
+      "commit_type": "content_change",
+      "patch_file": "67af3e3b.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-cache-latest.xml b/draft-ietf-httpbis-cache-latest.xml\n--- a/draft-ietf-httpbis-cache-latest.xml\n+++ b/draft-ietf-httpbis-cache-latest.xml\n@@ -402,11 +402,12 @@\n    to be removed before forwarding, and this &MAY; be implemented by doing so\n    before storage; see <xref target=\"field.connection\"/> for some\n    examples.</li>\n-   <li>Header fields that are specific to the connection they occur\n-   &MUST-NOT; be stored. Effectively, this is limited to Proxy-Authenticate\n-   <xref target=\"field.proxy-authenticate\"/> and Proxy-Authorization <xref\n-   target=\"field.proxy-authorization\"/>, since new fields are\n-   discouraged from being tied to a specific connection.</li>\n+   <li>Header fields that are specific to a client's proxy configuration\n+   &MUST-NOT; be stored, unless the cache incorporates the identity of the\n+   proxy into the cache key. Effectively, this is limited to Proxy-Authenticate\n+   <xref target=\"field.proxy-authenticate\"/>, Proxy-Authentication-Info\n+   <xref target=\"field.proxy-authentication-info\"/>, and Proxy-Authorization\n+   <xref target=\"field.proxy-authorization\"/>.</li>\n </ul>\n <t>\n    Caches &MAY; either store trailer fields separately from header fields, or\n@@ -2103,6 +2104,7 @@\n       <x:has anchor=\"field.if-range\"/>\n       <x:has anchor=\"field.last-modified\"/>\n       <x:has anchor=\"field.proxy-authenticate\"/>\n+      <x:has anchor=\"field.proxy-authentication-info\"/>\n       <x:has anchor=\"field.proxy-authorization\"/>\n       <x:has anchor=\"field.range\"/>\n       <x:has anchor=\"field.vary\"/>",
+      "parents": [
+        "a8bbd6919d46dfbbfcc0ad8f5ffdd1168eced693"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-cache-latest.xml"
+      ]
+    }
+  ]
+}
