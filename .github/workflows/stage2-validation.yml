@@ -1,0 +1,97 @@
+name: Stage 2 Real Corpus Validation (fixed)
+
+on:
+  push:
+    branches:
+      - stage2-validation-fix-run-20270102
+
+permissions:
+  contents: read
+
+jobs:
+  stage2:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout research branch
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install NormTrace and run full tests
+        id: tests
+        run: |
+          python -m pip install -e ".[dev]"
+          PYTHONPATH=src pytest -q
+      - name: Run all newly acquired real HTTP Core episodes
+        id: episodes
+        run: |
+          set -uo pipefail
+          mkdir -p /tmp/normtrace-stage2
+          failures=0
+          for id in HTTP-011 HTTP-012 HTTP-013 HTTP-014 HTTP-015 HTTP-016 HTTP-017 HTTP-018; do
+            out="/tmp/normtrace-stage2/$id"
+            inventory="data/real/http_core/source_snapshots/$id/git_dossier/selected_commit_inventory.json"
+            common=(
+              --episode-dir "data/real/http_core/episodes/$id"
+              --source-jsonl "data/real/http_core/source_snapshots/$id/complete_collection/discussion_records.jsonl"
+              --output-dir "$out"
+              --repository httpwg/http-core
+              --top-k 10
+            )
+            if [ -f "$inventory" ]; then
+              if PYTHONPATH=src python scripts/normtrace/run_episode_pipeline.py "${common[@]}" --git-inventory-json "$inventory" > "$out.log" 2>&1; then
+                echo "Completed $id"
+              else
+                echo "FAILED $id"
+                failures=$((failures+1))
+              fi
+            else
+              if PYTHONPATH=src python scripts/normtrace/run_episode_pipeline.py "${common[@]}" > "$out.log" 2>&1; then
+                echo "Completed $id"
+              else
+                echo "FAILED $id"
+                failures=$((failures+1))
+              fi
+            fi
+          done
+          echo "episode_failures=$failures" >> "$GITHUB_OUTPUT"
+          if [ "$failures" -gt 0 ]; then
+            echo "$failures episode(s) failed; see per-episode logs and summary."
+            exit 1
+          fi
+      - name: Summarise episode runs
+        if: always()
+        run: |
+          python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          from pathlib import Path
+          print("## Stage 2 episode execution")
+          print()
+          print("| Episode | Sources | Claims | Evidence | Changes | Commits | Candidates | Graph nodes | Graph edges | Validation |")
+          print("|---|---:|---:|---:|---:|---:|---:|---:|---:|---|")
+          root = Path("/tmp/normtrace-stage2")
+          for episode in sorted(root.glob("HTTP-*")):
+              path = episode / "run_summary.json"
+              if not path.exists():
+                  log = episode.with_suffix(".log")
+                  error = "execution failed (see artifact log)" if log.exists() else "no output"
+                  print(f"| {episode.name} | — | — | — | — | — | — | — | — | {error} |")
+                  continue
+              x = json.loads(path.read_text())
+              print("| {} | {} | {} | {} | {} | {} | {} | {} | {} | {} |".format(
+                  episode.name, x["source_record_count"], x["claim_count"],
+                  x["curated_evidence_count"], x["change_count"],
+                  x["git_history"]["commit_count"], x["normative_candidate_sentence_count"],
+                  x["graph_node_count"], x["graph_edge_count"],
+                  "valid" if x["structural_validation"]["valid"] else "invalid"))
+          PY
+      - name: Upload complete real-case run outputs and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: normtrace-stage2-real-http-core-runs
+          path: /tmp/normtrace-stage2/
+          if-no-files-found: warn
+          retention-days: 30
