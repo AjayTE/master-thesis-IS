@@ -1,0 +1,318 @@
+{
+  "manifest": {
+    "collection_id": "HTTP-EPISODE-1113",
+    "episode_id": "HTTP-018",
+    "repository": "httpwg/http-core",
+    "issues": [
+      1113
+    ],
+    "pull_requests": [],
+    "acquired_at_utc": "2027-01-02T00:00:00Z",
+    "acquisition_channel": "GitHub public REST and connector read tools",
+    "discussion_record_count": 9,
+    "record_type_counts": {
+      "issue": 1,
+      "issue_comment": 8
+    },
+    "notes": [
+      "Discussion-only issue snapshot; no linked pull request or specification edit was identified in the repository search.",
+      "The issue comments are retained as individual source contributions.",
+      "No normative-change label is inferred from issue closure."
+    ]
+  },
+  "records": [
+    {
+      "record_type": "issue",
+      "source": "issue:1113",
+      "record_id": 2117677671,
+      "created_at": "2024-02-05T04:55:55Z",
+      "updated_at": "2024-02-16T14:45:53Z",
+      "author": "kenballus",
+      "body": "When a gateway server receives a message with an invalid Content-Length field value and a valid Transfer-Encoding field value, what should it do?\r\n\r\nMy interpretation of the standard is that such messages must not be forwarded. From RFC 9110, section 8.6:\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nHowever, others have argued that the standard also allows intermediaries to forward such messages, so long as the invalid Content-Length header is removed. See [this Squid issue thread](https://bugs.squid-cache.org/show_bug.cgi?id=5338), [this Go net/http issue thread](https://github.com/golang/go/issues/65505), and [this H2O issue thread](https://github.com/h2o/h2o/issues/3342) to see those arguments. These arguments usually appeal to RFC 9112, section 6.3:\r\n> If a message is received with both a [Transfer-Encoding](https://www.rfc-editor.org/rfc/rfc9112.html#field.transfer-encoding) and a [Content-Length](https://www.rfc-editor.org/rfc/rfc9112.html#body.content-length) header field, the Transfer-Encoding overrides the Content-Length. Such a message might indicate an attempt to perform request smuggling ([Section 11.2](https://www.rfc-editor.org/rfc/rfc9112.html#request.smuggling)) or response splitting ([Section 11.1](https://www.rfc-editor.org/rfc/rfc9112.html#response.splitting)) and ought to be handled as an error. An intermediary that chooses to forward the message MUST first remove the received Content-Length field and process the Transfer-Encoding (as described below) prior to forwarding the message downstream.\r\n\r\nEDIT: This question has been answered clearly and effectively by @mnot. If you are going to respond to this thread, please do not respond to the content of this message alone.",
+      "title": "Clarification on messages with invalid Content-Length and valid Transfer-Encoding",
+      "state": "closed",
+      "html_url": "https://github.com/httpwg/http-core/issues/1113",
+      "raw_event": {
+        "id": 2117677671,
+        "url": "https://github.com/httpwg/http-core/issues/1113",
+        "title": "Clarification on messages with invalid Content-Length and valid Transfer-Encoding",
+        "issue_number": 1113,
+        "body": "When a gateway server receives a message with an invalid Content-Length field value and a valid Transfer-Encoding field value, what should it do?\r\n\r\nMy interpretation of the standard is that such messages must not be forwarded. From RFC 9110, section 8.6:\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nHowever, others have argued that the standard also allows intermediaries to forward such messages, so long as the invalid Content-Length header is removed. See [this Squid issue thread](https://bugs.squid-cache.org/show_bug.cgi?id=5338), [this Go net/http issue thread](https://github.com/golang/go/issues/65505), and [this H2O issue thread](https://github.com/h2o/h2o/issues/3342) to see those arguments. These arguments usually appeal to RFC 9112, section 6.3:\r\n> If a message is received with both a [Transfer-Encoding](https://www.rfc-editor.org/rfc/rfc9112.html#field.transfer-encoding) and a [Content-Length](https://www.rfc-editor.org/rfc/rfc9112.html#body.content-length) header field, the Transfer-Encoding overrides the Content-Length. Such a message might indicate an attempt to perform request smuggling ([Section 11.2](https://www.rfc-editor.org/rfc/rfc9112.html#request.smuggling)) or response splitting ([Section 11.1](https://www.rfc-editor.org/rfc/rfc9112.html#response.splitting)) and ought to be handled as an error. An intermediary that chooses to forward the message MUST first remove the received Content-Length field and process the Transfer-Encoding (as described below) prior to forwarding the message downstream.\r\n\r\nEDIT: This question has been answered clearly and effectively by @mnot. If you are going to respond to this thread, please do not respond to the content of this message alone.",
+        "state": "closed",
+        "user": {
+          "login": "kenballus",
+          "name": "kenballus",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/49924171?v=4",
+          "id": 49924171
+        },
+        "assignees": null,
+        "labels": null,
+        "milestone": null,
+        "state_reason": "completed",
+        "comments": 8,
+        "created_at": "2024-02-05T04:55:55Z",
+        "updated_at": "2024-02-16T14:45:53Z",
+        "closed_at": "2024-02-16T14:45:29Z",
+        "display_url": "https://github.com/httpwg/http-core/issues/1113",
+        "display_title": "Clarification on messages with invalid Content-Length and valid Transfer-Encoding"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:1113",
+      "record_id": 1937914210,
+      "created_at": "2024-02-11T23:39:44Z",
+      "updated_at": "2024-02-11T23:39:44Z",
+      "author": "mnot",
+      "body": "See [RFC 9112, Section 6.3](https://httpwg.org/specs/rfc9112.html#message.body.length):\r\n\r\n> 3. If a message is received with both a [Transfer-Encoding](https://httpwg.org/specs/rfc9112.html#field.transfer-encoding) and a [Content-Length](https://httpwg.org/specs/rfc9112.html#body.content-length) header field, the Transfer-Encoding overrides the Content-Length. Such a message might indicate an attempt to perform request smuggling ([Section 11.2](https://httpwg.org/specs/rfc9112.html#request.smuggling)) or response splitting ([Section 11.1](https://httpwg.org/specs/rfc9112.html#response.splitting)) and ought to be handled as an error. An intermediary that chooses to forward the message MUST first remove the received Content-Length field and process the Transfer-Encoding (as described below) prior to forwarding the message downstream.\r\n\r\nI can see how the requirement in 9110 can be read otherwise, but the most literal reading (it can't forward the message with the incorrect c-l, but it can forward it if it strips it) is the correct one (as supported by the text above).",
+      "html_url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1937914210",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1937914210",
+        "body": "See [RFC 9112, Section 6.3](https://httpwg.org/specs/rfc9112.html#message.body.length):\r\n\r\n> 3. If a message is received with both a [Transfer-Encoding](https://httpwg.org/specs/rfc9112.html#field.transfer-encoding) and a [Content-Length](https://httpwg.org/specs/rfc9112.html#body.content-length) header field, the Transfer-Encoding overrides the Content-Length. Such a message might indicate an attempt to perform request smuggling ([Section 11.2](https://httpwg.org/specs/rfc9112.html#request.smuggling)) or response splitting ([Section 11.1](https://httpwg.org/specs/rfc9112.html#response.splitting)) and ought to be handled as an error. An intermediary that chooses to forward the message MUST first remove the received Content-Length field and process the Transfer-Encoding (as described below) prior to forwarding the message downstream.\r\n\r\nI can see how the requirement in 9110 can be read otherwise, but the most literal reading (it can't forward the message with the incorrect c-l, but it can forward it if it strips it) is the correct one (as supported by the text above).",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 1937914210,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2024-02-11T23:39:44Z",
+        "updated_at": "2024-02-11T23:39:44Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">See <a href=\"https://httpwg.org/specs/rfc9112.html#message.body.length\" rel=\"nofollow\">RFC 9112, Section 6.3</a>:</p>\n<blockquote>\n<ol start=\"3\" dir=\"auto\">\n<li>If a message is received with both a <a href=\"https://httpwg.org/specs/rfc9112.html#field.transfer-encoding\" rel=\"nofollow\">Transfer-Encoding</a> and a <a href=\"https://httpwg.org/specs/rfc9112.html#body.content-length\" rel=\"nofollow\">Content-Length</a> header field, the Transfer-Encoding overrides the Content-Length. Such a message might indicate an attempt to perform request smuggling (<a href=\"https://httpwg.org/specs/rfc9112.html#request.smuggling\" rel=\"nofollow\">Section 11.2</a>) or response splitting (<a href=\"https://httpwg.org/specs/rfc9112.html#response.splitting\" rel=\"nofollow\">Section 11.1</a>) and ought to be handled as an error. An intermediary that chooses to forward the message MUST first remove the received Content-Length field and process the Transfer-Encoding (as described below) prior to forwarding the message downstream.</li>\n</ol>\n</blockquote>\n<p dir=\"auto\">I can see how the requirement in 9110 can be read otherwise, but the most literal reading (it can't forward the message with the incorrect c-l, but it can forward it if it strips it) is the correct one (as supported by the text above).</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:1113",
+      "record_id": 1938831982,
+      "created_at": "2024-02-12T14:54:58Z",
+      "updated_at": "2024-02-12T14:54:58Z",
+      "author": "kenballus",
+      "body": "> I can see how the requirement in 9110 can be read otherwise, but the most literal reading (it can't forward the message with the incorrect c-l, but it can forward it if it strips it) is the correct one (as supported by the text above).\r\n\r\nThank you for the clarification.\r\n\r\nMy original interpretation stemmed from the use of the word \"exception\" in the RFC 9110 text:\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nThis sentence has two components, which I'll call clauses $A$ and $B$.\r\n\r\nClause $A$:\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above.\r\n\r\nThe correct interpretation of clause $A$ (as you have confirmed) is that if a sender receives a message with an invalid Content-Length header, then that header (with its invalid value) must not be sent in the forwarded message.\r\n\r\nClause $B$:\r\n> with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nI think everyone agrees about what this is saying: a recipient of a message with a Content-Length header field value consisting of the same decimal value repeated in a comma-separated list may do either of the following:\r\n1. De-duplicate the list and forward the message.\r\n2. Reject the message.\r\n\r\nThe issue is that neither of these options constitutes an exception to clause $A$, because neither of them requires forwarding an invalid Content-Length header field value.\r\n\r\nDo you think this point deserves further clarification in the text, given that I'm not the only person to have made this misinterpretation?\r\n\r\nThanks.",
+      "html_url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1938831982",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1938831982",
+        "body": "> I can see how the requirement in 9110 can be read otherwise, but the most literal reading (it can't forward the message with the incorrect c-l, but it can forward it if it strips it) is the correct one (as supported by the text above).\r\n\r\nThank you for the clarification.\r\n\r\nMy original interpretation stemmed from the use of the word \"exception\" in the RFC 9110 text:\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nThis sentence has two components, which I'll call clauses $A$ and $B$.\r\n\r\nClause $A$:\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above.\r\n\r\nThe correct interpretation of clause $A$ (as you have confirmed) is that if a sender receives a message with an invalid Content-Length header, then that header (with its invalid value) must not be sent in the forwarded message.\r\n\r\nClause $B$:\r\n> with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nI think everyone agrees about what this is saying: a recipient of a message with a Content-Length header field value consisting of the same decimal value repeated in a comma-separated list may do either of the following:\r\n1. De-duplicate the list and forward the message.\r\n2. Reject the message.\r\n\r\nThe issue is that neither of these options constitutes an exception to clause $A$, because neither of them requires forwarding an invalid Content-Length header field value.\r\n\r\nDo you think this point deserves further clarification in the text, given that I'm not the only person to have made this misinterpretation?\r\n\r\nThanks.",
+        "user": {
+          "login": "kenballus",
+          "name": "kenballus",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/49924171?v=4",
+          "id": 49924171
+        },
+        "id": 1938831982,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2024-02-12T14:54:58Z",
+        "updated_at": "2024-02-12T14:54:58Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">I can see how the requirement in 9110 can be read otherwise, but the most literal reading (it can't forward the message with the incorrect c-l, but it can forward it if it strips it) is the correct one (as supported by the text above).</p>\n</blockquote>\n<p dir=\"auto\">Thank you for the clarification.</p>\n<p dir=\"auto\">My original interpretation stemmed from the use of the word \"exception\" in the RFC 9110 text:</p>\n<blockquote>\n<p dir=\"auto\">Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.</p>\n</blockquote>\n<p dir=\"auto\">This sentence has two components, which I'll call clauses <math-renderer class=\"js-inline-math\" style=\"display: inline-block\" data-run-id=\"d2d9ef871a09a59d44a3a0fb888df92b\">$A$</math-renderer> and <math-renderer class=\"js-inline-math\" style=\"display: inline-block\" data-run-id=\"d2d9ef871a09a59d44a3a0fb888df92b\">$B$</math-renderer>.</p>\n<p dir=\"auto\">Clause <math-renderer class=\"js-inline-math\" style=\"display: inline-block\" data-run-id=\"d2d9ef871a09a59d44a3a0fb888df92b\">$A$</math-renderer>:</p>\n<blockquote>\n<p dir=\"auto\">Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above.</p>\n</blockquote>\n<p dir=\"auto\">The correct interpretation of clause <math-renderer class=\"js-inline-math\" style=\"display: inline-block\" data-run-id=\"d2d9ef871a09a59d44a3a0fb888df92b\">$A$</math-renderer> (as you have confirmed) is that if a sender receives a message with an invalid Content-Length header, then that header (with its invalid value) must not be sent in the forwarded message.</p>\n<p dir=\"auto\">Clause <math-renderer class=\"js-inline-math\" style=\"display: inline-block\" data-run-id=\"d2d9ef871a09a59d44a3a0fb888df92b\">$B$</math-renderer>:</p>\n<blockquote>\n<p dir=\"auto\">with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.</p>\n</blockquote>\n<p dir=\"auto\">I think everyone agrees about what this is saying: a recipient of a message with a Content-Length header field value consisting of the same decimal value repeated in a comma-separated list may do either of the following:</p>\n<ol dir=\"auto\">\n<li>De-duplicate the list and forward the message.</li>\n<li>Reject the message.</li>\n</ol>\n<p dir=\"auto\">The issue is that neither of these options constitutes an exception to clause <math-renderer class=\"js-inline-math\" style=\"display: inline-block\" data-run-id=\"d2d9ef871a09a59d44a3a0fb888df92b\">$A$</math-renderer>, because neither of them requires forwarding an invalid Content-Length header field value.</p>\n<p dir=\"auto\">Do you think this point deserves further clarification in the text, given that I'm not the only person to have made this misinterpretation?</p>\n<p dir=\"auto\">Thanks.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:1113",
+      "record_id": 1940503155,
+      "created_at": "2024-02-13T06:32:37Z",
+      "updated_at": "2024-02-13T06:32:37Z",
+      "author": "gstrauss",
+      "body": "> Do you think this point deserves further clarification in the text, given that I'm not the only person to have made this misinterpretation?\r\n  \r\nI don't think so (personal opinion).  I do think you might be incorrectly extrapolating your \"misinterpretation\" from implementation details in the wild -- whose authors may or may not have carefully read these parts of the current RFC specifications, or may have read earlier RFC specifications.\r\n\r\nMy observation is that the HTTP RFCs attempt to specify correct and interoperable behavior, but without overspecifying implementation details.\r\n\r\nA sender MUST NOT send a malformed message.  That is a clear and direct specification with no exceptions.\r\n    \r\nIf a malformed request is received, the receiver may reject the request, or may forward or service the request after removing malformed portions (if modifying the request is deemed safe and appropriate).  The receiver may also optionally log the bad request or keep a count of bad requests that informs the receiver whether or not to continue receiving requests from that client.  The RFCs do not attempt to specify all possible permissible behaviors.  Please note: a server may reject or refuse to serve a request for any reason it pleases, and the RFCs again make no attempt to enumerate all the potential reasons.\r\n\r\nWith decades past and wide usage of HTTP, there are lessons to be learned.  The updated HTTP RFCs have more strictly specified some behaviors where there may be security concerns.  This includes guidance to detect and reject requests which might suggest attempts at request smuggling or request splitting.\r\n\r\nImplementations written prior to RFC 9110 et al may have been compliant with earlier versions of the HTTP specifications, and might now not be \"strictly compliant\" with the guidance in the updated RFCs.  Not all items in the updated RFCs have equal security implications.  While I feel that this issue here amounts to splitting words, others areas of your research have uncovered much more important bugs in implementations.\r\n\r\n> When a gateway server receives a message with an invalid Content-Length field value and a valid Transfer-Encoding field value, what should it do?\r\n\r\nThis falls into the category of implementation details.  The RFCs specify what it MUST NOT do, which is that a gateway server MUST NOT forward a malformed request.\r\n\r\nSome implementations might read all headers in an HTTP/1.1 request before processing those headers.  Others might process the headers as each line is read.\r\n\r\nIn a malformed HTTP/1.1 request sent with both Content-Length and Transfer-Encoding, Content-Length might come first or Transfer-Encoding might come first.  The RFCs do not specify that every header line must be strictly validated.  An implementation which sees Transfer-Encoding and then sees Content-Length might ignore Content-Length and not bother parsing Content-Length for strict RFC compliance.  Unless you can point to text in the RFC which explicitly states that a receiver must unconditionally parse and reject invalid Content-Length, then that is an implementation detail.\r\n\r\nYou quoted RFC 9110, section 8.6 in the original post.  To an implementer, that clearly states that forwarding a message with an invalid Content-Length is forbidden, but if the invalid Content-Length is removed or corrected, then such a message would no longer be a message with an invalid Content-Length.\r\n\r\nYou quoted RFC 9112, section 6.3 in the original post.  To an implementer, that part of the RFC discusses some implementation details to highlight the security concern, and again, specifies that the sender must not send a malformed message.  The text says that due to security concerns, the malformed message \"ought to be handled as an error\".  That sentence does not use the well-defined \"MUST\" in all-capitals, and so is not a strictly specified requirement of the specification.",
+      "html_url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1940503155",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1940503155",
+        "body": "> Do you think this point deserves further clarification in the text, given that I'm not the only person to have made this misinterpretation?\r\n  \r\nI don't think so (personal opinion).  I do think you might be incorrectly extrapolating your \"misinterpretation\" from implementation details in the wild -- whose authors may or may not have carefully read these parts of the current RFC specifications, or may have read earlier RFC specifications.\r\n\r\nMy observation is that the HTTP RFCs attempt to specify correct and interoperable behavior, but without overspecifying implementation details.\r\n\r\nA sender MUST NOT send a malformed message.  That is a clear and direct specification with no exceptions.\r\n    \r\nIf a malformed request is received, the receiver may reject the request, or may forward or service the request after removing malformed portions (if modifying the request is deemed safe and appropriate).  The receiver may also optionally log the bad request or keep a count of bad requests that informs the receiver whether or not to continue receiving requests from that client.  The RFCs do not attempt to specify all possible permissible behaviors.  Please note: a server may reject or refuse to serve a request for any reason it pleases, and the RFCs again make no attempt to enumerate all the potential reasons.\r\n\r\nWith decades past and wide usage of HTTP, there are lessons to be learned.  The updated HTTP RFCs have more strictly specified some behaviors where there may be security concerns.  This includes guidance to detect and reject requests which might suggest attempts at request smuggling or request splitting.\r\n\r\nImplementations written prior to RFC 9110 et al may have been compliant with earlier versions of the HTTP specifications, and might now not be \"strictly compliant\" with the guidance in the updated RFCs.  Not all items in the updated RFCs have equal security implications.  While I feel that this issue here amounts to splitting words, others areas of your research have uncovered much more important bugs in implementations.\r\n\r\n> When a gateway server receives a message with an invalid Content-Length field value and a valid Transfer-Encoding field value, what should it do?\r\n\r\nThis falls into the category of implementation details.  The RFCs specify what it MUST NOT do, which is that a gateway server MUST NOT forward a malformed request.\r\n\r\nSome implementations might read all headers in an HTTP/1.1 request before processing those headers.  Others might process the headers as each line is read.\r\n\r\nIn a malformed HTTP/1.1 request sent with both Content-Length and Transfer-Encoding, Content-Length might come first or Transfer-Encoding might come first.  The RFCs do not specify that every header line must be strictly validated.  An implementation which sees Transfer-Encoding and then sees Content-Length might ignore Content-Length and not bother parsing Content-Length for strict RFC compliance.  Unless you can point to text in the RFC which explicitly states that a receiver must unconditionally parse and reject invalid Content-Length, then that is an implementation detail.\r\n\r\nYou quoted RFC 9110, section 8.6 in the original post.  To an implementer, that clearly states that forwarding a message with an invalid Content-Length is forbidden, but if the invalid Content-Length is removed or corrected, then such a message would no longer be a message with an invalid Content-Length.\r\n\r\nYou quoted RFC 9112, section 6.3 in the original post.  To an implementer, that part of the RFC discusses some implementation details to highlight the security concern, and again, specifies that the sender must not send a malformed message.  The text says that due to security concerns, the malformed message \"ought to be handled as an error\".  That sentence does not use the well-defined \"MUST\" in all-capitals, and so is not a strictly specified requirement of the specification.",
+        "user": {
+          "login": "gstrauss",
+          "name": "gstrauss",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/839103?v=4",
+          "id": 839103
+        },
+        "id": 1940503155,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2024-02-13T06:32:37Z",
+        "updated_at": "2024-02-13T06:32:37Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">Do you think this point deserves further clarification in the text, given that I'm not the only person to have made this misinterpretation?</p>\n</blockquote>\n<p dir=\"auto\">I don't think so (personal opinion).  I do think you might be incorrectly extrapolating your \"misinterpretation\" from implementation details in the wild -- whose authors may or may not have carefully read these parts of the current RFC specifications, or may have read earlier RFC specifications.</p>\n<p dir=\"auto\">My observation is that the HTTP RFCs attempt to specify correct and interoperable behavior, but without overspecifying implementation details.</p>\n<p dir=\"auto\">A sender MUST NOT send a malformed message.  That is a clear and direct specification with no exceptions.</p>\n<p dir=\"auto\">If a malformed request is received, the receiver may reject the request, or may forward or service the request after removing malformed portions (if modifying the request is deemed safe and appropriate).  The receiver may also optionally log the bad request or keep a count of bad requests that informs the receiver whether or not to continue receiving requests from that client.  The RFCs do not attempt to specify all possible permissible behaviors.  Please note: a server may reject or refuse to serve a request for any reason it pleases, and the RFCs again make no attempt to enumerate all the potential reasons.</p>\n<p dir=\"auto\">With decades past and wide usage of HTTP, there are lessons to be learned.  The updated HTTP RFCs have more strictly specified some behaviors where there may be security concerns.  This includes guidance to detect and reject requests which might suggest attempts at request smuggling or request splitting.</p>\n<p dir=\"auto\">Implementations written prior to RFC 9110 et al may have been compliant with earlier versions of the HTTP specifications, and might now not be \"strictly compliant\" with the guidance in the updated RFCs.  Not all items in the updated RFCs have equal security implications.  While I feel that this issue here amounts to splitting words, others areas of your research have uncovered much more important bugs in implementations.</p>\n<blockquote>\n<p dir=\"auto\">When a gateway server receives a message with an invalid Content-Length field value and a valid Transfer-Encoding field value, what should it do?</p>\n</blockquote>\n<p dir=\"auto\">This falls into the category of implementation details.  The RFCs specify what it MUST NOT do, which is that a gateway server MUST NOT forward a malformed request.</p>\n<p dir=\"auto\">Some implementations might read all headers in an HTTP/1.1 request before processing those headers.  Others might process the headers as each line is read.</p>\n<p dir=\"auto\">In a malformed HTTP/1.1 request sent with both Content-Length and Transfer-Encoding, Content-Length might come first or Transfer-Encoding might come first.  The RFCs do not specify that every header line must be strictly validated.  An implementation which sees Transfer-Encoding and then sees Content-Length might ignore Content-Length and not bother parsing Content-Length for strict RFC compliance.  Unless you can point to text in the RFC which explicitly states that a receiver must unconditionally parse and reject invalid Content-Length, then that is an implementation detail.</p>\n<p dir=\"auto\">You quoted RFC 9110, section 8.6 in the original post.  To an implementer, that clearly states that forwarding a message with an invalid Content-Length is forbidden, but if the invalid Content-Length is removed or corrected, then such a message would no longer be a message with an invalid Content-Length.</p>\n<p dir=\"auto\">You quoted RFC 9112, section 6.3 in the original post.  To an implementer, that part of the RFC discusses some implementation details to highlight the security concern, and again, specifies that the sender must not send a malformed message.  The text says that due to security concerns, the malformed message \"ought to be handled as an error\".  That sentence does not use the well-defined \"MUST\" in all-capitals, and so is not a strictly specified requirement of the specification.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:1113",
+      "record_id": 1942043468,
+      "created_at": "2024-02-13T17:18:41Z",
+      "updated_at": "2024-02-13T17:18:41Z",
+      "author": "kenballus",
+      "body": "> I do think you might be incorrectly extrapolating your \"misinterpretation\" from implementation details in the wild -- whose authors may or may not have carefully read these parts of the current RFC specifications, or may have read earlier RFC specifications.\r\n\r\nNo. I was referring to Alex Rousskov (Squid) and Andy Pan (Go net/http), each of whom, in response to my asking about the quoted section of RFC 9110, believed that accepting invalid Content-Length field values, even in the context of Transfer-Encoding, was a violation of the RFCs.\r\n\r\nRegarding the rest of your message, we are in complete agreement. I accept that the handling of messages with invalid Content-Length and valid Transfer-Encoding is implementation-defined.\r\n\r\nThe more important issue, which *still* remains to be settled, is the content of [my previous message](https://github.com/httpwg/http-core/issues/1113#issuecomment-1938831982), which I will now restate.\r\n\r\n1. RFC 9110 says that messages containing invalid Content-Length header field values MUST NOT be forwarded with the invalid header intact:\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, ...\r\n\r\n2. It also says that there's an exception to this rule:\r\n> ... with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nAn exception to a rule is a situation in which the rule does not apply. Because the above text (2) does not allow for invalid Content-Length headers to be forwarded, it therefore seems to me that it is *not* an exception to the rule (1).\r\n\r\nSo, to reiterate, I am asking only this:\r\nIn what sense is (2) an exception to (1)?\r\n\r\nThank you.",
+      "html_url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1942043468",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1942043468",
+        "body": "> I do think you might be incorrectly extrapolating your \"misinterpretation\" from implementation details in the wild -- whose authors may or may not have carefully read these parts of the current RFC specifications, or may have read earlier RFC specifications.\r\n\r\nNo. I was referring to Alex Rousskov (Squid) and Andy Pan (Go net/http), each of whom, in response to my asking about the quoted section of RFC 9110, believed that accepting invalid Content-Length field values, even in the context of Transfer-Encoding, was a violation of the RFCs.\r\n\r\nRegarding the rest of your message, we are in complete agreement. I accept that the handling of messages with invalid Content-Length and valid Transfer-Encoding is implementation-defined.\r\n\r\nThe more important issue, which *still* remains to be settled, is the content of [my previous message](https://github.com/httpwg/http-core/issues/1113#issuecomment-1938831982), which I will now restate.\r\n\r\n1. RFC 9110 says that messages containing invalid Content-Length header field values MUST NOT be forwarded with the invalid header intact:\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, ...\r\n\r\n2. It also says that there's an exception to this rule:\r\n> ... with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nAn exception to a rule is a situation in which the rule does not apply. Because the above text (2) does not allow for invalid Content-Length headers to be forwarded, it therefore seems to me that it is *not* an exception to the rule (1).\r\n\r\nSo, to reiterate, I am asking only this:\r\nIn what sense is (2) an exception to (1)?\r\n\r\nThank you.",
+        "user": {
+          "login": "kenballus",
+          "name": "kenballus",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/49924171?v=4",
+          "id": 49924171
+        },
+        "id": 1942043468,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2024-02-13T17:18:41Z",
+        "updated_at": "2024-02-13T17:18:41Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">I do think you might be incorrectly extrapolating your \"misinterpretation\" from implementation details in the wild -- whose authors may or may not have carefully read these parts of the current RFC specifications, or may have read earlier RFC specifications.</p>\n</blockquote>\n<p dir=\"auto\">No. I was referring to Alex Rousskov (Squid) and Andy Pan (Go net/http), each of whom, in response to my asking about the quoted section of RFC 9110, believed that accepting invalid Content-Length field values, even in the context of Transfer-Encoding, was a violation of the RFCs.</p>\n<p dir=\"auto\">Regarding the rest of your message, we are in complete agreement. I accept that the handling of messages with invalid Content-Length and valid Transfer-Encoding is implementation-defined.</p>\n<p dir=\"auto\">The more important issue, which <em>still</em> remains to be settled, is the content of <a href=\"https://github.com/httpwg/http-core/issues/1113#issuecomment-1938831982\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/1113/hovercard\">my previous message</a>, which I will now restate.</p>\n<ol dir=\"auto\">\n<li>RFC 9110 says that messages containing invalid Content-Length header field values MUST NOT be forwarded with the invalid header intact:</li>\n</ol>\n<blockquote>\n<p dir=\"auto\">Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, ...</p>\n</blockquote>\n<ol start=\"2\" dir=\"auto\">\n<li>It also says that there's an exception to this rule:</li>\n</ol>\n<blockquote>\n<p dir=\"auto\">... with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.</p>\n</blockquote>\n<p dir=\"auto\">An exception to a rule is a situation in which the rule does not apply. Because the above text (2) does not allow for invalid Content-Length headers to be forwarded, it therefore seems to me that it is <em>not</em> an exception to the rule (1).</p>\n<p dir=\"auto\">So, to reiterate, I am asking only this:<br>\nIn what sense is (2) an exception to (1)?</p>\n<p dir=\"auto\">Thank you.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:1113",
+      "record_id": 1942103266,
+      "created_at": "2024-02-13T17:54:43Z",
+      "updated_at": "2024-02-13T17:54:43Z",
+      "author": "yadij",
+      "body": "The whole paragraph is irrelevant in the presence of a `Transfer-Encoding` header. The clause @mnot quoted is the only one in the `Content-Length` section that applies to this case.\r\nThe recipient may either; reject for any reason it wants to claim, or (intermediaries only) forward with removal of the `Content-Length` _prior_ to interpreting the message using `Transfer-Encoding`.",
+      "html_url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1942103266",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1942103266",
+        "body": "The whole paragraph is irrelevant in the presence of a `Transfer-Encoding` header. The clause @mnot quoted is the only one in the `Content-Length` section that applies to this case.\r\nThe recipient may either; reject for any reason it wants to claim, or (intermediaries only) forward with removal of the `Content-Length` _prior_ to interpreting the message using `Transfer-Encoding`.",
+        "user": {
+          "login": "yadij",
+          "name": "yadij",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/9123754?v=4",
+          "id": 9123754
+        },
+        "id": 1942103266,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2024-02-13T17:54:43Z",
+        "updated_at": "2024-02-13T17:54:43Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">The whole paragraph is irrelevant in the presence of a <code class=\"notranslate\">Transfer-Encoding</code> header. The clause <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/mnot/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/mnot\">@mnot</a> quoted is the only one in the <code class=\"notranslate\">Content-Length</code> section that applies to this case.<br>\nThe recipient may either; reject for any reason it wants to claim, or (intermediaries only) forward with removal of the <code class=\"notranslate\">Content-Length</code> <em>prior</em> to interpreting the message using <code class=\"notranslate\">Transfer-Encoding</code>.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:1113",
+      "record_id": 1942149680,
+      "created_at": "2024-02-13T18:26:02Z",
+      "updated_at": "2024-02-13T18:26:02Z",
+      "author": "kenballus",
+      "body": "> The whole paragraph is irrelevant in the presence of a `Transfer-Encoding` header. The clause @mnot quoted is the only one in the `Content-Length` section that applies to this case. The recipient may either; reject for any reason it wants to claim, or (intermediaries only) forward with removal of the `Content-Length` _prior_ to interpreting the message using `Transfer-Encoding`.\r\n\r\nYes; as I have now repeated numerous times, I agree with everything you just wrote, and I consider that issue settled.\r\n\r\nI am now asking specifically about the usage of the word \"exception\" in a particular sentence from RFC 9110. This question has nothing to do with Transfer-Encoding; it is asking about the usage of a word. I have changed the issue title accordingly, and have stated the question clearly in my previous two comments.",
+      "html_url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1942149680",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1942149680",
+        "body": "> The whole paragraph is irrelevant in the presence of a `Transfer-Encoding` header. The clause @mnot quoted is the only one in the `Content-Length` section that applies to this case. The recipient may either; reject for any reason it wants to claim, or (intermediaries only) forward with removal of the `Content-Length` _prior_ to interpreting the message using `Transfer-Encoding`.\r\n\r\nYes; as I have now repeated numerous times, I agree with everything you just wrote, and I consider that issue settled.\r\n\r\nI am now asking specifically about the usage of the word \"exception\" in a particular sentence from RFC 9110. This question has nothing to do with Transfer-Encoding; it is asking about the usage of a word. I have changed the issue title accordingly, and have stated the question clearly in my previous two comments.",
+        "user": {
+          "login": "kenballus",
+          "name": "kenballus",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/49924171?v=4",
+          "id": 49924171
+        },
+        "id": 1942149680,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2024-02-13T18:26:02Z",
+        "updated_at": "2024-02-13T18:26:02Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<blockquote>\n<p dir=\"auto\">The whole paragraph is irrelevant in the presence of a <code class=\"notranslate\">Transfer-Encoding</code> header. The clause <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/mnot/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/mnot\">@mnot</a> quoted is the only one in the <code class=\"notranslate\">Content-Length</code> section that applies to this case. The recipient may either; reject for any reason it wants to claim, or (intermediaries only) forward with removal of the <code class=\"notranslate\">Content-Length</code> <em>prior</em> to interpreting the message using <code class=\"notranslate\">Transfer-Encoding</code>.</p>\n</blockquote>\n<p dir=\"auto\">Yes; as I have now repeated numerous times, I agree with everything you just wrote, and I consider that issue settled.</p>\n<p dir=\"auto\">I am now asking specifically about the usage of the word \"exception\" in a particular sentence from RFC 9110. This question has nothing to do with Transfer-Encoding; it is asking about the usage of a word. I have changed the issue title accordingly, and have stated the question clearly in my previous two comments.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:1113",
+      "record_id": 1947904261,
+      "created_at": "2024-02-16T07:50:51Z",
+      "updated_at": "2024-02-16T07:50:51Z",
+      "author": "gstrauss",
+      "body": "@kenballus it seems to me that your logic is faulty and that you are incorrectly extrapolating assuming that the RFC statements you are quoting are intended to define 100% of implementation behavior.  We have already stated that assumption is incorrect.\r\n\r\nIt has been recommended to you that you read the statements more literally, and to not assume that individual statements define 100% of the expected implementation behavior.\r\n\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nWhen read more literally, this says only that a sender MUST NOT forward a message received that contains invalid Content-Length -- and then forwarded including the received invalid Content-Length.  If the received Content-Length repeats the same length, then the sender may fix it to list the length exactly once, as required by the ABNF, and then the sender may forward the request with the fixed Content-Length.\r\n\r\nAs you quoted in your original post, RFC 9112, section 6.3, if the request is a valid request without Content-Length, such as when Transfer-Encoding: chunked is present, the received Content-Length MUST be stripped from the forwarded request if the receiver chooses to forward the request.  There is no explicit requirement to validate the not-forwarded Content-Length, though as a security precaution, RFC 9112, section 6.3 notes that receiving both Content-Length and Transfer-Encoding is not expected in valid requests and may indicate an attempt at request smuggling or response splitting, and so \"ought to be handled as an error.\"\r\n\r\nWhen you remove the faulty assumption that RFCs specify 100% of implementation-defined behavior, do those RFC phrases you quoted in the original post make more sense, as well as complement one another rather than conflict?  They provide constraints on the situations that each describes.",
+      "html_url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1947904261",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1947904261",
+        "body": "@kenballus it seems to me that your logic is faulty and that you are incorrectly extrapolating assuming that the RFC statements you are quoting are intended to define 100% of implementation behavior.  We have already stated that assumption is incorrect.\r\n\r\nIt has been recommended to you that you read the statements more literally, and to not assume that individual statements define 100% of the expected implementation behavior.\r\n\r\n> Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.\r\n\r\nWhen read more literally, this says only that a sender MUST NOT forward a message received that contains invalid Content-Length -- and then forwarded including the received invalid Content-Length.  If the received Content-Length repeats the same length, then the sender may fix it to list the length exactly once, as required by the ABNF, and then the sender may forward the request with the fixed Content-Length.\r\n\r\nAs you quoted in your original post, RFC 9112, section 6.3, if the request is a valid request without Content-Length, such as when Transfer-Encoding: chunked is present, the received Content-Length MUST be stripped from the forwarded request if the receiver chooses to forward the request.  There is no explicit requirement to validate the not-forwarded Content-Length, though as a security precaution, RFC 9112, section 6.3 notes that receiving both Content-Length and Transfer-Encoding is not expected in valid requests and may indicate an attempt at request smuggling or response splitting, and so \"ought to be handled as an error.\"\r\n\r\nWhen you remove the faulty assumption that RFCs specify 100% of implementation-defined behavior, do those RFC phrases you quoted in the original post make more sense, as well as complement one another rather than conflict?  They provide constraints on the situations that each describes.",
+        "user": {
+          "login": "gstrauss",
+          "name": "gstrauss",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/839103?v=4",
+          "id": 839103
+        },
+        "id": 1947904261,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2024-02-16T07:50:51Z",
+        "updated_at": "2024-02-16T07:50:51Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/kenballus/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/kenballus\">@kenballus</a> it seems to me that your logic is faulty and that you are incorrectly extrapolating assuming that the RFC statements you are quoting are intended to define 100% of implementation behavior.  We have already stated that assumption is incorrect.</p>\n<p dir=\"auto\">It has been recommended to you that you read the statements more literally, and to not assume that individual statements define 100% of the expected implementation behavior.</p>\n<blockquote>\n<p dir=\"auto\">Likewise, a sender MUST NOT forward a message with a Content-Length header field value that does not match the ABNF above, with one exception: a recipient of a Content-Length header field value consisting of the same decimal value repeated as a comma-separated list (e.g, \"Content-Length: 42, 42\") MAY either reject the message as invalid or replace that invalid field value with a single instance of the decimal value, since this likely indicates that a duplicate was generated or combined by an upstream message processor.</p>\n</blockquote>\n<p dir=\"auto\">When read more literally, this says only that a sender MUST NOT forward a message received that contains invalid Content-Length -- and then forwarded including the received invalid Content-Length.  If the received Content-Length repeats the same length, then the sender may fix it to list the length exactly once, as required by the ABNF, and then the sender may forward the request with the fixed Content-Length.</p>\n<p dir=\"auto\">As you quoted in your original post, RFC 9112, section 6.3, if the request is a valid request without Content-Length, such as when Transfer-Encoding: chunked is present, the received Content-Length MUST be stripped from the forwarded request if the receiver chooses to forward the request.  There is no explicit requirement to validate the not-forwarded Content-Length, though as a security precaution, RFC 9112, section 6.3 notes that receiving both Content-Length and Transfer-Encoding is not expected in valid requests and may indicate an attempt at request smuggling or response splitting, and so \"ought to be handled as an error.\"</p>\n<p dir=\"auto\">When you remove the faulty assumption that RFCs specify 100% of implementation-defined behavior, do those RFC phrases you quoted in the original post make more sense, as well as complement one another rather than conflict?  They provide constraints on the situations that each describes.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:1113",
+      "record_id": 1948516011,
+      "created_at": "2024-02-16T14:45:29Z",
+      "updated_at": "2024-02-16T14:45:29Z",
+      "author": "kenballus",
+      "body": "@gstrauss,\r\n\r\nI have no such \"faulty assumption.\" You are addressing an issue that was *already settled* by @mnot in the first reply to this thread. I agree with you, him, and @yadij about that issue, and readily accept that the behavior is implementation-defined.\r\n\r\nI have since asked [a follow-up question](https://github.com/httpwg/http-core/issues/1113#issuecomment-1938831982), but you and others keep responding to my first question only. This thread is going in circles, so I'm going to close it and open a new issue that carries less baggage.",
+      "html_url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1948516011",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/1113#issuecomment-1948516011",
+        "body": "@gstrauss,\r\n\r\nI have no such \"faulty assumption.\" You are addressing an issue that was *already settled* by @mnot in the first reply to this thread. I agree with you, him, and @yadij about that issue, and readily accept that the behavior is implementation-defined.\r\n\r\nI have since asked [a follow-up question](https://github.com/httpwg/http-core/issues/1113#issuecomment-1938831982), but you and others keep responding to my first question only. This thread is going in circles, so I'm going to close it and open a new issue that carries less baggage.",
+        "user": {
+          "login": "kenballus",
+          "name": "kenballus",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/49924171?v=4",
+          "id": 49924171
+        },
+        "id": 1948516011,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2024-02-16T14:45:29Z",
+        "updated_at": "2024-02-16T14:45:29Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\"><a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/gstrauss/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/gstrauss\">@gstrauss</a>,</p>\n<p dir=\"auto\">I have no such \"faulty assumption.\" You are addressing an issue that was <em>already settled</em> by <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/mnot/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/mnot\">@mnot</a> in the first reply to this thread. I agree with you, him, and <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/yadij/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/yadij\">@yadij</a> about that issue, and readily accept that the behavior is implementation-defined.</p>\n<p dir=\"auto\">I have since asked <a href=\"https://github.com/httpwg/http-core/issues/1113#issuecomment-1938831982\" data-hovercard-type=\"issue\" data-hovercard-url=\"/httpwg/http-core/issues/1113/hovercard\">a follow-up question</a>, but you and others keep responding to my first question only. This thread is going in circles, so I'm going to close it and open a new issue that carries less baggage.</p>"
+      }
+    }
+  ]
+}

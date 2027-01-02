@@ -1,0 +1,19 @@
+{
+  "episode_id": "HTTP-018",
+  "repository": "httpwg/http-core",
+  "title": "Clarification on messages with invalid Content-Length and valid Transfer-Encoding",
+  "topic": "message framing / intermediary forwarding / Content-Length and Transfer-Encoding",
+  "candidate_prs": [],
+  "related_issue_ids": [
+    1113
+  ],
+  "candidate_stratum": "discussion-only interpretive clarification control",
+  "screening_status": "discussion_only_no_spec_edit_identified",
+  "evidence_coverage": "issue opening and all eight public issue comments",
+  "version": "1.0-working",
+  "normative_change_status": "no_change_control",
+  "source_collection_path": "data/real/http_core/source_collections/HTTP-018/collection.json",
+  "version_lineage": {
+    "status": "not_applicable_no_linked_pr_or_document_patch"
+  }
+}

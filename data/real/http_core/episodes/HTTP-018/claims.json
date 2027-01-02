@@ -1,0 +1,45 @@
+[
+  {
+    "claim_id": "HTTP-018-C01",
+    "episode_id": "HTTP-018",
+    "claim_type": "interpretation_question",
+    "status": "observed",
+    "text": "The discussion concerns the interaction between the RFC 9110 prohibition on forwarding a message containing an invalid Content-Length field and RFC 9112's rule that an intermediary forwarding a message with both Transfer-Encoding and Content-Length must first remove Content-Length and process Transfer-Encoding.",
+    "evidence_ids": [
+      "HTTP-018-E01",
+      "HTTP-018-E02"
+    ],
+    "annotation_origin": "AI-assisted extraction from public issue discussion"
+  },
+  {
+    "claim_id": "HTTP-018-C02",
+    "episode_id": "HTTP-018",
+    "claim_type": "resolved_interpretation",
+    "status": "discussion_resolved",
+    "text": "The discussion clarifies that an intermediary must not forward the invalid Content-Length field as part of the message; it may forward after removing that field and processing Transfer-Encoding first.",
+    "evidence_ids": [
+      "HTTP-018-E02",
+      "HTTP-018-E03"
+    ],
+    "annotation_origin": "AI-assisted extraction from public issue discussion",
+    "proposition": {
+      "actor": "intermediary",
+      "modal_force": "MUST",
+      "action": "remove",
+      "object": "invalid Content-Length field",
+      "scope": "message with Transfer-Encoding and invalid Content-Length",
+      "condition": "before interpreting and forwarding using Transfer-Encoding"
+    }
+  },
+  {
+    "claim_id": "HTTP-018-C03",
+    "episode_id": "HTTP-018",
+    "claim_type": "documentary_outcome",
+    "status": "no_document_change_identified",
+    "text": "The captured issue was closed without a linked pull request or specification edit identified; it is retained as a discussion-only interpretation control, not a normative-change episode.",
+    "evidence_ids": [
+      "HTTP-018-E04"
+    ],
+    "annotation_origin": "AI-assisted source-outcome classification"
+  }
+]
