@@ -53,7 +53,7 @@ def run(output_path: Path, episodes: tuple[str, ...]) -> dict[str, Any]:
     relation_paths: list[str] = []
 
     for episode_id in episodes:
-        relation_path = annotation_dir / f"{episode_id.lower()}_proposition_relations_v1.jsonl"
+        relation_path = annotation_dir / f"{episode_id.replace('-', '').lower()}_proposition_relations_v1.jsonl"
         if not relation_path.exists():
             raise FileNotFoundError(f"Missing relation file for {episode_id}: {relation_path}")
         relation_paths.append(str(relation_path.relative_to(ROOT)))
