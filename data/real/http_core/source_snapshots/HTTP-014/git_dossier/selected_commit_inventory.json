@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-014",
+  "repository": "httpwg/http-core",
+  "target_file": "draft-ietf-httpbis-semantics-latest.xml",
+  "pull_request": 299,
+  "source": "Exact selected immutable GitHub commit patches for the target specification XML.",
+  "commit_count_from_pr": 6,
+  "selected_target_file_commit_count": 3,
+  "selected_commit_shas": [
+    "3617bd29051f104aa6d1dcd9d20c83d824787520",
+    "864ccebee1099387aa37c1791b689f376c6ac366",
+    "b3a307417afde1b1349c79055e0320775621b7ad"
+  ],
+  "commits": [
+    {
+      "full_hash": "3617bd29051f104aa6d1dcd9d20c83d824787520",
+      "short_hash": "3617bd29",
+      "author": "mnot",
+      "subject": "Define semantics and acceptable replacement of WS\n\nFixes #53",
+      "commit_type": "content_change",
+      "patch_file": "3617bd29.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -336,12 +336,22 @@\n    The RWS rule is used when at least one linear whitespace octet is required\n    to separate field tokens. A sender &SHOULD; generate RWS as a single SP.\n </t>\n+<t>\n+   OWS and RWS have the same semantics as a single SP. Any content known to\n+   be defined as OWS or RWS &MAY; be replaced with a single SP before\n+   interpreting it or forwarding the message downstream.\n+</t>\n <t>\n    The BWS rule is used where the grammar allows optional whitespace only for\n    historical reasons. A sender &MUST-NOT; generate BWS in messages.\n    A recipient &MUST; parse for such bad whitespace and remove it before\n    interpreting the protocol element.\n </t>\n+<t>\n+   BWS has the same semantics as an empty string. Any content known to be\n+   defined as BWS &MAY; be removed before interpreting it or forwarding the\n+   message downstream.\n+</t>\n <sourcecode type=\"abnf7230\"><iref primary=\"true\" item=\"Grammar\" subitem=\"OWS\"/><iref primary=\"true\" item=\"Grammar\" subitem=\"RWS\"/><iref primary=\"true\" item=\"Grammar\" subitem=\"BWS\"/>\n   <x:ref>OWS</x:ref>            = *( <x:ref>SP</x:ref> / <x:ref>HTAB</x:ref> )\n                  ; optional whitespace",
+      "parents": [
+        "8d0b77b6cf1e5bcbb00bddf5ee598461c1adff9d"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ]
+    },
+    {
+      "full_hash": "864ccebee1099387aa37c1791b689f376c6ac366",
+      "short_hash": "864ccebe",
+      "author": "mnot",
+      "subject": "Roy's suggestion",
+      "commit_type": "content_change",
+      "patch_file": "864ccebe.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -348,7 +348,7 @@\n    interpreting the protocol element.\n </t>\n <t>\n-   BWS has the same semantics as an empty string. Any content known to be\n+   BWS has no semantics. Any content known to be\n    defined as BWS &MAY; be removed before interpreting it or forwarding the\n    message downstream.\n </t>",
+      "parents": [
+        "c7b9c8054df126855f376200aec93ec33cd587f1"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ]
+    },
+    {
+      "full_hash": "b3a307417afde1b1349c79055e0320775621b7ad",
+      "short_hash": "b3a30741",
+      "author": "reschke",
+      "subject": "change log",
+      "commit_type": "documentation_change",
+      "patch_file": "b3a30741.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -12047,13 +12047,13 @@ Content-Encoding: gzip\n \n <section title=\"Since draft-ietf-httpbis-semantics-06\" anchor=\"changes.since.06\">\n <ul x:when-empty=\"None yet.\">\n+  <li>In <xref target=\"whitespace\"/>, define the semantics and possible replacement of whitespace when it is known to occur (<eref target=\"https://github.com/httpwg/http-core/issues/53\"/>)</li>\n   <li>In <xref target=\"header.fields\"/>, introduce field terminology and distinguish between field line values and field values; use terminology consistently throughout (<eref target=\"https://github.com/httpwg/http-core/issues/111\"/>)</li>\n   <li>Moved #rule definition into <xref target=\"field.values\"/> and whitespace into <xref target=\"notation\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/162\"/>)</li>\n   <li>In <xref target=\"DELETE\"/>, caution against a request body more strongly (<eref target=\"https://github.com/httpwg/http-core/issues/258\"/>)</li>\n   <li>In <xref target=\"header.etag\"/>, note that Etag can be used in trailers (<eref target=\"https://github.com/httpwg/http-core/issues/262\"/>)</li>\n   <li>In <xref target=\"header.field.registration\"/>, consider reserved fields as well (<eref target=\"https://github.com/httpwg/http-core/issues/273\"/>)</li>\n   <li>In <xref target=\"http.userinfo\"/>, be more correct about what was deprecated by RFC 3986 (<eref target=\"https://github.com/httpwg/http-core/issues/278\"/>, <eref target=\"https://www.rfc-editor.org/errata/eid5964\"/>)</li>\n-  <li>In <xref target=\"whitespace\"/>, define the semantics and possible replacement of whitespace when it is known to occur (<eref target=\"https://github.com/httpwg/http-core/issues/53\"/>)</li>\n </ul>\n </section>\n </section>",
+      "parents": [
+        "551fb89f965a3f6cf4291b75ff6c6066d9ee9dce"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ]
+    }
+  ]
+}
