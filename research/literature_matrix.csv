@@ -1,8 +1,0 @@
-paper,year,domain,data,method,main_contribution,relevance,limitation_or_gap,verification_status
-LEDA (Karan et al.),2023,IETF dialogue analysis,mailing-list threads,annotation + BERT/BiLSTM,dialogue-act dataset,thread structure and annotation,not issue-to-document evolution,reviewed preliminarily
-Lyu et al.,2023,requirements traceability,software issue artefacts,systematic review,traceability task and method taxonomy,baselines and evaluation,software issue/commit focus,reviewed preliminarily
-Mucha et al.,2024,requirements traceability,informal pre-requirements artefacts,systematic review,pre-requirements traceability synthesis,informal source to formal artefact,not IETF-specific,reviewed preliminarily
-Hey et al.,2025,LLM traceability,requirements datasets,RAG + LLM link assessment,trace-link recovery approach,retrieval and classification baselines,requirement pair setting,reviewed preliminarily
-LinkAnchor (Akhavan et al.),2026,software traceability,issues and code repositories,iterative LLM agent,issue-to-commit recovery,multi-step retrieval and error analysis,software repository setting,verify full proceedings citation
-RFSeek (Rotman et al.),2025,protocol analysis,RFC documents,retrieval + LLM extraction,source-grounded protocol representation,provenance and long-document analysis,not development-history traceability,verify full citation
-Analysing Internet Standards Data,2026,standards research,public IETF records,research draft,methods and cautions for standards data,source inventory and limitations,not an adopted standard,working draft reviewed

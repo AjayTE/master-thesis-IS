@@ -1,6 +1,0 @@
-[
- {"claim_id":"HTTP-005-C01","episode_id":"HTTP-005","claim_type":"problem_statement","status":"observed","text":"Issue #839 identifies that a 304 response containing Last-Modified could, under the described rule interaction, update multiple cached representations for one URI, potentially crossing language variants.","evidence_ids":["HTTP-005-E01"]},
- {"claim_id":"HTTP-005-C02","episode_id":"HTTP-005","claim_type":"proposal","status":"observed","text":"The issue considers avoiding promotion of Last-Modified to a strong validator when used by a cache, while noting an interaction with If-Range.","evidence_ids":["HTTP-005-E01"]},
- {"claim_id":"HTTP-005-C03","episode_id":"HTTP-005","claim_type":"procedural_status","status":"observed","text":"Issue #839 is closed and links PR #892.","evidence_ids":["HTTP-005-E02"]},
- {"claim_id":"HTTP-005-C04","episode_id":"HTTP-005","claim_type":"final_context","status":"published_context","text":"RFC 9111 §4.3.4 identifies stored responses for update using strong-validator, weak-validator and no-validator conditions.","evidence_ids":["HTTP-005-E03"]}
-]
