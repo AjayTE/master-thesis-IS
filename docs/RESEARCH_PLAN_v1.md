@@ -158,9 +158,13 @@ Report task layers separately. Do not collapse the framework into a single accur
 
 ### M1 — Verify the existing research assets
 
-Unpack the benchmark source package, run its tests and corpus audit, verify data manifests and reproduce the existing baseline outputs before using those figures in a paper. Inspect the retained NormTrace scripts and identify the executable path for the first standards pipeline.
+**Status: completed on 2027-01-02.**
 
-**Deliverable:** a reproducibility record that distinguishes verified outputs from existing but unreproduced snapshots.
+The NEH-8D source package restored and passed all 5 package tests. The 1,200-history corpus regenerated from seed 20270102 and passed its integrity audit with zero errors. The 148,000-node/292,000-edge temporal graph was rebuilt. The NLP classification and global retrieval baselines were reproduced. The updated NormTrace suite passed all 56 tests. The deterministic baseline pipeline ran on HTTP-004 (54 source records, 9 curated evidence items, 8 claims, 1 change), with valid structural validation and a 73-node/95-edge evidence graph.
+
+The validation also fixed the `changes.json` Path-reading bug, replaced stale HTTP-001/002 integration tests with an HTTP-004 integration test, restored the proposition-extraction test fixture, and clarified the provenance interpretation note.
+
+**Deliverable:** [Stage 1 reproducibility report](../results/STAGE1_REPRODUCIBILITY_2027-01-02.md), including exact commands, counts, metrics, pipeline output and the outstanding benchmark difficulty-pattern audit.
 
 ### M2 — Build the real standards evidence corpus
 

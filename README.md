@@ -45,6 +45,12 @@ See [the benchmark restore and run guide](benchmarks/neh8d/README.md).
 
 The original first-paper research question and five subquestions are restored in [Research Plan v1.1](docs/RESEARCH_PLAN_v1.md). The broader reusable-backbone programme and RQ6/RQ7 extensions are explicit additions, not replacements. The superseded v1.0 plan is preserved in [the archive](docs/archive/RESEARCH_PLAN_v1.0.md).
 
+## Stage 1 validation
+
+**M1 is complete.** The benchmark source restored, 5 benchmark tests and 56 NormTrace tests passed, the 1,200-history dataset regenerated and audited, the 148,000-node/292,000-edge graph rebuilt, NLP and global retrieval baselines reproduced, and the deterministic HTTP-004 real-data pipeline ran with valid structural checks.
+
+See the [Stage 1 reproducibility report](results/STAGE1_REPRODUCIBILITY_2027-01-02.md) and [executed GitHub Actions run](https://github.com/AjayTE/master-thesis-IS/actions/runs/53333615605). No paid model calls or live LLM inference were used.
+
 ## Install the retained NormTrace source package
 
 Python 3.10+ is required:
