@@ -30,7 +30,7 @@ _FORCE_STRENGTH = {
 
 def _normalise_surface(value: str) -> str:
     value = unicodedata.normalize("NFKC", value).casefold()
-    return re.sub(r"\\s+", " ", value).strip()
+    return re.sub(r"\s+", " ", value).strip()
 
 
 def _force_effect(before_force: str, after_force: str) -> str:
