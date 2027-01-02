@@ -1,0 +1,26 @@
+{
+  "episode_id": "HTTP-013",
+  "repository": "httpwg/http-core",
+  "title": "MUST NOT lie",
+  "topic": "semantic conformance / implementation workarounds",
+  "candidate_prs": [
+    787
+  ],
+  "related_issue_ids": [
+    687
+  ],
+  "candidate_stratum": "modal deletion and workaround permission",
+  "screening_status": "source_verified_positive_normative_semantic_change",
+  "evidence_coverage": "issue discussion, merged XML diff and immutable commit patches",
+  "version": "1.0-working",
+  "normative_change_status": "semantic-falsity MUST NOT removed; limited recipient MAY workaround added",
+  "source_collection_path": "data/real/http_core/source_collections/HTTP-013/collection.json",
+  "version_lineage": {
+    "status": "selected_commit_patch_inventory",
+    "selected_commit_shas": [
+      "a954cc42e602421a59e70b8d31585e78c2fbde74",
+      "4c6bbbb5fe446202ac18b1d80cd53ac13fd62069"
+    ],
+    "merge_commit": "440ad244c141d71bbe22adc21fe73992b55e2840"
+  }
+}

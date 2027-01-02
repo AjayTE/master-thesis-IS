@@ -1,0 +1,25 @@
+[
+  {
+    "change_id": "HTTP-013-CH01",
+    "episode_id": "HTTP-013",
+    "label": "Removal of semantic-falsity MUST NOT and addition of a limited workaround permission",
+    "from_claim_id": "HTTP-013-C01",
+    "to_claim_id": "HTTP-013-C03",
+    "dimensions": [
+      "modal_force",
+      "actor",
+      "action",
+      "condition",
+      "compliance_interpretation"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-013-E01",
+      "HTTP-013-E02",
+      "HTTP-013-E03",
+      "HTTP-013-E04",
+      "HTTP-013-E05"
+    ],
+    "notes": "The syntax and role-generation MUST NOT rules remain; the change concerns semantic-falsity conformance and recipient workarounds."
+  }
+]

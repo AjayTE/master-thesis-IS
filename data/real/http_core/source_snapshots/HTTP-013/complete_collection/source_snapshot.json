@@ -1,0 +1,494 @@
+{
+  "manifest": {
+    "collection_id": "HTTP-EPISODE-687",
+    "episode_id": "HTTP-013",
+    "repository": "httpwg/http-core",
+    "issues": [
+      687
+    ],
+    "pull_requests": [
+      787
+    ],
+    "acquired_at_utc": "2027-01-02T00:00:00Z",
+    "acquisition_channel": "GitHub public REST and connector read tools",
+    "discussion_record_count": 14,
+    "record_type_counts": {
+      "issue": 1,
+      "issue_comment": 6,
+      "pull_request": 1,
+      "pr_review": 3,
+      "pr_commit": 3
+    },
+    "notes": [
+      "Normalized public-source snapshot, not byte-for-byte raw API archive.",
+      "Issue comments, PR comments and review records are retained as separate contribution records.",
+      "PR commit metadata is separate from exact immutable XML commit patches.",
+      "No stance, support, consensus or normative-change labels are inferred in this source snapshot."
+    ]
+  },
+  "records": [
+    {
+      "record_type": "issue",
+      "source": "issue:687",
+      "record_id": 791740250,
+      "created_at": "2021-01-22T06:31:12Z",
+      "updated_at": "2021-02-26T06:01:36Z",
+      "author": "martinthomson",
+      "body": "> A sender MUST NOT generate protocol elements that convey a meaning that is known by that sender to be false. \r\n\r\n-- https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#rfc.section.2.2.p.5\r\n\r\nThis doesn't seem to be enforceable in any way.  This isn't really talking about whether the syntax is valid, but about the semantics, so it's easy to disavow knowledge of falsehood (my browser isn't necessary aware that me typing \"the sky is pink\" is false).  I think that it might be better to simply observe that it is contrary to function - and possibly interests - of a sender to generate protocol elements that convey semantics that are incorrect or contrary to the interests of the sender.\r\n\r\nNormative language implies interoperability failure if it is ever violated, and I don't think that is the case here.",
+      "title": "MUST NOT lie",
+      "state": "closed",
+      "html_url": "https://github.com/httpwg/http-core/issues/687",
+      "raw_event": {
+        "id": 791740250,
+        "url": "https://github.com/httpwg/http-core/issues/687",
+        "title": "MUST NOT lie",
+        "issue_number": 687,
+        "body": "> A sender MUST NOT generate protocol elements that convey a meaning that is known by that sender to be false. \r\n\r\n-- https://httpwg.org/http-core/draft-ietf-httpbis-semantics-latest.html#rfc.section.2.2.p.5\r\n\r\nThis doesn't seem to be enforceable in any way.  This isn't really talking about whether the syntax is valid, but about the semantics, so it's easy to disavow knowledge of falsehood (my browser isn't necessary aware that me typing \"the sky is pink\" is false).  I think that it might be better to simply observe that it is contrary to function - and possibly interests - of a sender to generate protocol elements that convey semantics that are incorrect or contrary to the interests of the sender.\r\n\r\nNormative language implies interoperability failure if it is ever violated, and I don't think that is the case here.",
+        "state": "closed",
+        "user": {
+          "login": "martinthomson",
+          "name": "martinthomson",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/67641?v=4",
+          "id": 67641
+        },
+        "assignees": [
+          {
+            "login": "royfielding",
+            "name": "royfielding",
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+            "id": 1724757
+          }
+        ],
+        "labels": [
+          {
+            "name": "semantics",
+            "color": "fbca04",
+            "description": null
+          },
+          {
+            "name": "has-proposal",
+            "color": "88aaff",
+            "description": ""
+          }
+        ],
+        "milestone": null,
+        "state_reason": "completed",
+        "comments": 6,
+        "created_at": "2021-01-22T06:31:12Z",
+        "updated_at": "2021-02-26T06:01:36Z",
+        "closed_at": "2021-02-26T06:01:36Z",
+        "display_url": "https://github.com/httpwg/http-core/issues/687",
+        "display_title": "MUST NOT lie"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:687",
+      "record_id": 765659675,
+      "created_at": "2021-01-22T20:16:57Z",
+      "updated_at": "2021-01-22T20:16:57Z",
+      "author": "royfielding",
+      "body": "It is enforceable. If a sender communicates a syntactically valid construct that is deliberately misleading, then the recipient's behavior in response will be equally confusing to all parties. We saw exactly that both in the deployment of HTTP/1.1 and in the early deployment of DNT. Both resulted in interop failure, and both failures were only corrected after the standards were enforced by recipients refusing to accept invalid signals.",
+      "html_url": "https://github.com/httpwg/http-core/issues/687#issuecomment-765659675",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/687#issuecomment-765659675",
+        "body": "It is enforceable. If a sender communicates a syntactically valid construct that is deliberately misleading, then the recipient's behavior in response will be equally confusing to all parties. We saw exactly that both in the deployment of HTTP/1.1 and in the early deployment of DNT. Both resulted in interop failure, and both failures were only corrected after the standards were enforced by recipients refusing to accept invalid signals.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 765659675,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-01-22T20:16:57Z",
+        "updated_at": "2021-01-22T20:16:57Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">It is enforceable. If a sender communicates a syntactically valid construct that is deliberately misleading, then the recipient's behavior in response will be equally confusing to all parties. We saw exactly that both in the deployment of HTTP/1.1 and in the early deployment of DNT. Both resulted in interop failure, and both failures were only corrected after the standards were enforced by recipients refusing to accept invalid signals.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:687",
+      "record_id": 766392144,
+      "created_at": "2021-01-24T16:45:12Z",
+      "updated_at": "2021-01-24T16:45:12Z",
+      "author": "reschke",
+      "body": "We might be talking past each other. @royfielding - could you give us a concrete example that this text is trying to rule out?",
+      "html_url": "https://github.com/httpwg/http-core/issues/687#issuecomment-766392144",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/687#issuecomment-766392144",
+        "body": "We might be talking past each other. @royfielding - could you give us a concrete example that this text is trying to rule out?",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?v=4",
+          "id": 332994
+        },
+        "id": 766392144,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-01-24T16:45:12Z",
+        "updated_at": "2021-01-24T16:45:12Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">We might be talking past each other. <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/royfielding/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/royfielding\">@royfielding</a> - could you give us a concrete example that this text is trying to rule out?</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:687",
+      "record_id": 776494391,
+      "created_at": "2021-02-10T07:04:42Z",
+      "updated_at": "2021-02-10T07:04:42Z",
+      "author": "mnot",
+      "body": "Or, for example, P3P, where people deliberately set false and misleading policies so that browsers wouldn't complain.\r\n\r\nRoy, it's a nice thought, but this is the kind of regulation that's done by law, not architecture.\r\n",
+      "html_url": "https://github.com/httpwg/http-core/issues/687#issuecomment-776494391",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/687#issuecomment-776494391",
+        "body": "Or, for example, P3P, where people deliberately set false and misleading policies so that browsers wouldn't complain.\r\n\r\nRoy, it's a nice thought, but this is the kind of regulation that's done by law, not architecture.\r\n",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 776494391,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-02-10T07:04:42Z",
+        "updated_at": "2021-02-10T07:04:42Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Or, for example, P3P, where people deliberately set false and misleading policies so that browsers wouldn't complain.</p>\n<p dir=\"auto\">Roy, it's a nice thought, but this is the kind of regulation that's done by law, not architecture.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:687",
+      "record_id": 776941916,
+      "created_at": "2021-02-10T19:07:32Z",
+      "updated_at": "2021-02-10T19:07:32Z",
+      "author": "royfielding",
+      "body": "Both laws and RFCs are defining standards of conduct. The difference with laws is sovereign enforcement, not social versus technical. In any case, this has been true of HTTP implementation (Apache httpd, for example) since 1996. A server will check for compliance based on User-Agent version match and ignore protocol signals that are known to be false or at least unreliably implemented by that sender. Browsers do the same for some servers that deliver default Content-Type settings by mistake. We consider the workarounds to be standards-compliant because of this MUST NOT. And, as I said, we enforce that ALL OF THE TIME.",
+      "html_url": "https://github.com/httpwg/http-core/issues/687#issuecomment-776941916",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/687#issuecomment-776941916",
+        "body": "Both laws and RFCs are defining standards of conduct. The difference with laws is sovereign enforcement, not social versus technical. In any case, this has been true of HTTP implementation (Apache httpd, for example) since 1996. A server will check for compliance based on User-Agent version match and ignore protocol signals that are known to be false or at least unreliably implemented by that sender. Browsers do the same for some servers that deliver default Content-Type settings by mistake. We consider the workarounds to be standards-compliant because of this MUST NOT. And, as I said, we enforce that ALL OF THE TIME.",
+        "user": {
+          "login": "royfielding",
+          "name": "royfielding",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/1724757?v=4",
+          "id": 1724757
+        },
+        "id": 776941916,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-02-10T19:07:32Z",
+        "updated_at": "2021-02-10T19:07:32Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Both laws and RFCs are defining standards of conduct. The difference with laws is sovereign enforcement, not social versus technical. In any case, this has been true of HTTP implementation (Apache httpd, for example) since 1996. A server will check for compliance based on User-Agent version match and ignore protocol signals that are known to be false or at least unreliably implemented by that sender. Browsers do the same for some servers that deliver default Content-Type settings by mistake. We consider the workarounds to be standards-compliant because of this MUST NOT. And, as I said, we enforce that ALL OF THE TIME.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:687",
+      "record_id": 777838052,
+      "created_at": "2021-02-11T22:35:11Z",
+      "updated_at": "2021-02-11T22:35:11Z",
+      "author": "mnot",
+      "body": "Discussed at Feb 21 interim; add context to help readers understand why this requirement is here / important. @royfielding to PR.",
+      "html_url": "https://github.com/httpwg/http-core/issues/687#issuecomment-777838052",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/687#issuecomment-777838052",
+        "body": "Discussed at Feb 21 interim; add context to help readers understand why this requirement is here / important. @royfielding to PR.",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?v=4",
+          "id": 74384
+        },
+        "id": 777838052,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-02-11T22:35:11Z",
+        "updated_at": "2021-02-11T22:35:11Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Discussed at Feb 21 interim; add context to help readers understand why this requirement is here / important. <a class=\"user-mention notranslate\" data-hovercard-type=\"user\" data-hovercard-url=\"/users/royfielding/hovercard\" data-octo-click=\"hovercard-link-click\" data-octo-dimensions=\"link_type:self\" href=\"https://github.com/royfielding\">@royfielding</a> to PR.</p>"
+      }
+    },
+    {
+      "record_type": "issue_comment",
+      "source": "issue:687",
+      "record_id": 777843358,
+      "created_at": "2021-02-11T22:46:56Z",
+      "updated_at": "2021-02-11T22:46:56Z",
+      "author": "martinthomson",
+      "body": "Context... ?\r\n\r\n> HTTP is designed to carry information that senders know to be true.  A sender that generates false information causes recipients to consume that information according to its semantics, which can produce adverse effects.  Purposefully generating false information might be done with the intent of effecting actions on the part of other entities, which is not limited to protocol implementations.  Any protocol element that is known to be false MAY be treated by a recipient without any regard for compliance with the protocol on the basis that the presence of (deliberate?) falsehood is not valid HTTP.\r\n\r\nThen add an example, probably a fictitious one out of deference for the sensitivities in all the truly good examples.",
+      "html_url": "https://github.com/httpwg/http-core/issues/687#issuecomment-777843358",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/issues/687#issuecomment-777843358",
+        "body": "Context... ?\r\n\r\n> HTTP is designed to carry information that senders know to be true.  A sender that generates false information causes recipients to consume that information according to its semantics, which can produce adverse effects.  Purposefully generating false information might be done with the intent of effecting actions on the part of other entities, which is not limited to protocol implementations.  Any protocol element that is known to be false MAY be treated by a recipient without any regard for compliance with the protocol on the basis that the presence of (deliberate?) falsehood is not valid HTTP.\r\n\r\nThen add an example, probably a fictitious one out of deference for the sensitivities in all the truly good examples.",
+        "user": {
+          "login": "martinthomson",
+          "name": "martinthomson",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/67641?v=4",
+          "id": 67641
+        },
+        "id": 777843358,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-02-11T22:46:56Z",
+        "updated_at": "2021-02-11T22:46:56Z",
+        "review": null,
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">Context... ?</p>\n<blockquote>\n<p dir=\"auto\">HTTP is designed to carry information that senders know to be true.  A sender that generates false information causes recipients to consume that information according to its semantics, which can produce adverse effects.  Purposefully generating false information might be done with the intent of effecting actions on the part of other entities, which is not limited to protocol implementations.  Any protocol element that is known to be false MAY be treated by a recipient without any regard for compliance with the protocol on the basis that the presence of (deliberate?) falsehood is not valid HTTP.</p>\n</blockquote>\n<p dir=\"auto\">Then add an example, probably a fictitious one out of deference for the sensitivities in all the truly good examples.</p>"
+      }
+    },
+    {
+      "record_type": "pull_request",
+      "source": "pull:787",
+      "record_id": 787,
+      "created_at": "2021-02-25T23:07:45Z",
+      "updated_at": "2021-02-26T06:01:37Z",
+      "merged_at": "2021-02-26T06:01:36Z",
+      "author": "royfielding",
+      "title": "Change semantic conformance requirement to an explanation and permision to workaround",
+      "body": "Fixes #687 ",
+      "state": "closed",
+      "html_url": "https://github.com/httpwg/http-core/pull/787"
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:787",
+      "record_id": 599151891,
+      "created_at": "2021-02-26T00:12:13Z",
+      "updated_at": null,
+      "author": "mnot",
+      "body": "",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/787#pullrequestreview-599151891",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/787#pullrequestreview-599151891",
+        "body": "",
+        "user": {
+          "login": "mnot",
+          "name": "mnot",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/74384?u=866c930e985ba2aaa7d4b7963f758df402274dd1&v=4",
+          "id": 74384
+        },
+        "id": 599151891,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-02-26T00:12:13Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:787",
+      "record_id": 599173909,
+      "created_at": "2021-02-26T01:05:35Z",
+      "updated_at": null,
+      "author": "martinthomson",
+      "body": "This works very nicely.  Thanks Roy.\r\n\r\nYou can point very clearly at the DNT problems, but it's very subtle.  And it doesn't detract from the general utility of the text.",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/787#pullrequestreview-599173909",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/787#pullrequestreview-599173909",
+        "body": "This works very nicely.  Thanks Roy.\r\n\r\nYou can point very clearly at the DNT problems, but it's very subtle.  And it doesn't detract from the general utility of the text.",
+        "user": {
+          "login": "martinthomson",
+          "name": "martinthomson",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/67641?u=adea16237836e526afa569daa66747dacb79c56d&v=4",
+          "id": 67641
+        },
+        "id": 599173909,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-02-26T01:05:35Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": "<p dir=\"auto\">This works very nicely.  Thanks Roy.</p>\n<p dir=\"auto\">You can point very clearly at the DNT problems, but it's very subtle.  And it doesn't detract from the general utility of the text.</p>"
+      }
+    },
+    {
+      "record_type": "pr_review",
+      "source": "pull:787",
+      "record_id": 599273053,
+      "created_at": "2021-02-26T05:58:21Z",
+      "updated_at": null,
+      "author": "reschke",
+      "body": "",
+      "review": "APPROVED",
+      "path": null,
+      "side": null,
+      "line": null,
+      "in_reply_to_id": null,
+      "html_url": "https://github.com/httpwg/http-core/pull/787#pullrequestreview-599273053",
+      "raw_event": {
+        "url": "https://github.com/httpwg/http-core/pull/787#pullrequestreview-599273053",
+        "body": "",
+        "user": {
+          "login": "reschke",
+          "name": "reschke",
+          "email": null,
+          "avatar_url": "https://avatars.githubusercontent.com/u/332994?u=c00919d8a987fdf903c64fded809e64f88cfd990&v=4",
+          "id": 332994
+        },
+        "id": 599273053,
+        "pull_request_review_id": null,
+        "in_reply_to_id": null,
+        "created_at": "2021-02-26T05:58:21Z",
+        "updated_at": null,
+        "review": "APPROVED",
+        "side": null,
+        "line": null,
+        "start_line": null,
+        "path": null,
+        "body_html": ""
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:787",
+      "record_id": "a954cc42e602421a59e70b8d31585e78c2fbde74",
+      "created_at": "2021-02-25T23:06:40Z",
+      "updated_at": "2021-02-25T23:06:40Z",
+      "author": "royfielding",
+      "body": "Change semantic conformance requirement to an explanation and permission to workaround",
+      "commit_id": "a954cc42e602421a59e70b8d31585e78c2fbde74",
+      "html_url": "https://github.com/httpwg/http-core/commit/a954cc42e602421a59e70b8d31585e78c2fbde74",
+      "raw_event": {
+        "sha": "a954cc42e602421a59e70b8d31585e78c2fbde74",
+        "html_url": "https://github.com/httpwg/http-core/commit/a954cc42e602421a59e70b8d31585e78c2fbde74",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2021-02-25T23:06:40Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2021-02-25T23:06:40Z"
+        },
+        "message": "Change semantic conformance requirement to an explanation and permission to workaround",
+        "parents": [
+          "dd40a2efbf6342f59e47235815f3cd8acbb5732d"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:787",
+      "record_id": "57f4a55f8e036e854691f74325b9adbc08e5b034",
+      "created_at": "2021-02-25T23:09:09Z",
+      "updated_at": "2021-02-25T23:09:09Z",
+      "author": "royfielding",
+      "body": "Merge branch 'master' into fielding-i687",
+      "commit_id": "57f4a55f8e036e854691f74325b9adbc08e5b034",
+      "html_url": "https://github.com/httpwg/http-core/commit/57f4a55f8e036e854691f74325b9adbc08e5b034",
+      "raw_event": {
+        "sha": "57f4a55f8e036e854691f74325b9adbc08e5b034",
+        "html_url": "https://github.com/httpwg/http-core/commit/57f4a55f8e036e854691f74325b9adbc08e5b034",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2021-02-25T23:09:09Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2021-02-25T23:09:09Z"
+        },
+        "message": "Merge branch 'master' into fielding-i687",
+        "parents": [
+          "a954cc42e602421a59e70b8d31585e78c2fbde74",
+          "c3249a578238aee91f452ae8ae3e965a1c29b82d"
+        ]
+      }
+    },
+    {
+      "record_type": "pr_commit",
+      "source": "pull:787",
+      "record_id": "4c6bbbb5fe446202ac18b1d80cd53ac13fd62069",
+      "created_at": "2021-02-25T23:24:28Z",
+      "updated_at": "2021-02-25T23:24:28Z",
+      "author": "royfielding",
+      "body": "add change notes",
+      "commit_id": "4c6bbbb5fe446202ac18b1d80cd53ac13fd62069",
+      "html_url": "https://github.com/httpwg/http-core/commit/4c6bbbb5fe446202ac18b1d80cd53ac13fd62069",
+      "raw_event": {
+        "sha": "4c6bbbb5fe446202ac18b1d80cd53ac13fd62069",
+        "html_url": "https://github.com/httpwg/http-core/commit/4c6bbbb5fe446202ac18b1d80cd53ac13fd62069",
+        "author": "royfielding",
+        "commit_author": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2021-02-25T23:24:28Z"
+        },
+        "commit_committer": {
+          "name": "Roy T. Fielding",
+          "email": "fielding@gbiv.com",
+          "date": "2021-02-25T23:24:28Z"
+        },
+        "message": "add change notes",
+        "parents": [
+          "57f4a55f8e036e854691f74325b9adbc08e5b034"
+        ]
+      }
+    }
+  ]
+}

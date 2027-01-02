@@ -1,0 +1,55 @@
+[
+  {
+    "claim_id": "HTTP-013-C01",
+    "episode_id": "HTTP-013",
+    "claim_type": "prior_requirement",
+    "status": "source_verified",
+    "text": "The prior text included a sender MUST NOT generate protocol elements that convey a meaning known by that sender to be false.",
+    "evidence_ids": [
+      "HTTP-013-E01",
+      "HTTP-013-E02"
+    ],
+    "annotation_origin": "AI-assisted extraction from linked issue and exact commit diff",
+    "proposition": {
+      "actor": "sender",
+      "modal_force": "MUST NOT",
+      "action": "generate",
+      "object": "protocol elements conveying known false meaning",
+      "scope": "all protocol elements",
+      "condition": "sender knows the meaning is false"
+    }
+  },
+  {
+    "claim_id": "HTTP-013-C02",
+    "episode_id": "HTTP-013",
+    "claim_type": "replacement_explanation",
+    "status": "source_verified",
+    "text": "The PR replaces the categorical semantic-falsity prohibition with explanatory text describing semantic conformance, interoperability failures and the effect of inaccurate representations of user choices.",
+    "evidence_ids": [
+      "HTTP-013-E02",
+      "HTTP-013-E03",
+      "HTTP-013-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff"
+  },
+  {
+    "claim_id": "HTTP-013-C03",
+    "episode_id": "HTTP-013",
+    "claim_type": "new_permission",
+    "status": "source_verified",
+    "text": "The revised text states that a recipient MAY employ workarounds for semantic non-conformance while remaining conformant, provided those workarounds are limited to the implementations at fault.",
+    "evidence_ids": [
+      "HTTP-013-E04",
+      "HTTP-013-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "recipient",
+      "modal_force": "MAY",
+      "action": "employ",
+      "object": "workarounds for semantic non-conformance",
+      "scope": "implementations at fault",
+      "condition": "workarounds limited to faulty implementations"
+    }
+  }
+]
