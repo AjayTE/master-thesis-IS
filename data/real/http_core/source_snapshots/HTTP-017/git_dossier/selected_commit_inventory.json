@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-017",
+  "repository": "httpwg/http-core",
+  "target_file": "draft-ietf-httpbis-semantics-latest.xml",
+  "pull_request": 985,
+  "source": "Exact selected immutable GitHub commit patches for target specification XML.",
+  "commit_count_from_pr": 2,
+  "selected_target_file_commit_count": 2,
+  "selected_commit_shas": [
+    "a16af074c195946e5359edd250539c338305ce57",
+    "8363e7f9e02b1ce7247212af17c0e7e77922b7e0"
+  ],
+  "commits": [
+    {
+      "full_hash": "a16af074c195946e5359edd250539c338305ce57",
+      "short_hash": "a16af074",
+      "author": "reschke",
+      "subject": "Slightly relax requirements for handling Accept-Encoding field values (closes #980)",
+      "commit_type": "content_change",
+      "patch_file": "a16af074.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -6771,10 +6771,10 @@ Accept-Encoding: gzip;q=1.0, identity; q=0.5, *;q=0\n <t>\n    An Accept-Encoding header field with a field value that is empty\n    implies that the user agent does not want any content coding in response.\n-   If an Accept-Encoding header field is present in a request and none of the\n+   If an non-empty Accept-Encoding header field is present in a request and none of the\n    available representations for the response have a content coding that\n    is listed as acceptable, the origin server &SHOULD; send a response\n-   without any content coding.\n+   without any content coding unless the identity coding is indicated as unacceptable.\n </t>\n <t>\n    When the Accept-Encoding header field is present in a response, it indicates\n@@ -13856,6 +13856,7 @@ Content-Type: text/plain\n <section title=\"Since draft-ietf-httpbis-semantics-19\" anchor=\"changes.since.19\">\n <ul x:when-empty=\"None.\">\n   <li>In <xref target=\"fields.registry\"/>, add states 'obsoleted' and 'deprecated'; in <xref target=\"field.name.registration\"/>, change status 'standard' to 'permanent' (<eref target=\"https://github.com/httpwg/http-core/issues/978\"/>)</li>\n+  <li>In <xref target=\"field.accept-encoding\"/>, slightly relax requirements for handling Accept-Encoding field values (<eref target=\"https://github.com/httpwg/http-core/issues/980\"/>)</li>\n   <li>In <xref target=\"field.name.registration\"/>, update IANA instructions based on received feedback (<eref target=\"https://github.com/httpwg/http-core/issues/982\"/>)</li>\n </ul>\n </section>",
+      "parents": [
+        "0f583e2ab80248ef29108aaed7cf39cc590d0a06"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ]
+    },
+    {
+      "full_hash": "8363e7f9e02b1ce7247212af17c0e7e77922b7e0",
+      "short_hash": "8363e7f9",
+      "author": "royfielding",
+      "subject": "Update draft-ietf-httpbis-semantics-latest.xml",
+      "commit_type": "content_change",
+      "patch_file": "8363e7f9.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -6771,7 +6771,7 @@ Accept-Encoding: gzip;q=1.0, identity; q=0.5, *;q=0\n <t>\n    An Accept-Encoding header field with a field value that is empty\n    implies that the user agent does not want any content coding in response.\n-   If an non-empty Accept-Encoding header field is present in a request and none of the\n+   If a non-empty Accept-Encoding header field is present in a request and none of the\n    available representations for the response have a content coding that\n    is listed as acceptable, the origin server &SHOULD; send a response\n    without any content coding unless the identity coding is indicated as unacceptable.",
+      "parents": [
+        "a16af074c195946e5359edd250539c338305ce57"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ]
+    }
+  ]
+}
