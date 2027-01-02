@@ -1,0 +1,23 @@
+[
+  {
+    "change_id": "HTTP-014-CH01",
+    "episode_id": "HTTP-014",
+    "label": "Explicit semantic equivalence and permitted replacement/removal of known whitespace forms",
+    "from_claim_id": "HTTP-014-C01",
+    "to_claim_id": "HTTP-014-C02",
+    "dimensions": [
+      "semantics",
+      "action",
+      "permitted_transformation",
+      "scope"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-014-E01",
+      "HTTP-014-E02",
+      "HTTP-014-E03",
+      "HTTP-014-E04"
+    ],
+    "notes": "The BWS MUST NOT/MUST requirements remain; the change adds explicit semantics and MAY permissions for known OWS/RWS/BWS content."
+  }
+]

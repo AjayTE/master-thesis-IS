@@ -1,0 +1,27 @@
+{
+  "episode_id": "HTTP-014",
+  "repository": "httpwg/http-core",
+  "title": "Clarify semantics of OWS in header field values",
+  "topic": "whitespace semantics / permitted rewriting",
+  "candidate_prs": [
+    299
+  ],
+  "related_issue_ids": [
+    53
+  ],
+  "candidate_stratum": "interpretation and permitted whitespace normalization",
+  "screening_status": "source_verified_positive_normative_semantic_change",
+  "evidence_coverage": "issue discussion, merged XML diff and immutable commit patches",
+  "version": "1.0-working",
+  "normative_change_status": "explicit OWS/RWS single-SP equivalence and MAY replacement; BWS no semantics and MAY removal",
+  "source_collection_path": "data/real/http_core/source_collections/HTTP-014/collection.json",
+  "version_lineage": {
+    "status": "selected_commit_patch_inventory",
+    "selected_commit_shas": [
+      "3617bd29051f104aa6d1dcd9d20c83d824787520",
+      "864ccebee1099387aa37c1791b689f376c6ac366",
+      "b3a307417afde1b1349c79055e0320775621b7ad"
+    ],
+    "merge_commit": "8449c3a939fb5033df2f0c0756d3209e568a15ea"
+  }
+}

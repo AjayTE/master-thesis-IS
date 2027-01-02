@@ -1,0 +1,62 @@
+[
+  {
+    "claim_id": "HTTP-014-C01",
+    "episode_id": "HTTP-014",
+    "claim_type": "retained_requirement",
+    "status": "source_verified",
+    "text": "The specification continues to state that senders MUST NOT generate bad whitespace (BWS) and recipients MUST parse for and remove it before interpreting the protocol element.",
+    "evidence_ids": [
+      "HTTP-014-E02",
+      "HTTP-014-E03"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "sender / recipient",
+      "modal_force": "MUST NOT / MUST",
+      "action": "generate / parse and remove",
+      "object": "BWS",
+      "scope": "messages and protocol elements",
+      "condition": null
+    }
+  },
+  {
+    "claim_id": "HTTP-014-C02",
+    "episode_id": "HTTP-014",
+    "claim_type": "new_permission",
+    "status": "source_verified",
+    "text": "OWS and RWS are defined to have the same semantics as a single SP, and any content known to be OWS or RWS MAY be replaced with a single SP before interpretation or forwarding.",
+    "evidence_ids": [
+      "HTTP-014-E02",
+      "HTTP-014-E04"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "message processor",
+      "modal_force": "MAY",
+      "action": "replace",
+      "object": "OWS or RWS with a single SP",
+      "scope": "known OWS/RWS content",
+      "condition": "before interpretation or forwarding"
+    }
+  },
+  {
+    "claim_id": "HTTP-014-C03",
+    "episode_id": "HTTP-014",
+    "claim_type": "new_permission",
+    "status": "source_verified",
+    "text": "BWS is expressly stated to have no semantics, and content known to be BWS MAY be removed before interpretation or forwarding.",
+    "evidence_ids": [
+      "HTTP-014-E02",
+      "HTTP-014-E04"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "message processor",
+      "modal_force": "MAY",
+      "action": "remove",
+      "object": "BWS",
+      "scope": "known BWS content",
+      "condition": "before interpretation or forwarding"
+    }
+  }
+]
