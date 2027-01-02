@@ -1,208 +1,209 @@
-# NormTrace-Evo — fixed research plan v1.0
+# NormTrace-Evo — research plan v1.1
 
-**Version:** 1.0  
+**Version:** 1.1  
 **Date:** 2027-01-02  
-**Status:** scope baseline for the first paper  
-**Applies to:** `research/normtrace-evo-backbone`
+**Status:** restored core research framing and clarified the reusable-backbone programme  
+**Applies to:** research/normtrace-evo-backbone
 
-This plan fixes the first paper's research question, contribution, experiment sequence and scope. It is meant to prevent hidden scope changes and repeated preparation work. Changes require an explicit discussion and a new version of this document.
+This version restores the original research question and its five original subquestions as the centre of the first paper. Version 1.0 is preserved at docs/archive/RESEARCH_PLAN_v1.0.md. The broader framework and follow-on directions are retained, but they no longer replace the original research problem.
 
-## 1. Research question — locked
+## 1. Core research question — first paper
 
-> **How reliably can computational systems reconstruct the evolution of normative knowledge from distributed, conflicting and versioned evidence, including how requirements emerge, change, persist, split, merge and acquire new conditions?**
+> **How reliably can an evidence-grounded computational framework reconstruct the evolution of normative requirements from distributed technical standards-development discussions and document histories?**
 
 Working paper title:
 
-**Reconstructing the Evolution of Normative Knowledge: LLM-Based Evidence Fusion, Proposition Lineage and Temporal Graphs**
+**Reconstructing the Evolution of Normative Requirements in Technical Standards Development: Evidence Retrieval, LLM-Assisted Extraction and Temporal Reconstruction**
 
-The paper is about the computational reconstruction problem. It is not a paper about annotation labour, generic summarisation or defending a particular data source.
+The first paper investigates a concrete standards-development problem. Its technical contribution should also establish a reusable computational backbone for later research in other information-intensive domains.
 
-## 2. Main claim to test
+### Broader research programme
 
-> Jointly reasoning over discussion content, versioned normative documents and explicit temporal lineage can improve the reconstruction of normative proposition states and their evolution over single-source and text-only methods, particularly when histories contain implicit, ambiguous, conflicting or branching evidence.
+The longer-term ambition is to develop reusable computational methods for reconstructing how evidence-linked claims, requirements, decisions and interpretations emerge and change across distributed, heterogeneous and versioned records.
 
-This is a hypothesis, not a result assumed in advance. The experiments below are designed to test it.
+That broader ambition is the programme around the paper, not a replacement for the first paper's research question. Later applications may include digital twins, digital humanities, scientific knowledge, policy and software governance. Each application will have its own domain-specific research question and evaluation.
 
-## 3. What the system reconstructs
+## 2. Original subquestions and hypotheses — retained
 
-The main unit is a **versioned normative proposition**, represented through:
+### RQ1 — Evidence retrieval
 
-- actor and actor role;
-- deontic force (obligation, prohibition, recommendation, permission, and defined variants);
-- action and object;
-- scope and applicability;
-- condition, polarity and exception;
-- exact source text, offsets, document version and timestamp;
-- discussion positions (proposal, support, objection, clarification, decision/report of decision);
-- links to evidence for and against an interpretation.
+How well do lexical, metadata-aware and hybrid retrieval methods identify the source records needed to reconstruct a normative-change episode?
 
-Across versions, the system reconstructs proposition identity and semantic transitions: addition, narrowing, broadening, conditioning, strengthening, weakening, repeal, replacement, split, merge, contradiction, clarification and persistence.
+**H1 (exploratory):** Source metadata and links among issues, PRs and commits improve recall over BM25 alone, especially when wording differs between discussion and specification text.
 
-The output is a temporal evidence graph connecting actors, contributions, proposals, decisions, propositions, document versions, revisions and evidence passages.
+### RQ2 — Normative proposition extraction
 
-## 4. Research components
+How accurately can rule-based and LLM-assisted methods identify normative propositions and recover actor, modal force, action, object, scope and conditions from heterogeneous standards-development records?
 
-1. **NLP and LLM extraction:** propositions, discourse moves, stance, actors, normative force, conditions and exceptions.
-2. **Semantic version alignment:** identify the same evolving requirement across edits and paraphrases; retain split/merge lineage.
-3. **Evidence retrieval and fusion:** connect discussions and document passages to each proposed interpretation; compare source-only and fused methods.
-4. **Temporal knowledge graphs:** represent proposition versions, revisions, actors, discussions, decisions and typed temporal relations.
-5. **Computational social science:** analyse how proposals, objections, responses and decision signals relate to subsequent documentary changes.
-6. **Quantitative evaluation:** field-level quality, change classification, evidence retrieval, lineage, temporal consistency, calibration and transfer.
+**H2 (exploratory):** LLM-assisted extraction may improve recall of non-canonical and context-dependent propositions over keyword rules, but may increase unsupported inference and attribution errors.
 
-## 5. First-paper scope
+### RQ3 — Requirement evolution reconstruction
 
-The first paper uses **NEH-8D v2.0.0** as the controlled, multi-domain experimental benchmark and the existing real HTTP Core material as a grounded standards-development application and integration test.
+How accurately can systems align discussion propositions with document revisions and classify changes in normative force, actor, action, object, scope and conditions?
 
-NEH-8D contains 1,200 histories, 4,800 proposition families, 19,200 discussion threads, 83,200 messages and 19,200 revision events across eight domains. Each proposition family has four sequential transitions. The generator records the underlying event structure so recovery can be scored.
+**H3 (exploratory):** Combining discussion evidence with versioned specification diffs will outperform text-diff or keyword-diff baselines on change attribution and scope/condition changes.
 
-The real HTTP Core portfolio remains important, but it is not the scale or sole empirical foundation of the paper. It is not expanded through more user-led manual annotation.
+### RQ4 — Evidence-grounded reconstruction
 
-**Domains for the first paper are fixed:** technical standards, public policy, scientific guidelines, software governance, organisational procedures, clinical guidelines, platform governance and environmental regulation. Additional domains are spin-off work, not new first-paper workstreams.
+To what extent can a system produce a temporally coherent reconstruction whose individual claims are supported by traceable source spans?
 
-## 6. Experiment matrix
+**H4 (exploratory):** Explicit claim-to-span verification and contradiction retrieval will reduce unsupported historical claims relative to unconstrained LLM summarisation.
 
-### E1 — Existing NLP baselines (already executed; reproduce before relying on them)
+### RQ5 — Robustness and transfer
 
-- document-only;
-- discussion-only;
-- concatenated document + discussion (early fusion);
-- uncertainty-gated source fusion.
+How stable are extraction and reconstruction results across episodes, years, technical topics and types of normative change?
 
-Current benchmark snapshot:
+**H5 (exploratory):** Systems will perform less reliably on semantic changes without uppercase BCP 14 edits, broad/multi-issue episodes, and unresolved or contradictory discussions than on direct modal substitutions.
 
-| Method | Accuracy | Macro-F1 |
-|---|---:|---:|
-| Document only | 0.728 | 0.711 |
-| Discussion only | 0.721 | 0.769 |
-| Early fusion | 0.867 | 0.868 |
-| Uncertainty-gated fusion | 0.852 | 0.891 |
+These hypotheses are expectations to test, not findings. Baselines, splits and evaluation rules must be frozen before final held-out evaluation.
 
-The ambiguous-history subset currently reports 0.496 macro-F1 for early fusion and 0.594 for uncertainty-gated fusion. Mean leave-one-domain-out early-fusion macro-F1 is 0.779. These are NLP baseline results on NEH-8D, not LLM results.
+## 3. Additional backbone questions — extensions, not replacements
 
-### E2 — LLM reconstruction comparisons (not yet run)
+The following questions extend the programme. They do not displace RQ1–RQ5.
 
-Run the same structured reconstruction task under four conditions:
+### RQ6 — Temporal knowledge representation
 
-1. **Document-only LLM:** versioned normative documents without discussion.
-2. **Discussion-only LLM:** discussion history without the final document lineage.
-3. **Evidence-fusion LLM:** discussion and document versions together.
-4. **Temporal-graph LLM:** evidence fusion plus the explicit temporal proposition graph.
+How effectively can temporal knowledge graphs represent proposition identity, semantic change, lineage, branching and merging across document versions?
 
-All conditions use the same output schema, decoding configuration and evaluation split. Record raw responses, prompt/model identifiers, input hashes, token use, failures and exact evidence references.
+This is a technical extension of the shared backbone. Graph representations can support the first paper's reconstruction experiments, with graph-versus-non-graph comparisons treated as a method component rather than a new domain focus.
 
-### E3 — Graph and temporal reasoning
+### RQ7 — Cross-domain transfer
 
-Compare text-only reconstruction with graph-assisted reconstruction. Measure whether graph structure improves:
+To what extent can the framework transfer to other domains of institutional or technical knowledge, such as digital twins, digital humanities, policy, scientific guidelines and software governance?
 
-- proposition identity across revisions;
-- temporal ordering and version consistency;
-- split/merge and supersession recovery;
-- completeness and correctness of lineage edges;
-- evidence-supported change explanations.
+This is the follow-on research direction. Each domain should be a substantive application, not merely a relabelling of the standards dataset.
 
-### E4 — Ablations
+## 4. Main contribution to establish
 
-Remove one information source or capability at a time:
+The first paper should make a substantive methodological contribution: an evidence-grounded computational framework that connects distributed discussions and versioned documents, extracts structured normative propositions, aligns them through time, reconstructs semantic changes and supports each reconstructed claim with traceable evidence.
 
-- no discussion;
-- no document version history;
-- no temporal order;
-- no graph/lineage edges;
-- no exact-evidence constraint;
-- no uncertainty/abstention mechanism.
+The reusable backbone is central to the contribution. It should not be an incidental implementation detail or a standards-only pipeline with hard-coded assumptions.
 
-The same holdout and scoring rules must be used for full and ablated systems.
+The main claim to test is:
 
-### E5 — Robustness and transfer
+> Combining discussion evidence, versioned documents, semantic proposition alignment and explicit temporal lineage can improve the reconstruction of normative requirements over single-source, text-diff and unconstrained-summary approaches, especially for implicit, ambiguous, conflicting and branching histories.
 
-- explicit, implicit and ambiguous histories;
-- distractor and irrelevant messages;
-- conflicting or withdrawn proposals;
-- paraphrase and surface-form variation;
-- missing or incomplete evidence;
-- leave-one-domain-out transfer across the eight fixed domains;
-- multiple grouped random seeds;
-- a shortcut/leakage audit for templates, repeated phrase patterns, IDs, timestamps and target-label cues.
+This remains a hypothesis until the experiments have been run.
+
+## 5. Shared computational backbone
+
+The architecture should separate reusable infrastructure from domain-specific semantics.
+
+### Shared infrastructure
+
+1. **Source ingestion and versioning:** acquire documents, discussions, revisions, decisions, metadata and timestamps while preserving original identifiers and source locations.
+2. **Evidence retrieval:** retrieve lexical, metadata-aware and semantic matches; preserve exact source spans and links.
+3. **LLM/NLP extraction:** identify claims or propositions, actors, actions, force, scope, conditions, stance, decisions and uncertainty.
+4. **Identity and alignment:** recognise the same evolving proposition or knowledge object across paraphrases, revisions and different source types.
+5. **Change and event reconstruction:** represent additions, removals, strengthening, weakening, narrowing, broadening, conditioning, replacement, contradiction, split, merge and persistence.
+6. **Temporal graph and provenance:** link objects, versions, actors, discussions, revisions, events and evidence, with explicit temporal and provenance relations.
+7. **Evaluation and analysis:** measure extraction, retrieval, alignment, change classification, lineage, grounding, temporal consistency, calibration and robustness.
+
+### Domain adapters
+
+A domain adapter maps native records and concepts onto the shared representation. It defines the relevant object types, relationships, terminology, event classes, source connectors and evaluation criteria. The backbone must not assume that every domain contains normative requirements in exactly the same form.
+
+Examples:
+- Technical standards: requirements, proposals, objections, decisions, specifications and revisions.
+- Digital twins: assets, configurations, constraints, observed states, maintenance events, design decisions and their evidence.
+- Digital humanities: archival objects, descriptions, interpretations, provenance, references and revisions to scholarly or collection metadata.
+- Policy and governance: clauses, obligations, consultation positions, amendments, decisions and implementation records.
+
+The invariant is shared evidence, version, time, identity, relation and provenance machinery. The ontology and research task are adapted to each domain.
+
+## 6. First-paper data and evaluation design
+
+The first paper remains centred on technical standards-development records.
+
+### Real standards material
+
+The source-derived HTTP Core histories already in the repository are the seed application corpus, not the intended scale or the paper's headline contribution. The next data work is reproducible expansion of real standards-development coverage through automated source acquisition and LLM-assisted processing of discussions, issues, pull requests, commits and specification versions. All outputs should retain source references and version context.
+
+The user is not assigned manual annotation work. Existing adjudicated references can support initial evaluation; additional labels and structured candidates may be generated with the LLM pipeline and checked through automated consistency and evidence-grounding procedures.
+
+### Controlled benchmark
+
+NEH-8D is a controlled, generated multi-domain benchmark with known transition histories. It is useful for scalable experiments, ablations, stress tests and controlled transfer comparisons. It supplements the real standards application; it does not replace the first paper's standards-development focus.
+
+Keep benchmark-generated records, model-generated outputs and source-derived standards records distinguishable in the experiment manifests and results.
+
+### Experiment sequence
+
+- **E1 — Retrieval:** BM25/lexical, metadata-aware, semantic and hybrid retrieval; measure episode-level recall and ranking.
+- **E2 — Extraction:** rule-based versus LLM-assisted extraction; evaluate actor, modal force, action, object, scope and condition fields.
+- **E3 — Alignment and change:** align discussion propositions to specification revisions; compare semantic alignment and change classification against text-diff and keyword-diff baselines.
+- **E4 — Evidence grounding:** compare unconstrained reconstruction with claim-to-span verification and contradiction retrieval; evaluate citation coverage, support and temporal coherence.
+- **E5 — Robustness:** stratify by episode, period, technical topic and change type; test implicit changes, multi-issue histories, contradictory discussions and non-canonical language.
+- **E6 — Temporal graph support:** compare reconstruction with and without explicit proposition lineage and temporal graph relations. This is the first evaluation of the RQ6 backbone extension.
+
+NEH-8D can supply controlled large-scale comparisons and known transition structures across E1–E6. The real standards application tests the framework against documentary evidence from the target research setting.
 
 ## 7. Metrics
 
-Report task layers separately; do not collapse everything into one accuracy number.
-
 | Task | Primary metrics |
 |---|---|
-| Proposition field extraction | Per-field precision/recall/F1; macro-F1; exact match for force and key fields |
-| Discourse/stance extraction | Macro-F1; confusion matrices; actor/target attribution accuracy |
-| Change classification | Macro-F1; per-class F1; confusion matrix; calibration/abstention |
-| Evidence retrieval | Recall@1/5/10/50, MRR, nDCG where relevance grades exist |
-| Proposition lineage | Edge precision/recall/F1; family identity accuracy; split/merge accuracy |
-| Temporal consistency | Order violations, invalid references, contradictory states, chronology accuracy |
-| End-to-end reconstruction | Exact family/history reconstruction and evidence-supported transition accuracy |
-| Transfer/robustness | Per-domain and per-difficulty results; mean and standard deviation across seeds |
+| Proposition fields | Per-field precision, recall and F1; macro-F1; exact match for key fields |
+| Evidence retrieval | Recall@1/5/10/50, MRR and nDCG where relevance grades exist |
+| Proposition alignment | Pairwise precision/recall/F1; family identity accuracy |
+| Change classification | Macro-F1; per-class F1; confusion matrix; calibration and abstention |
+| Evidence grounding | Evidence-span precision/recall; claim support rate; unsupported-claim rate |
+| Lineage and graphs | Edge precision/recall/F1; split/merge accuracy; lineage completeness |
+| Temporal consistency | Chronology violations; invalid references; inconsistent proposition states |
+| Robustness | Per-episode, period, topic and change-type results; confidence intervals |
+| Transfer extension | Per-domain performance and leave-one-domain-out comparisons |
 
-## 8. Execution sequence and deliverables
+Report task layers separately. Do not collapse the framework into a single accuracy score.
 
-### M0 — Integration and scope lock (current milestone)
+## 8. Execution order
 
-**Deliverables:** clean GitHub branch; unpackable benchmark source package; data release manifest; this fixed plan; preserved real HTTP Core seed material.  
-**Exit condition:** branch has a single project entry point and the plan is versioned.
+### M1 — Verify the existing research assets
 
-### M1 — Reproducibility and benchmark validity
+Unpack the benchmark source package, run its tests and corpus audit, verify data manifests and reproduce the existing baseline outputs before using those figures in a paper. Inspect the retained NormTrace scripts and identify the executable path for the first standards pipeline.
 
-**Work:** unpack the committed source bundle; reproduce the corpus audit, graph materialisation and baseline metrics; verify data hashes; inspect grouped splits and run the shortcut/leakage audit.  
-**Deliverables:** reproducibility log, updated data audit, split manifest and any identified generator fixes.  
-**Exit condition:** results reproduce from documented commands; any generator repair gets a new benchmark version while v2.0.0 remains preserved.
+**Deliverable:** a reproducibility record that distinguishes verified outputs from existing but unreproduced snapshots.
 
-### M2 — Stronger NLP baselines
+### M2 — Build the real standards evidence corpus
 
-**Work:** add transparent lexical and semantic retrieval/classification baselines; repeat grouped holdout across seeds; produce per-domain/per-class reports and confidence intervals.  
-**Deliverables:** baseline comparison tables, confusion matrices, transfer plots and error inventory.  
-**Exit condition:** a stable non-LLM baseline suite with leakage controls.
+Extend the source-derived standards material through reproducible acquisition of discussion records, issue/PR/commit links and document versions. Normalise source metadata, timestamps, identifiers and exact evidence spans.
 
-### M3 — LLM reconstruction experiment
+**Deliverable:** a versioned, traceable standards-development corpus suitable for the original RQ1–RQ5.
 
-**Work:** run the four E2 conditions against the frozen task schema and grouped evaluation split. Begin with a small technical dry-run, then batch-run the benchmark.  
-**Deliverables:** model outputs, model/run manifests, structured predictions and LLM-versus-NLP comparisons.  
-**Exit condition:** all four conditions have completed runs or explicitly recorded failures and comparable scores.
+### M3 — Run retrieval and extraction experiments
 
-**Inference gate:** no paid model calls or credentials are assumed. Before any paid inference, the provider, model, input volume and maximum spend must be presented for approval. Token estimation and a dry-run come first. No LLM performance score is claimed until calls actually complete.
+Establish lexical and metadata-aware retrieval baselines. Run rule-based and LLM-assisted proposition extraction over the acquired records. Keep prompts, model identifiers, run settings, raw outputs and source locators.
 
-### M4 — Graph, ablation and robustness experiments
+**Deliverable:** retrieval and extraction comparisons with field-level metrics and error breakdowns.
 
-**Work:** E3–E5, including graph/no-graph comparisons, component ablations, ambiguity analysis, seed variance, leave-one-domain-out transfer and shortcut tests.  
-**Deliverables:** complete ablation/robustness tables, graph results, error analysis and figures.  
-**Exit condition:** the main hypothesis is tested across the full experimental matrix.
+### M4 — Reconstruct requirement evolution
 
-### M5 — Real-world standards application
+Align propositions across discussion and specification versions; classify semantic changes; link each reconstructed transition to supporting and opposing evidence.
 
-**Work:** apply the same extraction/reconstruction pipeline to the existing HTTP Core source histories; use automated source acquisition and LLM-assisted processing to expand real documentary coverage where accessible. No user-led annotation campaign is part of the plan.  
-**Deliverables:** real-source reconstruction outputs, case-level examples, evidence-linked graphs and a clear comparison with controlled-benchmark behaviour.  
-**Exit condition:** the paper includes an actual standards-development application rather than only generated histories.
+**Deliverable:** proposition histories, evidence-linked transition records and change-reconstruction results.
 
-### M6 — Paper and release
+### M5 — Evaluate temporal graph, robustness and controlled transfer
 
-**Work:** write the final paper from completed experiments; produce publication-quality figures/tables, methods, results and error analysis; freeze code, prompts, benchmark versions, model/run manifests and reproducibility instructions.  
-**Deliverables:** complete paper draft, source release, benchmark release, result archive and replication guide.  
-**Exit condition:** every reported result traces to an executed, versioned experiment.
+Compare graph-assisted and non-graph reconstruction, run component ablations and robustness analyses, and use NEH-8D for controlled large-scale stress and transfer experiments.
 
-## 9. No-surprise rules
+**Deliverable:** graph/lineage comparisons, ablation tables, robustness results and interpretable visualisations.
 
-1. **Research question stays fixed.** It does not get replaced by a smaller or generic project without an explicit decision.
-2. **First-paper scope stays fixed.** No unrelated domains or new paper direction silently added.
-3. **No manual annotation work is assigned to the user.** Existing human references remain useful; model-generated labels and controlled benchmark ground truth power scaling.
-4. **No paid inference without approval.** Provider/model, volume and cost ceiling are decided before calls.
-5. **No invented experiment results.** NLP, LLM and real-data results are clearly identified by the method actually run.
-6. **No destructive repository changes.** The historical branch remains untouched; no merge to main; no deletion of source/reference data.
-7. **No data overwrites.** NEH-8D v2.0.0 is frozen. New data versions get a new version number, manifest and changelog.
-8. **No CI runs.** Commit messages use `[skip ci]`; this branch does not add a CI workflow.
-9. **No new workstream without scope review.** Any material change is recorded here in a new plan version before implementation.
-10. **No preparation loops.** Work should produce executable code, a dataset, an experiment, a result, a figure or a paper section—not another round of planning infrastructure.
+### M6 — Complete the first paper and establish spin-off templates
 
-## 10. Change control
+Write the standards paper from completed experiments. Extract the general source-adapter, schema-mapping and evaluation interfaces that make the backbone reusable. Define a digital-twin or digital-humanities follow-on only after the shared interfaces have been exercised in the standards study.
 
-This is v1.0 of the first-paper plan. A proposed change must identify:
-- what changes;
-- why the current plan cannot accommodate it;
-- what deliverable or experiment it replaces or adds;
-- any effect on data, compute cost, results and paper scope.
+**Deliverable:** a complete evidence-backed paper, reproducible code/data release and a reusable domain-adaptation template.
 
-The plan changes only after the user explicitly agrees. Until then, M1–M6 above are the agreed sequence.
+## 9. Operating constraints
+
+1. Do not replace the original core research question or its five subquestions without an explicit decision.
+2. Do not let the generated benchmark become a substitute for the standards-development application.
+3. Do not assign manual annotation work to the user.
+4. Do not make paid model calls without approval of provider, model, input volume and spend ceiling.
+5. Do not report baseline, LLM or real-data results until the relevant runs have actually been executed and reproduced.
+6. Preserve original source records, provenance and benchmark versions.
+7. Keep later domain papers as applications of the shared backbone, each with a genuine domain-specific question and evaluation.
+8. Avoid preparation-only deliverables: work should produce executable code, source data, experiment outputs, figures or paper sections.
+
+## 10. Version history
+
+- **v1.0:** broadened the main question to normative knowledge reconstruction and replaced the original subquestion set. Preserved at docs/archive/RESEARCH_PLAN_v1.0.md.
+- **v1.1:** restores the original standards-development research question and five subquestions, and makes the reusable backbone and cross-domain programme explicit extensions.

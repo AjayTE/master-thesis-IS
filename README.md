@@ -1,12 +1,12 @@
 # NormTrace-Evo
 
-**A focused research workspace for computational reconstruction of evolving normative knowledge.**
+**A research programme for evidence-grounded reconstruction of evolving requirements and knowledge, built around a reusable computational backbone.**
 
 This branch is the clean research workspace, separated from the historical development branch `research/end-to-end-pipeline`. The original branch remains unchanged as the archive of earlier work.
 
 ## Research question
 
-> How reliably can computational systems reconstruct the evolution of normative knowledge from distributed, conflicting and versioned evidence, including how requirements emerge, change, persist, split, merge and acquire new conditions?
+> How reliably can an evidence-grounded computational framework reconstruct the evolution of normative requirements from distributed technical standards-development discussions and document histories?
 
 The project combines LLM/NLP extraction, proposition-level semantic change analysis, temporal knowledge graphs, evidence retrieval and computational analysis of how discussion and documentary change relate.
 
@@ -29,7 +29,7 @@ The project combines LLM/NLP extraction, proposition-level semantic change analy
 5. Build a temporal graph of propositions, versions, actors, discussions and revisions.
 6. Evaluate extraction, retrieval, change classification, lineage reconstruction, temporal consistency and cross-domain transfer.
 
-The same architecture supports standards, public policy, scientific peer review, software/API governance, clinical guidelines, platform governance and environmental regulation.
+The shared source, evidence, version, temporal-lineage and evaluation machinery is designed for domain adapters. Potential follow-on applications include digital twins, digital humanities, policy and regulation, scientific knowledge, and software/API governance.
 
 ## NEH-8D benchmark release
 
@@ -43,7 +43,7 @@ See [the benchmark restore and run guide](benchmarks/neh8d/README.md).
 
 ## Fixed first-paper plan
 
-The first-paper research question, contribution, experiment matrix, milestones and scope-change rules are fixed in [Research Plan v1.0](docs/RESEARCH_PLAN_v1.md). This is the project's scope baseline: no extra workstreams or material changes without an explicit update.
+The original first-paper research question and five subquestions are restored in [Research Plan v1.1](docs/RESEARCH_PLAN_v1.md). The broader reusable-backbone programme and RQ6/RQ7 extensions are explicit additions, not replacements. The superseded v1.0 plan is preserved in [the archive](docs/archive/RESEARCH_PLAN_v1.0.md).
 
 ## Install the retained NormTrace source package
 
