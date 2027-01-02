@@ -1,8 +1,12 @@
-# NormTrace pipeline architecture — version 1
+# NormTrace pipeline architecture — version 1.1
 
-**Status:** target architecture; implementation is partial. Deterministic source-normalization and BM25 baselines now cover the nine episode bundles; source snapshots have been added for HTTP-003–009; HTTP-001 and HTTP-002 include selected Git patch history, and HTTP-003 now has an embedded per-commit target-file patch inventory. The versioned normative-proposition contract and conservative adjacent-version lexical aligner are implemented. The expanded CI workflow is queued/pending; no green CI result is claimed.
+**Status as of 2027-01-02:** the reusable foundation is implemented in several layers, but the full research system is not complete. The research branch contains 14 HTTP Core episode bundles. Nine new real-source episodes (HTTP-011–019) were successfully run through the deterministic baseline in [Stage 2 validation run 53337556244](https://github.com/AjayTE/master-thesis-IS/actions/runs/53337556244); all 56 repository tests passed. The Stage 2 batch includes 345 public source records, 31 AI-assisted structured claims, 43 evidence locators, 13 change records, 21 selected immutable specification commit patches and 57 patch-derived before/after contexts.
 
-**Purpose:** connect source collection, human reference data, computational tasks and evaluation without collapsing their distinct epistemic status.
+Implemented components include a GitHub discussion/source adapter, selected Git patch-history ingestion, provenance/locator linking, a structured proposition contract, a provider-neutral LLM extraction adapter and CLI, deterministic rule-based and BM25 baselines, conservative lexical proposition-alignment candidates, an evidence/provenance graph builder, evaluation utilities and reproducible run manifests.
+
+Not yet demonstrated are live LLM inference, dense or hybrid retrieval, reliable semantic proposition identity and before/after change classification, full temporal proposition-graph reconstruction, graph learning, and held-out task-level evaluation. The Stage 2 GitHub Actions run was executed from a temporary validation branch based on the research branch; the research branch intentionally contains no permanent CI workflow.
+
+**Purpose:** connect source collection, evidence and annotation records, computational tasks and evaluation without collapsing their distinct epistemic status.
 ## 1. Design principle
 
 The unit of analysis is a **standards-development episode**: a bounded sequence of discussion and document events concerning a technical requirement or interpretation. The system reconstructs what changed, when, who argued what, what the documentary record establishes, and how confident the reconstruction should be.
@@ -21,24 +25,24 @@ A source record is not automatically evidence for a claim. A link between eviden
 
 | Layer | Canonical object | Input | Output | Status |
 |---|---|---|---|---|
-| L0 — raw acquisition | Immutable collection | GitHub API, Git history, IETF minutes, mailing lists, draft/RFC versions | Original API payloads, patch files, source manifests | Partly implemented |
-| L1 — source normalization | Source record / document-change record | GitHub discussion JSONL and selected Git commit patches | Stable IDs, author/event actor, timestamps, URLs, full raw payload, commit parents, patch hashes and changed lines | GitHub source adapter and selected Git patch-history adapter implemented for HTTP-001; snapshot integration tests added |
-| L2 — evidence curation | Evidence item | Source records and primary documents | Exact excerpt/locator, source verification, provenance, relevance decision | Conservative locator linker maps exact URLs/unique commit prefixes; unmatched primary-document locators remain explicit; semantic review remains manual |
-| L3 — discourse annotation | Annotation unit | Evidence passages | Span, discourse function, stance/target, actor/role, argument relation, confidence | Codebook/templates exist; benchmark not frozen |
-| L4 — requirement representation | Normative proposition | Versioned specification text and discussion | Actor, force, action, object, scope, condition, polarity, exception, temporal validity | Target model; current keyword baseline only |
-| L5 — historical alignment | Change event | Proposition versions and documentary timeline | Before/after alignment, change dimensions, status, supporting/counter evidence | Partly represented by current change records; alignment not implemented |
-| L6 — computational tasks | Prediction records | Frozen source/evidence packets and task configuration | Retrieval, extraction, classification and reconstruction predictions | Not yet implemented end-to-end |
-| L7 — evaluation and release | Evaluation run | Frozen references and predictions | Metrics, error analysis, model/run manifest, benchmark release | Basic metric functions exist; no model scores yet |
+| L0 — source acquisition | Immutable source collection | Public GitHub issues, comments, PRs, reviews and selected Git history | Captured source objects, discussion records, commit metadata, source manifests | Implemented for the current HTTP Core episode set; mailing lists, meeting records and general RFC/version acquisition remain incomplete |
+| L1 — source normalization | Source record / document-change record | Captured GitHub objects and selected immutable commit patches | Stable IDs, actors, timestamps, URLs, raw object payloads, commit parents, patch hashes and changed lines | Implemented for the current GitHub adapter and selected patch inventories; Stage 2 exercised nine new episodes |
+| L2 — evidence curation/linking | Evidence item and source link | Source records and selected primary-document locators | Evidence IDs, exact source locators, verification status and source-link records | Exact URL and unique commit-prefix locator linking implemented; 43/43 Stage 2 locators matched a unique source record. This is locator resolution, not semantic entailment |
+| L3 — discourse annotation | Annotation unit | Issue/PR contributions and evidence passages | Span, discourse function, stance/target, actor/role, argument relation, confidence | Structured source collections exist; a systematic discourse/stance extraction model and scored benchmark are not yet implemented |
+| L4 — requirement representation | Normative proposition | Versioned specification text and discussion | Actor, force, action, object, scope, condition, polarity, exception, temporal validity | Versioned proposition schema, deterministic candidate extraction and provider-neutral LLM extraction runner implemented; no live LLM inference run yet |
+| L5 — historical alignment | Proposition identity and change event | Proposition versions, exact document diffs and discussion timelines | Before/after links, changed dimensions, split/merge lineage, supporting/counter evidence | Candidate proposition alignment and source-linked change records exist; current lexical aligner is a review-candidate generator, not a semantic identity/change classifier |
+| L6 — computational tasks | Prediction records | Frozen source/evidence packets and task configuration | Retrieval, extraction, classification and reconstruction predictions | Deterministic BM25/rule/graph pipeline runs end-to-end; provider-neutral LLM runner exists but has not been executed against a live model; dense/hybrid retrieval and end-to-end reconstruction remain pending |
+| L7 — evaluation and release | Evaluation run | Frozen references and predictions | Metrics, error analysis, model/run manifest, benchmark release | Structural validation, test suite and metric utilities implemented; the Stage 2 pipeline passed, but held-out retrieval/extraction/change scores are not yet established |
 
 ### Data flow
 
-`raw discussion + Git/document history → normalized source and patch records → curated evidence + locator links → human reference annotations → requirement propositions/change alignment → task packets → model predictions → evaluation`
+`raw discussion + Git/document history → normalized source and patch records → evidence items + locator links → working annotations (human-reviewed or AI-assisted, origin recorded) → versioned propositions + alignment candidates → task packets → model predictions → evaluation`
 
 Each arrow is a versioned transformation with an input hash, output hash and code revision. The pipeline must permit re-running a transformation without modifying the source collection or human reference labels.
 
 ## 3. Canonical episode representation
 
-The existing episode bundle remains the first-level research unit:
+The existing episode bundle remains the first-level research unit. The current real HTTP Core corpus contains 14 episode bundles: five seed cases plus HTTP-011–019. The nine new bundles include eight issue-to-merged-PR specification-change histories and one discussion-only no-change control. Each is stored independently from the generated NEH-8D benchmark:
 
 - `episode.json`: identity, scope, dates, candidate links, sampling stratum, screening decision, provenance summary and status.
 - `evidence.jsonl`: evidence records with stable IDs, source identifiers, URLs, dates, author/attributed actor where known, evidence status, excerpt/paraphrase, and explicit claim links.
@@ -119,11 +123,30 @@ Human evaluation: support/entailment, source validity, attribution, temporal ord
 
 ## 6. Existing implementation and known gaps
 
-**Implemented in the repository:** structured episode bundle loader/exporter; structural evidence graph; basic BM25; basic classification/span/evidence-link metrics; BCP 14 surface and RFCXML entity candidate extraction; structural and corpus-readiness audits; nine working episode bundles; 127-record HTTP-001 discussion collection; selected 16-commit Git history and patch adapter; provenance-preserving source adapters/CLIs; exact-URL and unique-commit-prefix evidence locator linker; deterministic HTTP-001 baseline runner with hashed inputs/outputs, retrieval, patch-level normative candidates and graph; 44-record independent annotation packet built from frozen v2.2.
+**Implemented in the repository:**
+- structured episode bundle loader/exporter and a 14-episode real HTTP Core corpus;
+- public GitHub source collections with issue/PR discussion, review contributions and commit metadata;
+- selected immutable Git patch inventories with parent links, patch hashes and RFCXML-aware normative-surface candidates;
+- exact-URL/unique-commit-prefix evidence locator linking;
+- versioned normative-proposition schema and proposition validation;
+- deterministic BCP 14/rule-based candidate extraction and a BM25 source-record retriever;
+- provider-neutral OpenAI-compatible structured LLM extraction adapter, prompt contract, CLI, quote-offset validation, run manifests and secret redaction;
+- conservative adjacent-version lexical alignment candidate generator;
+- provenance/evidence graph construction, including source links and selected Git-parent edges;
+- structural validation, source-readiness checks, metric utilities and reproducible per-episode run outputs;
+- 56 passing repository tests and a green Stage 2 execution covering nine new real-source episodes.
 
-**Not implemented or not yet demonstrated:** full source/version history ingestion across all episodes; stable cross-version proposition IDs and semantic before/after alignment; automated discourse segmentation and stance/argument extraction; dense/hybrid retrieval; LLM provider adapters and structured generation; semantic entailment evaluation; completed independent multi-annotator benchmark; model comparisons; held-out results; robustness/generalization. The HTTP-001 discussion+patch-history baseline and corpus-readiness profiler have committed integration tests, but no green CI result is claimed until GitHub Actions completes.
+**Not implemented or not yet demonstrated:**
+- live LLM inference and measured rule-vs-LLM or hybrid extraction comparisons;
+- dense embeddings and metadata-aware/hybrid retrieval;
+- a frozen query-to-relevant-source benchmark and held-out Recall@k/MRR/nDCG results;
+- robust proposition identity across paraphrase, relocation, split and merge;
+- semantic before/after change classification and scored temporal-lineage reconstruction;
+- discourse segmentation, stance, argument and actor-attribution evaluation at scale;
+- full temporal knowledge graph modelling and graph-learning experiments (the current evidence graph is a provenance/lineage graph, not a trained graph model);
+- held-out model comparisons, calibrated uncertainty, ablations and cross-domain performance on real data.
 
-The structural audit checks identifier integrity and referential consistency only. The readiness profiler exposes recorded provenance and lineage flags. Neither validates claim entailment, source completeness or historical causality. Patch-level BCP 14/RFCXML matches are lexical change candidates, not semantic normative-change labels.
+The structural audit checks identifier integrity and referential consistency only. The Stage 2 source-link audit confirms that each evidence locator resolves to a captured source record; it does not prove that the linked passage entails the claim. The readiness profiler exposes recorded provenance and lineage flags. Neither validates source completeness or historical causality. Patch-level BCP 14/RFCXML matches are lexical change candidates, not semantic normative-change labels. AI-assisted claims are working annotations linked to source material; they are not outputs of the live LLM extraction runner, and their epistemic origin must remain explicit.
 
 ## 7. Schema governance
 
