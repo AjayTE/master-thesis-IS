@@ -1,0 +1,22 @@
+[
+  {
+    "change_id": "HTTP-017-CH01",
+    "episode_id": "HTTP-017",
+    "label": "Conditioning of the response-without-content-coding SHOULD on a non-empty Accept-Encoding field and identity-coding acceptability",
+    "from_claim_id": "HTTP-017-C01",
+    "to_claim_id": "HTTP-017-C02",
+    "dimensions": [
+      "scope",
+      "conditions",
+      "representation_preference"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-017-E01",
+      "HTTP-017-E02",
+      "HTTP-017-E03",
+      "HTTP-017-E04"
+    ],
+    "notes": "Modal force remains SHOULD; its trigger is narrowed to a non-empty field and the identity-unacceptable condition is made explicit."
+  }
+]

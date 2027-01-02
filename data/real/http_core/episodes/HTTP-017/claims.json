@@ -1,0 +1,44 @@
+[
+  {
+    "claim_id": "HTTP-017-C01",
+    "episode_id": "HTTP-017",
+    "claim_type": "prior_requirement",
+    "status": "source_verified",
+    "text": "The prior text said that if an Accept-Encoding field was present and no available representation used an acceptable content coding, the origin server SHOULD send a response without any content coding.",
+    "evidence_ids": [
+      "HTTP-017-E01",
+      "HTTP-017-E02"
+    ],
+    "annotation_origin": "AI-assisted extraction from linked issue and exact commit diff",
+    "proposition": {
+      "actor": "origin server",
+      "modal_force": "SHOULD",
+      "action": "send",
+      "object": "response without any content coding",
+      "scope": "Accept-Encoding present and no available acceptable coded representation",
+      "condition": null
+    }
+  },
+  {
+    "claim_id": "HTTP-017-C02",
+    "episode_id": "HTTP-017",
+    "claim_type": "revised_requirement",
+    "status": "source_verified",
+    "text": "The revised rule applies when a non-empty Accept-Encoding field is present and none of the available representations use a listed acceptable coding; the origin server SHOULD send a response without content coding unless identity coding is indicated as unacceptable.",
+    "evidence_ids": [
+      "HTTP-017-E01",
+      "HTTP-017-E02",
+      "HTTP-017-E03",
+      "HTTP-017-E04"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diffs",
+    "proposition": {
+      "actor": "origin server",
+      "modal_force": "SHOULD",
+      "action": "send",
+      "object": "response without any content coding",
+      "scope": "non-empty Accept-Encoding and no available acceptable coded representation",
+      "condition": "unless identity coding is indicated as unacceptable"
+    }
+  }
+]

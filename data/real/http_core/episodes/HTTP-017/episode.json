@@ -1,0 +1,26 @@
+{
+  "episode_id": "HTTP-017",
+  "repository": "httpwg/http-core",
+  "title": "Recommended response behavior when identity encoding is unacceptable",
+  "topic": "Accept-Encoding / content-coding selection",
+  "candidate_prs": [
+    985
+  ],
+  "related_issue_ids": [
+    980
+  ],
+  "candidate_stratum": "conditioned response recommendation and identity-coding exception",
+  "screening_status": "source_verified_positive_normative_semantic_change",
+  "evidence_coverage": "issue discussion, merged semantics XML diff and immutable commit patches",
+  "version": "1.0-working",
+  "normative_change_status": "SHOULD response without content coding now applies to non-empty field and is excepted when identity coding unacceptable",
+  "source_collection_path": "data/real/http_core/source_collections/HTTP-017/collection.json",
+  "version_lineage": {
+    "status": "selected_commit_patch_inventory",
+    "selected_commit_shas": [
+      "a16af074c195946e5359edd250539c338305ce57",
+      "8363e7f9e02b1ce7247212af17c0e7e77922b7e0"
+    ],
+    "merge_commit": "02828f0dd4f33dddd184e2649157759f4a539399"
+  }
+}
