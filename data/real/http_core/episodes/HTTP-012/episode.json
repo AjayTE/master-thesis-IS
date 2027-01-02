@@ -1,0 +1,26 @@
+{
+  "episode_id": "HTTP-012",
+  "repository": "httpwg/http-core",
+  "title": "Who must normalise URIs?",
+  "topic": "URI syntax / equivalence / role responsibility",
+  "candidate_prs": [
+    812
+  ],
+  "related_issue_ids": [
+    788
+  ],
+  "candidate_stratum": "role-responsibility clarification and equivalence constraint",
+  "screening_status": "source_verified_positive_normative_semantic_change",
+  "evidence_coverage": "issue discussion, comments, merged XML diff and immutable commit patches",
+  "version": "1.0-working",
+  "normative_change_status": "explicit MAY for normalization by any HTTP component and SHOULD NOT for identifying distinct resources by equivalent normalized URIs",
+  "source_collection_path": "data/real/http_core/source_collections/HTTP-012/collection.json",
+  "version_lineage": {
+    "status": "selected_commit_patch_inventory",
+    "selected_commit_shas": [
+      "72a537cbc77e16b3d0066a2a8a29b85ba4ca23ba",
+      "026f76174a7307de829e3202cd26b7f9d38447af"
+    ],
+    "merge_commit": "7bbec4fef5a4447c90e5d57d752ff7bba8d1e175"
+  }
+}

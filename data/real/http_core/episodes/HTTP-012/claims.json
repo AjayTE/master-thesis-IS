@@ -1,0 +1,46 @@
+[
+  {
+    "claim_id": "HTTP-012-C01",
+    "episode_id": "HTTP-012",
+    "claim_type": "problem_statement",
+    "status": "observed",
+    "text": "The prior text described normalization and comparison of HTTP(S) URIs without assigning responsibility to HTTP roles, leaving ambiguity about which participants were expected to normalize.",
+    "evidence_ids": [
+      "HTTP-012-E01",
+      "HTTP-012-E02"
+    ],
+    "annotation_origin": "AI-assisted extraction from linked issue discussion"
+  },
+  {
+    "claim_id": "HTTP-012-C02",
+    "episode_id": "HTTP-012",
+    "claim_type": "revised_rule",
+    "status": "source_verified",
+    "text": "The revised text says HTTP does not require one specific method for determining URI equivalence; examples include string comparison, syntax-based normalization and scheme-based normalization.",
+    "evidence_ids": [
+      "HTTP-012-E03",
+      "HTTP-012-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff"
+  },
+  {
+    "claim_id": "HTTP-012-C03",
+    "episode_id": "HTTP-012",
+    "claim_type": "normative_permission_and_constraint",
+    "status": "source_verified",
+    "text": "The revised text states that any HTTP component MAY perform normalization and that distinct resources SHOULD NOT be identified by HTTP URIs equivalent after normalization.",
+    "evidence_ids": [
+      "HTTP-012-E03",
+      "HTTP-012-E04"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "any HTTP component",
+      "modal_force": "MAY",
+      "action": "perform",
+      "object": "HTTP URI normalization",
+      "scope": "HTTP components",
+      "condition": null
+    }
+  }
+]

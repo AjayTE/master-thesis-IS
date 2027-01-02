@@ -1,0 +1,24 @@
+[
+  {
+    "change_id": "HTTP-012-CH01",
+    "episode_id": "HTTP-012",
+    "label": "Explicit allocation of normalization permission and URI-equivalence constraint",
+    "from_claim_id": "HTTP-012-C01",
+    "to_claim_id": "HTTP-012-C03",
+    "dimensions": [
+      "actor",
+      "modal_force",
+      "scope",
+      "object",
+      "equivalence_rule"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-012-E01",
+      "HTTP-012-E03",
+      "HTTP-012-E04",
+      "HTTP-012-E05"
+    ],
+    "notes": "The PR preserves scheme-based normalization details while clarifying that HTTP does not mandate a single equivalence procedure and explicitly names any HTTP component as permitted to normalize."
+  }
+]
