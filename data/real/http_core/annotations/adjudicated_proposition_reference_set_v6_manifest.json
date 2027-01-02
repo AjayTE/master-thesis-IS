@@ -134,7 +134,13 @@
       "path": "normative_change_lab/corpus/annotations/http006_intermediate_span_provenance_v2_adjudicated.jsonl",
       "count": 36
     },
-    "provenance_rows_cumulative": 82
+    "provenance_rows_cumulative": 82,
+    "complete_v6_sidecar": {
+      "path": "data/real/http_core/annotations/adjudicated_proposition_span_provenance_v6.jsonl",
+      "count": 82,
+      "git_blob_sha": "6aa780590cb5b4b69e16075f872b7f7b3eb6a3d9",
+      "origin": "Lossless consolidation of five existing provenance sidecars from historical branch research/end-to-end-pipeline. Original source files remain unchanged."
+    }
   },
   "outputs": {
     "cumulative_gold": {
