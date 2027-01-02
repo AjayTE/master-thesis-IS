@@ -1,0 +1,58 @@
+{
+  "release": "NEH-8D",
+  "version": "2.0.0",
+  "seed": 20270102,
+  "source_archive": {
+    "path": "release/source_bundle.tar.xz",
+    "sha256": "aa0a2ee4b4948df387a46320784c4bf5158fb93b46199eb972e85621cf4008bd",
+    "bytes": 36356,
+    "transport": "split binary Git blobs: source_bundle.tar.xz.part00 through part07",
+    "contains": [
+      "src",
+      "tests",
+      "pyproject.toml",
+      "Makefile",
+      "README.md",
+      "docs",
+      "prompts",
+      "schemas",
+      "paper"
+    ],
+    "excludes": [
+      "raw benchmark JSONL tables",
+      "processed graph JSONL tables",
+      "result outputs",
+      "figures"
+    ]
+  },
+  "data_archive": {
+    "filename": "NEH-8D_v2.0.0_data.zip",
+    "sha256": "4e175794cf69b0ea79cd7be8c451011a5f18f9af1a9e0fb573f2efb4c4062605",
+    "bytes": 6122968,
+    "distribution": "companion downloadable data release; regenerate with the included deterministic generator if preferred"
+  },
+  "full_package_archive": {
+    "filename": "normtrace_evo_research_package.zip",
+    "sha256": "0a3c7005c0399d28c55f9483ee2f03d642577b35836dbc4cb7d6c1d66fce49e1",
+    "bytes": 11227272
+  },
+  "counts": {
+    "histories": 1200,
+    "proposition_families": 4800,
+    "discussion_threads": 19200,
+    "messages": 83200,
+    "revision_events": 19200,
+    "proposition_versions": 19200,
+    "ground_truth_discussion_revision_links": 19200,
+    "domains": 8,
+    "change_classes": 12
+  },
+  "verification": {
+    "tests": "5 passed",
+    "integrity_audit": "PASS",
+    "valid_four_transition_families": 4800,
+    "graph_nodes": 148000,
+    "graph_edges": 292000,
+    "live_llm_inference": false
+  }
+}

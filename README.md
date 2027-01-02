@@ -15,6 +15,7 @@ The project combines LLM/NLP extraction, proposition-level semantic change analy
 - `src/normtrace/`: reusable source, provenance, proposition, alignment, graph, retrieval, pipeline and LLM modules carried forward from the original project.
 - `scripts/normtrace/`: operational commands for extraction, alignment, retrieval and evaluation. Manual annotation-batch builders are deliberately excluded.
 - `data/real/http_core/`: five curated source-derived HTTP Core histories (HTTP-003, 004, 006, 007 and 010), selected source snapshots and the latest adjudicated proposition reference with provenance.
+- `benchmarks/neh8d/`: integrated NEH-8D benchmark source package, regeneration instructions, release manifest and reproducibility entry point.
 - `docs/normtrace/`: architecture, LLM extraction contract, proposition alignment and multi-case evaluation notes needed to interpret the inherited real-data work.
 - `prompts/` and `schemas/`: the shared proposition reconstruction task contract.
 - `paper/`: the research framing and planned empirical contribution.
@@ -30,11 +31,15 @@ The project combines LLM/NLP extraction, proposition-level semantic change analy
 
 The same architecture supports standards, public policy, scientific peer review, software/API governance, clinical guidelines, platform governance and environmental regulation.
 
-## NEH-8D benchmark companion release
+## NEH-8D benchmark release
 
-The companion NEH-8D v2.0.0 release contains 1,200 longitudinal histories, 4,800 proposition families, 19,200 discussion threads, 83,200 messages and 19,200 revision events across eight domains. It includes known transition histories for controlled method evaluation. The benchmark archive and the complete generated-data experiment package are delivered separately from this Git tree; see `docs/NEH8D_RELEASE.md` for the exact contents and status.
+NEH-8D v2.0.0 contains 1,200 longitudinal histories, 4,800 proposition families, 19,200 discussion threads, 83,200 messages and 19,200 revision events across eight domains. Its generator records known transition histories for controlled method evaluation. The source package is integrated under `benchmarks/neh8d/`; the full generated JSONL data is distributed separately and can also be deterministically regenerated using the included generator. See [the benchmark release guide](benchmarks/neh8d/README.md).
 
-The baseline numbers are controlled-benchmark NLP results. They are not scores on real IETF standards. The reconstruction prompt and provider runner define the LLM experiment, but no live LLM inference score is claimed.
+The reported benchmark scores are controlled-benchmark NLP results, not scores on real IETF standards. The reconstruction prompt and provider runner define the LLM experiment, but no live LLM inference score is claimed.
+
+## Fixed first-paper plan
+
+The first-paper research question, contribution, experiment matrix, milestones and scope-change rules are fixed in [Research Plan v1.0](docs/RESEARCH_PLAN_v1.md). This is the project's scope baseline: no extra workstreams or material changes without an explicit update.
 
 ## Install the retained NormTrace source package
 
@@ -46,6 +51,15 @@ PYTHONPATH=src pytest -q
 ```
 
 The scripts are under `scripts/normtrace/`; inspect each command with `--help` before running it. The source-derived HTTP Core bundles are under `data/real/http_core/`.
+
+To restore the separate NEH-8D source package:
+
+```bash
+python scripts/unpack_neh8d_source.py
+cd benchmarks/neh8d/package
+python -m pip install -e ".[dev]"
+PYTHONPATH=src pytest -q
+```
 
 ## Branch policy
 
