@@ -1,0 +1,46 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-012",
+  "repository": "httpwg/http-core",
+  "target_file": "draft-ietf-httpbis-semantics-latest.xml",
+  "pull_request": 812,
+  "source": "Exact selected immutable GitHub commit patches for the target specification XML.",
+  "commit_count_from_pr": 4,
+  "selected_target_file_commit_count": 2,
+  "selected_commit_shas": [
+    "72a537cbc77e16b3d0066a2a8a29b85ba4ca23ba",
+    "026f76174a7307de829e3202cd26b7f9d38447af"
+  ],
+  "commits": [
+    {
+      "full_hash": "72a537cbc77e16b3d0066a2a8a29b85ba4ca23ba",
+      "short_hash": "72a537cb",
+      "author": "mnot",
+      "subject": "Rework normalization and comparison\n\nFixes #788",
+      "commit_type": "content_change",
+      "patch_file": "72a537cb.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -1149,24 +1149,43 @@ Content-Type: text/plain\n \n <section title=\"http(s) Normalization and Comparison\" anchor=\"uri.comparison\">\n <t>\n-   Since the \"http\" and \"https\" schemes conform to the URI generic syntax,\n-   such URIs are normalized and compared according to the algorithm defined\n-   in <xref target=\"RFC3986\" x:fmt=\"of\" x:sec=\"6\"/>, using the defaults\n-   described above for each scheme.\n-</t>\n-<t>\n-   If the port is equal to the default port for a scheme, the normal form is\n-   to omit the port subcomponent. When not being used as the\n-   target of an OPTIONS request, an empty path component is equivalent\n-   to an absolute path of \"/\", so the normal form is to provide a path of \"/\"\n-   instead. The scheme and host are case-insensitive and normally provided in\n-   lowercase; all other components are compared in a case-sensitive manner.\n-   Characters other than those in the \"reserved\" set are equivalent to their\n-   percent-encoded octets: the normal form is to not encode them\n-   (see Sections <xref target=\"RFC3986\" x:fmt=\"number\" x:sec=\"2.1\"/> and\n-   <xref target=\"RFC3986\" x:fmt=\"number\" x:sec=\"2.2\"/> of \n-   <xref target=\"RFC3986\"/>).\n+   The \"http\" and \"https\" URI are normalized and compared according to the\n+   methods defined in <xref target=\"RFC3986\" x:fmt=\"of\" x:sec=\"6\"/>, using\n+   the defaults described above for each scheme.\n </t>\n+<t>\n+   HTTP does not require use of a specific method for determining\n+   equivalence. For example, a cache key might be compared as a simple\n+   string, after syntax-based normalization, or after scheme-based\n+   normalization.\n+</t>\n+<t>\n+   Two HTTP URIs that are equivalent after normalization (using any method)\n+   can be assumed to identify the same resource, and any HTTP component &MAY;\n+   perform normalization. As a result, distinct resources &SHOULD-NOT; be\n+   identified by HTTP URIs that are equivalent after normalization (using any\n+   method defined in <xref target=\"RFC3986\" x:fmt=\"of\" x:sec=\"6.2\"/>).\n+</t>\n+<t>\n+   Scheme-based normalization (<xref target=\"RFC3986\" x:fmt=\"of\"\n+   x:sec=\"6.2.3\"/>) of \"http\" and \"https\" URIs involves the following\n+   additional rules:\n+</t>\n+<ul>\n+   <li>If the port is equal to the default port for a scheme, the normal form\n+   is to omit the port subcomponent.</li>\n+   <li>When not being used as the target of an OPTIONS request, an empty path\n+   component is equivalent to an absolute path of \"/\", so the normal form is\n+   to provide a path of \"/\" instead.</li>\n+   <li>The scheme and host are case-insensitive and normally provided in\n+   lowercase; all other components are compared in a case-sensitive\n+   manner.</li>\n+   <li>Characters other than those in the \"reserved\" set are equivalent to\n+   their percent-encoded octets: the normal form is to not encode them (see\n+   Sections <xref target=\"RFC3986\" x:fmt=\"number\" x:sec=\"2.1\"/> and <xref\n+   target=\"RFC3986\" x:fmt=\"number\" x:sec=\"2.2\"/> of <xref\n+   target=\"RFC3986\"/>).</li>\n+</ul>\n <t>\n    For example, the following three URIs are equivalent:\n </t>",
+      "parents": [
+        "88e9132f88d15a0736314f999e6b9fea702664f5"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ]
+    },
+    {
+      "full_hash": "026f76174a7307de829e3202cd26b7f9d38447af",
+      "short_hash": "026f7617",
+      "author": "mnot",
+      "subject": "Change notes",
+      "commit_type": "documentation_change",
+      "patch_file": "026f7617.patch",
+      "patch_text": "diff --git a/draft-ietf-httpbis-semantics-latest.xml b/draft-ietf-httpbis-semantics-latest.xml\n--- a/draft-ietf-httpbis-semantics-latest.xml\n+++ b/draft-ietf-httpbis-semantics-latest.xml\n@@ -13504,6 +13504,7 @@ Content-Type: text/plain\n   <li>Move discussion of statelessness from <xref target=\"intermediaries\"/> to <xref target=\"connections\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/753\"/>)</li>\n   <li>In <xref target=\"status.101\"/>, clarify that the upgraded protocol is in effect after the 101 response (<eref target=\"https://github.com/httpwg/http-core/issues/776\"/>)</li>\n   <li>Throughout, remove unneeded normative references to <xref target=\"Messaging\"/> (<eref target=\"https://github.com/httpwg/http-core/issues/795\"/>)</li>\n+  <li>In <xref target=\"uri.comparison\"/>, clarify how normalization works, and align with RF3986 (<eref target=\"https://github.com/httpwg/http-core/issues/788\"/>)</li>\n </ul>\n </section>\n </section>",
+      "parents": [
+        "72a537cbc77e16b3d0066a2a8a29b85ba4ca23ba"
+      ],
+      "changed_files": [
+        "draft-ietf-httpbis-semantics-latest.xml"
+      ]
+    }
+  ]
+}
