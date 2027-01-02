@@ -145,6 +145,13 @@ def run_retrieval_experiment(
             fielded_hits = fielded.search(query, top_k=len(docs))
             bm25_ranked = [hit.doc_id for hit in bm25_hits]
             fielded_ranked = [hit.doc_id for hit in fielded_hits]
+            # BM25 implementations omit zero-score rows. Keep the full
+            # candidate pool in the ranking so P@k denominators are correct
+            # and zero-score ties are deterministic.
+            bm25_seen = set(bm25_ranked)
+            fielded_seen = set(fielded_ranked)
+            bm25_ranked.extend(sorted(doc_id for doc_id in doc_ids if doc_id not in bm25_seen))
+            fielded_ranked.extend(sorted(doc_id for doc_id in doc_ids if doc_id not in fielded_seen))
             bm25_metric = binary_ranking_metrics(
                 bm25_ranked, relevant_ids, k_values=K_VALUES
             )
