@@ -1,0 +1,27 @@
+{
+  "episode_id": "HTTP-019",
+  "repository": "httpwg/http-core",
+  "title": "Field line recombination vs empty field line value",
+  "topic": "field parsing / combined field values / message abstraction",
+  "candidate_prs": [
+    557
+  ],
+  "related_issue_ids": [
+    836
+  ],
+  "candidate_stratum": "non-modal semantic rule change and version-independent data model",
+  "screening_status": "source_verified_positive_semantic_representation_change",
+  "evidence_coverage": "issue discussion, merged semantics XML diff and selected immutable commit patches",
+  "version": "1.0-working",
+  "normative_change_status": "revised combined field value definition and new abstract HTTP message model",
+  "source_collection_path": "data/real/http_core/source_collections/HTTP-019/collection.json",
+  "version_lineage": {
+    "status": "selected_commit_patch_inventory",
+    "selected_commit_shas": [
+      "08b1e2ca13b12a3ad4352a543975cb66c5eb480f",
+      "3a96888c38b67b28e045f75fc111ac38fb7e5fb7",
+      "41f1a25136294c1dd0c5c775db563aa656fbeeb0"
+    ],
+    "merge_commit": "eea23487c4c425a6e32d592b9d0de797f81baeb9"
+  }
+}

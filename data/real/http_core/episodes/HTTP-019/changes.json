@@ -1,0 +1,41 @@
+[
+  {
+    "change_id": "HTTP-019-CH01",
+    "episode_id": "HTTP-019",
+    "label": "Field-value combination rule now distinguishes single from repeated field lines and preserves empty-value semantics",
+    "from_claim_id": "HTTP-019-C01",
+    "to_claim_id": "HTTP-019-C03",
+    "dimensions": [
+      "object",
+      "composition_rule",
+      "ordering",
+      "empty_value_handling"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-019-E01",
+      "HTTP-019-E02",
+      "HTTP-019-E05"
+    ],
+    "notes": "For one occurrence, the field line value is the field value. For repeated lines, concatenation in order uses commas between non-empty values."
+  },
+  {
+    "change_id": "HTTP-019-CH02",
+    "episode_id": "HTTP-019",
+    "label": "Introduction of a version-independent abstract data model for HTTP messages",
+    "from_claim_id": null,
+    "to_claim_id": "HTTP-019-C04",
+    "dimensions": [
+      "representation",
+      "scope",
+      "protocol_version_independence"
+    ],
+    "status": "published",
+    "evidence_ids": [
+      "HTTP-019-E03",
+      "HTTP-019-E04",
+      "HTTP-019-E05"
+    ],
+    "notes": "A modelling change clarifying message components after parsing; not simply a modal verb substitution."
+  }
+]

@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "episode_id": "HTTP-019",
+  "collection_id": "HTTP-EPISODE-836",
+  "repository": "httpwg/http-core",
+  "discussion_record_count": 30,
+  "record_type_counts": {
+    "issue": 1,
+    "issue_comment": 9,
+    "pull_request": 1,
+    "pr_comment": 1,
+    "pr_review": 8,
+    "pr_review_comment": 4,
+    "pr_commit": 6
+  },
+  "source_status": "collected_public_source_records",
+  "acquired_at_utc": "2027-01-02T00:00:00Z"
+}

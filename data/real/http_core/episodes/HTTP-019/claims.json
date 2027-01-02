@@ -1,0 +1,68 @@
+[
+  {
+    "claim_id": "HTTP-019-C01",
+    "episode_id": "HTTP-019",
+    "claim_type": "prior_rule",
+    "status": "source_verified",
+    "text": "The prior text defined each combined field value as all field line values with the same field name in the section concatenated together and separated with commas.",
+    "evidence_ids": [
+      "HTTP-019-E01",
+      "HTTP-019-E02"
+    ],
+    "annotation_origin": "AI-assisted extraction from linked issue and exact commit diff"
+  },
+  {
+    "claim_id": "HTTP-019-C02",
+    "episode_id": "HTTP-019",
+    "claim_type": "revised_rule_single_occurrence",
+    "status": "source_verified",
+    "text": "When a field name occurs only once in a field section, its combined field value consists of the corresponding field line value.",
+    "evidence_ids": [
+      "HTTP-019-E02",
+      "HTTP-019-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "recipient / parser",
+      "modal_force": "descriptive rule",
+      "action": "interpret",
+      "object": "single field line value as combined field value",
+      "scope": "field name present once in section",
+      "condition": null
+    }
+  },
+  {
+    "claim_id": "HTTP-019-C03",
+    "episode_id": "HTTP-019",
+    "claim_type": "revised_rule_repeated_occurrence",
+    "status": "source_verified",
+    "text": "When a field name is repeated within a section, its combined field value consists of the corresponding field line values concatenated in order, with each non-empty field line value separated by a comma.",
+    "evidence_ids": [
+      "HTTP-019-E01",
+      "HTTP-019-E02",
+      "HTTP-019-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diff",
+    "proposition": {
+      "actor": "recipient / parser",
+      "modal_force": "descriptive rule",
+      "action": "combine",
+      "object": "repeated field line values",
+      "scope": "same field name within one section",
+      "condition": "preserve order; comma separates non-empty line values"
+    }
+  },
+  {
+    "claim_id": "HTTP-019-C04",
+    "episode_id": "HTTP-019",
+    "claim_type": "representation_model",
+    "status": "source_verified",
+    "text": "The specification introduces an abstract HTTP message data model that distinguishes control data, header fields, payload and trailer fields, allowing requirements to be expressed across HTTP versions independently of their concrete syntax.",
+    "evidence_ids": [
+      "HTTP-019-E03",
+      "HTTP-019-E04",
+      "HTTP-019-E05"
+    ],
+    "annotation_origin": "AI-assisted extraction from exact PR commit diffs"
+  }
+]
