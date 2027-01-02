@@ -23,3 +23,11 @@ jobs:
         run: python -m pip install -e ".[dev]"
       - name: Run test suite
         run: python -m pytest -q
+      - name: Run M4 lineage diagnostics
+        run: python scripts/normtrace/run_stage4_change_classification.py --output results/stage4_2027-01-02/lineage_diagnostics.json
+      - name: Upload M4 diagnostic results
+        uses: actions/upload-artifact@v4
+        with:
+          name: normtrace-stage4-change-diagnostics
+          path: results/stage4_2027-01-02/lineage_diagnostics.json
+          retention-days: 30

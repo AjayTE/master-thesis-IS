@@ -48,7 +48,7 @@ def classify_proposition_change(
     """Classify a before/after pair without treating missing fields as absence.
 
     Both records must use the canonical proposition schema, concern the same
-    episode/document, and be ordered in time. The result is a deterministic
+    episode (potentially across documents), and be ordered in time. The result is a deterministic
     baseline prediction, not a probability or a substitute for contextual
     semantic interpretation.
     """
@@ -57,8 +57,6 @@ def classify_proposition_change(
 
     if before["episode_id"] != after["episode_id"]:
         raise ValueError("Propositions must belong to the same episode.")
-    if before["document_id"] != after["document_id"]:
-        raise ValueError("Propositions must belong to the same document.")
     if before["proposition_id"] == after["proposition_id"]:
         raise ValueError("Before and after proposition IDs must differ.")
     if before["version_order"] >= after["version_order"]:
@@ -119,7 +117,10 @@ def classify_proposition_change(
         "schema_version": "1.0.0",
         "classification_id": f"CHANGE-{digest}",
         "episode_id": before["episode_id"],
-        "document_id": before["document_id"],
+        "before_document_id": before["document_id"],
+        "after_document_id": after["document_id"],
+        "before_requirement_family_id": before["requirement_family_id"],
+        "after_requirement_family_id": after["requirement_family_id"],
         "before_version_id": before["version_id"],
         "after_version_id": after["version_id"],
         "before_proposition_id": before["proposition_id"],

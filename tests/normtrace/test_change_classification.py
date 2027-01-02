@@ -114,6 +114,15 @@ class TestPropositionChangeClassification(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "same episode"):
             classify_proposition_change(before, after)
 
+    def test_cross_document_lineage_can_be_classified(self):
+        before = proposition("P1", "draft-1", 1)
+        after = proposition("P2", "rfc-final", 2)
+        after["document_id"] = "RFC 9110"
+        result = classify_proposition_change(before, after)
+        self.assertEqual(result["dimensional_status"], "dimensionally_stable")
+        self.assertEqual(result["before_document_id"], "rfc-test")
+        self.assertEqual(result["after_document_id"], "RFC 9110")
+
     def test_nonforward_version_order_is_rejected(self):
         before = proposition("P1", "draft-2", 2)
         after = proposition("P2", "draft-1", 1)

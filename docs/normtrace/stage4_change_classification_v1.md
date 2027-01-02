@@ -13,7 +13,7 @@ The existing adjacent-version aligner proposes candidate proposition pairs and c
 - a flag for whether the exact surface text changed;
 - explicit method and interpretation metadata.
 
-The function requires the same episode and document and a strictly later after-version. It validates both inputs against the existing proposition schema.
+The function requires the same episode and a strictly later after-version. It allows a lineage edge to cross document boundaries, which is necessary when a draft proposition continues into a published RFC; both document identifiers are preserved in the output. It validates both inputs against the existing proposition schema.
 
 ## Conservative directional rules
 
